@@ -5067,27 +5067,40 @@ function listen(s,k,btn){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
   if(REC){try{REC.stop()}catch(e){}return}
-  if('speechSynthesis' in window)speechSynthesis.cancel();
-  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  // iOS Safari：お手本の読み上げが残っていると、聞き取りが「aborted」で止まることがある。
+  // 読み上げ中のときだけ止めて、少し待ってから始める。aborted は1回だけ自動でやり直す。
+  let waitMs=0;
+  if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();waitMs=350}
   btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  let got=false,heard=false,retried=false,timer=null;
   const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
-  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
-  let got=false;
-  rec.onresult=e=>{got=true;
-    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
-    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
-    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
-    const miss=target.filter((w,i)=>!best.h[i]);
-    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
-    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
-    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
-      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
-    res.innerHTML=h;
+  const run=()=>{
+    const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
+    let aborted=false;
+    timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+    rec.onaudiostart=()=>{heard=true};
+    rec.onresult=e=>{got=true;
+      const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+      let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+      box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+      const miss=target.filter((w,i)=>!best.h[i]);
+      let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+      if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+      else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+        h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+      res.innerHTML=h;
+    };
+    rec.onerror=e=>{
+      if(e.error==='aborted'&&!retried&&!got){aborted=true;retried=true;clearTimeout(timer);setTimeout(run,400);return}
+      const m={'not-allowed':'マイクの使用を「許可」してください。（iPhone：設定 → Safari → マイク）','service-not-allowed':'この端末では声の聞き取りが使えない設定です。iPhone は「設定 → Siri」または「設定 → 一般 → キーボード → 音声入力」をオンにすると使えます。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+      const ab='聞き取りが止まりました（aborted）。<br>iPhone は「設定 → 一般 → キーボード → 音声入力」と「設定 → Siri」をオンにしてから、もう一度押してください。ほかのアプリで音が鳴っているときや、ホーム画面に追加したアプリから開いたときも止まることがあります（Safari で開いてください）。';
+      res.innerHTML=`<div class="fb hint">${e.error==='aborted'?ab:(m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。')}</div>`};
+    rec.onend=()=>{clearTimeout(timer);
+      if(aborted)return;
+      done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+    try{rec.start()}catch(e){clearTimeout(timer);done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
   };
-  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
-    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
-  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
-  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+  if(waitMs)setTimeout(run,waitMs);else run();
 }
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
 
