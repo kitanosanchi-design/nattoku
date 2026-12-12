@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>至學舎 なっとく ─ わたしの入口</title>
+<style>
+:root{--c:#0f6e78;--cl:#e2f1f2;--bg:#f5f7f7;--tx:#1f2a2c;--mu:#6b7c80}
+@media (prefers-color-scheme: dark){:root{--cl:#1d3538;--bg:#121a1b;--tx:#e6eeef;--mu:#9fb0b3}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{background:var(--c);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:20px} header p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{max-width:560px;margin:auto;padding:16px}
+.card{background:var(--cl);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:17px;color:var(--c)}
+@media (prefers-color-scheme: dark){.card h2{color:#7fd0d8}}
+input{font-size:18px;padding:10px 12px;border:2px solid #b6cfd2;border-radius:10px;width:100%;background:#fff;color:#1f2a2c}
+button,.btn{display:inline-block;font-size:16px;padding:10px 18px;border:0;border-radius:10px;background:var(--c);color:#fff;cursor:pointer;text-decoration:none;margin-top:10px}
+button.sub{background:transparent;color:var(--c);border:2px solid var(--c)}
+@media (prefers-color-scheme: dark){button.sub{color:#7fd0d8;border-color:#7fd0d8}}
+button:disabled{opacity:.5}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:34px;font-weight:bold;letter-spacing:.12em;text-align:center;background:#fff;color:#0f6e78;border-radius:10px;padding:8px;margin:8px 0}
+.small{font-size:13px;color:var(--mu)} .err{color:#c0392b;font-size:14px} .ok{color:var(--c);font-size:14px}
+.apps{display:grid;gap:10px}
+.app{display:block;background:#fff;color:#1f2a2c;border-radius:12px;padding:12px 14px;text-decoration:none;border-left:6px solid var(--c)}
+.app b{font-size:17px} .app span{display:block;font-size:13px;color:#6b7c80}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hide{display:none}
+details summary{cursor:pointer;color:var(--mu);font-size:14px}
+</style>
+</head><body>
+<header><h1>なっとく ─ わたしの入口</h1><p>至學舎</p></header>
+<main>
+
+<!-- はじめて -->
+<section id="v-new" class="hide">
+  <div class="card">
+    <h2>はじめに、ニックネームを決めよう</h2>
+    <p class="small">本名でなくてよい。好きな呼び名で OK（16文字まで）。あとで変えられる。</p>
+    <input id="nick" maxlength="16" placeholder="例：そらまめ" autocomplete="off">
+    <button id="reg">はじめる</button>
+    <p id="reg-msg"></p>
+  </div>
+  <div class="card">
+    <h2>前にもう使っていた人</h2>
+    <p class="small">スマホを変えたときなどは、前にもらった ID を入れてね。</p>
+    <input id="lid" maxlength="12" placeholder="例：K7P2QX" autocomplete="off" style="text-transform:uppercase">
+    <button class="sub" id="login">ID で入る</button>
+    <p id="login-msg"></p>
+  </div>
+</section>
+
+<!-- ID ができたとき -->
+<section id="v-issued" class="hide">
+  <div class="card">
+    <h2>あなたの ID ができた！</h2>
+    <div class="id" id="issued-id"></div>
+    <p>この ID は、スマホを変えたときに必要になる。<b>スクリーンショットをとるか、メモしておこう。</b></p>
+    <button id="issued-ok">メモした。はじめる</button>
+  </div>
+</section>
+
+<!-- いつもの画面 -->
+<section id="v-home" class="hide">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><span class="small">ようこそ</span><br><b id="h-nick" style="font-size:20px"></b></div>
+      <div style="text-align:right"><span class="small">わたしの ID</span><br><b id="h-id" style="font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:.08em"></b></div>
+    </div>
+  </div>
+  <h2 style="font-size:16px;margin:4px 2px 8px">なっとくアプリ</h2>
+  <div class="apps" id="apps"></div>
+  <p class="small" style="margin-top:12px">アプリの「記録を送る」を押すと、この ID といっしょに記録が届く。本名は送らない。</p>
+  <details style="margin-top:16px"><summary>ニックネームを変える・ID を確かめる</summary>
+    <div class="card" style="margin-top:8px">
+      <p class="small">いまの ID：<b id="h-id2"></b></p>
+      <input id="nick2" maxlength="16">
+      <button class="sub" id="rename">ニックネームを変える</button>
+      <p id="rename-msg"></p>
+    </div>
+  </details>
+</section>
+
+</main>
+<script>
+/* ===== 設定 ===== */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxGz-pzHDdiL2A2Y1ub2_3ZOIZP2xeTvJsZw7eq5t9iS4kK9J8d6W6LRu4zrs91j8R2/exec";   /* 受け皿（Apps Script）の /exec の URL。空なら「試し」：ID はこの端末の中で作るだけで、どこにも送らない */
+const APPS = [        /* 生徒に見せるアプリ（今回つかう科目だけ並べる） */
+  {name:"なっとく中学数学", url:"https://kitanosanchi-design.github.io/nattoku/chu/", sub:"中学3年分を、分野ごとに。高校数学へのつながりつき"},
+];
+/* ===== ここまで ===== */
+
+const KEY = "shigaku.seito.v1";       /* なっとくアプリと同じ場所（github.io）なので、アプリからも読める */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ME = null;
+try { ME = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+const qs = new URLSearchParams(location.search);
+const INV = (qs.get("k") || "").replace(/[^0-9a-z]/gi, "").slice(0, 12);
+if (INV) try { localStorage.setItem(KEY + ".inv", INV); } catch (e) {}
+const inv = () => INV || localStorage.getItem(KEY + ".inv") || "";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(ME)); } catch (e) {} }
+
+async function api(params){
+  if (!GAS_URL) return demo(params);
+  const url = GAS_URL + "?" + new URLSearchParams(params).toString();
+  const r = await fetch(url, {method:"GET"});
+  return r.json();
+}
+/* 試し（GAS_URL が空のとき）：その場で ID を作るだけ */
+function demo(p){
+  const C = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  if (p.mode === "register"){ let id = ""; for (let i = 0; i < 6; i++) id += C[Math.floor(Math.random() * C.length)]; return {ok:true, id, nick:p.nick, demo:true}; }
+  if (p.mode === "login") return {ok:true, id:p.id.toUpperCase(), nick:(ME && ME.nick) || "（試し）", demo:true};
+  if (p.mode === "rename") return {ok:true, id:p.id, nick:p.nick, demo:true};
+}
+function show(v){ ["new","issued","home"].forEach(x => $("#v-" + x).classList.toggle("hide", x !== v)); }
+function msg(sel, text, ok){ $(sel).className = ok ? "ok" : "err"; $(sel).textContent = text; }
+async function busy(btn, fn){ btn.disabled = true; try { await fn(); } catch (e) { return e; } finally { btn.disabled = false; } }
+
+$("#reg").onclick = async () => {
+  const nick = $("#nick").value.trim();
+  if (!nick) return msg("#reg-msg", "ニックネームを入れてね。");
+  const e = await busy($("#reg"), async () => {
+    const d = await api({mode:"register", nick, inv:inv()});
+    if (!d.ok) return msg("#reg-msg", d.msg || "うまくいかなかった。もう一度。");
+    ME = {id:d.id, nick:d.nick, at:Date.now(), demo:!!d.demo}; save();
+    $("#issued-id").textContent = d.id; show("issued");
+  });
+  if (e) msg("#reg-msg", "つながらなかった。電波のよいところで、もう一度。");
+};
+$("#issued-ok").onclick = home;
+$("#login").onclick = async () => {
+  const id = $("#lid").value.trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (id.length < 6) return msg("#login-msg", "ID は6文字。");
+  const e = await busy($("#login"), async () => {
+    const d = await api({mode:"login", id});
+    if (!d.ok) return msg("#login-msg", d.msg || "その ID は見つからない。");
+    ME = {id:d.id, nick:d.nick, at:Date.now(), demo:!!d.demo}; save(); home();
+  });
+  if (e) msg("#login-msg", "つながらなかった。電波のよいところで、もう一度。");
+};
+$("#rename").onclick = async () => {
+  const nick = $("#nick2").value.trim();
+  if (!nick) return msg("#rename-msg", "ニックネームを入れてね。");
+  const e = await busy($("#rename"), async () => {
+    const d = await api({mode:"rename", id:ME.id, nick});
+    if (!d.ok) return msg("#rename-msg", d.msg || "変えられなかった。");
+    ME.nick = d.nick; save(); home(); msg("#rename-msg", "変えました。", true);
+  });
+  if (e) msg("#rename-msg", "つながらなかった。電波のよいところで、もう一度。");
+};
+function home(){
+  $("#h-nick").textContent = ME.nick + (ME.demo ? "（試し）" : "");
+  $("#h-id").textContent = ME.id; $("#h-id2").textContent = ME.id; $("#nick2").value = ME.nick;
+  $("#apps").innerHTML = APPS.map(a => a.ready === false
+    ? '<div class="app" style="opacity:.6"><b>' + esc(a.name) + '</b><span>準備中（もうすぐ開けるようになる）</span></div>'
+    : '<a class="app" href="' + esc(a.url) + '"><b>' + esc(a.name) + '</b><span>' + esc(a.sub || "") + '</span></a>').join("");
+  show("home");
+}
+if (ME && ME.id) home(); else show("new");
+</script>
+</body></html>
