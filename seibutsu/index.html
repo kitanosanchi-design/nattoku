@@ -1,0 +1,1913 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく生物</title>
+<meta name="claude:search" content="高校生物の自学アプリ。概念の分野のカードから選び、各回を選択・数値の入力・並べかえで解く。生物基礎だけを表示する切りかえつき。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kmk{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;border:1.5px solid}
+.kmk.kb{color:#0f766e;border-color:#0f766e;background:#f0fdfa}.kmk.kh{color:#9333ea;border-color:#9333ea;background:#faf5ff}
+.kmode{margin-top:10px;font-size:14px}.kmb{border:1.5px solid #94a3b8;background:#fff;border-radius:999px;padding:4px 12px;margin-left:6px;font-size:14px}.kmb.on{background:#1d2733;color:#fff;border-color:#1d2733}
+.mathbox{margin-top:8px;font-size:13px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px}.mathbox a{display:inline-block;margin:2px 6px 0 0;color:#1d4ed8;font-weight:700}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.numrow .numin{width:7.5em !important;flex:0 0 auto;margin:0;font-size:20px;padding:6px 10px;border:2px solid #94a3b8;border-radius:10px}.nunit{font-size:17px}
+.fml{font-family:"Times New Roman",serif;font-size:21px;text-align:center;background:#f8fafc;border-radius:10px;padding:8px;margin:8px 0}
+.cv{color:#2563eb;font-weight:700}.ca{color:#15803d;font-weight:700}.cf{color:#dc2626;font-weight:700}.ce{color:#e06500;font-weight:700}.cm{color:#7c3aed;font-weight:700}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく生物</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='rika_seibutsu', APP_VER='v1';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuRika_seibutsu.v1';
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{
+b11_3:'p.3 見る「ゾウと大腸菌」',b11_4:'p.4 かたち「5つの共通性」',b11_5:'p.5 かたち「なぜ共通？」',b11_6:'p.6 例題1「ウイルス」',b11_7:'p.7 例題2「系統樹」',b11_8:'p.8 つまずき注意',
+b12_4:'p.4 かたち「原核細胞と真核細胞」',b12_5:'p.5 かたち「真核細胞のつくり」',b12_6:'p.6 例題1「原核？真核？」',b12_7:'p.7 例題2「ミクロメーター」',b12_8:'p.8 つまずき注意',
+b13_3:'p.3 見る「ホタル」',b13_4:'p.4 かたち「同化と異化」',b13_5:'p.5 かたち「ATP のつくり」',b13_6:'p.6 かたち「エネルギーの通貨」',b13_7:'p.7 例題1',b13_9:'p.9 つまずき注意',
+b14_3:'p.3 見る「レバーで泡」',b14_4:'p.4 かたち「触媒と酵素」',b14_5:'p.5 かたち「基質特異性」',b14_6:'p.6 かたち「最適温度と最適 pH」',b14_7:'p.7 例題1',b14_8:'p.8 例題2',
+b15_3:'p.3 見る「BTB 液」',b15_4:'p.4 かたち「光合成」',b15_5:'p.5 かたち「呼吸」',b15_6:'p.6 かたち「エネルギーの流れ」',b15_7:'p.7 例題1',b15_8:'p.8 例題2',b15_9:'p.9 つまずき注意',
+b16_3:'p.3 かたち「アミノ酸とペプチド結合」',b16_4:'p.4 かたち「立体構造」',b16_5:'p.5 かたち「細胞膜」',b16_6:'p.6 かたち「受動輸送と能動輸送」',b16_7:'p.7 例題1',b16_8:'p.8 例題2',b16_9:'p.9 つまずき注意'});
+
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '生物の共通性と細胞のつくり', sub: '5つの共通性・原核と真核・ミクロメーター', kamoku: '生物基礎',
+  video: {ch:'第1章', title:'基礎講座 生物 分野1 第1章「多様性と共通性」', len:'6分', src:'kiso_b1_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野1 第2章「細胞の構造」', len:'6分', src:'kiso_b1_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① すべての生物に共通する特徴を言える<br>② 原核細胞と真核細胞を見分けられる<br>③ ミクロメーターで細胞の大きさを求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野1 第1章 多様性と共通性」と「第2章 細胞の構造」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 生物の共通性</td><td>第1章 p.3〜p.8</td></tr>
+    <tr><td>2. 原核細胞と真核細胞</td><td>第2章 p.4〜p.6</td></tr>
+    <tr><td>3. ミクロメーター</td><td>第2章 p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 生物の共通性（10分）'},
+  {type:'info', tag:'see', q:'すべての生物に共通する特徴', html:`
+    ① <b>細胞</b>でできている　② 遺伝情報として <b>DNA</b> をもつ　③ エネルギーを使って生きる（<b>代謝</b>。やりとりに <b>ATP</b>）　④ 体の中を<b>一定に保つ</b>　⑤ <b>子孫を残す</b>
+    <div class="naru">共通性があるのは、すべての生物が<b>共通の祖先</b>から進化してきたから。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'b11_4', q:'すべての生物に共通する特徴として<b>正しくない</b>ものは？', opts:['光合成をして養分をつくる','細胞でできている','遺伝情報として DNA をもつ','ATP を使ってエネルギーをやりとりする'], ans:0,
+    hint:'動物は光合成をするだろうか？', naru:'光合成をするのは植物などの一部だけ。ほかの3つは、細菌からヒトまで共通。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b11_5', q:'ゾウとイネと大腸菌に共通性がある理由は？', opts:['共通の祖先から進化してきたから','同じような所で暮らしているから','どれも大きく育つから'], ans:0,
+    hint:'祖先から「受けついだ」ものは何だろう。', naru:'暮らす場所はばらばら。共通性は<b>共通の祖先</b>から受けついだもの。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b11_6', q:'ウイルスがふつう「生物」とみなされないいちばんの理由は？', opts:['細胞のつくりがなく、自分では代謝しないから','遺伝情報をもたないから','とても小さいから'], ans:0,
+    hint:'ウイルスも DNA か RNA はもっている。', naru:'細胞がなく、自分で代謝しない。ほかの生物の細胞の中でしかふえられない。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b11_8', q:'「進化」の説明として正しいのは？', opts:['生物の性質が、世代を重ねて変化すること','生物が、よりすぐれた形へ進歩すること','1匹の生物が、一生の間に形を変えること'], ans:0,
+    hint:'進化に「すぐれた方へ」という向きはあるだろうか。', naru:'進化は<b>世代を重ねた変化</b>。進歩ではないし、1匹の一生の変化でもない。'},
+  {sec:'2. 原核細胞と真核細胞（10分）'},
+  {type:'info', tag:'see', q:'核膜があるかどうか', html:`
+    <b>原核細胞</b>：核膜がない（DNA は細胞質にある）。細菌（大腸菌・乳酸菌・シアノバクテリア）<br>
+    <b>真核細胞</b>：核膜に包まれた核がある。動物・植物・菌類（酵母）・ゾウリムシ
+    <div class="naru">核＝DNA、ミトコンドリア＝呼吸、葉緑体＝光合成、細胞膜＝出入り、細胞壁＝形を保つ。</div>`},
+  {type:'choice', id:'c5', tag:'think', vid:'b12_6', q:'シアノバクテリアは光合成をする。原核生物？真核生物？', opts:['原核生物（葉緑体をもたない）','真核生物（葉緑体をもつ）'], ans:0,
+    hint:'光合成するかどうかで決まるのではない。核膜は？', naru:'シアノバクテリアは<b>細菌</b>のなかま。核膜も葉緑体もない<b>原核生物</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b12_6', q:'酵母（パンをふくらませる）は？', opts:['真核生物（菌類）','原核生物（細菌）'], ans:0,
+    hint:'1つの細胞でできていても、核があれば…', naru:'酵母は単細胞だが、核をもつ<b>菌類</b>。真核生物。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b12_5', q:'植物の細胞にも<b>ある</b>ものはどれ？（動物の細胞と共通）', opts:['ミトコンドリア','中心体だけ','どちらもない'], ans:0,
+    hint:'植物も呼吸をする？', naru:'植物も<b>呼吸</b>をするので、ミトコンドリアがある。葉緑体と細胞壁は植物だけ。'},
+  {type:'order', id:'o1', tag:'do', vid:'b12_5', q:'はたらきが「物質の出入り → 呼吸 → 光合成」の順になるよう、つくりを並べよう。', words:['細胞膜','ミトコンドリア','葉緑体'], sep:'　',
+    hint:'呼吸をするのはどれ？　光合成は？', naru:'細胞膜＝出入り、ミトコンドリア＝呼吸、葉緑体＝光合成。'},
+  {sec:'3. ミクロメーター（8分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'b12_7', q:'接眼ミクロメーター 25 目盛りと、対物ミクロメーター 10 目盛り（1 目盛り 10 μm）が重なった。接眼 1 目盛りは何 μm？', ans:4, unit:'μm',
+    hint:'対物 10 目盛り ＝ 10 × 10 ＝ 100 μm。それを接眼 25 目盛りでわる。', naru:'100 ÷ 25 ＝ <b>4 μm</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b12_7', q:'同じ倍率で、ある細胞の長さが接眼 18 目盛りだった。細胞の長さは何 μm？', ans:72, unit:'μm',
+    hint:'接眼 1 目盛り（4 μm）× 18', naru:'4 × 18 ＝ <b>72 μm</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b12_7', q:'接眼 40 目盛りと対物 16 目盛りが重なった（対物 1 目盛り 10 μm）。ゾウリムシが接眼 50 目盛り。長さは何 μm？', ans:200, unit:'μm',
+    hint:'まず接眼 1 目盛り：16 × 10 ÷ 40', naru:'接眼 1 目盛り ＝ 160 ÷ 40 ＝ 4 μm。4 × 50 ＝ <b>200 μm</b>（0.2 mm）。'},
+  {type:'why', q:'なんで？　大腸菌もヒトの細胞も DNA をもっているのに、大腸菌の DNA は顕微鏡で「核」として見えないのは？',
+    a:'大腸菌は<b>原核細胞</b>で、DNA を包む<b>核膜がない</b>。DNA は細胞質の中にむき出しで入っているので、丸い「核」としては見えない。'}
+  ]
+});
+
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '代謝・ATP・酵素', sub: '同化と異化・エネルギーの通貨・基質特異性', kamoku: '生物基礎',
+  video: {ch:'第3章', title:'基礎講座 生物 分野1 第3章「代謝とATP」', len:'6分', src:'kiso_b1_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野1 第4章「酵素」', len:'7分', src:'kiso_b1_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 代謝を同化と異化に分けられる<br>② ATP がエネルギーを受けわたすしくみを言える<br>③ 酵素の性質（基質特異性・最適温度）を使って実験を読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野1 第3章 代謝とATP」と「第4章 酵素」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 同化と異化</td><td>第3章 p.4・p.7</td></tr>
+    <tr><td>2. ATP</td><td>第3章 p.3・p.5・p.6・p.9</td></tr>
+    <tr><td>3. 酵素</td><td>第4章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. 同化と異化（6分）'},
+  {type:'info', tag:'see', q:'代謝＝同化＋異化', html:`
+    <b>同化</b>：簡単な物質 → 複雑な物質（組み立て。エネルギーを<b>取りこむ</b>）例：光合成<br>
+    <b>異化</b>：複雑な物質 → 簡単な物質（分解。エネルギーを<b>取り出す</b>）例：呼吸`},
+  {type:'choice', id:'c1', tag:'think', vid:'b13_7', q:'アミノ酸をつないでタンパク質をつくる反応は？', opts:['同化','異化'], ans:0,
+    hint:'小さいもの → 大きいもの？　大きいもの → 小さいもの？', naru:'小さいものから大きいものを<b>組み立てる</b>ので同化。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b13_7', q:'酵母がグルコースを分解してアルコールをつくる（発酵）は？', opts:['異化','同化'], ans:0,
+    hint:'グルコースはこわされている？　つくられている？', naru:'グルコースを<b>分解</b>してエネルギーを取り出すので異化。'},
+  {sec:'2. ATP（8分）'},
+  {type:'info', tag:'see', q:'ATP のつくり', html:`
+    ATP（アデノシン三リン酸）＝ アデニン ＋ リボース ＋ <b>リン酸 3 つ</b>
+    <div class="fml" style="font-size:20px">ATP → ADP ＋ リン酸 ＋ <span class="ce">エネルギー</span></div>
+    リン酸どうしのつながり＝<b>高エネルギーリン酸結合</b>。`},
+  {type:'num', id:'n1', tag:'do', vid:'b13_5', q:'ADP（アデノシン二リン酸）がもつリン酸はいくつ？', ans:2, unit:'つ', tol:0,
+    hint:'「二リン酸」の「二」は？', naru:'ADP はリン酸 <b>2 つ</b>。ATP からリン酸が 1 つはなれたもの。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b13_3', q:'光らなくなったホタルの発光器の液。何を加えるとまた光る？', opts:['ATP','グルコース','水'], ans:0,
+    hint:'光のエネルギーを「直接」わたしているのは？', naru:'発光のエネルギーは <b>ATP</b> から直接もらう。グルコースは、いったん ATP にエネルギーを移してから使われる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b13_9', q:'ATP の説明として正しいのは？', opts:['つくられてはすぐ使われる、エネルギーの受けわたし役','エネルギーを何日もためておく物質','ミトコンドリアの中だけで使われる物質'], ans:0,
+    hint:'「通貨」と「財布」のちがい。', naru:'ATP は<b>エネルギーの通貨</b>。長くためるのはデンプンや脂肪。使うのは細胞のあちこち。'},
+  {sec:'3. 酵素（12分）'},
+  {type:'info', tag:'see', q:'酵素の性質', html:`
+    ・酵素＝生体触媒。反応を速め、自分は<b>変わらない</b>（くり返しはたらく）。主成分は<b>タンパク質</b><br>
+    ・<b>基質特異性</b>：活性部位の形に合う基質にだけはたらく<br>
+    ・<b>最適温度・最適 pH</b>：高温では変性して失活（元にもどらない）`},
+  {type:'choice', id:'c5', tag:'think', vid:'b14_3', q:'過酸化水素水に「煮たレバー」を入れても泡が出ない。なぜ？', opts:['熱で酵素（タンパク質）の形がこわれ、失活したから','過酸化水素がなくなったから','レバーが小さくなったから'], ans:0,
+    hint:'酸化マンガン（Ⅳ）は加熱してもはたらく。ちがいは？', naru:'酵素は<b>タンパク質</b>。熱で変性して失活する。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b14_7', q:'泡が止まった「レバー＋過酸化水素水」に、過酸化水素水を足すと？', opts:['また泡が出る','泡は出ない'], ans:0,
+    hint:'なくなったのは酵素？　基質？', naru:'酵素はなくならない。なくなったのは<b>基質</b>（過酸化水素）なので、足せばまた反応する。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b14_5', q:'アミラーゼはデンプンを分解するが、タンパク質は分解しない。この性質は？', opts:['基質特異性','最適温度','失活'], ans:0,
+    hint:'「決まった相手にだけ」はたらく性質。', naru:'活性部位の形に合う基質にだけはたらく＝<b>基質特異性</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b14_6', q:'胃ではたらくペプシンの最適 pH はおよそいくつ？（整数で）', ans:2, unit:'', tol:0.5,
+    hint:'胃の中は強い酸性。', naru:'ペプシンの最適 pH は <b>2</b> くらい。だ液のアミラーゼは 7 くらい。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'b14_8', q:'最適温度 40 ℃ の酵素を 80 ℃ にしたあと、40 ℃ にもどした。はたらきは？', opts:['もどらない','40 ℃ にもどせば、元どおりはたらく','さらに 100 ℃ にすれば、元にもどる'], ans:0,
+    hint:'変性した形は、温度を下げると元にもどる？', naru:'高温で<b>変性</b>（形がこわれる）すると、温度を下げても<b>もどらない</b>。'},
+  {type:'why', q:'なんで？　体の中では 37 ℃ でもすばやく進む反応が、試験管の中ではほとんど進まないのは？',
+    a:'体の中では<b>酵素</b>が反応を速めているから。酵素は触媒で、自分は変わらずにくり返しはたらく。'}
+  ]
+});
+
+LESSONS.push({
+  no: 103, field: 1, label: '分野1 第3回', title: '光合成と呼吸', sub: 'エネルギーは流れ、物質はめぐる', kamoku: '生物基礎',
+  video: {ch:'第5章', title:'基礎講座 生物 分野1 第5章「光合成と呼吸のあらまし」', len:'6分', src:'kiso_b1_05.mp4'},
+  goal: '<b>今日のゴール</b><br>① 光合成と呼吸の材料・できるもの・場所を言える<br>② BTB 液の実験を「光合成と呼吸の差」で読める<br>③ エネルギーの流れを並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野1 第5章 光合成と呼吸のあらまし」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 光合成と呼吸</td><td>p.4・p.5・p.8</td></tr>
+    <tr><td>2. BTB 液の実験</td><td>p.3・p.7・p.9</td></tr>
+    <tr><td>3. エネルギーの流れ</td><td>p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. 光合成と呼吸（10分）'},
+  {type:'info', tag:'see', q:'2つの反応', html:`
+    <b>光合成</b>（葉緑体）：二酸化炭素 ＋ 水 ＋ 光エネルギー → 有機物 ＋ 酸素（同化）<br>
+    <b>呼吸</b>（ミトコンドリア）：有機物 ＋ 酸素 → 二酸化炭素 ＋ 水 ＋ エネルギー（ATP）（異化）`},
+  {type:'choice', id:'c1', tag:'think', vid:'b15_4', q:'光合成の材料はどれ？', opts:['二酸化炭素と水','有機物と酸素','酸素と水'], ans:0,
+    hint:'光合成で「できる」のは有機物と酸素。材料はその反対側。', naru:'材料は<b>二酸化炭素と水</b>。光のエネルギーで有機物をつくる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b15_5', q:'呼吸で取り出したエネルギーは、まず何に移される？', opts:['ATP','デンプン','酸素'], ans:0,
+    hint:'エネルギーの通貨は？', naru:'呼吸のエネルギーは <b>ATP</b> に移され、生命活動に使われる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b15_8', q:'呼吸が主に行われる細胞小器官は？', opts:['ミトコンドリア','葉緑体','核'], ans:0,
+    hint:'第2章のつくりとはたらき。', naru:'呼吸＝<b>ミトコンドリア</b>、光合成＝葉緑体。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b15_5', q:'呼吸と燃焼のちがいとして正しいのは？', opts:['呼吸は酵素のはたらきで少しずつ分解し、エネルギーを ATP に移す','呼吸では二酸化炭素ができない','燃焼では酸素を使わない'], ans:0,
+    hint:'どちらも有機物＋酸素 → 二酸化炭素＋水。ちがいは「進み方」。', naru:'物質は似ているが、呼吸は<b>酵素</b>で<b>段階的に</b>進み、エネルギーを熱だけでなく ATP に移す。'},
+  {sec:'2. BTB 液の実験（10分）'},
+  {type:'info', tag:'see', q:'BTB 液の色', html:`
+    酸性 → <b style="color:#a16207">黄</b>、中性 → <b style="color:#15803d">緑</b>、アルカリ性 → <b style="color:#2563eb">青</b>。<br>二酸化炭素がとけると酸性に近づく（黄に近づく）。`},
+  {type:'choice', id:'c5', tag:'think', vid:'b15_7', q:'黄緑の BTB 液＋オオカナダモに光を当てたら青になった。なぜ？', opts:['光合成で吸収する二酸化炭素が、呼吸で出す量より多いから','光を当てると呼吸が止まるから','オオカナダモが酸素を吸収したから'], ans:0,
+    hint:'光を当てているときも、植物は呼吸している。', naru:'光合成 ＞ 呼吸 なので、差し引きで<b>二酸化炭素がへる</b> → アルカリ性寄り → 青。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b15_7', q:'同じものを暗い所に置いた。色は？', opts:['黄','青','変わらない'], ans:0,
+    hint:'暗いと光合成はできない。呼吸は？', naru:'暗いと<b>呼吸だけ</b>。二酸化炭素がふえて酸性 → 黄。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b15_9', q:'植物について正しいのは？', opts:['昼も夜も呼吸している','昼は光合成だけで、呼吸はしない','夜は光合成だけをする'], ans:0,
+    hint:'ミトコンドリアは植物にもある。', naru:'植物は<b>いつも呼吸</b>している。昼は光合成のほうが大きいので目立たない。'},
+  {sec:'3. エネルギーの流れ（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'b15_6', q:'エネルギーの流れの順に並べよう。', words:['光','有機物','ATP','生命活動','熱'], sep:' → ',
+    hint:'光合成で有機物に。呼吸で ATP に。最後は？', naru:'光 → 有機物 → ATP → 生命活動 → <b>熱</b>。エネルギーは一方向に流れて、最後は熱として出ていく。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'b15_9', q:'生態系の中で「めぐる（くり返し使われる）」のはどれ？', opts:['二酸化炭素や水などの物質','光のエネルギー','熱のエネルギー'], ans:0,
+    hint:'エネルギーは一方向に流れる。くり返し使われるのは？', naru:'<b>物質はめぐる</b>が、<b>エネルギーは流れて出ていく</b>。'},
+  {type:'choice', id:'c9', tag:'think', vid:'b15_8', q:'光合成について正しいのは？', opts:['光エネルギーで ATP をつくり、そのエネルギーで有機物をつくる','有機物を分解して ATP をつくる','酸素を材料にして有機物をつくる'], ans:0,
+    hint:'光合成は同化。エネルギーを取りこむ。', naru:'葉緑体は光で <b>ATP</b> をつくり、そのエネルギーで二酸化炭素と水から有機物をつくる。'},
+  {type:'choice', id:'c10', tag:'think', vid:'b15_6', q:'生命活動に使われたエネルギーは、最後に何になる？', opts:['熱','有機物','光'], ans:0,
+    hint:'エネルギーは一方向に流れる。', naru:'最後は<b>熱</b>になって出ていく。だから生物は、エネルギーを取り入れ続ける必要がある。'},
+  {type:'why', q:'なんで？　動物は光合成をしないのに、そのエネルギーのもとをたどると「太陽の光」になるのは？',
+    a:'動物が呼吸で使う有機物は、植物を食べて（または植物を食べた動物を食べて）手に入れたもの。その有機物は、植物が<b>光のエネルギー</b>を使って光合成でつくったもの。'}
+  ]
+});
+
+LESSONS.push({
+  no: 104, field: 1, label: '分野1 第4回', title: 'タンパク質と細胞膜', sub: '立体構造・受動輸送と能動輸送', kamoku: '生物',
+  video: {ch:'第6章', title:'基礎講座 生物 分野1 第6章「タンパク質と細胞膜のはたらき」', len:'7分', src:'kiso_b1_06.mp4'},
+  goal: '<b>今日のゴール</b><br>① タンパク質はアミノ酸のつながりで、形がはたらきを決める<br>② 変性で何が変わり、何が変わらないかを言える<br>③ 受動輸送と能動輸送を見分けられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野1 第6章 タンパク質と細胞膜のはたらき」（生物）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. タンパク質</td><td>p.2〜p.4・p.7</td></tr>
+    <tr><td>2. 細胞膜と輸送</td><td>p.5・p.6・p.8・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. タンパク質（12分）'},
+  {type:'info', tag:'see', q:'アミノ酸とペプチド結合', html:`
+    タンパク質＝<b>20 種類</b>のアミノ酸が<b>ペプチド結合</b>でつながったもの。<br>
+    並び順＝一次構造 → 折りたたまれて立体構造（二次・三次・四次）→ 形がはたらきを決める。`},
+  {type:'num', id:'n1', tag:'solve', vid:'b16_7', q:'アミノ酸 300 個がつながったポリペプチド。ペプチド結合は何個？', ans:299, unit:'個', tol:0,
+    hint:'つなぎ目は、個数より 1 つ少ない。', naru:'300 − 1 ＝ <b>299 個</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b16_7', q:'アミノ酸 2 個のつながり（ジペプチド）の並び方は何通り？（アミノ酸 20 種類、同じものを使ってもよい）', ans:400, unit:'通り', tol:0,
+    hint:'1 番めが 20 通り、2 番めも 20 通り。', naru:'20 × 20 ＝ <b>400 通り</b>。長くなるほど、とてつもない種類になる。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b16_4', q:'卵の白身をゆでると固まり、元にもどらない。このとき変わったのは？', opts:['タンパク質の立体構造','アミノ酸の並び順','アミノ酸の種類'], ans:0,
+    hint:'変性で、ペプチド結合は切れる？', naru:'こわれるのは<b>立体構造</b>。並び順（一次構造）はそのまま。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b16_4', q:'ヘモグロビンのように、いくつかのポリペプチドが組み合わさった構造は？', opts:['四次構造','一次構造','二次構造'], ans:0,
+    hint:'αヘリックスやβシートは二次構造。', naru:'複数のポリペプチドの組み合わせ＝<b>四次構造</b>。'},
+  {sec:'2. 細胞膜と輸送（13分）'},
+  {type:'info', tag:'see', q:'細胞膜と輸送', html:`
+    細胞膜＝<b>リン脂質二重層</b>＋膜タンパク質（チャネル・ポンプ・受容体）。<br>
+    <b>受動輸送</b>：濃い → うすい（拡散）。ATP 不要。<b>能動輸送</b>：うすい → 濃い。ATP を使う（ポンプ）。`},
+  {type:'choice', id:'c3', tag:'think', vid:'b16_8', q:'水がアクアポリン（水のチャネル）を通って細胞に入る。これは？', opts:['受動輸送','能動輸送'], ans:0,
+    hint:'チャネルは通り道を開けるだけ。', naru:'チャネルを通るのは、濃度の差にしたがう<b>受動輸送</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b16_8', q:'ナトリウムポンプがナトリウムイオンを、濃度の高い細胞の外へ運ぶ。これは？', opts:['能動輸送（ATP を使う）','受動輸送（ATP を使わない）'], ans:0,
+    hint:'うすい → 濃い は「坂をのぼる」。', naru:'濃度の坂をのぼる<b>能動輸送</b>。ATP のエネルギーを使う。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b16_5', q:'細胞膜の、二重に並んでいる主な成分は？', opts:['リン脂質','タンパク質','セルロース'], ans:0,
+    hint:'セルロースは細胞壁の成分。', naru:'<b>リン脂質</b>が二重に並び、そこに膜タンパク質がうまっている。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'b16_9', q:'ATP を使うかどうかを決めるのは？', opts:['濃度の高い方へ運ぶか、低い方へ運ぶか','運ぶ物質の大きさ','膜タンパク質を通るかどうか'], ans:0,
+    hint:'チャネルも膜タンパク質だが、ATP は使わない。', naru:'<b>濃度の向き</b>で決まる。うすい → 濃い（能動輸送）だけが ATP を使う。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b16_3', q:'タンパク質の「一次構造」とは？', opts:['アミノ酸の並び順','らせんやシートの形','いくつかの鎖の組み合わせ'], ans:0,
+    hint:'いちばん基本になる情報。DNA で決まる。', naru:'一次構造＝<b>アミノ酸の並び順</b>。これが DNA の情報で決まり、立体構造も決める。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b16_8', q:'肺で、酸素が肺胞から血液に入る。これは？', opts:['受動輸送（拡散）','能動輸送'], ans:0,
+    hint:'酸素は、肺胞と血液のどちらが濃い？', naru:'濃い（肺胞）→ うすい（血液）なので<b>受動輸送</b>。'},
+  {type:'why', q:'なんで？　酵素は決まった基質にだけはたらき、受容体は決まった物質だけを受け取る。どちらにも共通する理由は？',
+    a:'どちらも<b>タンパク質</b>で、決まった<b>立体構造</b>をもつから。形の合う相手とだけ結合する。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b21_3:'p.3 見る「DNA を取り出す」',b21_4:'p.4 かたち「ヌクレオチド」',b21_5:'p.5 かたち「二重らせんと相補性」',b21_6:'p.6 かたち「遺伝情報・遺伝子・ゲノム」',b21_7:'p.7 例題1「相補鎖」',b21_8:'p.8 例題2「塩基の割合」',b21_9:'p.9 つまずき注意',
+b22_3:'p.3 かたち「半保存的複製」',b22_4:'p.4 かたち「細胞周期と DNA 量」',b22_5:'p.5 かたち「分裂期」',b22_6:'p.6 例題1「分裂期は何時間？」',b22_7:'p.7 例題2「DNA 量のグラフ」',b22_8:'p.8 つまずき注意',
+b23_3:'p.3 かたち「DNA → RNA → タンパク質」',b23_4:'p.4 かたち「転写」',b23_5:'p.5 かたち「翻訳」',b23_6:'p.6 かたち「発現と分化」',b23_7:'p.7 例題1',b23_8:'p.8 例題2',b23_9:'p.9 つまずき注意',
+b23a_3:'付録 p.3「組み合わせを数える」',b23a_4:'付録 p.4「あまった 44 通り」',b23a_6:'付録 p.6「1文字ずれると」',
+b24_3:'p.3 かたち「プロモーター」',b24_4:'p.4 かたち「オペロン①」',b24_5:'p.5 かたち「オペロン②」',b24_6:'p.6 かたち「真核生物」',b24_7:'p.7 かたち「スプライシング」',b24_8:'p.8 例題1',b24_9:'p.9 例題2',
+b25_3:'p.3 かたち「遺伝子組換え」',b25_4:'p.4 かたち「PCR 法」',b25_5:'p.5 かたち「電気泳動」',b25_6:'p.6 かたち「ゲノム編集など」',b25_7:'p.7 例題1「PCR」',b25_8:'p.8 例題2「電気泳動」'});
+
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: 'DNA の構造', sub: '相補性と塩基の割合', kamoku: '生物基礎',
+  video: {ch:'第1章', title:'基礎講座 生物 分野2 第1章「DNAの構造」', len:'6分', src:'kiso_b2_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① DNA の部品（ヌクレオチド）と4種類の塩基を言える<br>② 相補的な鎖を書ける<br>③ 塩基の割合を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野2 第1章 DNAの構造」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. DNA の部品</td><td>p.4・p.6</td></tr>
+    <tr><td>2. 相補性</td><td>p.5・p.7</td></tr>
+    <tr><td>3. 塩基の割合</td><td>p.3・p.8・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. DNA の部品（7分）'},
+  {type:'info', tag:'see', q:'ヌクレオチド', html:`
+    ヌクレオチド ＝ リン酸 ＋ 糖（<b>デオキシリボース</b>）＋ 塩基<br>
+    塩基は <b>A</b>（アデニン）・<b>T</b>（チミン）・<b>G</b>（グアニン）・<b>C</b>（シトシン）の 4 種類。`},
+  {type:'choice', id:'c1', tag:'think', vid:'b21_4', q:'DNA のヌクレオチドにふくまれる糖は？', opts:['デオキシリボース','リボース','グルコース'], ans:0,
+    hint:'DNA は「デオキシリボ核酸」の略。', naru:'DNA の糖は<b>デオキシリボース</b>。RNA の糖がリボース。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b21_6', q:'「遺伝情報」の正体は？', opts:['塩基の並び順','糖とリン酸の数','DNA の長さだけ'], ans:0,
+    hint:'4種類の「文字」で書かれた文章。', naru:'遺伝情報は<b>塩基の並び順</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b21_6', q:'「ゲノム」の説明として正しいのは？', opts:['その生物が生きるのに必要な、ひとそろいの遺伝情報','タンパク質のアミノ酸の並びを決める部分だけ','細胞1個の中のタンパク質全部'], ans:0,
+    hint:'遺伝子はゲノムの一部。', naru:'ゲノム＝<b>ひとそろい</b>の遺伝情報。遺伝子はその一部（ヒトではごく一部）。'},
+  {sec:'2. 相補性（10分）'},
+  {type:'info', tag:'see', q:'相補的な塩基対', html:`<b>A − T</b>、<b>G − C</b> が必ずペアになる。片方の鎖が決まると、もう片方も決まる。`},
+  {type:'choice', id:'c4', tag:'do', vid:'b21_7', q:'片方の鎖が <b>AGTC</b>。もう片方は？', opts:['TCAG','AGTC','GACT'], ans:0,
+    hint:'A↔T、G↔C を1文字ずつ入れかえる。', naru:'A→T、G→C、T→A、C→G で <b>TCAG</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'b21_7', q:'片方の鎖が <b>GGATC</b>。もう片方の鎖を左から並べよう。', words:['C','C','T','A','G'], sep:' ',
+    legend:'G↔C、A↔T',
+    hint:'1文字ずつ相手を考える。G の相手は？', naru:'G→C、G→C、A→T、T→A、C→G で <b>CCTAG</b>。'},
+  {sec:'3. 塩基の割合（10分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'b21_8', q:'2本鎖 DNA で、A が全体の 22 ％。T は何 ％？', ans:22, unit:'％', tol:0,
+    hint:'A と T は必ずペア。', naru:'A ＝ T なので <b>22 ％</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b21_8', q:'同じ DNA で、G は何 ％？', ans:28, unit:'％', tol:0,
+    hint:'100 − 22 − 22 ＝ 56 ％ を、G と C で半分ずつ。', naru:'（100 − 44）÷ 2 ＝ <b>28 ％</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b21_8', q:'2本鎖 DNA で C が 35 ％。A は何 ％？', ans:15, unit:'％', tol:0,
+    hint:'C ＝ G ＝ 35 ％。残りを A と T で分ける。', naru:'100 − 70 ＝ 30 ％。A ＝ T ＝ <b>15 ％</b>。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'b21_9', q:'ある DNA の<b>1本の鎖だけ</b>を調べたら A が 30 ％ だった。この鎖の T は？', opts:['この情報だけでは決まらない','必ず 30 ％','必ず 20 ％'], ans:0,
+    hint:'A のペアの相手は、同じ鎖にいる？　向かいの鎖にいる？', naru:'A と T が等しいのは<b>2本鎖を合わせたとき</b>。1本の鎖の中では、A と T が同じとは限らない。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b21_5', q:'DNA の2本の鎖が向かい合う形を何という？', opts:['二重らせん','一本鎖','四次構造'], ans:0,
+    hint:'はしごがねじれた形。', naru:'<b>二重らせん</b>（ワトソンとクリック、1953年）。'},
+  {type:'why', q:'なんで？　どの生物の DNA でも、A と T、G と C の割合が等しくなるのは？',
+    a:'2本の鎖が向かい合うとき、A は必ず T と、G は必ず C とペアになる（<b>相補性</b>）。だから2本鎖全体では、A と T、G と C の数が同じになる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: 'DNA の複製と細胞周期', sub: '半保存的複製・時間の計算', kamoku: '生物基礎',
+  video: {ch:'第2章', title:'基礎講座 生物 分野2 第2章「DNAの複製と細胞分裂」', len:'6分', src:'kiso_b2_02.mp4'},
+  goal: '<b>今日のゴール</b><br>① 半保存的複製を説明できる<br>② 細胞周期の順と DNA 量の変化を言える<br>③ 細胞の数から各時期の時間を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野2 第2章 DNAの複製と細胞分裂」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 半保存的複製</td><td>p.3・p.8</td></tr>
+    <tr><td>2. 細胞周期と DNA 量</td><td>p.4・p.5・p.7</td></tr>
+    <tr><td>3. 時間の計算</td><td>p.2・p.6・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 半保存的複製（7分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'b22_3', q:'複製してできた2つの DNA は、どうなっている？', opts:['どちらも「古い鎖1本＋新しい鎖1本」','1つは古い2本鎖、もう1つは新しい2本鎖','どちらも新しい2本鎖'], ans:0,
+    hint:'ほどけた鎖の「それぞれ」を型にする。', naru:'それぞれの古い鎖を型にするので、どちらも<b>古い1本＋新しい1本</b>（半保存的複製）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b22_3', q:'複製でできた2つの DNA の塩基の並びは？', opts:['どちらも、もとと同じ','少しずつちがう','片方だけもとと同じ'], ans:0,
+    hint:'相補性を使って型どおりに写す。', naru:'相補的に写すので、どちらも<b>もとと同じ</b>並び＝同じ遺伝情報。'},
+  {sec:'2. 細胞周期と DNA 量（10分）'},
+  {type:'info', tag:'see', q:'細胞周期', html:`
+    間期（G₁期 → <b>S期＝DNA の複製</b> → G₂期）→ 分裂期（M期：前期・中期・後期・終期）<br>
+    細胞1個の DNA 量：G₁ で 1 → S期で増えて 2 → 分裂して 1 にもどる。`},
+  {type:'order', id:'o1', tag:'do', vid:'b22_4', q:'細胞周期の順に並べよう（G₁期から）。', words:['G₁期','S期','G₂期','M期'], sep:' → ',
+    hint:'DNA を複製するのは、G₁ と G₂ の間。', naru:'G₁期 → <b>S期</b>（複製）→ G₂期 → M期（分裂）。'},
+  {type:'num', id:'n1', tag:'do', vid:'b22_7', q:'G₁期の細胞の DNA 量を 1 とすると、G₂期の細胞の DNA 量は？', ans:2, unit:'', tol:0,
+    hint:'S期で複製が終わっている。', naru:'S期で2倍になっているので <b>2</b>。'},
+  {type:'order', id:'o2', tag:'do', vid:'b22_5', q:'分裂期のようすを順に並べよう。', words:['染色体が見えはじめる','染色体が中央に並ぶ','染色体が両側へ分かれる','細胞質が2つに分かれる'], sep:' → ',
+    hint:'前期 → 中期 → 後期 → 終期。', naru:'前期（見えはじめる）→ 中期（赤道面に並ぶ）→ 後期（両側へ）→ 終期（細胞質が分かれる）。'},
+  {sec:'3. 時間の計算（10分）'},
+  {type:'info', tag:'see', q:'考え方', html:`細胞がばらばらに分裂しているとき、<b>各時期の細胞の数の割合 ＝ 各時期にかかる時間の割合</b>。`},
+  {type:'num', id:'n2', tag:'solve', vid:'b22_6', q:'細胞 400 個のうち分裂期が 40 個。細胞周期は 20 時間。分裂期は何時間？', ans:2, unit:'時間',
+    hint:'20 × 40 ／ 400', naru:'20 × 40 ÷ 400 ＝ <b>2 時間</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b22_6', q:'細胞 500 個のうち S期が 150 個。細胞周期は 24 時間。S期は何時間？', ans:7.2, unit:'時間',
+    hint:'24 × 150 ／ 500', naru:'24 × 0.3 ＝ <b>7.2 時間</b>。'},
+  {type:'num', id:'n4', tag:'boss', vid:'b22_6', q:'分裂期が 1.5 時間、観察した細胞 300 個のうち分裂期の細胞が 25 個。細胞周期は何時間？', ans:18, unit:'時間',
+    hint:'分裂期の割合は 25 ／ 300 ＝ 1／12。これが 1.5 時間。', naru:'1.5 ÷ (25 ／ 300) ＝ 1.5 × 12 ＝ <b>18 時間</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b22_8', q:'「間期」について正しいのは？', opts:['DNA の複製など、分裂の準備をしている','細胞が何もせず休んでいる','染色体が中央に並んでいる'], ans:0,
+    hint:'S期は間期にふくまれる。', naru:'間期に <b>DNA を複製</b>し、分裂の準備をする。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b22_5', q:'体細胞分裂でできた2つの娘細胞の遺伝情報は？', opts:['どちらも、もとの細胞と同じ','半分ずつちがう','片方だけもとと同じ'], ans:0,
+    hint:'複製した DNA を等しく分ける。', naru:'複製した染色体を等しく分けるので、<b>同じ遺伝情報</b>。'},
+  {type:'why', q:'なんで？　分裂をくり返しても、細胞1個の DNA 量が増え続けないのは？',
+    a:'S期で <b>2 倍</b>に複製したあと、分裂で2つの細胞に<b>半分ずつ</b>分けるから。だから毎回、元の量にもどる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 203, field: 2, label: '分野2 第3回', title: '転写と翻訳', sub: 'DNA → RNA → タンパク質', kamoku: '生物基礎',
+  video: {ch:'第3章', title:'基礎講座 生物 分野2 第3章「転写と翻訳」', len:'7分', src:'kiso_b2_03.mp4'},
+  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野2 第3章付録「なぜ遺伝暗号は3文字？」', len:'4分', src:'kiso_b2_03ap.mp4'},
+  math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
+  goal: '<b>今日のゴール</b><br>① DNA から mRNA を書ける（転写）<br>② コドン表からアミノ酸を読める（翻訳）<br>③ 塩基の数とアミノ酸の数の関係を使える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野2 第3章 転写と翻訳」と同じことを扱います。最後の問題は、付録「なぜ遺伝暗号は3文字？」とつながっています。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 転写</td><td>p.3・p.4・p.9</td></tr>
+    <tr><td>2. 翻訳</td><td>p.5・p.7</td></tr>
+    <tr><td>3. 数と分化</td><td>p.6・p.8／付録</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ遺伝暗号は3文字？」を見る（約7分ap）</button>`},
+  {sec:'1. 転写（8分）'},
+  {type:'info', tag:'see', q:'RNA と転写', html:`
+    RNA：糖は<b>リボース</b>、塩基は A・<b>U</b>・G・C（T のかわりに U）、ふつう1本鎖。<br>
+    転写：DNA の<b>片方の鎖</b>を型に、相補的な mRNA をつくる。<b>A の向かいは U</b>。`},
+  {type:'choice', id:'c1', tag:'think', vid:'b23_3', q:'RNA にあって DNA にない塩基は？', opts:['U（ウラシル）','T（チミン）','G（グアニン）'], ans:0,
+    hint:'T のかわりに使われる。', naru:'RNA は T のかわりに <b>U（ウラシル）</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'b23_4', q:'DNA の型の鎖が <b>TACGGA</b>。mRNA を左から並べよう。', words:['A','U','G','C','C','U'], sep:' ',
+    legend:'T→A、A→U、C→G、G→C',
+    hint:'A の向かいは T ではなく U。', naru:'T→A、A→U、C→G、G→C、G→C、A→U で <b>AUGCCU</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b23_9', q:'mRNA と「同じ並び」（T を U にかえて）になるのは？', opts:['型にしなかったほうの DNA の鎖','型にした DNA の鎖','どちらでもない'], ans:0,
+    hint:'mRNA は型の鎖と相補的。相補の相補は？', naru:'型にしなかった鎖と同じ並び（T → U）。型の鎖とは<b>相補的</b>。'},
+  {sec:'2. 翻訳（10分）'},
+  {type:'info', tag:'see', q:'コドン', html:`
+    mRNA の塩基 <b>3 つ 1 組（コドン）</b>でアミノ酸 1 つ。<br>
+    <table class="vmap"><tr><th>コドン</th><th>アミノ酸</th></tr><tr><td>AUG</td><td>メチオニン（開始）</td></tr><tr><td>UUU</td><td>フェニルアラニン</td></tr><tr><td>GGC</td><td>グリシン</td></tr><tr><td>CCU</td><td>プロリン</td></tr><tr><td>UAA</td><td>終止</td></tr></table>`},
+  {type:'choice', id:'c3', tag:'do', vid:'b23_7', q:'mRNA <b>AUG CCU UUU UAA</b> からできるアミノ酸の並びは？（上の表）', opts:['メチオニン − プロリン − フェニルアラニン','メチオニン − グリシン − フェニルアラニン − 終止','プロリン − フェニルアラニン'], ans:0,
+    hint:'3つずつ区切って表を見る。UAA はアミノ酸ではない。', naru:'AUG（メチオニン）・CCU（プロリン）・UUU（フェニルアラニン）・UAA で終わり。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b23_5', q:'翻訳で、コドンに合うアミノ酸を運んでくるのは？', opts:['tRNA（運搬 RNA）','mRNA','DNA ポリメラーゼ'], ans:0,
+    hint:'「運搬」の RNA。', naru:'<b>tRNA</b> がアミノ酸を運び、リボソームの上でつながる。'},
+  {sec:'3. 数と分化（10分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'b23_8', q:'アミノ酸 120 個のタンパク質。これを指定する mRNA の塩基（終止コドンをのぞく）は何個？', ans:360, unit:'個', tol:0,
+    hint:'アミノ酸 1 つ ＝ 塩基 3 つ。', naru:'120 × 3 ＝ <b>360 個</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b23a_3', q:'もし遺伝暗号が「2文字1組」だったら、区別できる組み合わせは何通り？', ans:16, unit:'通り', tol:0,
+    hint:'1 文字めが 4 通り、2 文字めが 4 通り。', naru:'4 × 4 ＝ <b>16 通り</b>。20 種類のアミノ酸には足りない。だから 3 文字（64 通り）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b23_6', q:'皮膚の細胞と筋肉の細胞のはたらきがちがうのは？', opts:['発現する遺伝子がちがうから','もっている DNA がちがうから','核の大きさがちがうから'], ans:0,
+    hint:'体の細胞は、どれも同じゲノムをもつ。', naru:'DNA は同じ。<b>どの遺伝子を発現するか</b>がちがう（分化）。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'b23a_6', q:'mRNA の途中で塩基が<b>1つぬけた</b>。何が起こりやすい？', opts:['そこから先のアミノ酸の並びが全部変わる','アミノ酸が1つだけぬける','何も変わらない'], ans:0,
+    hint:'3つずつ区切って読む。区切りはどうなる？', naru:'区切り（読みわく）がずれて、<b>そこから先が全部変わる</b>（フレームシフト）。付録でくわしく。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b23a_4', q:'64 通りのコドンのうち、アミノ酸を指定するのは 61。1つのアミノ酸に、コドンはどうなっている？', opts:['複数のコドンが同じアミノ酸を指定することが多い','必ず1つずつ','終止の合図だけが複数'], ans:0,
+    hint:'61 個で 20 種類。', naru:'61 ＞ 20 なので、<b>1つのアミノ酸に複数のコドン</b>。3文字めがちがっても同じアミノ酸のことが多い。'},
+  {type:'why', q:'なんで？　大腸菌にヒトの遺伝子を入れると、ヒトのタンパク質（インスリンなど）をつくれるのは？',
+    a:'コドンとアミノ酸の対応（<b>遺伝暗号</b>）が、細菌からヒトまで<b>ほぼ共通</b>だから。同じ mRNA なら、同じアミノ酸の並びに翻訳される。'}
+  ]
+});
+
+LESSONS.push({
+  no: 204, field: 2, label: '分野2 第4回', title: '発現調節と遺伝子を扱う技術', sub: 'オペロン・スプライシング・PCR・電気泳動', kamoku: '生物',
+  video: {ch:'第4章', title:'基礎講座 生物 分野2 第4章「遺伝子の発現調節」', len:'7分', src:'kiso_b2_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野2 第5章「遺伝子を扱う技術」', len:'7分', src:'kiso_b2_05.mp4'}},
+  math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① ラクトースオペロンのスイッチを説明できる<br>② スプライシングでできる mRNA の種類を数えられる<br>③ PCR の倍数と電気泳動の結果を読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野2 第4章 遺伝子の発現調節」と「第5章 遺伝子を扱う技術」（どちらも生物）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 発現調節</td><td>第4章 p.3〜p.9</td></tr>
+    <tr><td>2. 遺伝子を扱う技術</td><td>第5章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 発現調節（14分）'},
+  {type:'info', tag:'see', q:'ラクトースオペロン', html:`
+    ラクトースが<b>ない</b>：リプレッサーがオペレーターに結合 → RNA ポリメラーゼが進めない → 転写 OFF<br>
+    ラクトースが<b>ある</b>：ラクトースからできる物質がリプレッサーに結合 → はなれる → 転写 ON`},
+  {type:'choice', id:'c1', tag:'think', vid:'b24_3', q:'転写を始めるとき、RNA ポリメラーゼが結合する DNA の部分は？', opts:['プロモーター','オペレーター','イントロン'], ans:0,
+    hint:'オペレーターは、リプレッサーが結合する所。', naru:'<b>プロモーター</b>に結合してから転写を始める。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b24_4', q:'ラクトースがないとき、分解酵素の遺伝子が転写されないのは？', opts:['リプレッサーがオペレーターに結合しているから','RNA ポリメラーゼがないから','遺伝子が DNA から消えているから'], ans:0,
+    hint:'スイッチを OFF にしているのは？', naru:'<b>リプレッサー</b>がオペレーターに結合して、RNA ポリメラーゼが進めない。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'b24_8', q:'<b>リプレッサーをつくれない</b>突然変異の大腸菌。ラクトースがないとき、分解酵素は？', opts:['つくられる','つくられない'], ans:0,
+    hint:'OFF にする役がいないと…', naru:'OFF にできないので、ラクトースがなくても<b>つくられ続ける</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b24_9', q:'エキソン 1〜5。1 と 5 は必ず使い、2・3・4 はそれぞれ使う／使わないを選べる。mRNA は何種類？', ans:8, unit:'種類', tol:0,
+    hint:'2・3・4 がそれぞれ 2 通り。', naru:'2 × 2 × 2 ＝ <b>8 種類</b>。1つの遺伝子から何種類ものタンパク質ができる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b24_7', q:'スプライシングで取りのぞかれるのは？', opts:['RNA のイントロン','DNA のイントロン','RNA のエキソン'], ans:0,
+    hint:'切り取られるのは転写の「あと」。', naru:'転写されたあとの <b>RNA から</b>イントロンを取りのぞき、エキソンをつなぐ。DNA はそのまま。'},
+  {sec:'2. 遺伝子を扱う技術（14分）'},
+  {type:'info', tag:'see', q:'道具と技術', html:`
+    制限酵素＝<b>切る</b>、DNA リガーゼ＝<b>つなぐ</b>、ベクター（プラスミド）＝<b>運ぶ</b>。<br>
+    PCR 法：1 サイクルで 2 倍、<i>n</i> サイクルで 2<sup><i>n</i></sup> 倍。電気泳動：DNA は＋極へ、<b>短いほど遠く</b>。`},
+  {type:'order', id:'o1', tag:'do', vid:'b25_3', q:'遺伝子組換えの手順を並べよう。', words:['制限酵素で切る','DNA リガーゼでつなぐ','大腸菌に入れる','大腸菌がタンパク質をつくる'], sep:' → ',
+    hint:'切る → つなぐ → 入れる。', naru:'切る（制限酵素）→ つなぐ（リガーゼ）→ 入れる → 発現。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b25_7', q:'DNA 1 分子から PCR を 8 サイクル。DNA は何分子？', ans:256, unit:'分子', tol:0,
+    hint:'2 の 8 乗。', naru:'2⁸ ＝ <b>256 分子</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b25_7', q:'DNA 10 分子から PCR を 6 サイクル。何分子？', ans:640, unit:'分子', tol:0,
+    hint:'10 × 2⁶', naru:'10 × 64 ＝ <b>640 分子</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b25_8', q:'電気泳動で、300 塩基対と 1200 塩基対の DNA。遠くまで進むのは？', opts:['300 塩基対','1200 塩基対','同じ'], ans:0,
+    hint:'ゲルの網目を通りやすいのは？', naru:'<b>短い DNA</b> ほど網目を通りやすく遠くへ進む。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b25_6', q:'調べたい遺伝子に GFP（緑色蛍光タンパク質）の遺伝子をつなぐ目的は？', opts:['その遺伝子がどこで発現しているかを光で見るため','その遺伝子を切るため','DNA をふやすため'], ans:0,
+    hint:'GFP は光るタンパク質。', naru:'GFP は<b>目印</b>。光る場所＝その遺伝子が発現している場所。'},
+  {type:'why', q:'なんで？　PCR 法では、温度を 95 ℃ まで上げても DNA ポリメラーゼがこわれないのは？',
+    a:'温泉などにすむ細菌がもつ、<b>熱に強い DNA ポリメラーゼ</b>を使うから。ふつうの酵素なら変性して失活してしまう（分野1 第4章）。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b31_3:'p.3 見る「吸った酸素はどこへ」',b31_4:'p.4 かたち「呼吸の3つの段階」',b31_5:'p.5 かたち「電子伝達系」',b31_6:'p.6 かたち「全体の式」',b31_7:'p.7 例題1「どの段階？」',b31_8:'p.8 例題2「式から量を求める」',b31_9:'p.9 つまずき注意',
+b32_3:'p.3 見る「キューネ発酵管」',b32_4:'p.4 かたち「アルコール発酵」',b32_5:'p.5 かたち「乳酸発酵」',b32_6:'p.6 かたち「なぜ ATP は2つだけ？」',b32_7:'p.7 例題1',b32_8:'p.8 例題2「呼吸と発酵が同時に」',b32_9:'p.9 つまずき注意',
+b33_3:'p.3 見る「酸素はどこから」',b33_4:'p.4 かたち「葉緑体の2つの場所」',b33_5:'p.5 かたち「チラコイド」',b33_6:'p.6 かたち「カルビン回路」',b33_7:'p.7 かたち「光の強さと見かけの光合成速度」',b33_8:'p.8 例題',b33_9:'p.9 つまずき注意',
+b34_3:'p.3 見る「根粒」',b34_4:'p.4 かたち「土の中の窒素」',b34_5:'p.5 かたち「窒素同化の流れ」',b34_6:'p.6 例題1「窒素固定？硝化？」',b34_7:'p.7 例題2「タンパク質の量」',b34_8:'p.8 つまずき注意'});
+
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: '呼吸と発酵', sub: '3つの段階・酸素のゆくえ・ATP の数・量の計算', kamoku: '生物',
+  video: {ch:'第1章', title:'基礎講座 生物 分野3 第1章「呼吸」', len:'7分', src:'kiso_b3_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野3 第2章「発酵」', len:'7分', src:'kiso_b3_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 呼吸の3つの段階の場所とはたらきを言える<br>② 発酵では ATP が2つだけのわけを言える<br>③ 反応式の比を使って、酸素・二酸化炭素・グルコースの量を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野3 第1章 呼吸」と「第2章 発酵」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 呼吸の3つの段階</td><td>第1章 p.3〜p.5・p.7</td></tr>
+    <tr><td>2. 発酵</td><td>第2章 p.3〜p.6</td></tr>
+    <tr><td>3. 量の計算</td><td>第1章 p.6・p.8、第2章 p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. 呼吸の3つの段階（10分）'},
+  {type:'info', tag:'see', q:'呼吸は3段階', html:`
+    ① <b>解糖系</b>（細胞質基質）：グルコース → ピルビン酸 ×2。酸素はいらない。ATP 2<br>
+    ② <b>クエン酸回路</b>（ミトコンドリアのマトリックス）：<b>二酸化炭素</b>が出る。ATP 2<br>
+    ③ <b>電子伝達系</b>（ミトコンドリアの内膜）：<b>酸素</b>を使い水ができる。ATP 最大 34
+    <div class="naru">合計 最大 38 ATP（約 30 とする教科書もある）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'b31_4', q:'二酸化炭素が出るのは、どの段階？', opts:['クエン酸回路','解糖系','電子伝達系'], ans:0,
+    hint:'炭素がはずれていくのは「回る」反応。', naru:'ピルビン酸の炭素は<b>クエン酸回路</b>で二酸化炭素としてはずれる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b31_7', q:'ATP がいちばん多くつくられるのは？', opts:['電子伝達系','解糖系','クエン酸回路'], ans:0,
+    hint:'最大 34 の段階。', naru:'<b>電子伝達系</b>で最大 34。H⁺ の濃度差で ATP合成酵素を回す。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b31_3', q:'呼吸で吸った酸素（O₂）の酸素原子は、最後にどこに入る？', opts:['水（H₂O）','二酸化炭素（CO₂）','グルコース'], ans:0,
+    hint:'酸素は電子伝達系の最後で電子を受け取る。', naru:'酸素は電子と H⁺ を受け取って<b>水</b>になる。二酸化炭素の酸素は、グルコースや水から。'},
+  {type:'order', id:'o1', tag:'do', vid:'b31_4', q:'呼吸の段階を、進む順に並べよう。', words:['解糖系','クエン酸回路','電子伝達系'], sep:' → ',
+    hint:'細胞質基質 → マトリックス → 内膜。', naru:'<b>解糖系 → クエン酸回路 → 電子伝達系</b>。'},
+  {sec:'2. 発酵（8分）'},
+  {type:'info', tag:'see', q:'酸素がないとき', html:`
+    <b>アルコール発酵</b>（酵母）：C₆H₁₂O₆ → 2C₂H₅OH ＋ 2CO₂　ATP 2<br>
+    <b>乳酸発酵</b>（乳酸菌）：C₆H₁₂O₆ → 2C₃H₆O₃　ATP 2（二酸化炭素は出ない）<br>
+    筋肉で同じ反応が起こるときは<b>解糖</b>という。`},
+  {type:'choice', id:'c4', tag:'think', vid:'b32_6', q:'発酵でできる ATP が、グルコース1分子あたり2つだけなのはなぜ？', opts:['解糖系しか使わず、エタノールや乳酸にエネルギーが残るから','酸素を使いすぎるから','発酵ではピルビン酸ができないから'], ans:0,
+    hint:'エタノールは燃える＝まだエネルギーをもっている。', naru:'発酵は<b>解糖系だけ</b>で ATP をつくる。できたエタノールや乳酸には、まだエネルギーが残っている。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b32_9', q:'二酸化炭素が出る発酵は？', opts:['アルコール発酵','乳酸発酵','どちらも出る'], ans:0,
+    hint:'パンがふくらむのは、どちらの発酵？', naru:'<b>アルコール発酵</b>だけ。乳酸発酵では出ない。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b32_6', q:'ピルビン酸がエタノールや乳酸になる反応は、何のため？', opts:['水素を運ぶ物質を空にもどし、解糖系を回し続けるため','ATP をたくさんつくるため','酸素をつくるため'], ans:0,
+    hint:'この反応そのものは ATP をつくらない。', naru:'解糖系ではずした水素をピルビン酸にわたし、<b>解糖系をくり返し回せる</b>ようにしている。'},
+  {sec:'3. 量の計算（12分）'},
+  {type:'info', tag:'see', q:'比を使う', html:`
+    呼吸：グルコース：酸素：二酸化炭素 ＝ <b>1：6：6</b>　（グルコース 180 g/mol、CO₂ 44 g/mol）<br>
+    アルコール発酵：グルコース：二酸化炭素 ＝ <b>1：2</b>
+    <div class="naru">酸素を使うのは<b>呼吸だけ</b>。両方起きているときは、酸素から先に呼吸の量を決める。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'b31_8', q:'グルコース 36 g が呼吸で分解された。使われる酸素は何 mol？', ans:1.2, unit:'mol',
+    hint:'36 ÷ 180 ＝ 0.20 mol。酸素はその 6 倍。', naru:'0.20 × 6 ＝ <b>1.2 mol</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b31_8', q:'グルコース 9.0 g が呼吸で分解された。出る二酸化炭素は何 g？', ans:13.2, unit:'g',
+    hint:'9.0 ÷ 180 ＝ 0.050 mol。CO₂ は 6 倍の 0.30 mol。', naru:'0.30 × 44 ＝ <b>13.2 g</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b32_8', q:'アルコール発酵でグルコース 0.25 mol が分解された。出る二酸化炭素は何 mol？', ans:0.5, unit:'mol',
+    hint:'グルコース：CO₂ ＝ 1：2。', naru:'0.25 × 2 ＝ <b>0.50 mol</b>。'},
+  {type:'num', id:'n4', tag:'boss', vid:'b32_8', q:'酵母が酸素 0.30 mol を吸収し、二酸化炭素 0.70 mol を放出した。発酵で使ったグルコースは何 mol？', ans:0.2, unit:'mol',
+    hint:'呼吸の CO₂ は酸素と同じ 0.30 mol。残りの CO₂ が発酵から。', naru:'発酵の CO₂ ＝ 0.70 − 0.30 ＝ 0.40 mol。グルコースはその半分で <b>0.20 mol</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'b32_8', q:'n4 の酵母が、呼吸と発酵で使ったグルコースは合計何 mol？', ans:0.25, unit:'mol',
+    hint:'呼吸のグルコースは酸素の 1/6。', naru:'呼吸 0.30 ÷ 6 ＝ 0.050 mol、発酵 0.20 mol。合計 <b>0.25 mol</b>。'},
+  {type:'why', q:'なんで？　酸素の多い所の酵母はよくふえ、酸素のない所ではあまりふえないのは？',
+    a:'酸素があると<b>呼吸</b>でグルコース1分子から最大 38 ATP、ないと<b>発酵</b>で 2 ATP。使えるエネルギーが 10 倍以上ちがうから。'}
+  ]
+});
+
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: '光合成と窒素同化', sub: 'チラコイドとストロマ・見かけの光合成速度・窒素固定', kamoku: '生物',
+  video: {ch:'第3章', title:'基礎講座 生物 分野3 第3章「光合成」', len:'8分', src:'kiso_b3_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野3 第4章「窒素同化」', len:'6分', src:'kiso_b3_04.mp4'}},
+  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野3 第3章付録「呼吸と光合成は、なぜ似ている？」', len:'4分', src:'kiso_b3_03ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① チラコイドとストロマで起こる反応を言える<br>② 光合成速度＝見かけの光合成速度＋呼吸速度 で計算できる<br>③ 窒素固定・硝化・窒素同化を区別できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野3 第3章 光合成」と「第4章 窒素同化」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 光合成のしくみ</td><td>第3章 p.3〜p.6</td></tr>
+    <tr><td>2. 見かけの光合成速度</td><td>第3章 p.7・p.8</td></tr>
+    <tr><td>3. 窒素同化</td><td>第4章 p.3〜p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「呼吸と光合成は、なぜ似ている？」を見る（約4分）</button>`},
+  {sec:'1. 光合成のしくみ（8分）'},
+  {type:'info', tag:'see', q:'葉緑体の2つの場所', html:`
+    <b>チラコイド</b>：光を吸収 → 水を分解して<b>酸素</b> → ATP と NADPH をつくる<br>
+    <b>ストロマ</b>（カルビン回路）：ATP と NADPH を使い、<b>二酸化炭素</b>を取りこんで糖をつくる<br>
+    6CO₂ ＋ 12H₂O ＋ 光 → C₆H₁₂O₆ ＋ 6O₂ ＋ 6H₂O`},
+  {type:'choice', id:'c1', tag:'think', vid:'b33_3', q:'光合成で出る酸素は、何に由来する？', opts:['水','二酸化炭素','グルコース'], ans:0,
+    hint:'目じるしをつけた水で調べた実験。', naru:'チラコイドで<b>水</b>が分解されて出る。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b33_6', q:'カルビン回路で、二酸化炭素を取りこむ酵素は？', opts:['ルビスコ','ATP合成酵素','アミノ基転移酵素'], ans:0,
+    hint:'RuBP に CO₂ をつける酵素。', naru:'<b>ルビスコ</b>。C₅（RuBP）＋ CO₂ → C₃（PGA）×2。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b33_4', q:'光を当てたあと暗くすると、すぐに止まるのはチラコイドの反応。少しの間だけ続くのは？', opts:['ストロマのカルビン回路','チラコイドの水の分解','どちらも同時に止まる'], ans:0,
+    hint:'ストロマは光を直接は使わない。でも ATP と NADPH が必要。', naru:'<b>カルビン回路</b>は、残っている ATP・NADPH を使い切るまで少し続く。'},
+  {sec:'2. 見かけの光合成速度（10分）'},
+  {type:'info', tag:'see', q:'測れるのは「差」', html:`
+    植物は昼も呼吸している。測れる二酸化炭素の吸収速度は、光合成と呼吸の差＝<b>見かけの光合成速度</b>。<br>
+    <b>光合成速度 ＝ 見かけの光合成速度 ＋ 呼吸速度</b>
+    <div class="naru">見かけが 0 になる光の強さ＝光補償点。それ以上ふえなくなる光の強さ＝光飽和点。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'b33_7', q:'呼吸速度 4.0、見かけの光合成速度 16（どちらも CO₂ mg/時）。光合成速度は？', ans:20, unit:'mg/時',
+    hint:'見かけ＋呼吸。', naru:'16 ＋ 4.0 ＝ <b>20 mg/時</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b33_7', q:'光補償点の光の強さで、呼吸速度が 3.0 のとき、光合成速度は？', ans:3, unit:'mg/時',
+    hint:'光補償点では、見かけの光合成速度が 0。', naru:'0 ＋ 3.0 ＝ <b>3.0 mg/時</b>（光合成と呼吸がつり合う）。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b33_8', q:'見かけの光合成速度が CO₂ 13.2 mg/時。1時間で葉にたまるグルコースは何 mg？（グルコース 180、CO₂ 44、グルコース1分子に CO₂ 6分子）', ans:9, unit:'mg',
+    hint:'13.2 × 180 ÷ 264', naru:'13.2 × 180 ÷（6 × 44）＝ <b>9.0 mg</b>。たまる量は見かけで計算。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b33_9', q:'暗い所に置いた植物の、二酸化炭素の出入りは？', opts:['二酸化炭素を出す','二酸化炭素を吸収する','出入りはない'], ans:0,
+    hint:'光がなくても続いている反応は？', naru:'光合成はできないが<b>呼吸</b>は続くので、二酸化炭素を出す。'},
+  {sec:'3. 窒素同化（8分）'},
+  {type:'info', tag:'see', q:'窒素の通り道', html:`
+    空気中の N₂ →（<b>窒素固定</b>：根粒菌・シアノバクテリア）→ NH₄⁺<br>
+    NH₄⁺ →（<b>硝化</b>：亜硝酸菌）→ NO₂⁻ →（硝酸菌）→ NO₃⁻<br>
+    植物が NH₄⁺・NO₃⁻ を吸収 → グルタミン → グルタミン酸 → アミノ酸 → タンパク質など（<b>窒素同化</b>）`},
+  {type:'choice', id:'c5', tag:'think', vid:'b34_6', q:'マメ科植物の根にすみ、窒素固定をする細菌は？', opts:['根粒菌','亜硝酸菌','乳酸菌'], ans:0,
+    hint:'根の「こぶ」の名前。', naru:'<b>根粒菌</b>。植物と共生している。'},
+  {type:'order', id:'o1', tag:'do', vid:'b34_4', q:'土の中で、アンモニウムイオンが変わっていく順に並べよう。', words:['アンモニウムイオン','亜硝酸イオン','硝酸イオン'], sep:' → ',
+    hint:'亜硝酸菌がはたらいてから、硝酸菌。', naru:'NH₄⁺ →（亜硝酸菌）→ NO₂⁻ →（硝酸菌）→ NO₃⁻。これが<b>硝化</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'b34_7', q:'植物が窒素 4.0 g をすべてタンパク質にした。タンパク質は何 g？（タンパク質の 16％が窒素）', ans:25, unit:'g',
+    hint:'4.0 ÷ 0.16', naru:'4.0 ÷ 0.16 ＝ <b>25 g</b>。'},
+  {type:'why', q:'なんで？　肥料のない土でも、マメ科植物は育ちやすいのは？',
+    a:'根粒菌が空気中の窒素を<b>アンモニウムイオン</b>にしてくれる（窒素固定）。植物はそれでアミノ酸やタンパク質をつくれる。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b41_3:'p.3 見る「外は変わるのに」',b41_4:'p.4 かたち「体液は3つ」',b41_5:'p.5 かたち「血液の成分」',b41_6:'p.6 かたち「酸素解離曲線」',b41_7:'p.7 例題1「どの成分？」',b41_8:'p.8 例題2「放す酸素の割合」',b41_9:'p.9 つまずき注意',
+b42_3:'p.3 見る「心臓は勝手に速くなる」',b42_4:'p.4 かたち「神経系の分け方」',b42_5:'p.5 かたち「脳の部分」',b42_6:'p.6 かたち「交感神経と副交感神経」',b42_7:'p.7 例題1',b42_8:'p.8 例題2「カエルの心臓」',b42_9:'p.9 つまずき注意',
+b43_3:'p.3 見る「セクレチン」',b43_4:'p.4 かたち「内分泌腺と標的細胞」',b43_5:'p.5 かたち「おもなホルモン」',b43_6:'p.6 かたち「負のフィードバック」',b43_7:'p.7 例題1',b43_8:'p.8 例題2「神経とホルモン」',b43_9:'p.9 つまずき注意',
+b44_3:'p.3 見る「食後の血糖値」',b44_4:'p.4 かたち「下げるしくみ」',b44_5:'p.5 かたち「上げるしくみ」',b44_6:'p.6 かたち「糖尿病」',b44_7:'p.7 かたち「体温の調節」',b44_8:'p.8 例題「糖尿病のグラフ」',b44_9:'p.9 つまずき注意',
+b45_3:'p.3 見る「原尿と尿」',b45_4:'p.4 かたち「ネフロン」',b45_5:'p.5 かたち「ろ過と再吸収」',b45_6:'p.6 かたち「濃縮率」',b45_7:'p.7 かたち「肝臓」',b45_8:'p.8 例題「原尿の量と再吸収」',b45_9:'p.9 つまずき注意'});
+
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '体液と恒常性', sub: '体液の3つ・血液の成分・酸素解離曲線', kamoku: '生物基礎',
+  video: {ch:'第1章', title:'基礎講座 生物 分野4 第1章「体液と恒常性」', len:'7分', src:'kiso_b4_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 体液の3つと、血液の成分のはたらきを言える<br>② 恒常性の意味を説明できる<br>③ 酸素解離曲線から、組織で放す酸素の割合を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野4 第1章 体液と恒常性」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 恒常性と体液</td><td>p.3・p.4</td></tr>
+    <tr><td>2. 血液の成分</td><td>p.5・p.7</td></tr>
+    <tr><td>3. 酸素解離曲線</td><td>p.6・p.8・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 恒常性と体液（7分）'},
+  {type:'info', tag:'see', q:'体の中は一定の範囲に', html:`
+    体の外が変わっても、体内環境を<b>一定の範囲</b>に保つ性質＝<b>恒常性</b>（ホメオスタシス）。<br>
+    体液：<b>血液</b>（血管の中）・<b>組織液</b>（血しょうがしみ出たもの。細胞がひたる）・<b>リンパ液</b>（リンパ管の中）`},
+  {type:'choice', id:'c1', tag:'think', vid:'b41_4', q:'体の細胞が直接ひたっている体液は？', opts:['組織液','血液','リンパ液'], ans:0,
+    hint:'毛細血管からしみ出した液。', naru:'<b>組織液</b>。細胞はここから酸素や栄養を受け取る。'},
+  {type:'choice', id:'c0', tag:'think', vid:'b41_3', q:'恒常性の説明として正しいのは？', opts:['体の外が変わっても、体内環境を一定の範囲に保つ性質','体内環境を、いつもぴったり同じ値に保つ性質','体の外の環境を、体に合わせて変える性質'], ans:0,
+    hint:'血糖値も体温も、少しはゆれる。', naru:'<b>一定の範囲</b>に保つ。ぴったり同じではない。'},
+  {type:'order', id:'o1', tag:'do', vid:'b41_4', q:'体液が移り変わる順に並べよう（血液から）。', words:['血液（血しょう）','組織液','リンパ液','血液'], sep:' → ',
+    hint:'しみ出す → リンパ管に入る → もどる。', naru:'血しょう → 組織液 → リンパ液 → また<b>血液</b>へ。'},
+  {sec:'2. 血液の成分（8分）'},
+  {type:'info', tag:'see', q:'成分とはたらき', html:`
+    <b>赤血球</b>：酸素を運ぶ（ヘモグロビン）　<b>白血球</b>：免疫　<b>血小板</b>：血液凝固　<b>血しょう</b>：栄養・CO₂・ホルモンを運ぶ<br>
+    血液凝固：血小板 → <b>フィブリン</b>が血球をからめる → 血ぺい`},
+  {type:'choice', id:'c2', tag:'think', vid:'b41_7', q:'傷口で血液を固めるのにはたらく成分は？', opts:['血小板','赤血球','白血球'], ans:0,
+    hint:'フィブリンができるきっかけ。', naru:'<b>血小板</b>。フィブリン（繊維）が血球をからめて血ぺいになる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b41_7', q:'ホルモンを全身に運ぶのは？', opts:['血しょう','赤血球','血小板'], ans:0,
+    hint:'液体の部分。', naru:'<b>血しょう</b>に溶けて運ばれる。'},
+  {sec:'3. 酸素解離曲線（12分）'},
+  {type:'info', tag:'see', q:'ヘモグロビンの性質', html:`
+    酸素が多く、二酸化炭素が少ない<b>肺</b>で酸素と結びつき、酸素が少なく二酸化炭素が多い<b>組織</b>で放す。<br>
+    二酸化炭素が多いと、曲線は<b>右</b>にずれる（放しやすくなる）。
+    <div class="naru">「結びついていたうち何％を放したか」＝（肺 − 組織）÷ 肺 × 100</div>`},
+  {type:'choice', id:'c4', tag:'think', vid:'b41_6', q:'二酸化炭素が多いとき、酸素解離曲線はどうなる？', opts:['右にずれ、酸素を放しやすくなる','左にずれ、酸素を放しにくくなる','変わらない'], ans:0,
+    hint:'組織は二酸化炭素が多い。そこで放したい。', naru:'<b>右</b>にずれる。同じ酸素濃度でも酸素ヘモグロビンが少なく＝放しやすい。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b41_8', q:'肺胞で酸素ヘモグロビン 95％、組織で 38％。全ヘモグロビンのうち、組織で酸素を放したのは何％？', ans:57, unit:'％',
+    hint:'全体（100）に対する割合なら、ひき算だけ。', naru:'95 − 38 ＝ <b>57％</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b41_8', q:'同じ条件で、肺胞で酸素と結びついていたヘモグロビンのうち、何％が組織で放した？', ans:60, unit:'％',
+    hint:'57 ÷ 95 × 100', naru:'57 ÷ 95 × 100 ＝ <b>60％</b>。'},
+  {type:'num', id:'n2b', tag:'solve', vid:'b41_8', q:'肺胞 96％、組織 24％。肺胞で結びついていたうち、何％が放した？', ans:75, unit:'％',
+    hint:'(96 − 24) ÷ 96 × 100', naru:'72 ÷ 96 × 100 ＝ <b>75％</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b41_9', q:'肺胞 98％、組織 35％。肺胞で結びついていたうち、何％が放した？（小数第1位を四捨五入）', ans:64, unit:'％',
+    hint:'(98 − 35) ÷ 98 × 100', naru:'63 ÷ 98 × 100 ＝ 64.2… → <b>64％</b>。'},
+  {type:'why', q:'なんで？　静脈を流れる血液も、まだ赤いのは？',
+    a:'組織で放す酸素は<b>一部</b>だけ。静脈血のヘモグロビンも、まだかなりの割合が酸素と結びついている。'}
+  ]
+});
+
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '神経とホルモン', sub: '交感神経と副交感神経・内分泌腺・負のフィードバック', kamoku: '生物基礎',
+  video: {ch:'第2章', title:'基礎講座 生物 分野4 第2章「神経系と自律神経」', len:'7分', src:'kiso_b4_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野4 第3章「ホルモン」', len:'7分', src:'kiso_b4_03.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 交感神経と副交感神経のはたらきを器官ごとに言える<br>② ホルモンが標的細胞だけにはたらくわけを言える<br>③ 負のフィードバックでホルモンの増減を予想できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野4 第2章 神経系と自律神経」と「第3章 ホルモン」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 神経系と自律神経</td><td>第2章 p.4〜p.8</td></tr>
+    <tr><td>2. ホルモンと標的細胞</td><td>第3章 p.3〜p.5</td></tr>
+    <tr><td>3. 負のフィードバック</td><td>第3章 p.6・p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 神経系と自律神経（10分）'},
+  {type:'info', tag:'see', q:'自律神経', html:`
+    中枢神経系（脳・脊髄）／末梢神経系（体性神経・<b>自律神経</b>）。自律神経の中枢は<b>間脳の視床下部</b>。<br>
+    <b>交感神経</b>＝活動・緊張（心拍↑・ひとみ大・気管支広・胃腸の動き↓・血圧↑・発汗）<br>
+    <b>副交感神経</b>＝休息（心拍↓・ひとみ小・胃腸の動き↑）`},
+  {type:'choice', id:'c1', tag:'think', vid:'b42_7', q:'食後にくつろいでいて、胃腸がよく動いている。はたらいているのは？', opts:['副交感神経','交感神経','運動神経'], ans:0,
+    hint:'休息の神経。', naru:'<b>副交感神経</b>は胃腸の動きを促進する。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b42_7', q:'試合の直前、緊張しているときに起こる変化は？', opts:['心臓の拍動が速くなる','胃腸がよく動く','ひとみが小さくなる'], ans:0,
+    hint:'交感神経がはたらく。', naru:'交感神経で<b>心拍が速く</b>、ひとみは大きく、胃腸の動きはおさえられる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b42_5', q:'呼吸や心臓の拍動の中枢は？', opts:['延髄','小脳','大脳'], ans:0,
+    hint:'脳幹のいちばん下。', naru:'<b>延髄</b>。小脳は体のつり合い、大脳は感覚・運動・記憶。'},
+  {type:'choice', id:'c3b', tag:'think', vid:'b42_5', q:'自律神経とホルモンの両方の中枢は？', opts:['間脳の視床下部','延髄','大脳'], ans:0,
+    hint:'体温や血糖値を調節する所。', naru:'<b>間脳の視床下部</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b42_8', q:'副交感神経を刺激した心臓 A の液を心臓 B に流すと、B の拍動もゆっくりになった。わかることは？', opts:['神経は末端から化学物質を出して命令を伝える','心臓どうしは神経でつながっている','液の温度が下がった'], ans:0,
+    hint:'B の神経は切りはなしてある。', naru:'副交感神経の末端から出た<b>アセチルコリン</b>が液で B に伝わった。'},
+  {sec:'2. ホルモンと標的細胞（8分）'},
+  {type:'info', tag:'see', q:'ホルモン', html:`
+    内分泌腺から<b>血液</b>へ → 全身をめぐる → <b>受容体</b>をもつ<b>標的細胞</b>だけが反応。<br>
+    視床下部 → 脳下垂体前葉 → 甲状腺（チロキシン：代謝を高める）／脳下垂体後葉 → バソプレシン（腎臓で水の再吸収）`},
+  {type:'choice', id:'c5', tag:'think', vid:'b43_4', q:'ホルモンは全身にとどくのに、特定の細胞だけにはたらくのはなぜ？', opts:['その細胞だけが、ホルモンと結びつく受容体をもつから','ホルモンが神経を伝わるから','ほかの細胞ではすぐ分解されるから'], ans:0,
+    hint:'かぎと、かぎあな。', naru:'<b>受容体</b>をもつ標的細胞だけが反応する。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b43_5', q:'腎臓で水の再吸収を促進するホルモンと、それを出す所の組み合わせは？', opts:['バソプレシン・脳下垂体後葉','チロキシン・甲状腺','インスリン・すい臓'], ans:0,
+    hint:'後葉から出る。', naru:'<b>バソプレシン</b>（脳下垂体後葉）。'},
+  {sec:'3. 負のフィードバック（10分）'},
+  {type:'info', tag:'see', q:'結果がもとの命令を弱める', html:`
+    チロキシンが<b>多い</b> → 視床下部・前葉をおさえる → 甲状腺刺激ホルモンが<b>へる</b> → チロキシンもへる。<br>
+    チロキシンが<b>少ない</b> → おさえる物が少ない → 甲状腺刺激ホルモンが<b>ふえる</b>。`},
+  {type:'choice', id:'c7', tag:'solve', vid:'b43_7', q:'チロキシンを注射しつづけると、甲状腺刺激ホルモンは？', opts:['へる','ふえる','変わらない'], ans:0,
+    hint:'チロキシンが多い → おさえられる。', naru:'負のフィードバックで<b>へる</b>。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'b43_7', q:'甲状腺を取りのぞくと、甲状腺刺激ホルモンは？', opts:['ふえる','へる','変わらない'], ans:0,
+    hint:'チロキシンが出なくなる。', naru:'おさえる物がなくなり<b>ふえる</b>。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'b43_6', q:'甲状腺のはたらきが弱く、チロキシンが少ない人。甲状腺刺激ホルモンの量と、代謝のようすは？', opts:['甲状腺刺激ホルモンは多く、代謝は低い','甲状腺刺激ホルモンは少なく、代謝は高い','どちらもふつう'], ans:0,
+    hint:'チロキシンが少ない → フィードバックは？ 代謝を高めるのはチロキシン。', naru:'おさえる物が少ないので刺激ホルモンは<b>多い</b>。チロキシンが少ないので代謝は<b>低い</b>。'},
+  {type:'why', q:'なんで？　体は、急ぐ調節を神経で、長く続ける調節をホルモンで行うのは？',
+    a:'神経は電気と物質で<b>一瞬</b>に伝わるが、効く時間は短い。ホルモンは血液で運ぶので<b>ゆっくり</b>だが、全身に<b>長く</b>効く。'}
+  ]
+});
+
+LESSONS.push({
+  no: 403, field: 4, label: '分野4 第3回', title: '血糖値・体温・腎臓', sub: 'インスリン・糖尿病・体温調節・濃縮率', kamoku: '生物基礎',
+  video: {ch:'第4章', title:'基礎講座 生物 分野4 第4章「血糖値と体温の調節」', len:'7分', src:'kiso_b4_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野4 第5章「腎臓と肝臓」', len:'7分', src:'kiso_b4_05.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 血糖値を上げる・下げるしくみを言える<br>② 糖尿病のタイプと体温調節を説明できる<br>③ 濃縮率から原尿の量・再吸収の量を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野4 第4章 血糖値と体温の調節」と「第5章 腎臓と肝臓」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 血糖値の調節</td><td>第4章 p.3〜p.6・p.8</td></tr>
+    <tr><td>2. 体温の調節</td><td>第4章 p.7</td></tr>
+    <tr><td>3. 腎臓と肝臓</td><td>第5章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 血糖値の調節（10分）'},
+  {type:'info', tag:'see', q:'上げる・下げる', html:`
+    <b>下げる</b>：すい臓 B細胞の<b>インスリン</b>だけ（グルコースを取りこませ、グリコーゲンに）<br>
+    <b>上げる</b>：すい臓 A細胞のグルカゴン、副腎髄質のアドレナリン（グリコーゲン → グルコース）、副腎皮質の糖質コルチコイド（タンパク質 → グルコース）<br>
+    糖尿病：1型＝インスリンが出ない／2型＝少ない・効きにくい`},
+  {type:'choice', id:'c1', tag:'think', vid:'b44_4', q:'血糖値を下げるホルモンは？', opts:['インスリン','グルカゴン','アドレナリン'], ans:0,
+    hint:'下げるのは1つだけ。', naru:'<b>インスリン</b>だけ。ほかの2つは上げる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b44_5', q:'空腹で血糖値が下がった。このとき起こることとして正しいのは？', opts:['グルカゴンが出て、肝臓のグリコーゲンが分解される','インスリンが出て、グリコーゲンがふえる','副交感神経がすい臓の B細胞にはたらく'], ans:0,
+    hint:'上げる向きのしくみ。', naru:'A細胞から<b>グルカゴン</b> → グリコーゲンを分解してグルコースに。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'b44_8', q:'食後、インスリンは健康な人と同じくらいふえるのに、血糖値が下がらない人。考えられるのは？', opts:['2型糖尿病（インスリンが効きにくい）','1型糖尿病（インスリンが出ない）','血糖値の調節は正常'], ans:0,
+    hint:'インスリンは出ている。', naru:'出ているのに効かない＝<b>2型</b>。'},
+  {sec:'2. 体温の調節（5分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'b44_7', q:'寒いときに起こる反応として<b>正しくない</b>ものは？', opts:['皮膚の血管が広がる','筋肉がふるえる','チロキシンで代謝が高まる','立毛筋が収縮する'], ans:0,
+    hint:'熱を逃がさないためには、皮膚の血液をへらしたい。', naru:'寒いときは皮膚の血管を<b>収縮</b>させる。広げるのは暑いとき。'},
+  {sec:'3. 腎臓と肝臓（13分）'},
+  {type:'info', tag:'see', q:'ろ過・再吸収・濃縮率', html:`
+    糸球体で<b>ろ過</b>（血球・タンパク質以外）→ 細尿管・集合管で<b>再吸収</b>（グルコースはすべて、水は大部分）<br>
+    濃縮率 ＝ 尿中の濃度 ÷ 血しょう中の濃度。<b>原尿の量 ＝ 尿の量 × イヌリンの濃縮率</b><br>
+    肝臓：アンモニア → <b>尿素</b>、グリコーゲン、解毒、胆汁`},
+  {type:'choice', id:'c5', tag:'think', vid:'b45_5', q:'原尿にあるが、健康な人の尿にはふつうないものは？', opts:['グルコース','尿素','ナトリウムイオン'], ans:0,
+    hint:'細尿管ですべて取りもどされる。', naru:'<b>グルコース</b>はすべて再吸収される。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b45_7', q:'アンモニアを尿素に変える器官は？', opts:['肝臓','腎臓','すい臓'], ans:0,
+    hint:'腎臓は尿素を「捨てる」所。', naru:'<b>肝臓</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b45_6', q:'イヌリンの濃度：血しょう 0.10 mg/mL、尿 12 mg/mL。イヌリンの濃縮率は？', ans:120, unit:'倍',
+    hint:'尿 ÷ 血しょう', naru:'12 ÷ 0.10 ＝ <b>120</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b45_8', q:'n1 で、尿が 1分間に 1.0 mL できるとき、1分間の原尿の量は？', ans:120, unit:'mL',
+    hint:'尿の量 × 濃縮率', naru:'1.0 × 120 ＝ <b>120 mL</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b45_8', q:'n2 の条件で、尿素の濃度は血しょう 0.30 mg/mL、尿 20 mg/mL。1分間に再吸収された尿素は何 mg？', ans:16, unit:'mg',
+    hint:'原尿中の尿素 − 尿中の尿素', naru:'120 × 0.30 ＝ 36 mg、1.0 × 20 ＝ 20 mg。36 − 20 ＝ <b>16 mg</b>。'},
+  {type:'num', id:'n4', tag:'boss', vid:'b45_8', q:'イヌリンの濃縮率 125、尿 1日 1.5 L のとき、1日の原尿は何 L？', ans:187.5, unit:'L',
+    hint:'1.5 × 125', naru:'1.5 × 125 ＝ <b>187.5 L</b>。'},
+  {type:'why', q:'なんで？　原尿の量を求めるのに、尿素ではなくイヌリンを使うのは？',
+    a:'イヌリンはろ過されたあと<b>まったく再吸収されない</b>ので、原尿の水がどれだけ減ったか（濃縮率）がそのままわかる。尿素は一部が再吸収されてしまう。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b51_3:'p.3 見る「とげと炎症」',b51_4:'p.4 かたち「3つの段階」',b51_5:'p.5 かたち「物理的・化学的防御」',b51_6:'p.6 かたち「食作用」',b51_7:'p.7 例題1「どの段階？」',b51_8:'p.8 例題2「起こる順番」',b51_9:'p.9 つまずき注意',
+b52_3:'p.3 見る「一次応答と二次応答」',b52_4:'p.4 かたち「リンパ球」',b52_5:'p.5 かたち「獲得免疫の流れ」',b52_6:'p.6 かたち「記憶細胞」',b52_7:'p.7 例題1「はじめての抗原」',b52_8:'p.8 例題2「胸腺」',b52_9:'p.9 つまずき注意',
+b53_3:'p.3 見る「花粉症」',b53_4:'p.4 かたち「免疫の病気」',b53_5:'p.5 かたち「ワクチンと血清療法」',b53_6:'p.6 かたち「拒絶反応」',b53_7:'p.7 例題1',b53_8:'p.8 例題2「2回打つわけ」',b53_9:'p.9 つまずき注意'});
+
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: '自然免疫と獲得免疫', sub: '3つの段階・食作用・抗原提示・体液性免疫と細胞性免疫', kamoku: '生物基礎',
+  video: {ch:'第1章', title:'基礎講座 生物 分野5 第1章「自然免疫」', len:'7分', src:'kiso_b5_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 体を守る3つの段階を言える<br>② 食作用をする細胞を言える<br>③ 獲得免疫の流れ（抗原提示 → ヘルパーT細胞 → B細胞・キラーT細胞）を並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野5 第1章 自然免疫」と「第2章 獲得免疫」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 3つの段階と自然免疫</td><td>第1章 p.3〜p.8</td></tr>
+    <tr><td>2. 獲得免疫の流れ</td><td>第2章 p.4・p.5・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. 3つの段階と自然免疫（12分）'},
+  {type:'info', tag:'see', q:'体を守る3段階', html:`
+    ① <b>物理的・化学的防御</b>（入れない）：角質層・粘液と線毛・リゾチーム・ディフェンシン・弱酸性<br>
+    ② <b>自然免疫</b>（すぐ食べる）：好中球・マクロファージ・樹状細胞の<b>食作用</b>、NK細胞。<b>炎症</b>で白血球を集める<br>
+    ③ <b>獲得免疫</b>（見分けて攻撃・記憶する）`},
+  {type:'order', id:'o1', tag:'do', vid:'b51_4', q:'病原体が入ってくるときに、はたらく順に並べよう。', words:['物理的・化学的防御','自然免疫','獲得免疫'], sep:' → ',
+    hint:'入れない → すぐ食べる → 見分けて攻撃。', naru:'<b>物理的・化学的防御 → 自然免疫 → 獲得免疫</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b51_7', q:'涙にふくまれるリゾチームが細菌の壁をこわす。これは？', opts:['化学的防御','物理的防御','獲得免疫'], ans:0,
+    hint:'酵素＝物質のはたらき。', naru:'物質による防御なので<b>化学的防御</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b51_6', q:'食作用をする細胞として<b>正しくない</b>ものは？', opts:['B細胞','好中球','マクロファージ','樹状細胞'], ans:0,
+    hint:'B細胞は抗体をつくる側。', naru:'<b>B細胞</b>は食作用をしない。獲得免疫で抗体をつくる細胞になる。'},
+  {type:'choice', id:'c2b', tag:'think', vid:'b51_6', q:'傷口に最初にかけつける、いちばん数の多い白血球は？', opts:['好中球','樹状細胞','キラーT細胞'], ans:0,
+    hint:'うみの多くはこの細胞。', naru:'<b>好中球</b>。食作用で細菌を取りこむ。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b51_3', q:'炎症（赤くはれて熱をもつ）は、何のための反応？', opts:['血管を広げ、白血球をたたかいの場所に集めるため','病原体の数をふやすため','体温を下げるため'], ans:0,
+    hint:'うみは、たたかった白血球のかたまり。', naru:'血管が広がり<b>白血球が集まる</b>。病原体とたたかうための反応。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b51_9', q:'自然免疫の細胞は、病原体をどうやって見つける？', opts:['病原体に共通する特徴を見分ける受容体で','一つひとつの病原体を記憶して','抗体を使って'], ans:0,
+    hint:'大まかだが、すばやい。', naru:'細菌の壁の成分など、<b>共通する特徴</b>を見分ける受容体（トル様受容体など）。'},
+  {sec:'2. 獲得免疫の流れ（15分）'},
+  {type:'info', tag:'see', q:'流れ', html:`
+    樹状細胞が抗原を取りこむ → <b>抗原提示</b> → <b>ヘルパーT細胞</b>が活性化<br>
+    → B細胞を活性化 → <b>形質細胞（抗体産生細胞）</b> → 抗体（<b>体液性免疫</b>）<br>
+    → <b>キラーT細胞</b>を活性化 → 感染した細胞を攻撃（<b>細胞性免疫</b>）`},
+  {type:'order', id:'o2', tag:'do', vid:'b52_5', q:'体液性免疫の流れを順に並べよう。', words:['樹状細胞の抗原提示','ヘルパーT細胞の活性化','B細胞の活性化','形質細胞が抗体を出す'], sep:' → ',
+    hint:'司令塔が先、抗体は最後。', naru:'抗原提示 → ヘルパーT → B細胞 → 形質細胞 → <b>抗体</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b52_5', q:'ウイルスに感染した細胞を、直接攻撃してこわすのは？', opts:['キラーT細胞','形質細胞','ヘルパーT細胞'], ans:0,
+    hint:'細胞性免疫の主役。', naru:'<b>キラーT細胞</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b52_4', q:'1つの B細胞が反応できる抗原は？', opts:['1種類だけ','どんな抗原にも反応できる','細菌なら何でも'], ans:0,
+    hint:'リンパ球は一つひとつ受容体の形がちがう。', naru:'<b>1種類だけ</b>。合うものだけが選ばれてふえる。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'b52_8', q:'胸腺を取りのぞいたマウスで、抗体がほとんどつくられないのはなぜ？', opts:['T細胞が成熟せず、B細胞を活性化するヘルパーT細胞がいないから','B細胞がつくられなくなるから','抗原が体に入れなくなるから'], ans:0,
+    hint:'B細胞は骨髄でつくられる。', naru:'胸腺で T細胞が成熟する。<b>ヘルパーT細胞</b>がいないと B細胞は抗体産生細胞になれない。'},
+  {type:'why', q:'なんで？　自然免疫と獲得免疫の両方が必要なのは？',
+    a:'自然免疫は<b>すぐ</b>はたらくが大まか。獲得免疫は<b>くわしく見分けて強く</b>はたらき記憶もするが、はじめは時間がかかる。自然免疫がまず時間をかせぎ、樹状細胞が獲得免疫にバトンをわたす。'}
+  ]
+});
+
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: '免疫の記憶と病気・ワクチン', sub: '二次応答・アレルギー・エイズ・ワクチンと血清療法', kamoku: '生物基礎',
+  video: {ch:'第3章', title:'基礎講座 生物 分野5 第3章「免疫と病気・ワクチン」', len:'7分', src:'kiso_b5_03.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 二次応答のグラフを読める<br>② アレルギー・自己免疫疾患・免疫不全を区別できる<br>③ ワクチンと血清療法を使い分けられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野5 第2章 獲得免疫」の後半と「第3章 免疫と病気・ワクチン」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 記憶細胞と二次応答</td><td>第2章 p.3・p.6・p.7</td></tr>
+    <tr><td>2. 免疫の病気</td><td>第3章 p.3・p.4・p.6</td></tr>
+    <tr><td>3. ワクチンと血清療法</td><td>第3章 p.5・p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 記憶細胞と二次応答（8分）'},
+  {type:'info', tag:'see', q:'二次応答', html:`
+    活性化した T細胞・B細胞の一部が<b>記憶細胞</b>として残る。同じ抗原が再び入ると、<b>すばやく・強く</b>反応（二次応答）。<br>
+    記憶細胞は<b>抗原ごと</b>。はじめての抗原には一次応答。`},
+  {type:'choice', id:'c1', tag:'think', vid:'b52_3', q:'同じ抗原の2回目の注射のあと、抗体の量の変化は1回目とくらべてどうなる？', opts:['早くふえ、量も多い','おそくふえ、量も少ない','1回目と同じ'], ans:0,
+    hint:'記憶細胞がある。', naru:'<b>すばやく・たくさん</b>（二次応答）。'},
+  {type:'choice', id:'c2', tag:'solve', vid:'b52_7', q:'1回目に抗原 A。2回目に抗原 A と、はじめての抗原 B を同時に注射。抗原 B に対する抗体は？', opts:['一次応答（おそく・少ない）','二次応答（すばやく・多い）','つくられない'], ans:0,
+    hint:'B の記憶細胞はあるだろうか。', naru:'B ははじめてなので<b>一次応答</b>。'},
+  {sec:'2. 免疫の病気（8分）'},
+  {type:'info', tag:'see', q:'うまくいかないとき', html:`
+    強すぎ＝<b>アレルギー</b>（アレルゲン。全身の強い反応はアナフィラキシー）<br>
+    自分を攻撃＝<b>自己免疫疾患</b>（関節リウマチ・1型糖尿病）<br>
+    弱まる＝<b>免疫不全</b>（エイズ：HIV が<b>ヘルパーT細胞</b>をこわす → 日和見感染）`},
+  {type:'choice', id:'c3', tag:'think', vid:'b53_4', q:'花粉症は、どれにあたる？', opts:['アレルギー','自己免疫疾患','免疫不全'], ans:0,
+    hint:'害のないものへの、強すぎる反応。', naru:'<b>アレルギー</b>。花粉がアレルゲン。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b53_4', q:'エイズで、体液性免疫も細胞性免疫も弱まるのはなぜ？', opts:['両方の司令塔であるヘルパーT細胞がこわされるから','B細胞だけがこわされるから','抗体がつくられすぎるから'], ans:0,
+    hint:'HIV が感染する細胞は？', naru:'<b>ヘルパーT細胞</b>がへると、B細胞もキラーT細胞も活性化されない。'},
+  {type:'choice', id:'c4b', tag:'think', vid:'b53_4', q:'免疫が自分のすい臓の B細胞をこわし、インスリンが出なくなる病気は、どれにあたる？', opts:['自己免疫疾患','アレルギー','免疫不全'], ans:0,
+    hint:'自分を攻撃している。', naru:'<b>自己免疫疾患</b>（1型糖尿病）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b53_6', q:'他人の臓器を移植したとき、それを攻撃するおもな細胞は？', opts:['キラーT細胞','赤血球','血小板'], ans:0,
+    hint:'細胞性免疫。', naru:'<b>キラーT細胞</b>などが「自分でない」と見分けて攻撃（拒絶反応）。'},
+  {sec:'3. ワクチンと血清療法（10分）'},
+  {type:'info', tag:'see', q:'何を入れる？', html:`
+    <b>ワクチン</b>：弱めた・毒をなくした<b>抗原</b>（または設計図）→ 記憶細胞ができる → <b>予防</b>（効き始めはおそいが長く効く）<br>
+    <b>血清療法</b>：ほかの動物でつくった<b>抗体</b> → すぐ効く → <b>治療</b>（記憶は残らない）`},
+  {type:'choice', id:'c6', tag:'solve', vid:'b53_7', q:'山でマムシにかまれた。使うのは？', opts:['血清療法','ワクチン','どちらも効かない'], ans:0,
+    hint:'いま困っている。すぐ効くのは？', naru:'<b>血清療法</b>。毒と結びつく抗体を入れる。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'b53_7', q:'はしかにかからないように、子どものうちにしておくのは？', opts:['ワクチン（予防接種）','血清療法','抗体を毎日飲む'], ans:0,
+    hint:'これからにそなえる。', naru:'<b>ワクチン</b>で記憶細胞をつくっておく。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'b53_8', q:'ワクチンを間をあけて2回接種する理由は？', opts:['2回目で二次応答を起こし、抗体と記憶細胞を大きくふやすため','1回目が必ず失敗するから','1回目と別の病気を予防するため'], ans:0,
+    hint:'1回目で記憶細胞ができている。', naru:'2回目は<b>二次応答</b>になり、抗体の量と記憶細胞がぐんとふえる。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'b53_9', q:'血清療法を受けた人が、同じ毒にもう一度ふれた。前より強く守られる？', opts:['いいえ。抗体を入れただけで、自分の記憶細胞はほとんどできていない','はい。二次応答が起こる','はい。抗体が一生残る'], ans:0,
+    hint:'入れたのは抗原？ 抗体？', naru:'血清療法は<b>抗体</b>を入れるだけ。記憶は残らないので、また一から。'},
+  {type:'why', q:'なんで？　一度かかった病気に、ふつう二度目はかかりにくいのは？',
+    a:'1回目の獲得免疫で<b>記憶細胞</b>が残り、同じ病原体が入ると<b>二次応答</b>ですばやく大量の抗体やキラーT細胞ができ、症状が出る前におさえられるから。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b61_2:'p.2 ふり返り「相同染色体」',b61_3:'p.3 見る「染色体はなぜふえない？」',b61_4:'p.4 かたち「2回の分裂」',b61_5:'p.5 かたち「DNA 量と染色体数」',b61_6:'p.6 かたち「精子と卵・受精」',b61_7:'p.7 例題1「二価染色体の数」',b61_8:'p.8 例題2「配偶子の組み合わせ」',b61_9:'p.9 つまずき注意',
+b62_3:'p.3 かたち「カエルの発生の順」',b62_4:'p.4 かたち「三つの胚葉」',b62_5:'p.5 かたち「誘導と形成体」',b62_6:'p.6 例題1「どの胚葉から？」',b62_7:'p.7 例題2「移植実験」',b62_8:'p.8 つまずき注意',
+b63_3:'p.3 かたち「母性因子」',b63_4:'p.4 かたち「区画を決める遺伝子の順」',b63_5:'p.5 かたち「ホメオティック遺伝子」',b63_6:'p.6 かたち「誘導の連鎖と細胞死」',b63_7:'p.7 例題1「母親の遺伝子で決まる」',b63_8:'p.8 例題2「誘導の連鎖」',b63_9:'p.9 つまずき注意',
+b64_3:'p.3 かたち「花粉と胚のう」',b64_4:'p.4 かたち「重複受精」',b64_5:'p.5 かたち「種子のつくり」',b64_6:'p.6 かたち「ABC モデル」',b64_7:'p.7 例題1「胚と胚乳の染色体数」',b64_8:'p.8 例題2「ABC モデルで予想」',b64_9:'p.9 つまずき注意'});
+
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '減数分裂と受精', sub: '2n → n・二価染色体・DNA 量・組み合わせ', kamoku: '生物',
+  video: {ch:'第1章', title:'基礎講座 生物 分野6 第1章「減数分裂と受精」', len:'7分', src:'kiso_b6_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 減数分裂の第一分裂・第二分裂で、何が分かれるかを言える<br>② 染色体数・二価染色体の数・DNA 量を求められる<br>③ 配偶子の組み合わせの数を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野6 第1章 減数分裂と受精」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 減数分裂の流れ</td><td>p.2〜p.4・p.9</td></tr>
+    <tr><td>2. 数を求める</td><td>p.5・p.7</td></tr>
+    <tr><td>3. 配偶子と受精</td><td>p.6・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 減数分裂の流れ（8分）'},
+  {type:'info', tag:'see', q:'減数分裂', html:`
+    複製（1回）→ <b>第一分裂</b>：相同染色体が対合して<b>二価染色体</b>になり、相同染色体が分かれる（2<i>n</i> → <i>n</i>）<br>
+    → <b>第二分裂</b>：染色分体が分かれる → <i>n</i> の細胞が 4 つ`},
+  {type:'choice', id:'c1', tag:'think', vid:'b61_4', q:'第一分裂で分かれるのは？', opts:['相同染色体','染色分体','核膜'], ans:0,
+    hint:'第一分裂の前に、相同染色体どうしが並んでいた。', naru:'第一分裂では<b>相同染色体</b>が分かれる。染色分体が分かれるのは第二分裂。'},
+  {type:'order', id:'o1', tag:'do', vid:'b61_4', q:'減数分裂の順に並べよう。', words:['DNA を複製する','相同染色体が対合する','相同染色体が分かれる','染色分体が分かれる'], sep:' → ',
+    hint:'複製 → 第一分裂（対合 → 分かれる）→ 第二分裂。', naru:'複製 → 対合（二価染色体）→ 相同染色体が分かれる → 染色分体が分かれる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b61_2', q:'相同染色体の説明として正しいのは？', opts:['形と大きさが同じで、1本は父、1本は母から受けついだ2本','複製でできた、まったく同じ2本','性染色体の X と Y'], ans:0,
+    hint:'複製でできた2本は「染色分体」。', naru:'相同染色体は、<b>父由来と母由来</b>の、形と大きさが同じ2本。'},
+  {sec:'2. 数を求める（10分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'b61_7', q:'2<i>n</i> ＝ 16 の生物。第一分裂の中期に見える二価染色体はいくつ？', ans:8, unit:'個', tol:0,
+    hint:'二価染色体は相同染色体2本で1組。', naru:'16 ÷ 2 ＝ <b>8 個</b>（＝<i>n</i>）。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b61_7', q:'同じ生物（2<i>n</i> ＝ 16）の精子の染色体は何本？', ans:8, unit:'本', tol:0,
+    hint:'配偶子は <i>n</i>。', naru:'<i>n</i> ＝ <b>8 本</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'b61_5', q:'G₁期の細胞の DNA 量を 2 とする。減数分裂でできた精子の DNA 量は？', ans:1, unit:'', tol:0,
+    hint:'2 → 4（複製）→ 2（第一分裂）→ ？（第二分裂）', naru:'2 → 4 → 2 → <b>1</b>。体細胞（G₁期）の半分。'},
+  {type:'num', id:'n4', tag:'do', vid:'b61_5', q:'（同じく G₁期を 2 として）第一分裂が終わった直後の細胞1個の DNA 量は？', ans:2, unit:'', tol:0,
+    hint:'複製で 4 になり、第一分裂で半分に。', naru:'4 ÷ 2 ＝ <b>2</b>。染色体数は <i>n</i> でも、各染色体はまだ2本の染色分体をもつ。'},
+  {sec:'3. 配偶子と受精（10分）'},
+  {type:'num', id:'n5', tag:'solve', vid:'b61_8', q:'2<i>n</i> ＝ 10 の生物。乗換えがないとき、配偶子の染色体の組み合わせは何通り？', ans:32, unit:'通り', tol:0,
+    hint:'対は 5 つ。各対から 2 通り。', naru:'2<sup>5</sup> ＝ <b>32 通り</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b61_6', q:'卵のもとになる細胞1個から、減数分裂でできるのは？', opts:['卵 1 個と極体 3 個','卵 4 個','卵 2 個と極体 2 個'], ans:0,
+    hint:'細胞質を卵がひとりじめする。', naru:'<b>卵 1 個＋極体 3 個</b>。精子なら 4 個できる。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'b61_9', q:'2<i>n</i> ＝ 8 の生物で、「二価染色体が 8 個見えた」という記録。正しい？', opts:['まちがい。4 個のはず','正しい','まちがい。16 個のはず'], ans:0,
+    hint:'二価染色体は2本で1組。', naru:'二価染色体の数 ＝ <i>n</i> ＝ <b>4 個</b>。2<i>n</i> と取りちがえやすい。'},
+  {type:'num', id:'n6', tag:'boss', vid:'b61_8', q:'ヒト（2<i>n</i> ＝ 46）の、乗換えなしの配偶子の組み合わせは 2 の何乗通り？', ans:23, unit:'乗', tol:0,
+    hint:'相同染色体の対の数は？', naru:'対は 23 → 2<sup><b>23</b></sup> 通り（約 840 万）。'},
+  {type:'why', q:'なんで？　減数分裂をしないと、世代ごとに染色体がふえてしまうのは？',
+    a:'受精では、精子と卵の染色体が<b>合わさる</b>。もし配偶子が体細胞と同じ 2<i>n</i> なら、子は 4<i>n</i>、孫は 8<i>n</i> とふえる。減数分裂で <i>n</i> にしておくから、受精で 2<i>n</i> にもどる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: '動物の発生と遺伝子', sub: '発生の順・三胚葉・誘導・母性因子・ホメオティック遺伝子', kamoku: '生物',
+  video: {ch:'第2章', title:'基礎講座 生物 分野6 第2章「動物の発生」', len:'6分', src:'kiso_b6_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野6 第3章「発生と遺伝子」', len:'6分', src:'kiso_b6_03.mp4'}},
+  goal: '<b>今日のゴール</b><br>① カエルの発生の順を並べられる<br>② 器官がどの胚葉からできるかを言える<br>③ 誘導・母性因子・ホメオティック遺伝子で、実験の結果を予想できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野6 第2章 動物の発生」と「第3章 発生と遺伝子」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 発生の順と三胚葉</td><td>第2章 p.3・p.4・p.6</td></tr>
+    <tr><td>2. 誘導</td><td>第2章 p.5・p.7／第3章 p.6・p.8</td></tr>
+    <tr><td>3. 遺伝子と発生</td><td>第3章 p.3〜p.5・p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 発生の順と三胚葉（10分）'},
+  {type:'order', id:'o1', tag:'do', vid:'b62_3', q:'カエルの発生の順に並べよう。', words:['卵割','胞胚','原腸胚','神経胚','尾芽胚'], sep:' → ',
+    hint:'すき間（胞胚腔）→ 原口から入りこむ → 神経管 → 尾が伸びる。', naru:'卵割 → 胞胚 → 原腸胚 → 神経胚 → 尾芽胚。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b62_8', q:'卵割で細胞の数がふえると、胚全体の大きさは？', opts:['ほぼ変わらない（細胞が小さくなる）','細胞の数に比例して大きくなる','小さくなる'], ans:0,
+    hint:'卵割では、分裂のあいだに細胞が成長しない。', naru:'胚の大きさは<b>ほぼ同じ</b>。細胞（割球）が小さくなっていく。'},
+  {type:'info', tag:'see', q:'三胚葉からできるもの', html:`
+    <b>外胚葉</b>：表皮・神経管（脳・脊髄）・眼の水晶体<br>
+    <b>中胚葉</b>：脊索・体節（骨格・骨格筋）・腎節（腎臓）・側板（心臓・血管・血球）<br>
+    <b>内胚葉</b>：消化管の内側・肺・肝臓・すい臓`},
+  {type:'choice', id:'c2', tag:'do', vid:'b62_6', q:'脊髄はどの胚葉から？', opts:['外胚葉','中胚葉','内胚葉'], ans:0,
+    hint:'脊髄は神経管から。', naru:'神経管 → 脊髄。<b>外胚葉</b>。'},
+  {type:'choice', id:'c3', tag:'do', vid:'b62_6', q:'心臓はどの胚葉から？', opts:['中胚葉','外胚葉','内胚葉'], ans:0,
+    hint:'側板から心臓・血管。', naru:'側板 → 心臓。<b>中胚葉</b>。'},
+  {type:'choice', id:'c4', tag:'do', vid:'b62_6', q:'肝臓はどの胚葉から？', opts:['内胚葉','中胚葉','外胚葉'], ans:0,
+    hint:'消化管のなかま。', naru:'消化管のなかま → <b>内胚葉</b>。'},
+  {sec:'2. 誘導（8分）'},
+  {type:'choice', id:'c5', tag:'boss', vid:'b62_7', q:'原口背唇部を、べつの胚の腹側に移植した。二次胚の神経管は、どちらの細胞からできた？', opts:['宿主（移植された側）の外胚葉','移植した原口背唇部','両方が半分ずつ'], ans:0,
+    hint:'形成体は「はたらきかける側」。', naru:'宿主の外胚葉が<b>誘導</b>されて神経管に。移植片自身は脊索などになった。'},
+  {type:'order', id:'o2', tag:'do', vid:'b63_6', q:'眼ができる誘導の連鎖を、順に並べよう。', words:['眼胞が表皮にふれる','水晶体ができる','水晶体が表皮を誘導する','角膜ができる'], sep:' → ',
+    hint:'誘導されてできたものが、次を誘導する。', naru:'眼胞 → 水晶体 → 水晶体が表皮を誘導 → 角膜。'},
+  {sec:'3. 遺伝子と発生（10分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'b63_3', q:'ショウジョウバエで、頭になる側を決めるビコイドの mRNA は、だれが卵に入れた？', opts:['母親（卵をつくるとき）','父親（精子が運ぶ）','受精卵が自分でつくる'], ans:0,
+    hint:'「母性因子」という名前。', naru:'<b>母親</b>が卵をつくるときに入れておく母性因子。'},
+  {type:'order', id:'o3', tag:'do', vid:'b63_4', q:'体の区画を決める遺伝子を、はたらく順に並べよう。', words:['ギャップ遺伝子','ペアルール遺伝子','セグメントポラリティ遺伝子','ホメオティック遺伝子'], sep:' → ',
+    hint:'大まかな区画 → 7 本の縞 → 14 体節 → 各体節の個性。', naru:'ギャップ → ペアルール → セグメントポラリティ → ホメオティック。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'b63_7', q:'ビコイド遺伝子がはたらかない母親と、正常な父親から生まれた卵は？', opts:['頭と胸ができない','正常に育つ','頭が2つできる'], ans:0,
+    hint:'卵の前のビコイドは、だれの遺伝子しだい？', naru:'母性因子は<b>母親の遺伝子</b>で決まる。卵の前にビコイドがなく、頭と胸ができない。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b63_5', q:'触角の場所に脚ができたハエ。突然変異が起きたのは、どのなかまの遺伝子？', opts:['ホメオティック遺伝子','ペアルール遺伝子','母性因子の遺伝子'], ans:0,
+    hint:'体節の「個性」（何をつくるか）が入れかわった。', naru:'各体節で何をつくるかを決める<b>ホメオティック遺伝子</b>。'},
+  {type:'why', q:'なんで？　同じ DNA をもつ細胞が、場所によってちがうものになれるのは？',
+    a:'卵の中の<b>母性因子の濃度</b>のちがいや、となりの細胞からの<b>誘導</b>によって、場所ごとに<b>はたらく遺伝子</b>がちがってくるから。DNA は同じでも、使う遺伝子がちがう。'}
+  ]
+});
+
+LESSONS.push({
+  no: 603, field: 6, label: '分野6 第3回', title: '植物の発生', sub: '重複受精・胚乳 3n・ABC モデル', kamoku: '生物',
+  video: {ch:'第4章', title:'基礎講座 生物 分野6 第4章「植物の発生」', len:'7分', src:'kiso_b6_04.mp4'},
+  goal: '<b>今日のゴール</b><br>① 重複受精で何と何が受精するかを言える<br>② 胚・胚乳・精細胞の染色体数を求められる<br>③ ABC モデルで変異体の花を予想できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野6 第4章 植物の発生」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 重複受精</td><td>p.3・p.4・p.7・p.9</td></tr>
+    <tr><td>2. 種子</td><td>p.2・p.5</td></tr>
+    <tr><td>3. ABC モデル</td><td>p.6・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. 重複受精（12分）'},
+  {type:'info', tag:'see', q:'重複受精', html:`
+    花粉の<b>精細胞 2 個</b>（<i>n</i>）が胚のうへ。<br>
+    精細胞 ＋ 卵細胞（<i>n</i>）→ 受精卵 → <b>胚（2<i>n</i>）</b><br>
+    精細胞 ＋ 中央細胞（極核 2 個：<i>n</i> ＋ <i>n</i>）→ <b>胚乳（3<i>n</i>）</b>`},
+  {type:'choice', id:'c1', tag:'think', vid:'b64_4', q:'胚乳になるのは、精細胞と何が合わさったもの？', opts:['中央細胞（極核 2 個）','卵細胞','助細胞'], ans:0,
+    hint:'もう1つの精細胞の相手。', naru:'精細胞 ＋ <b>中央細胞</b> → 胚乳（3<i>n</i>）。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b64_7', q:'2<i>n</i> ＝ 24 のイネ。胚乳の細胞の染色体は何本？', ans:36, unit:'本', tol:0,
+    hint:'<i>n</i> ＝ 12。胚乳は 3<i>n</i>。', naru:'12 × 3 ＝ <b>36 本</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b64_7', q:'2<i>n</i> ＝ 20 のトウモロコシ。精細胞の染色体は何本？', ans:10, unit:'本', tol:0,
+    hint:'精細胞は配偶子。', naru:'<i>n</i> ＝ <b>10 本</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'b64_3', q:'胚のう細胞が核分裂を 3 回すると、核はいくつ？', ans:8, unit:'個', tol:0,
+    hint:'1 回で 2 倍。', naru:'2<sup>3</sup> ＝ <b>8 個</b>。卵細胞1・助細胞2・反足細胞3・極核2。'},
+  {type:'order', id:'o1', tag:'do', vid:'b64_3', q:'めしべの中で、胚のうができる順に並べよう。', words:['胚のう母細胞','減数分裂','胚のう細胞','核分裂 3 回','胚のう'], sep:' → ',
+    hint:'2<i>n</i> → 減数分裂で <i>n</i> → 核をふやす。', naru:'胚のう母細胞（2<i>n</i>）→ 減数分裂 → 胚のう細胞（<i>n</i>）→ 核分裂 3 回 → 胚のう。'},
+  {sec:'2. 種子（6分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'b64_5', q:'エンドウ（無胚乳種子）は、養分をどこにためている？', opts:['子葉','胚乳','種皮'], ans:0,
+    hint:'豆が2つに割れる部分。', naru:'胚乳の養分を<b>子葉</b>に移してためる。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'b64_9', q:'種皮は、だれと同じ遺伝子をもつ？', opts:['母親（その花をつけた株）','父親（花粉をつくった株）','胚と同じ'], ans:0,
+    hint:'種皮は珠皮から。受精とは関係ない。', naru:'種皮は母親の体の一部 → <b>母親</b>と同じ。'},
+  {sec:'3. ABC モデル（10分）'},
+  {type:'info', tag:'see', q:'ABC モデル', html:`
+    外側から ①がく片 ②花弁 ③おしべ ④めしべ<br>
+    A：①② 　B：②③ 　C：③④<br>
+    A だけ＝がく片、A＋B＝花弁、B＋C＝おしべ、C だけ＝めしべ。<b>A と C はおさえ合う</b>（片方がないと、もう片方が広がる）。`},
+  {type:'choice', id:'c4', tag:'do', vid:'b64_6', q:'B クラスがはたらかない変異体。外側から①〜④は？', opts:['がく片・がく片・めしべ・めしべ','がく片・花弁・花弁・がく片','めしべ・おしべ・おしべ・めしべ'], ans:0,
+    hint:'②は A だけ、③は C だけになる。', naru:'① A、② A、③ C、④ C → <b>がく片・がく片・めしべ・めしべ</b>。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'b64_8', q:'A クラスがはたらかない変異体。外側から①〜④は？', opts:['めしべ・おしべ・おしべ・めしべ','がく片・がく片・めしべ・めしべ','何もできない'], ans:0,
+    hint:'A がないと C が外側まで広がる。', naru:'① C、② B＋C、③ B＋C、④ C → <b>めしべ・おしべ・おしべ・めしべ</b>。'},
+  {type:'why', q:'なんで？　胚乳の染色体数が、胚の 1.5 倍になるのは？',
+    a:'胚は 卵細胞（<i>n</i>）＋精細胞（<i>n</i>）＝ 2<i>n</i>。胚乳は 中央細胞の<b>極核 2 個</b>（<i>n</i>＋<i>n</i>）＋精細胞（<i>n</i>）＝ <b>3<i>n</i></b>。3<i>n</i> ÷ 2<i>n</i> ＝ 1.5 倍。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b71_3:'p.3 かたち「ニューロンのつくり」',b71_4:'p.4 かたち「静止電位と活動電位」',b71_5:'p.5 かたち「全か無かの法則」',b71_6:'p.6 かたち「伝導と伝達」',b71_7:'p.7 例題1「伝導の速さ」',b71_8:'p.8 例題2「伝達にかかる時間」',b71_9:'p.9 つまずき注意',
+b71a_3:'付録 p.3「ナトリウムポンプ」',b71a_4:'付録 p.4「カリウムイオンがもれる」',b71a_5:'付録 p.5「ナトリウムイオンが流れこむ」',b71a_6:'付録 p.6「考えてみよう」',
+b72_3:'p.3 かたち「受容器と適刺激」',b72_4:'p.4 かたち「眼」',b72_5:'p.5 かたち「耳」',b72_6:'p.6 かたち「筋肉が縮むしくみ」',b72_7:'p.7 例題1「暗い所の色」',b72_8:'p.8 例題2「サルコメア」',b72_9:'p.9 つまずき注意',
+b73_3:'p.3 かたち「生まれつきの行動」',b73_4:'p.4 かたち「8の字ダンス」',b73_5:'p.5 かたち「学習」',b73_6:'p.6 かたち「慣れのしくみ」',b73_7:'p.7 例題1「ダンスを読む」',b73_8:'p.8 例題2「生得的か学習か」',b73_9:'p.9 つまずき注意',
+b74_3:'p.3 かたち「光屈性の実験」',b74_4:'p.4 かたち「オーキシン」',b74_5:'p.5 かたち「重力屈性と濃度」',b74_6:'p.6 かたち「いろいろな植物ホルモン」',b74_7:'p.7 例題1「寒天片」',b74_8:'p.8 例題2「茎と根」',b74_9:'p.9 つまずき注意',
+b75_3:'p.3 かたち「光受容体」',b75_4:'p.4 かたち「フィトクロム」',b75_5:'p.5 かたち「光周性」',b75_6:'p.6 かたち「光中断とフロリゲン」',b75_7:'p.7 例題1「最後の光」',b75_8:'p.8 例題2「短日植物」',b75_9:'p.9 つまずき注意'});
+
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: 'ニューロンと興奮', sub: '静止電位・活動電位・全か無か・伝導の速さ', kamoku: '生物',
+  video: {ch:'第1章', title:'基礎講座 生物 分野7 第1章「ニューロンと興奮の伝わり方」', len:'7分', src:'kiso_b7_01.mp4'},
+  apvideo: {ch:'第1章付録', title:'基礎講座 生物 分野7 第1章付録「なぜ細胞の内側はマイナス？」', len:'4分', src:'kiso_b7_01ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① 静止電位と活動電位を、イオンで説明できる<br>② 全か無かの法則を使える<br>③ 2 点の刺激から伝導の速さを求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野7 第1章 ニューロンと興奮の伝わり方」と同じことを扱います。「なぜ」の問題は、付録「なぜ細胞の内側はマイナス？」とつながっています。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 電位とイオン</td><td>p.3・p.4／付録</td></tr>
+    <tr><td>2. 全か無か・伝導と伝達</td><td>p.5・p.6・p.9</td></tr>
+    <tr><td>3. 速さの計算</td><td>p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ細胞の内側はマイナス？」を見る（約4分）</button>`},
+  {sec:'1. 電位とイオン（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'b71_4', q:'静止しているニューロンの内側は、外側にくらべて？', opts:['マイナス（約 −60 mV）','プラス（約 +40 mV）','同じ（0 mV）'], ans:0,
+    hint:'静止電位。', naru:'内側が<b>マイナス</b>。これを静止電位という。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b71_4', q:'活動電位で、一瞬だけ内側がプラスになるのは、何が流れこむから？', opts:['ナトリウムイオン','カリウムイオン','塩化物イオン'], ans:0,
+    hint:'外に多いイオン。', naru:'外に多い<b>ナトリウムイオン</b>が流れこむ。もとにもどるときはカリウムイオンが外へ。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b71a_3', q:'ATP を使って、ナトリウムイオンを外へ、カリウムイオンを内へ運ぶのは？', opts:['ナトリウムポンプ','カリウムチャネル','シナプス'], ans:0,
+    hint:'濃さに逆らって運ぶ（能動輸送）。', naru:'<b>ナトリウムポンプ</b>がイオンのかたよりをつくる。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'b71a_6', q:'外液のカリウムイオンの濃さを高くすると、静止電位は？', opts:['0 に近づく（マイナスが浅くなる）','もっとマイナスになる','変わらない'], ans:0,
+    hint:'内と外の濃さの差が小さくなると、カリウムイオンが出ようとする力は？', naru:'出ていくカリウムイオンが減り、静止電位は <b>0 に近づく</b>。'},
+  {sec:'2. 全か無か・伝導と伝達（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'b71_5', q:'1本のニューロンで、閾値をこえる刺激をさらに強くすると、活動電位の大きさは？', opts:['変わらない','大きくなる','小さくなる'], ans:0,
+    hint:'全か無かの法則。', naru:'大きさは<b>同じ</b>。強さは、活動電位の<b>回数（頻度）</b>で伝える。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b71_9', q:'軸索のまん中を刺激した。興奮は？', opts:['両方向へ伝導する','細胞体の方向へだけ伝わる','神経終末の方向へだけ伝わる'], ans:0,
+    hint:'一方向なのは「伝達」。', naru:'伝導は<b>両方向</b>。シナプスでの伝達は一方向。'},
+  {type:'order', id:'o1', tag:'do', vid:'b71_6', q:'興奮が次の細胞に伝わる順に並べよう。', words:['軸索を伝導する','神経終末に届く','神経伝達物質が出る','次の細胞が興奮する'], sep:' → ',
+    hint:'伝導 → シナプスで伝達。', naru:'伝導 → 神経終末 → 神経伝達物質 → 次の細胞。'},
+  {sec:'3. 速さの計算（12分）'},
+  {type:'info', tag:'see', q:'伝導の速さ', html:`2 点を刺激して、<b>距離の差 ÷ 時間の差</b>。1 mm/ms ＝ 1 m/s。<br>差をとると、シナプスでの伝達や筋肉が縮むまでの時間が消える。`},
+  {type:'num', id:'n1', tag:'solve', vid:'b71_7', q:'筋肉から 20 mm の点を刺激 → 4.0 ms 後に収縮。80 mm の点を刺激 → 6.0 ms 後に収縮。伝導の速さは何 m/s？', ans:30, unit:'m/s',
+    hint:'距離の差 60 mm、時間の差 2.0 ms。', naru:'60 ÷ 2.0 ＝ 30 mm/ms ＝ <b>30 m/s</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b71_8', q:'（つづき）20 mm の点から筋肉まで伝導する時間を引くと、伝達や収縮にかかった時間は何 ms？', ans:3.3, unit:'ms', tol:0.03,
+    hint:'20 mm ÷ 30 mm/ms ≒ 0.67 ms。', naru:'4.0 − 0.67 ≒ <b>3.3 ms</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b71_7', q:'2 点の距離の差 45 mm、時間の差 0.50 ms。伝導の速さは何 m/s？', ans:90, unit:'m/s',
+    hint:'45 ÷ 0.50', naru:'45 ÷ 0.50 ＝ 90 mm/ms ＝ <b>90 m/s</b>。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'b71_6', q:'有髄神経繊維の伝導が、無髄神経繊維より速いのは？', opts:['興奮がランビエ絞輪から絞輪へとびとびに伝わるから','軸索の中を電子が流れるから','髄鞘が神経伝達物質を出すから'], ans:0,
+    hint:'跳躍伝導。', naru:'髄鞘は電気を通しにくく、興奮は絞輪から絞輪へ<b>跳躍伝導</b>する。'},
+  {type:'why', q:'なんで？　静止しているとき、細胞の内側がマイナスになるのは？',
+    a:'ナトリウムポンプでカリウムイオンが<b>内側に多く</b>なっている。開いているカリウムチャネルから、プラスのカリウムイオンが少し<b>外へもれ</b>、内側にマイナスが残る。出ようとする力と引きもどす力がつり合った所が静止電位。'}
+  ]
+});
+
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '受容器・効果器と行動', sub: '視細胞・筋収縮・8の字ダンス・学習', kamoku: '生物',
+  video: {ch:'第2章', title:'基礎講座 生物 分野7 第2章「受容器と効果器」', len:'6分', src:'kiso_b7_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野7 第3章「動物の行動」', len:'7分', src:'kiso_b7_03.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 受容器と適刺激、錐体細胞と桿体細胞を区別できる<br>② サルコメアの長さの変化を計算できる<br>③ 8の字ダンスを読み、行動を生得的行動と学習に分けられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野7 第2章 受容器と効果器」と「第3章 動物の行動」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 受容器</td><td>第2章 p.3〜p.5・p.7</td></tr>
+    <tr><td>2. 筋肉</td><td>第2章 p.6・p.8</td></tr>
+    <tr><td>3. 行動</td><td>第3章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 受容器（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'b72_3', q:'体の回転を受けとる受容器は？', opts:['半規管','前庭','うずまき管'], ans:0,
+    hint:'前庭は傾き、うずまき管は音。', naru:'回転は<b>半規管</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b72_7', q:'暗い所で色がわかりにくいのは？', opts:['弱い光ではたらく桿体細胞が色を区別しないから','錐体細胞が黄斑にないから','盲斑に光が当たるから'], ans:0,
+    hint:'弱い光ではたらくのはどっち？', naru:'弱い光ではたらく<b>桿体細胞</b>は色を区別しない。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'b72_9', q:'盲斑で光を受けとれないのは？', opts:['視神経の出口で、視細胞がないから','錐体細胞が集まりすぎているから','水晶体の影になるから'], ans:0,
+    hint:'黄斑と取りちがえないように。', naru:'盲斑は視神経の束が出ていく所。<b>視細胞がない</b>。'},
+  {sec:'2. 筋肉（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'b72_6', q:'筋肉が縮むまでを順に並べよう。', words:['運動神経から興奮が伝わる','筋小胞体からカルシウムイオンが出る','ミオシンが ATP を分解する','アクチンがすべりこむ'], sep:' → ',
+    hint:'カルシウムイオンが合図。', naru:'興奮 → カルシウムイオン → ミオシンが ATP を分解 → アクチンがすべりこむ。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b72_8', q:'サルコメア 2.6 μm、暗帯 1.6 μm。縮んでサルコメアが 2.2 μm になった。明帯（合計）の長さは何 μm？', ans:0.6, unit:'μm', tol:0.02,
+    hint:'暗帯の長さは変わらない。', naru:'2.2 − 1.6 ＝ <b>0.6 μm</b>（縮む前は 1.0 μm）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b72_9', q:'筋肉が縮むとき、長さが変わらないのは？', opts:['暗帯','明帯','サルコメア'], ans:0,
+    hint:'暗帯＝ミオシンフィラメントの長さ。', naru:'フィラメント自体は縮まないので、<b>暗帯</b>の長さは同じ。'},
+  {sec:'3. 行動（12分）'},
+  {type:'info', tag:'see', q:'8の字ダンス', html:`まっすぐ進む向きの<b>真上からの角度</b> ＝ えさ場の<b>太陽の方向からの角度</b>。（近いときは円形ダンス）`},
+  {type:'num', id:'n2', tag:'solve', vid:'b73_7', q:'ダンスの直進方向が、真上から右へ 50°。えさ場は太陽の方向から右へ何度？', ans:50, unit:'°', tol:0,
+    hint:'真上＝太陽の方向。', naru:'太陽の方向から右へ <b>50°</b>。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'b73_7', q:'太陽が南にあるとき、ダンスの直進方向が真上から左へ 90°。えさ場は？', opts:['東','西','北'], ans:0,
+    hint:'南を向いて、左は？', naru:'南を向いて左は<b>東</b>。'},
+  {type:'choice', id:'c6', tag:'do', vid:'b73_8', q:'カモのひなが、ふ化してすぐに見た人のあとをついていく。これは？', opts:['刷込み（学習）','かぎ刺激による生得的行動','慣れ'], ans:0,
+    hint:'何を覚えるかは経験で決まる。', naru:'<b>刷込み</b>。限られた時期に起こる学習。'},
+  {type:'choice', id:'c7', tag:'do', vid:'b73_3', q:'繁殖期のイトヨの雄が、腹の赤い模型を攻撃する。これは？', opts:['かぎ刺激による生得的行動','古典的条件づけ','試行錯誤'], ans:0,
+    hint:'教わらなくてもできる。', naru:'赤い腹が<b>かぎ刺激</b>。生得的行動。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b73_6', q:'アメフラシの「慣れ」で、変化しているのは？', opts:['シナプスで出る神経伝達物質が減る','えらの筋肉が疲れる','水管の受容器がこわれる'], ans:0,
+    hint:'筋肉を直接刺激すれば縮む。', naru:'シナプスで<b>伝達物質が減り</b>、運動ニューロンが興奮しにくくなる。'},
+  {type:'why', q:'なんで？　ミツバチは、巣の中の「真上」で、太陽の方向を伝えられるのは？',
+    a:'巣の中は暗く、ダンスは<b>たての面</b>でおどる。ハチは<b>重力の反対向き（真上）</b>を<b>太陽の方向</b>に置きかえて、角度で伝えている。なかまは角度を読みとり、外で太陽からの角度に直して飛ぶ。'}
+  ]
+});
+
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '植物ホルモンと光', sub: 'オーキシン・重力屈性・フィトクロム・光周性', kamoku: '生物',
+  video: {ch:'第4章', title:'基礎講座 生物 分野7 第4章「植物ホルモン」', len:'6分', src:'kiso_b7_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野7 第5章「光と植物の応答」', len:'7分', src:'kiso_b7_05.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 実験から、芽ばえの曲がる向きを予想できる<br>② 植物ホルモンのはたらきを区別できる<br>③ 最後の光と、連続した暗期の長さで判断できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野7 第4章 植物ホルモン」と「第5章 光と植物の応答」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. オーキシン</td><td>第4章 p.3〜p.5・p.7・p.8</td></tr>
+    <tr><td>2. いろいろな植物ホルモン</td><td>第4章 p.6</td></tr>
+    <tr><td>3. 光と植物</td><td>第5章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. オーキシン（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'b74_4', q:'片側から光を当てると、オーキシンはどうなる？', opts:['光の当たらない側へ移動し、そこを伸ばす','光の当たる側へ移動し、そこを伸ばす','光でこわれて、なくなる'], ans:0,
+    hint:'光の方へ曲がるには、どちら側がよく伸びればよい？', naru:'<b>陰側</b>へ移動 → 陰側が伸びる → 光の方へ曲がる。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'b74_7', q:'先端を切った芽ばえの<b>右側</b>に、オーキシンをふくむ寒天片をのせた（暗い所）。どうなる？', opts:['左へ曲がる','右へ曲がる','まっすぐ伸びる'], ans:0,
+    hint:'右側がよく伸びると…', naru:'右側が伸びて<b>左へ</b>曲がる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b74_3', q:'芽ばえの先端の下、<b>陰側</b>に雲母片を差しこんで片側から光を当てた。どうなる？', opts:['曲がらない','光の方へ曲がる','光と反対へ曲がる'], ans:0,
+    hint:'オーキシンは陰側を下りてくる。そこをふさぐと？', naru:'陰側を下りるオーキシンがせき止められ、<b>曲がらない</b>（ボイセン＝イェンセン）。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'b74_8', q:'横にした芽ばえの根が下へ曲がるのは？', opts:['下側に集まったオーキシンが、根には濃すぎて成長をおさえるから','下側のオーキシンが根の成長を促進するから','根にはオーキシンがないから'], ans:0,
+    hint:'根の最適な濃度は、茎よりずっと低い。', naru:'根では、その濃度は<b>高すぎて抑制</b> → 下側が伸びず、下へ曲がる。'},
+  {sec:'2. いろいろな植物ホルモン（6分）'},
+  {type:'choice', id:'c5', tag:'do', vid:'b74_6', q:'乾燥したとき、気孔を閉じさせる植物ホルモンは？', opts:['アブシシン酸','ジベレリン','エチレン'], ans:0,
+    hint:'休眠を保つはたらきもある。', naru:'<b>アブシシン酸</b>。'},
+  {type:'choice', id:'c6', tag:'do', vid:'b74_6', q:'バナナといっしょにかたいキウイを袋に入れると、早く熟す。はたらいているのは？', opts:['エチレン','オーキシン','サイトカイニン'], ans:0,
+    hint:'果実の成熟を進める、気体のホルモン。', naru:'熟したバナナから出る<b>エチレン</b>。'},
+  {sec:'3. 光と植物（12分）'},
+  {type:'choice', id:'c7', tag:'do', vid:'b75_7', q:'レタスの種子に「赤 → 遠赤 → 赤 → 遠赤」の順で光を当てた。発芽する？', opts:['発芽しない','発芽する'], ans:0,
+    hint:'最後の光は？', naru:'最後が<b>遠赤色光</b>なので発芽しない。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b75_3', q:'光屈性で光（青色光）を受けとる光受容体は？', opts:['フォトトロピン','フィトクロム','クリプトクロム'], ans:0,
+    hint:'「光の向き」に関係する。', naru:'<b>フォトトロピン</b>。気孔を開くはたらきにも関係する。'},
+  {type:'info', tag:'see', q:'光周性', html:`短日植物：<b>連続した暗期</b>が限界暗期より<b>長い</b>と花芽をつくる。<br>長日植物：連続した暗期が限界暗期より<b>短い</b>と花芽をつくる。`},
+  {type:'choice', id:'c9', tag:'solve', vid:'b75_8', q:'限界暗期 11 時間の短日植物。明期 10 時間・暗期 14 時間で、暗期のちょうどまん中に短い光を当てた。花芽は？', opts:['つくらない','つくる'], ans:0,
+    hint:'暗期は 7 時間ずつに分かれる。', naru:'連続した暗期は <b>7 時間</b> ＜ 11 時間。花芽をつくらない（光中断）。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b75_8', q:'限界暗期 10 時間の長日植物。1 日 24 時間のうち、明期を最短で何時間より長くすれば花芽をつくる？', ans:14, unit:'時間', tol:0,
+    hint:'暗期が 10 時間より短くなればよい。', naru:'暗期 ＜ 10 時間 → 明期 ＞ 24 − 10 ＝ <b>14 時間</b>。'},
+  {type:'choice', id:'c10', tag:'think', vid:'b75_6', q:'日の長さを感じて、フロリゲンをつくるのはどこ？', opts:['葉','茎頂（茎の先）','根'], ans:0,
+    hint:'フロリゲンは師管を通って運ばれる。', naru:'<b>葉</b>でつくられ、師管を通って茎頂へ。'},
+  {type:'why', q:'なんで？　同じオーキシンなのに、横にすると茎は上へ、根は下へ曲がるのは？',
+    a:'オーキシンは重力で<b>下側</b>に集まる。茎はその濃度で成長が<b>促進</b>され下側が伸びて上へ。根は最適な濃度が低く、同じ濃度で成長が<b>抑制</b>され下側が伸びず下へ。器官によって<b>最適な濃度がちがう</b>から。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b81_2:'p.2 ふり返り「光合成と呼吸」',b81_3:'p.3 見る「溶岩の上に、森ができるまで」',b81_4:'p.4 かたち「植生と、森林の階層構造」',b81_5:'p.5 かたち「陽生植物と陰生植物」',b81_6:'p.6 かたち「遷移の順番と理由」',b81_7:'p.7 例題1「陽樹林の中に、陰樹が育つ」',b81_8:'p.8 例題2「一次遷移と二次遷移」',b81_9:'p.9 つまずき注意',b81_10:'p.10 練習「遷移を確かめよう」',
+b82_2:'p.2 ふり返り「遷移の行き着く先」',b82_3:'p.3 見る「世界の極相をくらべる」',b82_4:'p.4 かたち「バイオームは、気温と降水量で決まる」',b82_5:'p.5 かたち「森林のバイオーム」',b82_6:'p.6 かたち「日本のバイオーム」',b82_7:'p.7 かたち「暖かさの指数」',b82_8:'p.8 例題1「暖かさの指数を計算する」',b82_9:'p.9 例題2「山のバイオーム」',b82_10:'p.10 つまずき注意',b82_11:'p.11 練習「バイオームを確かめよう」',
+b83_2:'p.2 見る「ラッコが減ると、海藻が消える？」',b83_3:'p.3 かたち「生態系＝生物＋非生物的環境」',b83_4:'p.4 かたち「生産者・消費者・分解者」',b83_5:'p.5 かたち「食物網と生態ピラミッド」',b83_6:'p.6 かたち「間接効果とキーストーン種」',b83_7:'p.7 例題1「食物網の中で、1つが減ると」',b83_8:'p.8 例題2「ヒトデを取り除く実験」',b83_9:'p.9 つまずき注意',b83_10:'p.10 練習「生態系のなりたちを確かめよう」',
+b84_2:'p.2 見る「湖が緑になる」',b84_3:'p.3 かたち「攪乱と復元力」',b84_4:'p.4 かたち「富栄養化と生物濃縮」',b84_5:'p.5 かたち「外来生物」',b84_6:'p.6 かたち「生物多様性と生態系サービス」',b84_7:'p.7 例題1「生物濃縮を計算する」',b84_8:'p.8 例題2「マングースの失敗」',b84_9:'p.9 つまずき注意',b84_10:'p.10 練習「生態系の保全を確かめよう」',
+b85_2:'p.2 見る「ゾウリムシは、どこまでふえる？」',b85_3:'p.3 かたち「個体群と、数の調べ方」',b85_4:'p.4 かたち「成長曲線・密度効果・環境収容力」',b85_5:'p.5 かたち「相変異と生存曲線」',b85_6:'p.6 かたち「個体群の中の関係」',b85_7:'p.7 例題1「標識再捕法で数を求める」',b85_8:'p.8 例題2「生存曲線を選ぶ」',b85_9:'p.9 つまずき注意',b85_10:'p.10 練習「個体群を確かめよう」',
+b86_2:'p.2 見る「2種のゾウリムシを、いっしょに育てる」',b86_3:'p.3 かたち「種間競争と生態的地位」',b86_4:'p.4 かたち「競争しても、共存するしくみ」',b86_5:'p.5 かたち「捕食者と被食者」',b86_6:'p.6 かたち「共生と寄生」',b86_7:'p.7 例題1「共存できる2種、できない2種」',b86_8:'p.8 例題2「2種の関係を見分ける」',b86_9:'p.9 つまずき注意',b86_10:'p.10 練習「生物群集を確かめよう」',
+b87_2:'p.2 見る「落ち葉は、どこへ行く？」',b87_3:'p.3 かたち「生産者の物質生産」',b87_4:'p.4 かたち「消費者の物質収支」',b87_5:'p.5 かたち「炭素の循環」',b87_6:'p.6 かたち「窒素の循環」',b87_7:'p.7 かたち「エネルギーの流れ」',b87_8:'p.8 例題1「純生産量と成長量を計算する」',b87_9:'p.9 例題2「エネルギー効率を求める」',b87_10:'p.10 つまずき注意',b87_11:'p.11 練習「物質とエネルギーを確かめよう」'});
+
+
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '植生の遷移とバイオーム', sub: '陽樹と陰樹・遷移の順番・暖かさの指数', kamoku: '生物基礎',
+  video: {ch:'第1章', title:'基礎講座 生物 分野8 第1章「植生と遷移」', len:'8分', src:'kiso_b8_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野8 第2章「バイオーム」', len:'8分', src:'kiso_b8_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 陽樹林が陰樹林に変わる理由を、光で説明できる<br>② 一次遷移と二次遷移を見分けられる<br>③ 暖かさの指数を計算して、バイオームを決められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野8 第1章 植生と遷移」と「第2章 バイオーム」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 光と植物</td><td>第1章 p.4・p.5</td></tr>
+    <tr><td>2. 遷移</td><td>第1章 p.6〜p.9</td></tr>
+    <tr><td>3. バイオーム</td><td>第2章 p.4〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 光と植物（8分）'},
+  {type:'info', tag:'see', q:'光補償点と陽生・陰生', html:`
+    <b>光補償点</b>：光合成速度 ＝ 呼吸速度 になる光の強さ。これより暗いと、植物は育たない。<br>
+    <b>陽生植物</b>：光補償点が高い。明るい所で速く育つ。<b>陰生植物</b>：光補償点が低い。暗い所でも育つ。
+    <div class="naru">森林は上から <b>高木層・亜高木層・低木層・草本層</b>。地面（林床）は暗い。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'b81_5', q:'光補償点より暗い所に、植物をずっと置くとどうなる？', opts:['呼吸で使う量の方が多く、成長できない','光合成だけが止まり、呼吸も止まる','ゆっくりだが成長する'], ans:0,
+    hint:'光補償点では、光合成でつくる量と、呼吸で使う量が同じ。', naru:'暗いと<b>光合成 ＜ 呼吸</b>。差し引きでマイナスなので、成長できない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b81_5', q:'陰生植物の特徴として正しいのは？', opts:['光補償点が低く、暗い所でも育つ','光補償点が高く、明るい所でしか育たない','光がなくても育つ'], ans:0,
+    hint:'林床の暗さでも、光合成が呼吸を上回れるのはどちら？', naru:'陰生植物は<b>光補償点が低い</b>。そのかわり、強い光の下での成長は陽生植物より遅い。'},
+  {sec:'2. 遷移（10分）'},
+  {type:'info', tag:'see', q:'遷移の順番', html:`
+    裸地 → 草原 → 低木林 → <b>陽樹林</b> → 混交林 → <b>陰樹林</b>（極相）<br>
+    陽樹林の林床は暗い → 陽樹の芽ばえは育たない → 暗くても育つ<b>陰樹</b>の芽ばえが育つ → 陰樹林へ。
+    <div class="naru"><b>一次遷移</b>：土のない所（溶岩など）から。<b>二次遷移</b>：土や種子が残っている所（山火事のあと・耕作放棄地）から。速い。</div>`},
+  {type:'order', id:'o1', tag:'do', vid:'b81_6', q:'溶岩の上で起こる遷移を、順に並べよう。', words:['裸地','草原','低木林','陽樹林','陰樹林'], sep:' → ',
+    hint:'最初は土がない。最後は、暗くても芽ばえが育つ木の林。', naru:'<b>裸地 → 草原 → 低木林 → 陽樹林 → 陰樹林</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b81_7', q:'陽樹林が、やがて陰樹林に変わるいちばんの理由は？', opts:['林床が暗く、陽樹の芽ばえが育たないから','陰樹の方が背が高いから','陽樹は寿命がないから'], ans:0,
+    hint:'変わるのは「次の世代」。林床で育てる芽ばえはどちら？', naru:'陽樹林の下は暗い。<b>陰樹の芽ばえだけ</b>が育ち、世代交代で陰樹林になる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b81_8', q:'山火事のあとの遷移が、溶岩の上より速いのはなぜ？', opts:['土や種子・根が残っているから','火で土が温まったから','陰樹から始まるから'], ans:0,
+    hint:'溶岩の上には、何がない？', naru:'山火事のあとは<b>二次遷移</b>。土・種子・根が残っているので、草原や林がすぐできる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b81_9', q:'極相林について正しいのは？', opts:['全体は陰樹林だが、倒木でできた明るい所（ギャップ）では陽樹も育つ','陽樹が1本もない','二度と変化しない'], ans:0,
+    hint:'大きな木が倒れると、林床に光が入る。', naru:'極相でも<b>ギャップ</b>では陽樹が育ち、少しずつ入れかわっている。'},
+  {sec:'3. バイオーム（12分）'},
+  {type:'info', tag:'see', q:'気温と降水量で決まる', html:`
+    降水量が多い → 森林、少ない → 草原、ごく少ない → 荒原（砂漠）。森林は気温で：熱帯多雨林・照葉樹林・夏緑樹林・針葉樹林など。<br>
+    <b>暖かさの指数</b>：月平均気温が 5 ℃ をこえる月について（月平均気温 − 5）をたす。<br>
+    日本：<b>15〜85 針葉樹林、85〜180 夏緑樹林、180〜240 照葉樹林</b>、240 以上 亜熱帯多雨林。`},
+  {type:'num', id:'n1', tag:'solve', vid:'b82_8', q:'月平均気温が 5 ℃ をこえる月が、7 ℃・12 ℃・17 ℃・21 ℃・24 ℃・25 ℃・20 ℃・14 ℃・8 ℃ の9か月だった。暖かさの指数は？', ans:103, unit:'',
+    hint:'それぞれから 5 を引いて、たす。2＋7＋12＋…', naru:'2＋7＋12＋16＋19＋20＋15＋9＋3 ＝ <b>103</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b82_8', q:'n1 の場所のバイオームは？', opts:['夏緑樹林','照葉樹林','針葉樹林','亜熱帯多雨林'], ans:0,
+    hint:'85〜180 は？', naru:'103 は 85〜180 なので<b>夏緑樹林</b>（ブナ・ミズナラ）。'},
+  {type:'num', id:'n2', tag:'boss', vid:'b82_8', q:'月平均気温が 6 ℃・10 ℃・15 ℃・19 ℃・22 ℃・18 ℃・12 ℃・7 ℃ の8か月（ほかの月は 5 ℃ 以下）。暖かさの指数は？', ans:69, unit:'',
+    hint:'5 ℃ 以下の月はたさない。', naru:'1＋5＋10＋14＋17＋13＋7＋2 ＝ <b>69</b>。85 未満なので針葉樹林。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b82_9', q:'本州中部の山を登ると、ふもとの照葉樹林の上に現れるのは？', opts:['夏緑樹林 → 針葉樹林 → 高山草原','針葉樹林 → 夏緑樹林 → 照葉樹林','亜熱帯多雨林 → 夏緑樹林'], ans:0,
+    hint:'高い所ほど気温が低い＝北へ行くのと同じ。', naru:'標高が上がると気温が下がり、<b>夏緑樹林 → 針葉樹林 → 高山草原</b>（垂直分布）。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b82_10', q:'照葉樹林の代表的な木は？', opts:['スダジイ・タブノキ・カシ類','ブナ・ミズナラ','エゾマツ・トドマツ'], ans:0,
+    hint:'「照葉」＝葉の表面がてかてか光る常緑樹。', naru:'<b>照葉樹林</b>はシイ・カシ・タブノキ。ブナは夏緑樹林、エゾマツは針葉樹林。'},
+  {type:'why', q:'なんで？　日本では、ほとんどの場所が森林になり、草原や砂漠のバイオームが自然にはできにくいのは？',
+    a:'日本はどこでも<b>降水量が多い</b>から。降水量が十分なら、遷移は森林まで進む。草原や砂漠は、雨が少ない所のバイオーム。'}
+  ]
+});
+
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: '生態系のなりたちと保全', sub: '食物網・キーストーン種・生物濃縮・外来生物', kamoku: '生物基礎',
+  video: {ch:'第3章', title:'基礎講座 生物 分野8 第3章「生態系のなりたち」', len:'7分', src:'kiso_b8_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野8 第4章「生態系の保全」', len:'8分', src:'kiso_b8_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 生産者・消費者・分解者を見分けられる<br>② 1種が減ったときの影響を、食物網でたどれる<br>③ 生物濃縮の倍率を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野8 第3章 生態系のなりたち」と「第4章 生態系の保全」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 生態系のなりたち</td><td>第3章 p.3〜p.5</td></tr>
+    <tr><td>2. 食物網のつながり</td><td>第3章 p.6〜p.9</td></tr>
+    <tr><td>3. 生態系の保全</td><td>第4章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. 生態系のなりたち（8分）'},
+  {type:'info', tag:'see', q:'生物と非生物的環境', html:`
+    <b>生態系</b> ＝ 生物 ＋ 非生物的環境（光・水・温度・土など）。環境 → 生物 が<b>作用</b>、生物 → 環境 が<b>環境形成作用</b>。<br>
+    <b>生産者</b>：光合成で有機物をつくる（植物・藻類）。<b>消費者</b>：ほかの生物を食べる（動物）。<b>分解者</b>：遺体や排出物を分解する（菌類・細菌）。`},
+  {type:'choice', id:'c1', tag:'think', vid:'b83_4', q:'落ち葉を分解するキノコ（菌類）は、生態系の中で何にあたる？', opts:['分解者','生産者','一次消費者'], ans:0,
+    hint:'キノコは光合成をしない。生きた植物も食べない。', naru:'遺体や落ち葉の有機物を分解するので<b>分解者</b>。分解者も消費者の一部とみることもある。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b83_3', q:'「森林ができると、林の中の地面が暗く、しめっぽくなる」。これは？', opts:['環境形成作用','作用','食物連鎖'], ans:0,
+    hint:'向きは「生物 → 環境」か「環境 → 生物」か。', naru:'生物（森林）が環境（光・湿度）を変えるので<b>環境形成作用</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b83_5', q:'生態ピラミッドで、ふつう上の段ほど小さくなるのは？', opts:['個体数や生物量（ふつうの場合）','体の大きさ','寿命'], ans:0,
+    hint:'上の段は、下の段を食べて生きている。', naru:'上の栄養段階ほど、使えるエネルギーが減るので、<b>生物量</b>などが小さくなる。'},
+  {sec:'2. 食物網のつながり（8分）'},
+  {type:'info', tag:'see', q:'間接効果とキーストーン種', html:`
+    食物網では、直接食う・食われる関係のない生物にも影響が伝わる（<b>間接効果</b>）。<br>
+    例：ラッコが減る → ウニがふえる → 海藻（ジャイアントケルプ）が食べつくされる。<br>
+    少ない数で、生態系に大きな影響をあたえる生物を<b>キーストーン種</b>という（ラッコ・ヒトデなど）。`},
+  {type:'choice', id:'c4', tag:'think', vid:'b83_7', q:'ラッコがいなくなると、海藻の森はどうなる？', opts:['ウニがふえて、海藻が減る','ウニが減って、海藻がふえる','何も変わらない'], ans:0,
+    hint:'ラッコはウニを食べる。ウニは海藻を食べる。', naru:'ラッコ減 → <b>ウニ増 → 海藻減</b>。ラッコと海藻は直接関係しないのに影響する（間接効果）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b83_8', q:'岩場からヒトデを取り除くと、やがて岩場の生物の種類はどうなった？', opts:['イガイが岩場を独占し、種類が減った','種類がふえた','変わらなかった'], ans:0,
+    hint:'ヒトデは、競争に強いイガイを食べていた。', naru:'ヒトデがいなくなると<b>イガイが場所を独占</b>し、ほかの生物がすめなくなった。捕食者が多様性を保っていた。'},
+  {sec:'3. 生態系の保全（12分）'},
+  {type:'info', tag:'see', q:'人間の活動と生態系', html:`
+    <b>富栄養化</b>：窒素やリンがふえ、植物プランクトンが大発生（アオコ・赤潮）。<br>
+    <b>生物濃縮</b>：分解・排出されにくい物質が、食物連鎖の上の生物ほど高い濃度でたまる。<br>
+    <b>外来生物</b>：人がもちこみ、すみついた生物。在来の生物を食べたり、すみかをうばったりする。`},
+  {type:'num', id:'n1', tag:'solve', vid:'b84_7', q:'ある物質の濃度は、海水中で 0.002 ppm、魚で 0.4 ppm だった。魚の体内の濃度は海水の何倍？', ans:200, unit:'倍',
+    hint:'0.4 ÷ 0.002', naru:'0.4 ÷ 0.002 ＝ <b>200 倍</b>。'},
+  {type:'num', id:'n2', tag:'boss', vid:'b84_7', q:'n1 の魚を食べる鳥では 10 ppm だった。鳥の体内の濃度は海水の何倍？', ans:5000, unit:'倍',
+    hint:'10 ÷ 0.002', naru:'10 ÷ 0.002 ＝ <b>5000 倍</b>。上の栄養段階ほど高くなる。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b84_4', q:'生物濃縮が起こりやすい物質の性質は？', opts:['分解されにくく、体の外に出にくい（脂肪にとけやすい）','水にとけやすく、すぐ尿に出る','すぐ分解される'], ans:0,
+    hint:'たまり続けるには、体から出ていかないことが必要。', naru:'<b>分解されにくく、排出されにくい</b>物質（DDT・PCB・有機水銀など）がたまる。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b84_8', q:'ハブを減らすため沖縄に放されたマングースは、どうなった？', opts:['ハブより、ヤンバルクイナなどの在来種を食べた','ハブだけを食べて、うまくいった','すぐに全部死んだ'], ans:0,
+    hint:'昼に活動するマングースと、夜に活動するハブ。', naru:'活動時間がちがい、ハブはあまり食べず、<b>在来の希少な動物</b>を食べてしまった。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b84_9', q:'外来生物について正しいのは？', opts:['国内の別の地域からもちこんだ生物も、外来生物になりうる','外国の生物だけが外来生物','すみついた外来生物は、すべて害がない'], ans:0,
+    hint:'「人がもちこんだかどうか」がポイント。', naru:'人の手で本来の分布の外へ運ばれれば、<b>国内でも外来生物</b>。'},
+  {type:'why', q:'なんで？　生物濃縮で、ヒトや大型の鳥など「食物連鎖の上の生物」ほど被害を受けやすいのは？',
+    a:'上の生物は、下の生物を<b>たくさん食べる</b>。分解・排出されにくい物質は、食べた分がほとんど体に<b>たまっていく</b>ので、段階を上がるたびに濃くなる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 803, field: 8, label: '分野8 第3回', title: '個体群と生物群集', sub: '標識再捕法・成長曲線・競争と共生', kamoku: '生物',
+  video: {ch:'第5章', title:'基礎講座 生物 分野8 第5章「個体群」', len:'7分', src:'kiso_b8_05.mp4'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 生物 分野8 第6章「生物群集」', len:'7分', src:'kiso_b8_06.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 標識再捕法で個体数を求められる<br>② 成長曲線が S 字になる理由を言える<br>③ 2種の関係（競争・捕食・共生・寄生）を見分けられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野8 第5章 個体群」と「第6章 生物群集」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 個体数を調べる</td><td>第5章 p.3・p.7・p.9</td></tr>
+    <tr><td>2. 個体群の成長</td><td>第5章 p.4〜p.6・p.8</td></tr>
+    <tr><td>3. 種と種の関係</td><td>第6章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. 個体数を調べる（8分）'},
+  {type:'info', tag:'see', q:'標識再捕法', html:`
+    つかまえて印をつけ（M 匹）、放す。しばらくして再びつかまえ（C 匹）、印のついた数（R 匹）を数える。<br>
+    全体 N ：印 M ＝ 再捕獲 C ：印 R　→　<b>N ＝ M × C ÷ R</b>
+    <div class="naru">条件：印が落ちない・印で死にやすくならない・よく混ざる・調査中に出入りや出生・死亡がほとんどない。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'b85_7', q:'池でコイ 40 匹に印をつけて放した。後日 50 匹つかまえたら、印つきは 8 匹。池のコイはおよそ何匹？', ans:250, unit:'匹',
+    hint:'N ＝ 40 × 50 ÷ 8', naru:'40 × 50 ÷ 8 ＝ <b>250 匹</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b85_7', q:'バッタ 120 匹に印をつけて放した。後日 90 匹つかまえたら、印つきは 15 匹。全体はおよそ何匹？', ans:720, unit:'匹',
+    hint:'120 × 90 ÷ 15', naru:'120 × 90 ÷ 15 ＝ <b>720 匹</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b85_9', q:'印のせいで鳥に見つかりやすく、印つきが多く食べられた。求めた個体数は、本当より？', opts:['大きくなる','小さくなる','変わらない'], ans:0,
+    hint:'再捕獲したときの印つき R が減る。N ＝ M × C ÷ R。', naru:'R が小さくなるので、N は<b>本当より大きく</b>出る。'},
+  {sec:'2. 個体群の成長（8分）'},
+  {type:'info', tag:'see', q:'成長曲線と密度効果', html:`
+    はじめは急にふえるが、やがて頭打ちになる（<b>S 字</b>）。上限を<b>環境収容力</b>という。<br>
+    <b>密度効果</b>：密度が高くなると、食物や場所が足りなくなり、出生が減り死亡がふえる。<br>
+    <b>相変異</b>：密度によって体や行動が変わる（トノサマバッタの孤独相・群生相）。`},
+  {type:'choice', id:'c2', tag:'think', vid:'b85_4', q:'成長曲線が、やがて横ばいになるいちばんの理由は？', opts:['密度が高くなり、食物や場所が足りなくなるから','生物が年をとるから','ふえる力がなくなる遺伝子があるから'], ans:0,
+    hint:'ゾウリムシの容器の大きさとえさの量は、決まっている。', naru:'<b>密度効果</b>で出生が減り死亡がふえ、<b>環境収容力</b>で頭打ちになる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b85_8', q:'たくさん卵を産み、幼いうちにほとんど死ぬ魚（マイワシなど）の生存曲線は？', opts:['早死型（はじめに急に下がる）','晩死型（老いてから急に下がる）','平均型（一定の割合で下がる）'], ans:0,
+    hint:'子の世話をしない魚では、卵や稚魚のうちに多く食べられる。', naru:'幼いうちの死亡が多いので<b>早死型</b>。ヒトや大型の哺乳類は晩死型。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b85_5', q:'トノサマバッタが高い密度で育つと、群生相になる。群生相の特徴は？', opts:['はねが長く、遠くまで飛べる','はねが短く、あまり動かない','体が大きく、卵も大きい'], ans:0,
+    hint:'混みあった所から出ていくのに有利な形は？', naru:'群生相は<b>はねが長く</b>、集まって移動する。'},
+  {sec:'3. 種と種の関係（12分）'},
+  {type:'info', tag:'see', q:'関係の見分け方', html:`
+    <b>種間競争</b>：同じ資源をうばいあう（両方に −）。生態的地位がよく似ていると、片方が消える（競争的排除）。<br>
+    <b>捕食と被食</b>：食う側 ＋、食われる側 −。数が周期的にふえたり減ったりする。<br>
+    <b>相利共生</b>（＋，＋）・<b>片利共生</b>（＋，0）・<b>寄生</b>（＋，−）。<br>
+    すみわけ・食いわけで、生態的地位をずらすと共存できる。`},
+  {type:'choice', id:'c5', tag:'think', vid:'b86_3', q:'ゾウリムシとヒメゾウリムシを同じ容器で育てると、ヒメゾウリムシだけが残った。これは？', opts:['種間競争（競争的排除）','捕食','相利共生'], ans:0,
+    hint:'どちらも同じえさ（細菌）を食べる。', naru:'同じえさをうばいあう<b>種間競争</b>。生態的地位がほぼ同じなので、片方が消えた。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b86_4', q:'ゾウリムシとミドリゾウリムシは、同じ容器でも共存できた。理由は？', opts:['すむ場所（上の方と底の方）やえさがちがうから','たがいに食べあうから','同じえさを分けあうから'], ans:0,
+    hint:'ミドリゾウリムシは、体の中のクロレラから養分をもらえる。', naru:'すむ場所やえさがずれていて、<b>生態的地位がちがう</b>から共存できる。'},
+  {type:'choice', id:'c7', tag:'think', vid:'b86_8', q:'アリとアブラムシ：アリはアブラムシの出す甘い液をもらい、アブラムシはアリにテントウムシから守ってもらう。これは？', opts:['相利共生','片利共生','寄生'], ans:0,
+    hint:'両方とも得をしている？', naru:'両方が利益を受けるので<b>相利共生</b>。'},
+  {type:'choice', id:'c8', tag:'think', vid:'b86_5', q:'捕食者と被食者の数の変化で、正しいのは？', opts:['被食者がふえたあと、少しおくれて捕食者がふえる','捕食者と被食者は同時にふえる','捕食者がふえると、被食者もふえる'], ans:0,
+    hint:'えさがふえないと、捕食者はふえられない。', naru:'被食者 増 → <b>おくれて</b>捕食者 増 → 被食者 減 → 捕食者 減…と周期的にくり返す。'},
+  {type:'why', q:'なんで？　「えさも場所も十分なはずの大きな池」でも、魚の数は無限にはふえないのは？',
+    a:'ふえるほど<b>密度</b>が高くなり、えさ・酸素・すみかの取りあいや、病気がふえる（密度効果）。どんな環境にも<b>環境収容力</b>という上限がある。'}
+  ]
+});
+
+LESSONS.push({
+  no: 804, field: 8, label: '分野8 第4回', title: '物質の循環とエネルギーの流れ', sub: '純生産量・成長量・炭素と窒素の循環・エネルギー効率', kamoku: '生物',
+  video: {ch:'第7章', title:'基礎講座 生物 分野8 第7章「物質の循環とエネルギーの流れ」', len:'8分', src:'kiso_b8_07.mp4'},
+  goal: '<b>今日のゴール</b><br>① 総生産量・純生産量・成長量を計算できる<br>② 炭素と窒素の循環を説明できる<br>③ エネルギー効率を求め、エネルギーが循環しない理由を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野8 第7章 物質の循環とエネルギーの流れ」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 物質生産の計算</td><td>p.3・p.4・p.8</td></tr>
+    <tr><td>2. 炭素と窒素の循環</td><td>p.5・p.6</td></tr>
+    <tr><td>3. エネルギーの流れ</td><td>p.7・p.9・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第7章を見る（約8分）</button>`},
+  {sec:'1. 物質生産の計算（12分）'},
+  {type:'info', tag:'see', q:'生産者の式', html:`
+    <b>純生産量 ＝ 総生産量 − 呼吸量</b><br>
+    <b>成長量 ＝ 純生産量 −（被食量 ＋ 枯死量）</b><br>
+    消費者：同化量 ＝ 摂食量 − 不消化排出量、生産量 ＝ 同化量 − 呼吸量、成長量 ＝ 生産量 −（被食量 ＋ 死亡量）
+    <div class="naru">「呼吸で使う」「食べられる」「枯れる」を、順に引いていく。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'b87_8', q:'ある森林の1年間の総生産量が 60、呼吸量が 35（単位は同じ）。純生産量は？', ans:25, unit:'',
+    hint:'純生産量 ＝ 総生産量 − 呼吸量', naru:'60 − 35 ＝ <b>25</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b87_8', q:'n1 の森林で、被食量が 3、枯死量が 10 だった。成長量は？', ans:12, unit:'',
+    hint:'成長量 ＝ 純生産量 −（被食量 ＋ 枯死量）', naru:'25 −（3 ＋ 10）＝ <b>12</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b87_4', q:'ある動物の摂食量が 100、不消化排出量が 40、呼吸量が 45。この動物の生産量は？', ans:15, unit:'',
+    hint:'まず同化量 ＝ 摂食量 − 不消化排出量。', naru:'同化量 100 − 40 ＝ 60、生産量 60 − 45 ＝ <b>15</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b87_10', q:'熱帯多雨林は総生産量が大きいのに、純生産量はそれほど大きくない。なぜ？', opts:['気温が高く、呼吸量も大きいから','光が弱いから','木が少ないから'], ans:0,
+    hint:'純生産量 ＝ 総生産量 − 呼吸量。', naru:'高温で<b>呼吸量が大きい</b>ので、差し引いた純生産量は思ったほど大きくない。'},
+  {sec:'2. 炭素と窒素の循環（8分）'},
+  {type:'info', tag:'see', q:'循環するもの', html:`
+    <b>炭素</b>：大気の CO₂ → 光合成で有機物 → 食物連鎖 → 呼吸・分解で CO₂ にもどる。化石燃料の燃焼でも出る。<br>
+    <b>窒素</b>：大気の N₂ は、ほとんどの生物は使えない。<b>窒素固定細菌</b>（根粒菌など）が NH₄⁺ に。<br>
+    硝化菌：NH₄⁺ → NO₃⁻。植物は NH₄⁺・NO₃⁻ を吸収してアミノ酸に（<b>窒素同化</b>）。<b>脱窒素細菌</b>が N₂ にもどす。`},
+  {type:'choice', id:'c2', tag:'think', vid:'b87_6', q:'空気中の N₂ を、生物が使える NH₄⁺ に変えるはたらきは？', opts:['窒素固定','窒素同化','脱窒'], ans:0,
+    hint:'マメ科植物の根の根粒菌がしていること。', naru:'<b>窒素固定</b>。窒素同化は NH₄⁺ などからアミノ酸をつくること、脱窒は N₂ にもどすこと。'},
+  {type:'order', id:'o1', tag:'do', vid:'b87_6', q:'窒素の流れを、順に並べよう。', words:['大気の N₂','NH₄⁺（窒素固定）','NO₃⁻（硝化）','植物のアミノ酸（窒素同化）'], sep:' → ',
+    hint:'根粒菌 → 硝化菌 → 植物。', naru:'<b>N₂ → NH₄⁺ → NO₃⁻ → アミノ酸</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b87_5', q:'炭素を、大気から生物の体（有機物）に取りこむはたらきは？', opts:['光合成','呼吸','分解'], ans:0,
+    hint:'CO₂ を材料に、有機物をつくるのは？', naru:'<b>光合成</b>。呼吸と分解は、有機物を CO₂ にもどす。'},
+  {sec:'3. エネルギーの流れ（8分）'},
+  {type:'info', tag:'see', q:'エネルギー効率', html:`
+    <b>エネルギー効率</b>（％）＝ その段階の同化量（総生産量）÷ 1つ下の段階の同化量（総生産量）× 100<br>
+    生産者は 太陽の光エネルギー に対して求める。
+    <div class="naru">エネルギーは呼吸で<b>熱</b>になり、生態系の外へ出ていく。物質は<b>循環</b>するが、エネルギーは<b>流れる</b>（一方通行）。</div>`},
+  {type:'num', id:'n4', tag:'solve', vid:'b87_9', q:'生産者の総生産量が 1000、一次消費者の同化量が 120。一次消費者のエネルギー効率は何 ％？', ans:12, unit:'％',
+    hint:'120 ÷ 1000 × 100', naru:'120 ÷ 1000 × 100 ＝ <b>12 ％</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'b87_9', q:'n4 で、二次消費者の同化量が 18。二次消費者のエネルギー効率は何 ％？', ans:15, unit:'％',
+    hint:'1つ下の段階（一次消費者）の同化量で割る。', naru:'18 ÷ 120 × 100 ＝ <b>15 ％</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b87_7', q:'食物連鎖の段階が、ふつう4〜5段階くらいまでしか続かないのは？', opts:['上の段階ほど使えるエネルギーが少なくなるから','上の生物ほど寿命が短いから','上の段階の生物は光合成をするから'], ans:0,
+    hint:'各段階で、エネルギー効率は 10〜20 ％ くらい。', naru:'段階を上がるたびにエネルギーが<b>大きく減る</b>ので、上の段階の生物をたくさん支えられない。'},
+  {type:'why', q:'なんで？　物質は循環するのに、エネルギーは循環しないのは？',
+    a:'エネルギーは、各段階の<b>呼吸で熱</b>になる。熱は、生物がふたたび光合成などに使うことができず、生態系の外へ出ていく。だから太陽から<b>入りつづける</b>必要がある。'}
+  ]
+});
+
+Object.assign(VMAP,{
+b91_2:'p.2 ふり返り「原核細胞と真核細胞」',b91_3:'p.3 見る「地球の歴史を1年にすると」',b91_4:'p.4 かたち「化学進化」',b91_5:'p.5 かたち「光合成生物が、酸素をふやした」',b91_6:'p.6 かたち「細胞内共生説」',b91_7:'p.7 かたち「細胞内共生説の根拠」',b91_8:'p.8 例題1「根拠を見分ける」',b91_9:'p.9 例題2「地球カレンダーを計算する」',b91_10:'p.10 つまずき注意',b91_11:'p.11 練習「生命の起源を確かめよう」',
+b92_2:'p.2 ふり返り「1つの形質の遺伝」',b92_3:'p.3 見る「エンドウの、2つの形質」',b92_4:'p.4 かたち「独立の法則」',b92_5:'p.5 かたち「9 : 3 : 3 : 1 の正体」',b92_6:'p.6 かたち「検定交雑」',b92_7:'p.7 かたち「連鎖と組換え」',b92_8:'p.8 例題1「独立か、連鎖か」',b92_9:'p.9 例題2「組換え価を求める」',b92_10:'p.10 つまずき注意',b92_11:'p.11 練習「遺伝の法則を確かめよう」',
+b92a_2:'付録 p.2 問い「兄弟姉妹は、なぜちがう？」',b92a_3:'付録 p.3 かたち「組み合わせを数える」',b92a_4:'付録 p.4 かたち「ヒトの場合」',b92a_5:'付録 p.5 例題1「組み合わせを計算する」',b92a_6:'付録 p.6 かたち「ちがう子が生まれる意味」',
+b93_2:'p.2 見る「黒いガがふえた」',b93_3:'p.3 かたち「遺伝子プールと遺伝子頻度」',b93_4:'p.4 かたち「自然選択」',b93_5:'p.5 かたち「遺伝的浮動」',b93_6:'p.6 かたち「ハーディ・ワインベルグの法則」',b93_7:'p.7 かたち「隔離と種分化」',b93_8:'p.8 例題1「遺伝子頻度を計算する」',b93_9:'p.9 例題2「薬が効かない細菌がふえる」',b93_10:'p.10 つまずき注意',b93_11:'p.11 練習「進化のしくみを確かめよう」',
+b94_2:'p.2 見る「クジラは、だれのなかま？」',b94_3:'p.3 かたち「種と学名」',b94_4:'p.4 かたち「分類階級」',b94_5:'p.5 かたち「3ドメイン」',b94_6:'p.6 かたち「分子系統樹と分子時計」',b94_7:'p.7 例題1「ちがいの数から系統樹をつくる」',b94_8:'p.8 例題2「分かれた年代を計算する」',b94_9:'p.9 つまずき注意',b94_10:'p.10 練習「系統と分類を確かめよう」',
+b95_2:'p.2 見る「自分の手と目を見てみよう」',b95_3:'p.3 かたち「霊長類の特徴」',b95_4:'p.4 かたち「ヒトと類人猿のちがい」',b95_5:'p.5 かたち「人類の進化の流れ」',b95_6:'p.6 かたち「アフリカで生まれ、世界へ」',b95_7:'p.7 例題1「化石から読みとる」',b95_8:'p.8 例題2「分子時計で年代を求める」',b95_9:'p.9 つまずき注意',b95_10:'p.10 練習「人類の進化を確かめよう」'});
+
+
+LESSONS.push({
+  no: 901, field: 9, label: '分野9 第1回', title: '生命の起源と生物の系統', sub: '化学進化・細胞内共生説・3ドメイン・分子時計', kamoku: '生物',
+  video: {ch:'第1章', title:'基礎講座 生物 分野9 第1章「生命の起源と細胞の進化」', len:'8分', src:'kiso_b9_01_v2.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野9 第4章「系統と分類」', len:'6分', src:'kiso_b9_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 生命誕生から真核細胞までの流れを、順に言える<br>② 細胞内共生説の根拠を選べる<br>③ 分子時計で、分かれた年代を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野9 第1章 生命の起源と細胞の進化」と「第4章 系統と分類」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 生命の起源</td><td>第1章 p.3〜p.5・p.9</td></tr>
+    <tr><td>2. 細胞内共生説</td><td>第1章 p.6〜p.8・p.10</td></tr>
+    <tr><td>3. 系統と分類</td><td>第4章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 生命の起源（8分）'},
+  {type:'info', tag:'see', q:'地球と生命の歴史', html:`
+    約 46 億年前 地球誕生 → 簡単な物質から有機物ができる（<b>化学進化</b>）→ 約 40 億年前 最初の生命（原核生物）<br>
+    → 約 27 億年前 <b>シアノバクテリア</b>が酸素を出す光合成 → 酸素がふえる → 約 20 億年前 <b>真核生物</b> → 約 5.4 億年前 多様な動物
+    <div class="naru">はじめの生命の遺伝情報は <b>RNA</b> がになった、という考え（RNA ワールド）がある。</div>`},
+  {type:'order', id:'o1', tag:'do', vid:'b91_3', q:'起こった順に並べよう。', words:['地球の誕生','化学進化で有機物ができる','最初の生命（原核生物）','シアノバクテリアが酸素をふやす','真核生物が現れる'], sep:' → ',
+    hint:'酸素がふえたあとに、酸素を使う生物が共生した。', naru:'<b>地球 → 化学進化 → 原核生物 → 酸素がふえる → 真核生物</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b91_9', q:'46 億年の地球の歴史を 365 日にちぢめる。約 23 億年前の出来事は、1月1日から数えて何日目ごろ？（小数第1位を四捨五入）', ans:183, unit:'日目', tol:1,
+    hint:'46 − 23 ＝ 23 億年。23 ÷ 46 × 365', naru:'23 ÷ 46 × 365 ＝ 182.5 → <b>183 日目</b>（7月はじめごろ）。ちょうど1年の真ん中。'},
+  {type:'choice', id:'c1', tag:'think', vid:'b91_5', q:'大気に酸素がふえたことで起こったことは？', opts:['上空にオゾン層ができ、生物が陸に上がれるようになった','海が干上がった','光合成をする生物がいなくなった'], ans:0,
+    hint:'オゾン（O₃）は酸素からできる。紫外線を吸収する。', naru:'酸素 → <b>オゾン層</b> → 有害な紫外線が減り、<b>陸上</b>に進出できた。'},
+  {sec:'2. 細胞内共生説（8分）'},
+  {type:'info', tag:'see', q:'ミトコンドリアと葉緑体', html:`
+    好気性細菌 → <b>ミトコンドリア</b>、シアノバクテリア → <b>葉緑体</b>。ほかの細胞の中にすみつき、一体になった。<br>
+    根拠：① <b>独自の DNA</b> をもつ　② 分裂でふえる　③ <b>二重の膜</b>　④ 独自のリボソーム（細菌に似ている）`},
+  {type:'choice', id:'c2', tag:'think', vid:'b91_8', q:'細胞内共生説の根拠として<b>正しくない</b>ものは？', opts:['どちらも細胞の中で ATP を使う','独自の DNA をもつ','細胞の中で分裂してふえる','二重の膜で包まれている'], ans:0,
+    hint:'ATP は細胞のどこでも使われる。細菌らしさを示す特徴はどれ？', naru:'ATP を使うのはどこでも同じ。<b>独自の DNA・分裂・二重膜</b>が、もとは独立した細菌だった証拠。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b91_10', q:'ミトコンドリアと葉緑体、先に細胞に取りこまれたのは？', opts:['ミトコンドリア（動物にも植物にもあるから）','葉緑体（光合成の方が古いから）','同時'], ans:0,
+    hint:'動物細胞にあるのはどちら？', naru:'ミトコンドリアは<b>ほぼすべての真核生物</b>にある。葉緑体はその一部（植物・藻類）だけ。だからミトコンドリアが先。'},
+  {sec:'3. 系統と分類（12分）'},
+  {type:'info', tag:'see', q:'分類と系統', html:`
+    分類階級：<b>ドメイン・界・門・綱・目・科・属・種</b>。学名は「属名 ＋ 種小名」（二名法）。<br>
+    <b>3ドメイン</b>：細菌（バクテリア）・アーキア・真核生物。アーキアは、細菌より真核生物に近い。<br>
+    <b>分子時計</b>：DNA やタンパク質のちがいの数は、分かれてからの時間にほぼ比例する。`},
+  {type:'choice', id:'c4', tag:'think', vid:'b94_3', q:'ヒトの学名 Homo sapiens の「Homo」は何をあらわす？', opts:['属名','種小名','科名'], ans:0,
+    hint:'二名法は「属名 ＋ 種小名」の順。', naru:'Homo は<b>属名</b>、sapiens は種小名。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b94_5', q:'3ドメインで、真核生物にもっとも近いのは？', opts:['アーキア','細菌（バクテリア）','どちらも同じくらい'], ans:0,
+    hint:'どちらも核のない原核生物だが、遺伝子をくらべると…', naru:'<b>アーキア</b>。見た目は細菌に似るが、遺伝子は真核生物に近い。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b94_8', q:'あるタンパク質のアミノ酸のちがいが、A と B で 10 個、A と C で 30 個。A と B が分かれたのが 4000 万年前なら、A と C が分かれたのは何万年前？', ans:12000, unit:'万年前',
+    hint:'ちがいが 3 倍なら、時間も 3 倍。', naru:'4000 万 × 3 ＝ <b>1 億 2000 万年前</b>（12000 万年前）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b94_9', q:'クジラは見た目は魚に似ているが、分子系統ではどのなかまに近い？', opts:['カバなどの偶蹄類','サメ','アザラシなどの食肉類'], ans:0,
+    hint:'見た目より、DNA のちがいの数で決める。', naru:'クジラは<b>カバ</b>にもっとも近い。見た目の似かたは、同じ環境への適応（収れん）。'},
+  {type:'why', q:'なんで？　ミトコンドリアは、細胞の中にいるのに、自分の DNA をもっているのは？',
+    a:'もとは<b>独立した細菌</b>（好気性細菌）で、ほかの細胞に取りこまれて共生した名残だから（<b>細胞内共生説</b>）。'}
+  ]
+});
+
+LESSONS.push({
+  no: 902, field: 9, label: '分野9 第2回', title: '遺伝の法則（独立と連鎖）', sub: '9:3:3:1・検定交雑・組換え価', kamoku: '生物',
+  video: {ch:'第2章', title:'基礎講座 生物 分野9 第2章「遺伝の法則（独立・連鎖）」', len:'8分', src:'kiso_b9_02.mp4'},
+  videos: {'第2章付録': {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4'}},
+  apvideo: {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4'},
+  math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
+  goal: '<b>今日のゴール</b><br>① 2組の遺伝子の配偶子と、子の分離比を求められる<br>② 検定交雑の結果から、独立か連鎖かを見分けられる<br>③ 組換え価を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野9 第2章 遺伝の法則（独立・連鎖）」と同じことを扱います。最後の問題は、付録「なぜ同じ遺伝子でもちがう子が生まれる？」とつながっています。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 独立の法則</td><td>p.2〜p.5</td></tr>
+    <tr><td>2. 検定交雑と連鎖</td><td>p.6〜p.10</td></tr>
+    <tr><td>3. 組み合わせの数</td><td>付録 p.3〜p.5</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約8分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ同じ遺伝子でもちがう子が生まれる？」を見る（約4分）</button>`},
+  {sec:'1. 独立の法則（10分）'},
+  {type:'info', tag:'see', q:'2組の遺伝子', html:`
+    丸 A（顕性）・しわ a、黄 B（顕性）・緑 b。AABB × aabb → F₁ は AaBb（丸・黄）。<br>
+    <b>独立の法則</b>：別の染色体にある2組の遺伝子は、たがいに関係なく配偶子に分かれる。<br>
+    AaBb の配偶子：<b>AB・Ab・aB・ab ＝ 1：1：1：1</b>　→　F₂ は <b>9：3：3：1</b>`},
+  {type:'choice', id:'c1', tag:'think', vid:'b92_4', q:'AaBb（独立）がつくる配偶子の種類と比は？', opts:['AB：Ab：aB：ab ＝ 1：1：1：1','AB：ab ＝ 1：1','AB：Ab：aB：ab ＝ 9：3：3：1'], ans:0,
+    hint:'A か a、B か b を、それぞれ半分ずつ選ぶ。', naru:'2 × 2 ＝ 4 種類が<b>1：1：1：1</b>。9：3：3：1 は子（F₂）の表現型の比。'},
+  {type:'num', id:'n1', tag:'solve', vid:'b92_5', q:'AaBb どうしをかけあわせた。子 160 個体のうち、しわ・緑（aabb）はおよそ何個体？', ans:10, unit:'個体',
+    hint:'aabb は 16 分の 1。', naru:'160 × 1/16 ＝ <b>10 個体</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b92_5', q:'n1 で、丸・緑（A_bb）はおよそ何個体？', ans:30, unit:'個体',
+    hint:'9：3：3：1 の「3」の1つ。', naru:'160 × 3/16 ＝ <b>30 個体</b>。'},
+  {sec:'2. 検定交雑と連鎖（12分）'},
+  {type:'info', tag:'see', q:'検定交雑で配偶子を見る', html:`
+    <b>検定交雑</b>：潜性ホモ（aabb）とかけあわせる。子の表現型の比 ＝ 相手がつくった<b>配偶子の比</b>。<br>
+    1：1：1：1 なら<b>独立</b>。かたよっていたら、同じ染色体にある＝<b>連鎖</b>。<br>
+    連鎖していても、減数分裂で染色体が<b>乗換え</b>をすると、組換えが起こる。<br>
+    <b>組換え価（％）＝ 組換えでできた配偶子の数 ÷ 全体 × 100</b>`},
+  {type:'choice', id:'c2', tag:'think', vid:'b92_8', q:'AaBb × aabb の子が、AB：Ab：aB：ab ＝ 102：98：99：101 だった。A と B の遺伝子は？', opts:['独立（別の染色体）','完全に連鎖している','一部組換えのある連鎖'], ans:0,
+    hint:'ほぼ 1：1：1：1 か？', naru:'ほぼ<b>1：1：1：1</b>なので独立。'},
+  {type:'num', id:'n3', tag:'solve', vid:'b92_9', q:'AaBb × aabb の子が AB 420・Ab 80・aB 80・ab 420。組換え価は何 ％？', ans:16, unit:'％',
+    hint:'少ない方（Ab・aB）が組換えでできた。', naru:'(80 ＋ 80) ÷ 1000 × 100 ＝ <b>16 ％</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b92_7', q:'n3 で、F₁（AaBb）の A と B は、同じ染色体の上でどうならんでいた？', opts:['A と B、a と b が同じ染色体（AB/ab）','A と b、a と B が同じ染色体（Ab/aB）','決められない'], ans:0,
+    hint:'多い組み合わせが、もとのならび。', naru:'多いのは AB と ab。だから <b>AB と ab</b> が同じ染色体にのっていた。'},
+  {type:'choice', id:'c4', tag:'think', vid:'b92_10', q:'組換え価が大きいほど、2つの遺伝子の距離は？', opts:['遠い','近い','関係ない'], ans:0,
+    hint:'2つの間が長いほど、どこかで乗換えが起こりやすい。', naru:'距離が<b>遠い</b>ほど、その間で乗換えが起こりやすく、組換え価が大きい。'},
+  {sec:'3. 組み合わせの数（6分）'},
+  {type:'info', tag:'see', q:'染色体の組み合わせ', html:`
+    2n ＝ 8（相同染色体 4 対）の生物の配偶子は、どちらの染色体を受けとるかで 2⁴ ＝ 16 通り。<br>
+    ヒト（23 対）では 2²³ ＝ 約 840 万通り。乗換えを入れると、もっと多い。`},
+  {type:'num', id:'n4', tag:'solve', vid:'b92a_5', vch:'第2章付録', q:'2n ＝ 6 の生物。乗換えを考えないと、配偶子の染色体の組み合わせは何通り？', ans:8, unit:'通り', tol:0,
+    hint:'相同染色体は 3 対。2 × 2 × 2', naru:'2³ ＝ <b>8 通り</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'b92a_5', vch:'第2章付録', q:'n4 の生物の両親から生まれる子の、染色体の組み合わせは何通り？', ans:64, unit:'通り', tol:0,
+    hint:'卵が 8 通り、精子が 8 通り。積の法則。', naru:'8 × 8 ＝ <b>64 通り</b>。'},
+  {type:'why', q:'なんで？　同じ両親から生まれた兄弟姉妹でも、遺伝子の組み合わせがちがうのは？',
+    a:'減数分裂で、相同染色体のどちらが配偶子に入るかが<b>ランダム</b>（ヒトで約 840 万通り）で、さらに<b>乗換え</b>も起こるから。卵と精子の組み合わせも加わり、同じ組み合わせになることはほぼない。'}
+  ]
+});
+
+LESSONS.push({
+  no: 903, field: 9, label: '分野9 第3回', title: '進化のしくみと人類の進化', sub: '自然選択・遺伝的浮動・ハーディ・ワインベルグ・直立二足歩行', kamoku: '生物',
+  video: {ch:'第3章', title:'基礎講座 生物 分野9 第3章「進化のしくみ」', len:'8分', src:'kiso_b9_03.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野9 第5章「人類の進化」', len:'7分', src:'kiso_b9_05.mp4'}},
+  math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
+  goal: '<b>今日のゴール</b><br>① 自然選択と遺伝的浮動のちがいを言える<br>② ハーディ・ワインベルグの法則で、遺伝子頻度を計算できる<br>③ ヒトの特徴を、直立二足歩行と結びつけられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「生物 分野9 第3章 進化のしくみ」と「第5章 人類の進化」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 進化が起こるしくみ</td><td>第3章 p.2〜p.5・p.9・p.10</td></tr>
+    <tr><td>2. 遺伝子頻度の計算</td><td>第3章 p.3・p.6・p.8</td></tr>
+    <tr><td>3. 種分化と人類</td><td>第3章 p.7／第5章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 進化が起こるしくみ（8分）'},
+  {type:'info', tag:'see', q:'進化＝遺伝子頻度の変化', html:`
+    集団の遺伝子全体を<b>遺伝子プール</b>、その中の割合を<b>遺伝子頻度</b>という。進化は、遺伝子頻度が世代とともに変わること。<br>
+    <b>突然変異</b>で新しい遺伝子ができる → <b>自然選択</b>（生き残りやすい・子を残しやすい性質がふえる）や<b>遺伝的浮動</b>（偶然による変化。小さな集団で大きい）で頻度が変わる。`},
+  {type:'choice', id:'c1', tag:'think', vid:'b93_2', q:'工業地帯で黒いガがふえた理由として正しいのは？', opts:['すすで黒くなった木の上で、黒いガの方が鳥に食べられにくかったから','すすを浴びて、ガが黒く変わったから','黒くなる必要があったので、黒い子が生まれたから'], ans:0,
+    hint:'黒いガは、もともと少しいた。', naru:'もとからいた黒いガが<b>食べられにくく</b>、子を多く残した（自然選択）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'b93_5', q:'遺伝的浮動の影響が大きくなるのは？', opts:['集団が小さいとき','集団が大きいとき','自然選択が強いとき'], ans:0,
+    hint:'コインを 10 回投げるのと、1 万回投げるのでは、どちらが「表の割合」が大きくずれやすい？', naru:'<b>小さな集団</b>ほど、偶然で遺伝子頻度が大きく変わる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'b93_9', q:'抗生物質を使い続けると、薬の効かない細菌がふえる。正しい説明は？', opts:['もともといた耐性菌が生き残ってふえた','薬に負けないよう、細菌が自分で変わった','薬が細菌を強くした'], ans:0,
+    hint:'「必要だから変わる」のではない。', naru:'突然変異でできていた<b>耐性菌が選ばれて</b>ふえた（自然選択）。'},
+  {sec:'2. 遺伝子頻度の計算（10分）'},
+  {type:'info', tag:'see', q:'ハーディ・ワインベルグの法則', html:`
+    A の頻度 p、a の頻度 q（p ＋ q ＝ 1）。条件（大きな集団・自由な交配・突然変異なし・選択なし・移動なし）がそろえば、遺伝子頻度は変わらない。<br>
+    遺伝子型の割合：<b>AA ＝ p²、Aa ＝ 2pq、aa ＝ q²</b>
+    <div class="naru">計算は、表現型からわかる <b>aa ＝ q²</b> から始める。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'b93_8', q:'ある集団で、潜性形質（aa）の個体が 9 ％ だった。a の遺伝子頻度 q は？', ans:0.3, unit:'',
+    hint:'q² ＝ 0.09', naru:'q ＝ √0.09 ＝ <b>0.3</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'b93_8', q:'n1 の集団で、ヘテロ接合体（Aa）の割合は何 ％？', ans:42, unit:'％',
+    hint:'p ＝ 1 − 0.3 ＝ 0.7。2pq を計算。', naru:'2 × 0.7 × 0.3 ＝ 0.42 → <b>42 ％</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'b93_6', q:'潜性形質の個体が 1 ％ の集団。顕性形質の個体のうち、Aa の個体はおよそ何 ％？（小数第1位を四捨五入）', ans:18, unit:'％', tol:0.5,
+    hint:'q ＝ 0.1、p ＝ 0.9。顕性形質 ＝ AA ＋ Aa ＝ 0.99。', naru:'Aa ＝ 2 × 0.9 × 0.1 ＝ 0.18。0.18 ÷ 0.99 ＝ 0.1818… → <b>約 18 ％</b>。'},
+  {sec:'3. 種分化と人類（10分）'},
+  {type:'info', tag:'see', q:'隔離と、ヒトの特徴', html:`
+    <b>地理的隔離</b>で集団が分かれる → それぞれで遺伝子頻度が変わる → 交配できなくなる（<b>生殖的隔離</b>）→ 新しい種（<b>種分化</b>）。<br>
+    <b>霊長類</b>：樹上生活に適応（拇指対向性・平づめ・立体視）。<b>ヒト</b>：<b>直立二足歩行</b>（大後頭孔が真下・横に広い骨盤）。脳が大きくなったのは、そのあと。<br>
+    ホモ・サピエンスは約 30 万〜20 万年前に<b>アフリカ</b>で生まれ、世界へ広がった。`},
+  {type:'choice', id:'c4', tag:'think', vid:'b93_7', q:'「別の種になった」といえる決め手は？', opts:['交配しても子孫を残せなくなった（生殖的隔離）','すむ場所が分かれた','見た目がちがってきた'], ans:0,
+    hint:'種の定義は「交配して、子孫を残せる集団」。', naru:'<b>生殖的隔離</b>が成り立てば別の種。地理的隔離は、そのきっかけ。'},
+  {type:'choice', id:'c5', tag:'think', vid:'b95_4', q:'化石の頭の骨で、大後頭孔が真下にあった。わかることは？', opts:['直立二足歩行をしていた','脳が大きかった','道具を使っていた'], ans:0, vch:'第5章',
+    hint:'大後頭孔は、せきずいが通る穴。', naru:'頭を真上から支えていた＝<b>直立二足歩行</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'b95_5', vch:'第5章', q:'現れた順に並べよう。', words:['猿人','原人','旧人','新人（ホモ・サピエンス）'], sep:' → ',
+    hint:'アウストラロピテクス → ホモ・エレクトス → ネアンデルタール人 → 私たち。', naru:'<b>猿人 → 原人 → 旧人 → 新人</b>。ただし1本道ではなく、同じ時代に何種類もいた。'},
+  {type:'choice', id:'c6', tag:'think', vid:'b95_9', vch:'第5章', q:'「ヒトはチンパンジーから進化した」は正しい？', opts:['正しくない。共通の祖先から分かれた','正しい','チンパンジーはヒトから進化した'], ans:0,
+    hint:'チンパンジーも、今を生きる生物。', naru:'ヒトとチンパンジーは<b>共通の祖先</b>から分かれ、どちらも同じ時間、進化してきた。'},
+  {type:'why', q:'なんで？　キリンの首が長いのは「高い所の葉を食べようと首をのばしたから」ではないのは？',
+    a:'一生の間にのびた首は、子に<b>遺伝しない</b>。もともと首の長さに<b>遺伝的なばらつき</b>があり、長い方が生き残って子を多く残した結果（自然選択）と考える。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='num');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+  {n:1,layer:'細胞と遺伝子',t:'生物の共通性と細胞',s:'細胞・代謝とATP・酵素'},
+  {n:2,layer:'細胞と遺伝子',t:'遺伝子とそのはたらき',s:'DNA・複製・転写と翻訳・発現調節'},
+  {n:3,layer:'細胞と遺伝子',t:'代謝のしくみ',s:'呼吸・発酵・光合成'},
+  {n:4,layer:'からだ',t:'体内環境の調節',s:'神経系・ホルモン・恒常性'},
+  {n:5,layer:'からだ',t:'免疫',s:'自然免疫・獲得免疫'},
+  {n:6,layer:'からだ',t:'発生',s:'減数分裂・動物と植物の発生'},
+  {n:7,layer:'からだ',t:'環境への応答',s:'ニューロン・行動・植物ホルモン'},
+  {n:8,layer:'生態と進化',t:'生態と環境',s:'植生と遷移・生態系・個体群'},
+  {n:9,layer:'生態と進化',t:'進化と系統',s:'遺伝の法則・進化のしくみ・系統'}];
+const KISO="生物基礎";
+let FIELD=null;
+let KMODE=(()=>{try{return localStorage.getItem(KEY+'.kmode')||'all'}catch(e){return 'all'}})();
+const isKiso=l=>String(l.kamoku||'').includes('基礎');
+const visible=l=>KMODE==='all'||isKiso(l);
+function kmk(l){return String(l.kamoku||'').split('・').filter(Boolean).map(k=>`<span class="kmk ${k.includes('基礎')?'kb':'kh'}">${esc(k)}</span>`).join('')}
+function mathHTML(l){if(!l||!l.math||!l.math.length)return '';return `<div class="mathbox"><b>数学のたすけ</b>　この回で使う数学は、数学の基礎講座にあります：`+l.math.map(m=>`<a href="${m.u}" target="_blank" rel="noopener">▶ ${esc(m.t)}</a>`).join(' ')+`</div>`}
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく生物';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)} ${kmk(l)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD&&visible(l));
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく生物</div>
+    <div class="small">高校の生物を、1回30分で「なっとく」する。<br>科目（生物基礎／生物）ではなく、考え方のまとまり（分野）で並べています。各回には科目のラベルが付いています。</div><div class="kmode">表示：<button class="kmb ${KMODE==='all'?'on':''}" data-kmode="all">すべて</button><button class="kmb ${KMODE==='kiso'?'on':''}" data-kmode="kiso">${KISO}だけ</button></div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n&&visible(l)),all=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回${ls.length<all.length?`（${KISO}以外 ${all.length-ls.length}回はかくしています）`:''}</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
+  const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div> ${kmk(L)}<div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。数値は半角でも全角でも入れられます。</p>${mathHTML(L)}</div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='num'){
+    h+=`<div class="numrow">${s.pre?`<span>${fmt(s.pre)}</span>`:''}<input type="text" inputmode="decimal" class="numin" id="nin-${s.id}" ${done?`value="${esc(s.ans)}" disabled`:''} autocomplete="off"><span class="nunit">${fmt(s.unit||'')}</span>
+      <button class="btn" data-num="${s.id}" ${done?'disabled':''}>答え合わせ</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${fmt(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='num'?esc(s.ans)+' '+fmt(s.unit||''):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={};
+function numval(x){x=String(x).trim().replace(/[０-９．－ー−，]/g,c=>({'．':'.','－':'-','ー':'-','−':'-','，':''}[c]||String.fromCharCode(c.charCodeAt(0)-0xFEE0))).replace(/,/g,'').replace(/\s/g,'');
+  const m=x.match(/^(-?\d*\.?\d+)(?:[x×*]10\^?(-?\d+)|e(-?\d+))?$/i);if(!m)return null;return parseFloat(m[1])*Math.pow(10,+(m[2]||m[3]||0))}
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='num'){const el=document.getElementById('nin-'+s.id);if(el){el.value=s.ans;el.disabled=true}document.querySelectorAll(`[data-num="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.num){const s=byId(t.dataset.num),el=document.getElementById('nin-'+s.id),v=numval(el.value);
+    if(v===null){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">数を入れてね（例：12、-5.0、0.25）。</div>';return}
+    const a=+s.ans,tol=s.tol!=null?s.tol:0.02;judge(s,Math.abs(v-a)<=Math.max(Math.abs(a)*tol,1e-9));return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('numin')){const b=document.querySelector(`[data-num="${e.target.id.slice(4)}"]`);if(b)b.click()}});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
