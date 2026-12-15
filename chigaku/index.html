@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく地学</title>
+<meta name="claude:search" content="高校地学の自学アプリ。概念の分野のカードから選び、各回を選択・数値の入力・並べかえで解く。地学基礎だけを表示する切りかえつき。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kmk{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;border:1.5px solid}
+.kmk.kb{color:#0f766e;border-color:#0f766e;background:#f0fdfa}.kmk.kh{color:#9333ea;border-color:#9333ea;background:#faf5ff}
+.kmode{margin-top:10px;font-size:14px}.kmb{border:1.5px solid #94a3b8;background:#fff;border-radius:999px;padding:4px 12px;margin-left:6px;font-size:14px}.kmb.on{background:#1d2733;color:#fff;border-color:#1d2733}
+.mathbox{margin-top:8px;font-size:13px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px}.mathbox a{display:inline-block;margin:2px 6px 0 0;color:#1d4ed8;font-weight:700}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.numrow .numin{width:7.5em !important;flex:0 0 auto;margin:0;font-size:20px;padding:6px 10px;border:2px solid #94a3b8;border-radius:10px}.nunit{font-size:17px}
+.fml{font-family:"Times New Roman",serif;font-size:21px;text-align:center;background:#f8fafc;border-radius:10px;padding:8px;margin:8px 0}
+.cv{color:#2563eb;font-weight:700}.ca{color:#15803d;font-weight:700}.cf{color:#dc2626;font-weight:700}.ce{color:#e06500;font-weight:700}.cm{color:#7c3aed;font-weight:700}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく地学</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='rika_chigaku', APP_VER='v1';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuRika_chigaku.v1';
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{
+e11_2:'第1章 p.2 ふり返り「弧の長さと中心角」',e11_3:'第1章 p.3 見る「2つの町で、太陽の高さがちがう」',e11_4:'第1章 p.4 かたち「中心角から、地球一周を出す」',e11_5:'第1章 p.5 かたち「地球は、少しつぶれた球」',e11_6:'第1章 p.6 例題「緯度の差と距離から、全周を出す」',e11_7:'第1章 p.7 例題「緯度1°の長さから、形を読む」',e11_8:'第1章 p.8 つまずき注意',e11_9:'第1章 p.9 練習',
+e12_2:'第2章 p.2 見る「地球は、中ほど重い」',e12_3:'第2章 p.3 かたち「地殻・マントル・核」',e12_4:'第2章 p.4 かたち「境目は、地震波で見つけた」',e12_5:'第2章 p.5 かたち「かたさで分けると、別の境目」',e12_6:'第2章 p.6 例題「地球を模型にすると」',e12_7:'第2章 p.7 例題「核は、どれくらいの大きさ？」',e12_8:'第2章 p.8 つまずき注意',e12_9:'第2章 p.9 練習',
+e12ap_3:'第2章 付録 p.3 見る「P波とS波は、通れる所がちがう」',e12ap_4:'第2章 付録 p.4 かたち「S波が、とどかない範囲」',e12ap_5:'第2章 付録 p.5 かたち「P波の、影の帯」',e12ap_6:'第2章 付録 p.6 例題「考えてみよう」',
+e13_2:'第3章 p.2 見る「重力は、場所によってちがう」',e13_3:'第3章 p.3 かたち「重力は、2つの力の合力」',e13_4:'第3章 p.4 かたち「ジオイドと重力異常」',e13_5:'第3章 p.5 かたち「地磁気の三要素」',e13_6:'第3章 p.6 かたち「岩石に残る、昔の地磁気」',e13_7:'第3章 p.7 例題「全磁力を、水平と鉛直に分ける」',e13_8:'第3章 p.8 例題「重力異常のグラフを読む」',e13_9:'第3章 p.9 つまずき注意',e13_10:'第3章 p.10 練習'
+});
+
+// ===== 第1回：地球の形と大きさ（第1章・地学基礎）=====
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '地球の形と大きさ', sub: 'エラトステネス・緯度と中心角・回転楕円体', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野1 第1章「地球の形と大きさ」', len:'7分', src:'kiso_e1_01.mp4'},
+  math: [{t:'数Ⅰ 図形と計量', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 2地点の角度の差と距離から、地球一周の長さを出せる<br>② 緯度の差＝中心角だとわかる<br>③ 地球が南北につぶれた形だと、根拠をつけて言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野1 第1章 地球の形と大きさ」（約7分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 弧の長さと中心角</td><td>p.2 ふり返り</td></tr>
+    <tr><td>2. 地球一周を測る</td><td>p.3 見る・p.4 かたち・p.6 例題</td></tr>
+    <tr><td>3. 地球の形</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 弧の長さと中心角（4分）'},
+  {type:'info', tag:'see', q:'弧の長さは、中心角に比例する', html:`
+    弧の長さ ＝ 円周 × <b>中心角 ÷ 360°</b><br>中心角が 360° の何分の1か、がわかれば、弧も円周の何分の1かがわかる。`},
+  {type:'num', id:'n1', tag:'solve', vid:'e11_2', q:'円周 40000 km の円で、中心角 45° の弧の長さは？', ans:5000, unit:'km', tol:0.01,
+    hint:'45° は 360° の何分の1？', naru:'45° は 360° の <b>8分の1</b>。40000 ÷ 8 ＝ <b>5000 km</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e11_2', q:'ある円で、中心角 10° の弧が 1100 km だった。円周は？', ans:39600, unit:'km', tol:0.01,
+    hint:'10° は 360° の 36分の1。', naru:'1100 × 36 ＝ <b>39600 km</b>。弧から円周へは「360 ÷ 中心角」倍。'},
+  {sec:'2. 地球一周を測る（8分）'},
+  {type:'info', tag:'see', q:'エラトステネスの方法', html:`
+    夏至の正午、シエネでは太陽が<b>真上</b>。北のアレクサンドリアでは真上から <b>7.2°</b> かたむいていた。2つの町は約 925 km。<br>
+    日光は<b>平行</b> → 平行線の錯角は等しい → 2つの町と地球の中心がつくる角も <b>7.2°</b>。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e11_4', q:'アレクサンドリアの 7.2° が、地球の中心角と等しいと言えるのはなぜ？', opts:['日光が平行で、平行線の錯角が等しいから','太陽が地球の中心の真上にあるから','2つの町が同じ緯度にあるから'], ans:0,
+    hint:'太陽はとても遠い。', naru:'太陽はとても遠いので<b>日光は平行</b>。平行線の<b>錯角</b>は等しいので、影の角＝中心角。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e11_4', q:'エラトステネスの値（距離 925 km、角 7.2°）で、地球一周は約何 km？', ans:46250, unit:'km', tol:0.02,
+    hint:'360 ÷ 7.2 ＝ 50。', naru:'925 × 50 ＝ <b>46250 km</b>（約4.6万 km）。今の値 約4.0万 km に近い。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e11_6', q:'同じ経線上の2地点。緯度の差 5.0°、距離 555 km。地球の全周は？', ans:39960, unit:'km', tol:0.01,
+    hint:'緯度の差がそのまま中心角。5.0° は 360° の72分の1。', naru:'555 × 72 ＝ <b>39960 km</b>（約4.0万 km）。'},
+  {type:'num', id:'n5', tag:'solve', vid:'e11_9', q:'地球の全周を 40000 km とすると、緯度 1° あたりの経線の長さは約何 km？', ans:111, unit:'km', tol:0.01,
+    hint:'40000 ÷ 360。', naru:'40000 ÷ 360 ≒ <b>111 km</b>。'},
+  {sec:'3. 地球の形（6分）'},
+  {type:'info', tag:'see', q:'回転楕円体', html:`
+    赤道半径 約 <b>6378 km</b>、極半径 約 <b>6357 km</b>。赤道の方向にふくらみ、南北に少しつぶれている。<br>
+    原因は<b>自転</b>（赤道の方に外向きの力＝遠心力）。扁平率 ≒ 1/298。`},
+  {type:'choice', id:'c2', tag:'think', vid:'e11_7', q:'緯度 1° の長さは、赤道近くで 110.6 km、極近くで 111.7 km。地球の形について言えることは？', opts:['極の近くのほうが平ら（南北につぶれている）','極の近くのほうがふくらんでいる','地球は完全な球'], ans:0,
+    hint:'同じ 1° で長い ＝ カーブがゆるい。', naru:'1° の長さが<b>長い</b>所は、カーブが<b>ゆるい（平ら）</b>。極の近くが平ら → 南北につぶれた形。'},
+  {type:'num', id:'n6', tag:'solve', vid:'e11_5', q:'赤道半径 6378 km、極半径 6357 km。半径の差は何 km？', ans:21, unit:'km', tol:0.01,
+    hint:'ひき算。', naru:'6378 − 6357 ＝ <b>21 km</b>。半径の約 0.3%。半径 20 cm の地球儀なら 0.7 mm ほど。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e11_5', q:'地球が赤道の方向にふくらんでいる原因は？', opts:['自転による遠心力','月の引力','太陽の熱'], ans:0,
+    hint:'回っているものは、外へふくらむ。', naru:'<b>自転</b>で、赤道の方に外向きの力（遠心力）がはたらくから。'},
+  {sec:'4. まちがえやすい所（3分）'},
+  {type:'choice', id:'c4', tag:'boss', vid:'e11_8', q:'「緯度 1° の長さが長い所」について、正しいのは？', opts:['カーブがゆるい（平ら）所','地球がふくらんでいる所','赤道に近い所'], ans:0,
+    hint:'大きな円ほど、同じ角度の弧が長い。', naru:'長い ＝ <b>平ら</b>。「長い＝ふくらむ」と思いがちなので注意。'},
+  {type:'why', q:'なんで？　2地点の「距離」と「角度の差」だけで、地球一周がわかるのは？',
+    a:'地球を球（円）とみると、弧の長さは<b>中心角に比例</b>する。中心角が 360° の何分の1かがわかれば、距離をその分だけ何倍かすれば一周になる。'}
+  ]
+});
+
+// ===== 第2回：地球の内部構造（第2章＋付録・地学基礎）=====
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '地球の内部構造', sub: '地殻・マントル・核、リソスフェアとアセノスフェア', kamoku: '地学基礎',
+  video: {ch:'第2章', title:'基礎講座 地学 分野1 第2章「地球の内部構造」', len:'7分', src:'kiso_e1_02.mp4'},
+  apvideo: {ch:'第2章 付録', title:'基礎講座 地学 分野1 第2章 付録「地球の中を、どうやって見たのか」', len:'4分', src:'kiso_e1_02ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① 地球の中の層を、深さ・物質・状態で言える<br>② 模型の計算で、層の厚さの感じをつかむ<br>③ 外核が液体だとわかる理由を、S波で説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野1 第2章 地球の内部構造」（約7分）と、付録「地球の中を、どうやって見たのか」（約4分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 中ほど重い</td><td>p.2 見る・p.7 例題</td></tr>
+    <tr><td>2. 層の名前と状態</td><td>p.3・p.4・p.5 かたち・p.6 例題</td></tr>
+    <tr><td>3. 外核が液体だとわかるわけ</td><td>付録 p.3〜p.6</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「地球の中を、どうやって見たのか」を見る（約4分）</button>`},
+  {sec:'1. 地球は、中ほど重い（5分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'e12_2', q:'地球の平均密度は約 5.5 g/cm³、地表の岩石は約 2.7〜3.0 g/cm³。ここから言えることは？', opts:['地球の中には、岩石より重いものがある','地球の中は、空洞が多い','地表の岩石は、地球の平均より重い'], ans:0,
+    hint:'平均より軽いものが外側にある。', naru:'平均より軽い岩石が外にあるので、中には<b>もっと重いもの</b>（鉄）があるはず。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e12_7', q:'核の半径は約 3500 km、地球は 6400 km。半径の比を 0.55 とすると、核の体積は地球全体の約何 %？', ans:16, unit:'%', tol:0.05,
+    hint:'体積は半径の3乗に比例。0.55 × 0.55 × 0.55。', naru:'0.55³ ≒ 0.166 → 約 <b>16 %</b>。体積は16%なのに質量は約3分の1 → 核は<b>とても重い</b>（鉄）。'},
+  {sec:'2. 層の名前と状態（8分）'},
+  {type:'info', tag:'see', q:'地殻・マントル・核', html:`
+    <b>地殻</b>（大陸 30〜50 km、海洋 5〜10 km・固体）→ <b>マントル</b>（〜2900 km・かんらん岩・固体）→ <b>外核</b>（〜5100 km・鉄・<b>液体</b>）→ <b>内核</b>（中心・鉄・固体）。<br>
+    地殻とマントルの境目＝<b>モホ面</b>（地震波の速さが急に変わる面、1909年）。`},
+  {type:'order', id:'o1', tag:'do', vid:'e12_3', q:'地表から中心へ、層をならべよう。', words:['地殻','マントル','外核','内核'], sep:' → ',
+    legend:'左が地表', hint:'核は2つに分かれる。', naru:'地殻 → マントル → 外核（液体）→ 内核（固体）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e12_3', q:'地球の中で、液体になっている層は？', opts:['外核','マントル','内核'], ans:0,
+    hint:'鉄でできた2つの層のうち、外側。', naru:'<b>外核</b>。マントルは固体（マグマはマントルの一部がとけたもの）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e12_3', q:'地殻が厚いのは？', opts:['大陸の下','海洋の下','どこでも同じ'], ans:0,
+    hint:'30〜50 km と 5〜10 km。', naru:'<b>大陸</b>（30〜50 km）。海洋地殻は 5〜10 km とうすい。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e12_6', q:'地球（半径 6400 km）を半径 64 cm の球に縮めた。厚さ 35 km の大陸地殻は、模型で何 mm？', ans:3.5, unit:'mm', tol:0.02,
+    hint:'100 km が 1 cm。', naru:'35 km → 0.35 cm ＝ <b>3.5 mm</b>。地殻は、りんごの皮よりうすい。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e12_9', q:'地球を半径 6.4 m の球に縮めると、深さ 2900 km（マントルの下の端）は表面から何 m？', ans:2.9, unit:'m', tol:0.02,
+    hint:'1000 km が 1 m。', naru:'2900 km → <b>2.9 m</b>。半径のほぼ半分の深さに核がある。'},
+  {type:'info', tag:'see', q:'かたさで分けると', html:`
+    <b>リソスフェア</b>：地殻＋マントルのいちばん上。<b>かたい板</b>（＝プレート）。<br>
+    <b>アセノスフェア</b>：その下。固体だが高温で<b>やわらかく</b>、ゆっくり流れるように動ける。`},
+  {type:'choice', id:'c4', tag:'think', vid:'e12_5', q:'プレート（リソスフェア）にふくまれるのは？', opts:['地殻とマントルのいちばん上','地殻だけ','マントル全体'], ans:0,
+    hint:'「かたさ」で分けた層。', naru:'<b>地殻＋マントルのいちばん上</b>。プレート＝地殻、ではない。'},
+  {sec:'3. 外核が液体だとわかるわけ（6分）'},
+  {type:'info', tag:'see', q:'P波とS波', html:`
+    <b>P波</b>：縦波・速い・固体も液体も通る。<b>S波</b>：横波・おそい・<b>固体だけ</b>通る。<br>
+    観測：震源から約 <b>103°</b> より遠くには S波がとどかない。`},
+  {type:'choice', id:'c5', tag:'think', vid:'e12ap_4', vch:'第2章 付録', q:'震源から 103° より遠くに S波がとどかないことから、わかることは？', opts:['地球の中心部に、液体の層がある','地球の中心部は、からっぽ','S波は遠くまで行くと消える'], ans:0,
+    hint:'S波は液体を通れない。', naru:'中心に S波を通さない<b>大きな液体の層</b>がある → <b>外核は液体</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e12ap_6', vch:'第2章 付録', q:'もし外核も固体だったら、S波はどこまでとどくはず？', opts:['地球の反対側（180°）まで','103°まで','どこにもとどかない'], ans:0,
+    hint:'固体なら S波は通れる。', naru:'<b>反対側まで</b>とどくはず。実際はとどかない → 固体ではない。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c7', tag:'boss', vid:'e12_8', q:'正しいのは？', opts:['マントルは固体で、液体なのは外核','マントルはどろどろにとけている','アセノスフェアは液体'], ans:0,
+    hint:'マグマのイメージにまどわされない。', naru:'マントルは<b>固体</b>。アセノスフェアも固体（やわらかいだけ）。液体は<b>外核</b>だけ。'},
+  {type:'why', q:'なんで？　だれも行けない深さの「状態」が、わかるのは？',
+    a:'地震の波は地球の中を通りぬける。S波は<b>液体を通れない</b>ので、世界中の観測点で「どこにとどかないか」を集めると、液体の層の場所がわかる。'}
+  ]
+});
+
+// ===== 第3回：重力と地磁気（第3章・地学）=====
+LESSONS.push({
+  no: 103, field: 1, label: '分野1 第3回', title: '重力と地磁気', sub: '重力＝万有引力＋遠心力・重力異常・地磁気の三要素', kamoku: '地学',
+  video: {ch:'第3章', title:'基礎講座 地学 分野1 第3章「重力と地磁気」', len:'8分', src:'kiso_e1_03.mp4'},
+  math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 重力が緯度で変わるわけを言える<br>② 重力異常のグラフから、地下の重い岩を見つけられる<br>③ 伏角と三角比で、水平分力を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野1 第3章 重力と地磁気」（約8分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 重力</td><td>p.2 見る・p.3・p.4 かたち・p.8 例題</td></tr>
+    <tr><td>2. 地磁気</td><td>p.5・p.6 かたち・p.7 例題</td></tr>
+    <tr><td>3. まちがえやすい所</td><td>p.9 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約8分）</button>`},
+  {sec:'1. 重力（8分）'},
+  {type:'info', tag:'see', q:'重力 ＝ 万有引力 ＋ 遠心力', html:`
+    重力加速度：赤道 約 9.78、東京 約 9.80、極 約 9.83 m/s²。<br>
+    <b>遠心力</b>は自転軸から外向き。赤道でいちばん大きく、極では 0。さらに赤道は中心から遠いので、万有引力も少し小さい。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e13_2', q:'重力がいちばん大きいのは？', opts:['北極・南極','赤道','日本'], ans:0,
+    hint:'遠心力が 0 になる所。', naru:'<b>極</b>（約 9.83 m/s²）。遠心力がはたらかず、中心にも近い。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e13_3', q:'赤道で重力が小さくなる理由として、正しい組み合わせは？', opts:['遠心力が最大で、中心からも遠い','遠心力が 0 で、中心に近い','太陽に近い'], ans:0,
+    hint:'2つの理由がある。', naru:'① 遠心力が<b>最大</b>で引力と反対向き ② 赤道は中心から<b>遠い</b>。'},
+  {type:'info', tag:'see', q:'重力異常', html:`
+    重力異常 ＝ 測った重力 − 予想される重力。<br>
+    地下に<b>密度の大きい岩</b> → 重力が大きい → <b>正</b>。<b>密度の小さい岩</b> → <b>負</b>。`},
+  {type:'choice', id:'c3', tag:'think', vid:'e13_8', q:'東西にならぶ A〜E の重力異常は、A 0、B 1、C 3、D 8、E 2（単位はそろっている）。密度の大きい岩体があるのは、どの下？', opts:['D','A','C','E'], ans:0,
+    hint:'重い岩 → 重力が大きい → 異常が大きい。', naru:'いちばん大きい <b>D</b> の下。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e13_10', q:'地下に軽い岩（岩塩など）があると、重力異常は？', opts:['負','正','0'], ans:0,
+    hint:'密度が小さい → 引く力が小さい。', naru:'<b>負</b>の異常。'},
+  {sec:'2. 地磁気（10分）'},
+  {type:'info', tag:'see', q:'地磁気の三要素', html:`
+    北極の近くに磁石の <b>S極</b>。<br>
+    <b>偏角</b>：真北と磁北のずれ（日本で西へ 5〜10°）。<b>伏角</b>：磁力が水平面となす角（日本で約 50°）。<b>水平分力</b>：磁力の水平な部分。<br>
+    水平分力 ＝ 全磁力 × <b>cos（伏角）</b>、鉛直分力 ＝ 全磁力 × <b>sin（伏角）</b>。`},
+  {type:'choice', id:'c5', tag:'think', vid:'e13_5', q:'「真北と磁北のずれの角」は？', opts:['偏角','伏角','水平分力'], ans:0,
+    hint:'上から見た角。', naru:'<b>偏角</b>。伏角は横から見た角（水平面とのかたむき）。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e13_7', q:'全磁力 46000 nT、伏角 49°。水平分力は約何 nT？（cos 49° ≒ 0.66）', ans:30360, unit:'nT', tol:0.02,
+    hint:'水平分力 ＝ 全磁力 × cos（伏角）。', naru:'46000 × 0.66 ≒ <b>30000 nT</b>（3.0 × 10⁴ nT）。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e13_10', q:'全磁力 50000 nT、伏角 60°。水平分力は？（cos 60° ＝ 0.5）', ans:25000, unit:'nT', tol:0.01,
+    hint:'50000 × 0.5。', naru:'<b>25000 nT</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e13_10', q:'伏角が 90° になるのは？', opts:['磁極','赤道','日本'], ans:0,
+    hint:'磁力が真下を向く所。', naru:'<b>磁極</b>。水平分力は 0 になる。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e13_6', q:'海嶺をはさんで、海底の岩石の地磁気が左右対称のしま模様になっている。わかることは？', opts:['海嶺で新しい海底ができ、左右に広がっている','海嶺で地磁気が強くなる','海底が海嶺に向かって集まっている'], ans:0,
+    hint:'溶岩は固まるときの地磁気の向きを記録する。地磁気は何度も逆転した。', naru:'海嶺で生まれた海底が<b>左右に広がる</b>証拠（分野2 プレートテクトニクスへ）。'},
+  {sec:'3. まちがえやすい所（2分）'},
+  {type:'choice', id:'c8', tag:'boss', vid:'e13_9', q:'正しいのは？', opts:['北極の近くには、磁石の S極がある','北極の近くには、磁石の N極がある','地上の重力は、万有引力そのもの'], ans:0,
+    hint:'方位磁針の N極が引きよせられる。', naru:'N極を引きよせるのは <b>S極</b>。重力には遠心力も入っている。'},
+  {type:'why', q:'なんで？　同じ物体でも、赤道では極より軽くなるのは？',
+    a:'重力は万有引力と<b>遠心力</b>の合力。赤道では自転による遠心力が最大で、引力と反対向きにはたらく。さらに赤道は中心から遠く、引力も少し小さいから。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e21_2:'第1章 p.2 ふり返り「かたい板が、動く」',e21_3:'第1章 p.3 見る「日本のまわりのプレート」',e21_4:'第1章 p.4 かたち「プレートの境界は3種類」',e21_5:'第1章 p.5 かたち「海底の年齢と、火山島の列」',e21_6:'第1章 p.6 例題「ホットスポットから、速さを出す」',e21_7:'第1章 p.7 例題「海嶺から、速さを出す」',e21_8:'第1章 p.8 つまずき注意',e21_9:'第1章 p.9 練習',
+e21ap_3:'第1章 付録 p.3 見る「速いプレートと、おそいプレート」',e21ap_4:'第1章 付録 p.4 かたち「海のプレートは、冷えて重くなる」',e21ap_5:'第1章 付録 p.5 かたち「引っぱる力と、押す力」',e21ap_6:'第1章 付録 p.6 例題「考えてみよう」',
+e22_2:'第2章 p.2 見る「ゆれは、2回やってくる」',e22_3:'第2章 p.3 かたち「初期微動が長いほど、震源は遠い」',e22_4:'第2章 p.4 かたち「マグニチュードと震度」',e22_5:'第2章 p.5 かたち「断層と、地震の起こる場所」',e22_6:'第2章 p.6 例題「大森公式で、震源距離を出す」',e22_7:'第2章 p.7 例題「マグニチュードの差」',e22_8:'第2章 p.8 つまずき注意',e22_9:'第2章 p.9 練習',
+e23_2:'第3章 p.2 見る「火山の形は、いろいろ」',e23_3:'第3章 p.3 かたち「ねばりけを決めるもの」',e23_4:'第3章 p.4 かたち「冷え方で、つくりが変わる」',e23_5:'第3章 p.5 かたち「火成岩の分類表」',e23_6:'第3章 p.6 かたち「火山は、どこにできる？」',e23_7:'第3章 p.7 例題「分類表で、名前を決める」',e23_8:'第3章 p.8 例題「つくりから、でき方を読む」',e23_9:'第3章 p.9 つまずき注意',e23_10:'第3章 p.10 練習',
+e24_2:'第4章 p.2 見る「石灰岩が、大理石に変わる」',e24_3:'第4章 p.3 かたち「変成作用とは」',e24_4:'第4章 p.4 かたち「2つの変成作用」',e24_5:'第4章 p.5 かたち「付加体と、造山帯」',e24_6:'第4章 p.6 例題「マグマのまわりの岩石」',e24_7:'第4章 p.7 例題「付加体の岩石の順番」',e24_8:'第4章 p.8 つまずき注意',e24_9:'第4章 p.9 練習'
+});
+
+// ===== 第1回：プレートテクトニクス（第1章＋付録・地学基礎）=====
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: 'プレートテクトニクス', sub: '3種類の境界・海底の年齢・プレートの速さ', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野2 第1章「プレートテクトニクス」', len:'7分', src:'kiso_e2_01.mp4'},
+  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野2 第1章 付録「プレートを動かす力」', len:'4分', src:'kiso_e2_01ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① プレートの境界を3種類に分け、例を言える<br>② 距離と年代から、プレートの速さ（cm/年）を出せる<br>③ プレートを動かすおもな力を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野2 第1章 プレートテクトニクス」（約7分）と、付録「プレートを動かす力」（約4分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. プレートと境界</td><td>p.2 ふり返り・p.3 見る・p.4 かたち</td></tr>
+    <tr><td>2. 海底の年齢と速さ</td><td>p.5 かたち・p.6・p.7 例題</td></tr>
+    <tr><td>3. プレートを動かす力</td><td>付録 p.3〜p.6</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「プレートを動かす力」を見る（約4分）</button>`},
+  {sec:'1. プレートと境界（6分）'},
+  {type:'info', tag:'see', q:'3種類の境界', html:`
+    ① <b>広がる境界</b>：海嶺。新しいプレートができる（大西洋中央海嶺・アイスランド）<br>
+    ② <b>せばまる境界</b>：海溝でしずみこむ／大陸どうしはぶつかって山脈（日本海溝・ヒマラヤ）<br>
+    ③ <b>すれちがう境界</b>：トランスフォーム断層（サンアンドレアス断層）`},
+  {type:'choice', id:'c1', tag:'think', vid:'e21_4', q:'日本海溝は、どの境界？', opts:['せばまる境界','広がる境界','すれちがう境界'], ans:0,
+    hint:'海のプレートがしずみこむ所。', naru:'<b>せばまる境界</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e21_4', q:'アイスランドがのっているのは？', opts:['広がる境界（海嶺）','せばまる境界','すれちがう境界'], ans:0,
+    hint:'大西洋の真ん中を走る海嶺が、陸の上に出ている。', naru:'<b>広がる境界</b>（大西洋中央海嶺）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e21_4', q:'ヒマラヤ山脈ができたのは？', opts:['大陸どうしがぶつかった（せばまる境界）','海嶺でプレートが広がった','横にずれた'], ans:0,
+    hint:'インドがユーラシアにぶつかった。', naru:'大陸どうしの<b>衝突</b>。軽い大陸はしずみこまず、もり上がる。'},
+  {sec:'2. 海底の年齢と速さ（8分）'},
+  {type:'info', tag:'see', q:'速さの出し方', html:`
+    海底は海嶺で生まれ、はなれるほど<b>古い</b>。ホットスポットの上を動くプレートには火山島の列ができる。<br>
+    速さ ＝ 距離 ÷ 年数。<b>1 km ＝ 10⁵ cm</b>（1000 m × 100）に直す。`},
+  {type:'num', id:'n1', tag:'solve', vid:'e21_6', q:'ホットスポットの島 A から 2400 km はなれた島 B は、3000万年前にできた。プレートの速さは何 cm/年？', ans:8, unit:'cm/年', tol:0.02,
+    hint:'2400 km ＝ 2.4 × 10⁸ cm。3000万年 ＝ 3.0 × 10⁷ 年。', naru:'2.4 × 10⁸ ÷ 3.0 × 10⁷ ＝ <b>8.0 cm/年</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e21_7', q:'海嶺から 300 km の海底の年代は 1000万年。片側のプレートの速さは何 cm/年？', ans:3, unit:'cm/年', tol:0.02,
+    hint:'300 km ＝ 3.0 × 10⁷ cm。', naru:'3.0 × 10⁷ ÷ 1.0 × 10⁷ ＝ <b>3.0 cm/年</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e21_7', q:'↑のとき、海嶺の両側のプレートは、1年に何 cm ずつ遠ざかる？', ans:6, unit:'cm', tol:0.02,
+    hint:'両側がそれぞれ反対向きに動く。', naru:'3.0 × 2 ＝ <b>6.0 cm</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e21_9', q:'8.0 cm/年で動くプレートは、100万年で何 km 動く？', ans:80, unit:'km', tol:0.02,
+    hint:'8.0 × 10⁶ cm を km に。', naru:'8.0 × 10⁶ cm ＝ 8.0 × 10¹ km ＝ <b>80 km</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e21_5', q:'海嶺から遠い海底ほど、岩石の年代は？', opts:['古い','新しい','同じ'], ans:0,
+    hint:'海底は海嶺で生まれて、はなれていく。', naru:'<b>古い</b>。いちばん古くても約2億年 → 古い海底は海溝でしずみこんで消える。'},
+  {sec:'3. プレートを動かす力（5分）'},
+  {type:'info', tag:'see', q:'冷えて重くなる', html:`
+    海のプレートは、海嶺から遠ざかるほど<b>冷えて、厚く、重く</b>なる → 海溝で自分からしずみこむ。<br>
+    しずみこんだ板が後ろを<b>引っぱる力</b>がいちばん大きい、と考えられている。海嶺からすべり落ちるように<b>押す力</b>もある。`},
+  {type:'choice', id:'c5', tag:'think', vid:'e21ap_3', vch:'第1章 付録', q:'太平洋プレート（年に 8 cm ほど）が、ユーラシアプレート（1〜2 cm）より速いのは？', opts:['まわりにしずみこむ境界（海溝）が多く、引っぱる力が大きいから','面積が小さいから','マントル対流が太平洋だけ速いから'], ans:0,
+    hint:'いちばん大きい力は、しずみこむ板の引っぱり。', naru:'海溝をたくさんもち、<b>しずみこむ板が引っぱる</b>力が大きいから。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c6', tag:'boss', vid:'e21_8', q:'1000 km を cm に直すと？', opts:['10⁸ cm','10⁶ cm','10⁵ cm'], ans:0,
+    hint:'1 km ＝ 10⁵ cm。', naru:'1000 × 10⁵ ＝ <b>10⁸ cm</b>。m → cm の × 100 をわすれない。'},
+  {type:'why', q:'なんで？　海溝をもつプレートほど、速く動くのは？',
+    a:'冷えて重くなった海のプレートが海溝でしずみこみ、つながった後ろの部分を<b>引っぱる</b>。この力がいちばん大きいので、しずみこむ境界が多いほど速い。'}
+  ]
+});
+
+// ===== 第2回：地震（第2章・地学基礎）=====
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: '地震', sub: '初期微動と大森公式・マグニチュードと震度・断層', kamoku: '地学基礎',
+  video: {ch:'第2章', title:'基礎講座 地学 分野2 第2章「地震」', len:'7分', src:'kiso_e2_02.mp4'},
+  goal: '<b>今日のゴール</b><br>① 大森公式 D ＝ kT で震源距離を出せる<br>② マグニチュードと震度のちがいを言える<br>③ M の差からエネルギーの比を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野2 第2章 地震」（約7分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 初期微動と大森公式</td><td>p.2 見る・p.3 かたち・p.6 例題</td></tr>
+    <tr><td>2. マグニチュードと震度</td><td>p.4 かたち・p.7 例題</td></tr>
+    <tr><td>3. 断層</td><td>p.5 かたち</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. 初期微動と大森公式（8分）'},
+  {type:'info', tag:'see', q:'ゆれは2回やってくる', html:`
+    <b>初期微動</b>（P波）→ <b>主要動</b>（S波）。初期微動の長さ T（初期微動継続時間）は、震源が遠いほど長い。<br>
+    <b>大森公式　D ＝ kT</b>　（k ＝ V<sub>P</sub>V<sub>S</sub> ÷（V<sub>P</sub> − V<sub>S</sub>）、浅い所で約 6〜8 km/s）`},
+  {type:'choice', id:'c1', tag:'think', vid:'e22_2', q:'初期微動を起こすのは？', opts:['P波','S波','表面の波'], ans:0,
+    hint:'先に着く、速い波。', naru:'<b>P波</b>。主要動は S波。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e22_6', q:'V<sub>P</sub> ＝ 6.0 km/s、V<sub>S</sub> ＝ 3.5 km/s のとき、k は何 km/s？', ans:8.4, unit:'km/s', tol:0.02,
+    hint:'6.0 × 3.5 ÷（6.0 − 3.5）。', naru:'21 ÷ 2.5 ＝ <b>8.4 km/s</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e22_6', q:'↑の k で、初期微動継続時間が 10 秒。震源距離は？', ans:84, unit:'km', tol:0.02,
+    hint:'D ＝ kT。', naru:'8.4 × 10 ＝ <b>84 km</b>。たしかめ：S波 24 秒 − P波 14 秒 ＝ 10 秒。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e22_9', q:'k ＝ 6.0 km/s。震源距離 72 km の観測点の初期微動継続時間は？', ans:12, unit:'秒', tol:0.02,
+    hint:'T ＝ D ÷ k。', naru:'72 ÷ 6.0 ＝ <b>12 秒</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e22_3', q:'初期微動継続時間が 2倍の観測点は、震源距離が？', opts:['2倍','4倍','半分'], ans:0,
+    hint:'D は T に比例。', naru:'<b>2倍</b>。距離は時間に比例する。'},
+  {sec:'2. マグニチュードと震度（6分）'},
+  {type:'info', tag:'see', q:'規模と、ゆれ', html:`
+    <b>マグニチュード（M）</b>：地震そのものの規模。1つの地震に1つ。<br>
+    <b>震度</b>：その場所のゆれ。日本では 0〜7 の <b>10階級</b>。<br>
+    M が 1 大きい → エネルギー約 <b>32倍</b>、2 大きい → 約 <b>1000倍</b>（32 × 32）。`},
+  {type:'num', id:'n4', tag:'solve', vid:'e22_7', q:'M5 と M7 の地震。エネルギーは約何倍ちがう？', ans:1000, unit:'倍', tol:0.05,
+    hint:'M の差は 2。32 × 32。', naru:'32 × 32 ≒ <b>1000倍</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'e22_4', q:'M6.0 と M7.0 の地震。エネルギーは約何倍？', ans:32, unit:'倍', tol:0.05,
+    hint:'M の差は 1。', naru:'約 <b>32倍</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e22_4', q:'同じ1つの地震で、場所ごとにちがう値になるのは？', opts:['震度','マグニチュード','震源の深さ'], ans:0,
+    hint:'電球の明るさ（M）と、部屋の明るさ（震度）。', naru:'<b>震度</b>。M は1つの地震に1つ。'},
+  {sec:'3. 断層（4分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'e22_5', q:'押す力で、上側がのし上がる断層は？', opts:['逆断層','正断層','横ずれ断層'], ans:0,
+    hint:'引っぱる力 → 上側がずり落ちる（正断層）。', naru:'<b>逆断層</b>。東北日本は東西に押されていて、逆断層が多い。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e22_5', q:'2011年の東北地方太平洋沖地震（M9.0）は、どこで起きた？', opts:['プレートの境界（海溝型）','陸のプレートの中の活断層','火山の下'], ans:0,
+    hint:'M8〜9 の巨大地震。', naru:'<b>海溝型</b>（プレートの境界）。1995年 兵庫県南部地震（M7.3）は内陸の活断層。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c6', tag:'boss', vid:'e22_8', q:'M が 2 大きいと、エネルギーは約何倍？', opts:['約 1000倍','約 64倍','約 2倍'], ans:0,
+    hint:'たし算ではなく、かけ算をくり返す。', naru:'32 × <b>32</b> ≒ <b>1000倍</b>。32 × 2 ＝ 64 ではない。'},
+  {type:'why', q:'なんで？　初期微動が長いほど、震源が遠いのは？',
+    a:'P波と S波は同時に出発するが、速さがちがう。遠くまで進むほど、2つの到着時刻の<b>差が開く</b>。差（初期微動の長さ）は距離に比例する。'}
+  ]
+});
+
+// ===== 第3回：火山と火成岩（第3章・地学基礎）=====
+LESSONS.push({
+  no: 203, field: 2, label: '分野2 第3回', title: '火山と火成岩', sub: 'ねばりけ・火山の形・火成岩の分類表', kamoku: '地学基礎',
+  video: {ch:'第3章', title:'基礎講座 地学 分野2 第3章「火山と火成岩」', len:'7分', src:'kiso_e2_03.mp4'},
+  goal: '<b>今日のゴール</b><br>① SiO₂・温度・ねばりけ・火山の形をつなげて言える<br>② 組織（斑状・等粒状）から、火山岩か深成岩かを決められる<br>③ 分類表で、火成岩の名前を決められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野2 第3章 火山と火成岩」（約7分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. ねばりけと火山の形</td><td>p.2 見る・p.3 かたち・p.6 かたち</td></tr>
+    <tr><td>2. 冷え方とつくり</td><td>p.4 かたち</td></tr>
+    <tr><td>3. 分類表で名前を決める</td><td>p.5 かたち・p.7・p.8 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.9 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. ねばりけと火山の形（7分）'},
+  {type:'info', tag:'see', q:'SiO₂ が多いほど、ねばねば', html:`
+    SiO₂ 少ない（約50%）・高温 → <b>さらさら</b> → おだやか → <b>盾状火山</b>（ハワイ）・黒っぽい<br>
+    SiO₂ 中くらい → <b>成層火山</b>（浅間山・桜島）<br>
+    SiO₂ 多い（約70%）・低温 → <b>ねばねば</b> → 爆発的・火砕流 → <b>溶岩ドーム</b>（昭和新山）・白っぽい`},
+  {type:'choice', id:'c1', tag:'think', vid:'e23_2', q:'ねばりけの小さい溶岩でできる、なだらかで大きな火山は？', opts:['盾状火山','成層火山','溶岩ドーム'], ans:0,
+    hint:'さらさら → 遠くまで流れて広がる。', naru:'<b>盾状火山</b>（例：ハワイのキラウエア）。'},
+  {type:'order', id:'o1', tag:'do', vid:'e23_3', q:'マグマのねばりけが小さい順にならべよう。', words:['玄武岩質','安山岩質','流紋岩質'], sep:' → ',
+    legend:'左がさらさら', hint:'SiO₂ が少ないほど、さらさら。', naru:'玄武岩質（SiO₂ 約50%）→ 安山岩質（約60%）→ 流紋岩質（約70%）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e23_3', q:'爆発的な噴火や火砕流を起こしやすいマグマは？', opts:['SiO₂ が多く、温度が低い','SiO₂ が少なく、温度が高い','SiO₂ が少なく、温度が低い'], ans:0,
+    hint:'ねばねばだと、ガスがぬけにくい。', naru:'SiO₂ が<b>多く</b>、温度が<b>低い</b>（ねばねば）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e23_6', q:'火山前線は、どこにならぶ？', opts:['海溝から陸側へ少しはなれた所に、海溝と平行に','海溝の真上に','海溝と直角に'], ans:0,
+    hint:'しずみこんだプレートから水が出て、マントルがとける深さ。', naru:'海溝から<b>陸側へ少しはなれ</b>、海溝と<b>平行</b>。海溝と火山前線の間には火山がない。'},
+  {sec:'2. 冷え方とつくり（5分）'},
+  {type:'info', tag:'see', q:'斑状組織と等粒状組織', html:`
+    <b>火山岩</b>：地表近くで<b>急に</b>冷える → <b>斑状組織</b>（斑晶＋細かい石基）<br>
+    <b>深成岩</b>：地下深くで<b>ゆっくり</b>冷える → <b>等粒状組織</b>（大きな結晶ばかり）`},
+  {type:'choice', id:'c4', tag:'think', vid:'e23_4', q:'大きな結晶（斑晶）と細かい部分（石基）からなる組織の岩石は、どこでできた？', opts:['地表や地表近くで、急に冷えた','地下深くで、ゆっくり冷えた','海の底でつもった'], ans:0,
+    hint:'石基は、結晶が育つひまがなかった部分。', naru:'<b>地表近くで急に</b>冷えた（火山岩）。斑晶はマグマが地下にあるうちに先にできていた結晶。'},
+  {sec:'3. 分類表で名前を決める（8分）'},
+  {type:'info', tag:'see', q:'火成岩の分類表', html:`
+    <table class="vmap"><tr><th></th><th>黒っぽい（SiO₂ 少）</th><th>灰色</th><th>白っぽい（SiO₂ 多）</th></tr>
+    <tr><td>火山岩（斑状）</td><td>玄武岩</td><td>安山岩</td><td>流紋岩</td></tr>
+    <tr><td>深成岩（等粒状）</td><td>斑れい岩</td><td>閃緑岩</td><td>花こう岩</td></tr></table>
+    まず<b>組織で行</b>、次に<b>色・鉱物で列</b>。`},
+  {type:'choice', id:'c5', tag:'think', vid:'e23_7', q:'斑状組織で白っぽく、石英・カリ長石・黒雲母をふくむ。名前は？', opts:['流紋岩','花こう岩','玄武岩','安山岩'], ans:0,
+    hint:'斑状 → 火山岩。白っぽい → 右の列。', naru:'火山岩 × 右の列 ＝ <b>流紋岩</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e23_8', q:'等粒状組織で黒っぽく、かんらん石・輝石・斜長石をふくむ。名前は？', opts:['斑れい岩','玄武岩','閃緑岩','花こう岩'], ans:0,
+    hint:'等粒状 → 深成岩。黒っぽい → 左の列。', naru:'深成岩 × 左の列 ＝ <b>斑れい岩</b>。地下深くでゆっくり冷えた。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e23_10', q:'花こう岩と同じ列（成分）の火山岩は？', opts:['流紋岩','玄武岩','安山岩'], ans:0,
+    hint:'花こう岩は白っぽい列。', naru:'<b>流紋岩</b>。同じマグマでも、冷え方がちがうと別の岩石になる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'e23_5', q:'有色鉱物（黒っぽい鉱物）でないのは？', opts:['石英','かんらん石','輝石','黒雲母'], ans:0,
+    hint:'無色鉱物は石英と長石。', naru:'<b>石英</b>は無色鉱物。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c9', tag:'boss', vid:'e23_9', q:'正しいのは？', opts:['色は成分で、火山岩か深成岩かは冷え方で決まる','白っぽい岩石は深成岩、黒っぽい岩石は火山岩','ねばりけの大きいマグマほど温度が高い'], ans:0,
+    hint:'色と組織は、別のものさし。', naru:'色＝<b>成分</b>（SiO₂）、組織＝<b>冷え方</b>。ねばりけの大きいマグマは温度が<b>低い</b>。'},
+  {type:'why', q:'なんで？　同じマグマから、流紋岩にも花こう岩にもなるのは？',
+    a:'成分（SiO₂ の量）は同じでも、<b>冷え方</b>がちがう。地表近くで急に冷えると結晶が育たず斑状（流紋岩）、地下深くでゆっくり冷えると結晶が大きく育ち等粒状（花こう岩）になる。'}
+  ]
+});
+
+// ===== 第4回：変成作用と造山帯（第4章・地学）=====
+LESSONS.push({
+  no: 204, field: 2, label: '分野2 第4回', title: '変成作用と造山帯', sub: '接触変成・広域変成・付加体', kamoku: '地学',
+  video: {ch:'第4章', title:'基礎講座 地学 分野2 第4章「変成作用と造山帯」', len:'6分', src:'kiso_e2_04.mp4'},
+  goal: '<b>今日のゴール</b><br>① 火成岩・堆積岩・変成岩のでき方のちがいを言える<br>② 接触変成と広域変成を、範囲と岩石で区別できる<br>③ 付加体の岩石が重なる順を説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野2 第4章 変成作用と造山帯」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 変成作用とは</td><td>p.2 見る・p.3 かたち</td></tr>
+    <tr><td>2. 2つの変成作用</td><td>p.4 かたち・p.6 例題</td></tr>
+    <tr><td>3. 付加体と造山帯</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 変成作用とは（4分）'},
+  {type:'info', tag:'see', q:'とけずに、変わる', html:`
+    <b>変成作用</b>：岩石が高い温度や圧力を受け、<b>固体のまま</b>鉱物や組織が変わること。<br>
+    火成岩＝マグマが<b>冷えて固まる</b>（一度とける）／堆積岩＝つもった粒が<b>固まる</b>／変成岩＝<b>とけずに</b>変わる。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e24_3', q:'変成岩のでき方として正しいのは？', opts:['岩石が、とけずに熱や圧力で変わる','マグマが冷えて固まる','つもった粒が固まる'], ans:0,
+    hint:'「固体のまま」がキーワード。', naru:'<b>とけずに</b>変わる。とけたら火成岩。'},
+  {sec:'2. 2つの変成作用（6分）'},
+  {type:'info', tag:'see', q:'接触変成と広域変成', html:`
+    <b>接触変成作用</b>：マグマの<b>熱</b>で、まわりの<b>せまい範囲</b>。泥岩・砂岩 → <b>ホルンフェルス</b>、石灰岩 → <b>結晶質石灰岩（大理石）</b><br>
+    <b>広域変成作用</b>：しずみこみ帯などで高い圧力と温度を<b>広い範囲</b>で。→ <b>結晶片岩</b>（片理）、<b>片麻岩</b>（しま模様・より高温）`},
+  {type:'choice', id:'c2', tag:'think', vid:'e24_6', q:'花こう岩のマグマに接していた泥岩がなった岩石は？', opts:['ホルンフェルス','結晶片岩','大理石'], ans:0,
+    hint:'泥岩・砂岩がマグマの熱で変わる。', naru:'<b>ホルンフェルス</b>（かたく、ち密）。接触変成作用。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e24_9', q:'石灰岩が接触変成作用を受けてできる岩石は？', opts:['結晶質石灰岩（大理石）','チャート','片麻岩'], ans:0,
+    hint:'方解石の結晶が大きく育つ。', naru:'<b>結晶質石灰岩（大理石）</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e24_4', q:'うすくはがれやすい性質（片理）をもつ広域変成岩は？', opts:['結晶片岩','ホルンフェルス','花こう岩'], ans:0,
+    hint:'名前に「片」。', naru:'<b>結晶片岩</b>。より高温だと片麻岩（しま模様）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e24_6', q:'花こう岩からはなれるほど、接触変成の度合いは？', opts:['小さくなる','大きくなる','変わらない'], ans:0,
+    hint:'熱源から遠い。', naru:'<b>小さくなる</b>。'},
+  {sec:'3. 付加体と造山帯（6分）'},
+  {type:'info', tag:'see', q:'付加体', html:`
+    海のプレートがしずみこむとき、上のたい積物や岩石が<b>はぎとられ</b>、陸側に<b>付け加わった</b>もの。日本列島の土台に多い。<br>
+    日本には、高い圧力でできた<b>三波川変成帯</b>、高い温度でできた<b>領家変成帯</b>がある。`},
+  {type:'order', id:'o1', tag:'do', vid:'e24_7', q:'付加体の岩石を、できた（つもった）順にならべよう。', words:['玄武岩','チャート','砂岩泥岩'], sep:' → ',
+    legend:'左がいちばん先', hint:'海嶺 → 陸から遠い海 → 海溝の近く。', naru:'玄武岩（海嶺でできたプレートの表面）→ チャート（遠い海で放散虫の殻）→ 砂岩泥岩（海溝近くで陸からの砂や泥）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e24_9', q:'陸から遠い海底で、放散虫の殻がつもってできる岩石は？', opts:['チャート','石灰岩','凝灰岩'], ans:0,
+    hint:'とてもかたい。二酸化ケイ素。', naru:'<b>チャート</b>。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c7', tag:'boss', vid:'e24_8', q:'正しいのは？', opts:['大理石は、石灰岩が熱で変わった変成岩','大理石は、マグマからできた火成岩','接触変成作用は広い範囲で起こる'], ans:0,
+    hint:'とけたか、とけていないか。', naru:'大理石は<b>変成岩</b>。接触変成は<b>せまい</b>範囲。'},
+  {type:'why', q:'なんで？　付加体では、下から玄武岩・チャート・砂岩泥岩の順に重なっているのは？',
+    a:'海のプレートは海嶺で<b>玄武岩</b>としてでき、陸から遠い海を動くあいだに<b>チャート</b>がゆっくりつもり、海溝に近づくと陸からの<b>砂や泥</b>がつもる。その順に上へ重なったものが、はぎとられて陸に付くから。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e31_2:'第1章 p.2 見る「川原の石は、上流と下流でちがう」',e31_3:'第1章 p.3 かたち「どちらが上？どちらが古い？」',e31_4:'第1章 p.4 かたち「たい積岩の種類」',e31_5:'第1章 p.5 かたち「整合と不整合」',e31_6:'第1章 p.6 かたち「地層の中の模様と、岩石になるまで」',e31_7:'第1章 p.7 例題「たい積岩の名前を決める」',e31_8:'第1章 p.8 例題「不整合から歴史を読む」',e31_9:'第1章 p.9 つまずき注意',e31_10:'第1章 p.10 練習',
+e32_2:'第2章 p.2 見る「地層の境界線は、なぜ曲がる？」',e32_3:'第2章 p.3 かたち「走向と傾斜」',e32_4:'第2章 p.4 かたち「走向線を引く」',e32_5:'第2章 p.5 かたち「水平な地層と、垂直な地層」',e32_6:'第2章 p.6 例題「走向と傾く向きを読む」',e32_7:'第2章 p.7 例題「傾斜の角度を出す」',e32_8:'第2章 p.8 つまずき注意',e32_9:'第2章 p.9 練習',
+e33_2:'第3章 p.2 見る「はなれた地層を、化石でつなぐ」',e33_3:'第3章 p.3 かたち「時代を決める化石」',e33_4:'第3章 p.4 かたち「環境を知る化石」',e33_5:'第3章 p.5 かたち「地質年代」',e33_6:'第3章 p.6 かたち「数値で年代を出す（放射年代）」',e33_7:'第3章 p.7 例題「示準化石で、古い順にならべる」',e33_8:'第3章 p.8 例題「半減期で年代を出す」',e33_9:'第3章 p.9 つまずき注意',e33_10:'第3章 p.10 練習',
+e34_2:'第4章 p.2 見る「46億年を、1年のカレンダーに」',e34_3:'第4章 p.3 かたち「先カンブリア時代：海と酸素」',e34_4:'第4章 p.4 かたち「古生代：陸へ」',e34_5:'第4章 p.5 かたち「中生代と新生代」',e34_6:'第4章 p.6 かたち「紀の名前と、大量絶滅」',e34_7:'第4章 p.7 例題「できごとを、順にならべる」',e34_8:'第4章 p.8 例題「46億年カレンダーを計算する」',e34_9:'第4章 p.9 つまずき注意',e34_10:'第4章 p.10 練習'
+});
+
+// ===== 第1回：地層と堆積岩（第1章・地学基礎）=====
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: '地層と堆積岩', sub: '地層累重・堆積岩の見分け方・不整合', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野3 第1章「地層と堆積岩」', len:'7分', src:'kiso_e3_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 地層の上下と新旧を決められる<br>② 粒の大きさや塩酸で、堆積岩の名前を決められる<br>③ 不整合から、隆起・侵食・沈降の歴史を読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野3 第1章 地層と堆積岩」（約7分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 地層の上下と新旧</td><td>p.2 見る・p.3 かたち</td></tr>
+    <tr><td>2. 堆積岩の名前</td><td>p.4 かたち・p.7 例題</td></tr>
+    <tr><td>3. 不整合</td><td>p.5 かたち・p.8 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.9 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 地層の上下と新旧（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e31_2', q:'地層ができるまでを、順にならべよう。', words:['風化','侵食','運搬','たい積'], sep:' → ',
+    hint:'もろくなる → けずる → 運ぶ → つもる。', naru:'風化 → 侵食 → 運搬 → たい積（流れがゆるい所でつもる）。'},
+  {type:'choice', id:'c1', tag:'think', vid:'e31_3', q:'地層がひっくり返っていなければ、いちばん古いのは？', opts:['いちばん下の層','いちばん上の層','いちばん厚い層'], ans:0,
+    hint:'地層は下から順につもる。', naru:'<b>下の層ほど古い</b>（地層累重の法則）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e31_3', q:'1つの層の中で、下ほど粒があらく、上ほど細かい。この構造は？', opts:['級化層理','斜交葉理','不整合'], ans:0,
+    hint:'重い粒が先にしずむ。', naru:'<b>級化層理</b>。層の上下がわかる。'},
+  {sec:'2. 堆積岩の名前（7分）'},
+  {type:'info', tag:'see', q:'堆積岩の見分け方', html:`
+    岩石のかけら：<b>礫岩</b>（2 mm 以上）・<b>砂岩</b>（1/16〜2 mm）・<b>泥岩</b>（1/16 mm 以下）<br>
+    火山灰：<b>凝灰岩</b>（かぎ層）<br>
+    生物の殻：<b>石灰岩</b>（炭酸カルシウム、塩酸で泡）・<b>チャート</b>（二酸化ケイ素、とてもかたい、泡なし）`},
+  {type:'choice', id:'c3', tag:'think', vid:'e31_10', q:'粒の大きさ 3 mm の粒が多い堆積岩は？', opts:['礫岩','砂岩','泥岩'], ans:0,
+    hint:'2 mm 以上。', naru:'<b>礫岩</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e31_7', q:'粒が 1 mm ほどの堆積岩は？', opts:['砂岩','礫岩','泥岩'], ans:0,
+    hint:'1/16〜2 mm の間。', naru:'<b>砂岩</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e31_7', q:'粒が見えないほど細かく、とてもかたい。うすい塩酸をかけても泡が出ない。名前は？', opts:['チャート','石灰岩','凝灰岩'], ans:0,
+    hint:'泡が出るのは炭酸カルシウム。', naru:'<b>チャート</b>（二酸化ケイ素）。石灰岩なら泡（二酸化炭素）が出る。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e31_4', q:'遠くはなれた地層を比べる目印（かぎ層）になりやすい岩石は？', opts:['凝灰岩','礫岩','チャート'], ans:0,
+    hint:'同じ時期に広くつもるもの。', naru:'<b>凝灰岩</b>（火山灰）。'},
+  {sec:'3. 不整合（6分）'},
+  {type:'info', tag:'see', q:'整合と不整合', html:`
+    <b>整合</b>：とぎれずに重なる。<b>不整合</b>：たい積がいったんとぎれた重なり。境目はでこぼこ。<br>
+    でき方：海でたい積 → <b>隆起</b> → 陸で<b>侵食</b> → <b>沈降</b> → ふたたびたい積（すぐ上に<b>基底礫岩</b>）。`},
+  {type:'order', id:'o2', tag:'do', vid:'e31_8', q:'不整合ができるまでを、順にならべよう。', words:['海でたい積','隆起','陸で侵食','沈降','ふたたびたい積'], sep:' → ',
+    hint:'陸に出ないと、けずられない。', naru:'たい積 → 隆起 → 侵食（でこぼこ）→ 沈降 → たい積（基底礫岩）。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e31_10', q:'不整合面のすぐ上によく見られる礫岩は？', opts:['基底礫岩','凝灰岩','チャート'], ans:0,
+    hint:'けずられたかけらが、最初につもる。', naru:'<b>基底礫岩</b>。'},
+  {sec:'4. まちがえやすい所（2分）'},
+  {type:'choice', id:'c8', tag:'boss', vid:'e31_9', q:'正しいのは？', opts:['不整合は、たい積がとぎれたしるし','不整合は、地層がずれたもの','上にある地層は、いつでも新しい'], ans:0,
+    hint:'ずれるのは断層。ひっくり返ることもある。', naru:'不整合は<b>たい積がとぎれた</b>しるし（隆起・侵食・沈降）。地層はひっくり返ることもあるので、級化層理などで上下を確かめる。'},
+  {type:'why', q:'なんで？　不整合を見つけると、その土地が一度陸になったとわかるのは？',
+    a:'不整合面は、地層が<b>侵食</b>されたでこぼこの面。侵食されるのは、隆起して<b>陸に出た</b>とき。そのあと沈降して、またつもった。'}
+  ]
+});
+
+// ===== 第2回：化石と地球の歴史（第3章・第4章・地学基礎）=====
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: '化石と地球の歴史', sub: '示準化石・示相化石・地質年代・生命の歴史', kamoku: '地学基礎',
+  video: {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 示準化石と示相化石を区別して使える<br>② 化石から、地層を古い順にならべられる<br>③ 地球と生命のできごとを、順にならべられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野3 第3章 化石と地質年代」「第4章 地球と生命の歴史」（約6分・約8分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 時代の化石・環境の化石</td><td>第3章 p.2〜p.4・p.7 例題</td></tr>
+    <tr><td>2. 地質年代</td><td>第3章 p.5</td></tr>
+    <tr><td>3. 地球と生命の歴史</td><td>第4章 p.2〜p.5・p.7・p.8 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>第3章 p.9・第4章 p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. 時代の化石・環境の化石（7分）'},
+  {type:'info', tag:'see', q:'示準化石と示相化石', html:`
+    <b>示準化石</b>：<b>時代</b>を決める（広い地域・短い期間・数が多い）。古生代：三葉虫・フズリナ／中生代：アンモナイト・恐竜／新生代：ビカリア・カヘイ石・マンモス<br>
+    <b>示相化石</b>：<b>環境</b>を知る（今もなかまが生き、すめる環境がかぎられる）。造礁サンゴ：あたたかく浅い海／シジミ：河口や湖`},
+  {type:'choice', id:'c1', tag:'think', vid:'e33_3', q:'よい示準化石の条件でないのは？', opts:['生きていた期間が長い','広い地域にすんでいた','数が多い'], ans:0,
+    hint:'時代をしぼりこみたい。', naru:'生きていた期間が<b>短い</b>ほうがよい。長いと時代がしぼれない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e33_10', q:'造礁サンゴの化石が出た地層は、どんな所でできた？', opts:['あたたかく浅い海','寒く深い海','湖'], ans:0,
+    hint:'今のサンゴ礁がある所。', naru:'<b>あたたかく浅い</b>、きれいな海。'},
+  {type:'order', id:'o1', tag:'do', vid:'e33_7', q:'化石が出た地層を、古い順にならべよう。', words:['三葉虫の地層','アンモナイトの地層','ビカリアの地層'], sep:' → ',
+    legend:'左がいちばん古い', hint:'古生代 → 中生代 → 新生代。', naru:'三葉虫（古生代）→ アンモナイト（中生代）→ ビカリア（新生代）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e33_10', q:'フズリナの化石が出た地層の時代は？', opts:['古生代','中生代','新生代'], ans:0,
+    hint:'三葉虫と同じ時代。', naru:'<b>古生代</b>。'},
+  {sec:'2. 地質年代（3分）'},
+  {type:'order', id:'o2', tag:'do', vid:'e33_5', q:'時代を古い順にならべよう。', words:['先カンブリア時代','古生代','中生代','新生代'], sep:' → ',
+    hint:'「古」→「中」→「新」。', naru:'先カンブリア（約46億年前〜）→ 古生代（約5.4億年前〜）→ 中生代（約2.5億年前〜）→ 新生代（約6600万年前〜）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e33_5', q:'時代の区切りは、何をもとに置かれている？', opts:['化石の生物が大きく入れかわる所','ちょうど1億年ごと','大きな地震が起きた所'], ans:0,
+    hint:'古生代・中生代の終わりには大量絶滅。', naru:'化石の生物が<b>大きく入れかわる</b>所。'},
+  {sec:'3. 地球と生命の歴史（10分）'},
+  {type:'info', tag:'see', q:'大きな流れ', html:`
+    約46億年前 地球誕生（マグマオーシャン）→ 海ができる → 最初の生命（約40〜38億年前）→ <b>シアノバクテリア</b>の光合成で酸素（<b>縞状鉄鉱層</b>）→ 古生代：<b>カンブリア紀の爆発</b>・<b>オゾン層</b>・植物の上陸 → 中生代：恐竜 → 新生代：ほ乳類・人類（約700万年前）`},
+  {type:'choice', id:'c5', tag:'think', vid:'e34_10', q:'縞状鉄鉱層は、何がふえたしるし？', opts:['海の中の酸素','大気の二酸化炭素','海の塩分'], ans:0,
+    hint:'酸素が海の鉄と結びついた。', naru:'シアノバクテリアがつくった<b>酸素</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e34_4', q:'生物が陸に上がれるようになったのは、何ができたから？', opts:['オゾン層','海','大森林'], ans:0,
+    hint:'有害な紫外線を防ぐ。', naru:'<b>オゾン層</b>が紫外線を防ぐようになってから。'},
+  {type:'order', id:'o3', tag:'do', vid:'e34_7', q:'できごとを古い順にならべよう。', words:['縞状鉄鉱層がさかんにできる','カンブリア紀の爆発','植物の上陸','恐竜の絶滅','人類の登場'], sep:' → ',
+    legend:'左がいちばん古い', hint:'先カンブリア → 古生代はじめ → オゾン層のあと → 中生代の終わり → 新生代。', naru:'縞状鉄鉱層 → カンブリア紀の爆発 → 植物の上陸 → 恐竜の絶滅 → 人類。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e34_8', q:'46億年を1年（365日）にたとえる。1日は約何万年？', ans:1260, unit:'万年', tol:0.02,
+    hint:'46億 ÷ 365。', naru:'46億 ÷ 365 ≒ <b>1260万年</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e34_8', q:'↑のカレンダーで、恐竜の絶滅（約6600万年前）は、大みそかの終わりから約何日前？', ans:5.2, unit:'日前', tol:0.04,
+    hint:'6600万 ÷ 1260万。', naru:'≒ <b>5.2日前</b>（12月26日ごろ）。人類（約700万年前）は約0.56日前＝大みそかの午前10時ごろ。'},
+  {sec:'4. まちがえやすい所（3分）'},
+  {type:'choice', id:'c7', tag:'boss', vid:'e33_9', q:'正しいのは？', opts:['三葉虫は古生代、アンモナイト・恐竜は中生代','三葉虫・アンモナイト・恐竜は同じ時代','サンゴの化石が出たら古生代の地層'], ans:0,
+    hint:'サンゴは環境を知る化石としてよく使う。', naru:'三葉虫は<b>古生代</b>、アンモナイト・恐竜は<b>中生代</b>。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'e34_9', vch:'第4章', q:'原始の地球の大気について正しいのは？', opts:['二酸化炭素や水蒸気が多く、酸素はほとんどなかった','はじめから酸素がたくさんあった','今と同じ成分だった'], ans:0,
+    hint:'酸素は光合成でふえた。', naru:'酸素はほとんどなく、<b>光合成</b>でふえた。'},
+  {type:'why', q:'なんで？　植物の上陸は、カンブリア紀の爆発より後なのは？',
+    a:'陸に上がるには、有害な紫外線を防ぐ<b>オゾン層</b>が必要。オゾン層は、光合成でふえた<b>酸素</b>からできた。酸素がたまってオゾン層ができるまでに時間がかかった。'}
+  ]
+});
+
+// ===== 第3回：地質図と年代の求め方（第2章＋発展・地学）=====
+LESSONS.push({
+  no: 303, field: 3, label: '分野3 第3回', title: '地質図と年代の求め方', sub: '走向と傾斜・走向線・半減期・紀の名前', kamoku: '地学',
+  video: {ch:'第2章', title:'基礎講座 地学 分野3 第2章「地質図の読み方」', len:'6分', src:'kiso_e3_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4'}, '第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4'}},
+  math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'},{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① 走向線を引いて、走向と傾く向きを読める<br>② 高さの差と水平距離から、傾斜の角度を出せる<br>③ 半減期から、年代を数値で出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野3 第2章 地質図の読み方」（約6分）と、第3章・第4章の「地学」の部分を扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 走向と傾斜</td><td>第2章 p.2〜p.4・p.6 例題</td></tr>
+    <tr><td>2. 傾斜の角度と、特別な地層</td><td>第2章 p.5・p.7 例題</td></tr>
+    <tr><td>3. 半減期で年代を出す</td><td>第3章 p.6・p.8 例題</td></tr>
+    <tr><td>4. 紀の名前</td><td>第4章 p.6</td></tr>
+    <tr><td>5. まちがえやすい所</td><td>第2章 p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 走向と傾斜（8分）'},
+  {type:'info', tag:'see', q:'走向と傾斜', html:`
+    <b>走向</b>：地層の面と水平面が交わる線（<b>水平な線</b>）の方位。例：N30°E<br>
+    <b>傾斜</b>：地層の面が水平面となす角度と、下がっていく向き。向きは走向と<b>直角</b>。例：40°SE<br>
+    <b>走向線</b>：境界線と<b>同じ高さ</b>の等高線の交点を2つ結ぶ。地層は<b>低い走向線の方へ</b>傾く。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e32_4', q:'走向線を引くときに結ぶ2点は？', opts:['境界線と、同じ高さの等高線との交点どうし','境界線と、ちがう高さの等高線との交点','等高線どうしの交点'], ans:0,
+    hint:'走向線は水平な線。', naru:'<b>同じ高さ</b>の等高線との交点どうし。水平な線になる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e32_6', q:'200 m の走向線が東西にのび、100 m の走向線はその南にある。地層の走向と傾く向きは？', opts:['走向は東西、南へ傾く','走向は東西、北へ傾く','走向は南北、南へ傾く'], ans:0,
+    hint:'低い走向線の方へ傾く。', naru:'走向は<b>東西</b>、低い方（<b>南</b>）へ傾く。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e32_9', q:'走向線が南北で、西にある走向線ほど低い。地層はどちらへ傾く？', opts:['西','東','北'], ans:0,
+    hint:'低い方へ。', naru:'<b>西</b>へ傾く。'},
+  {sec:'2. 傾斜の角度と、特別な地層（6分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'e32_7', q:'200 m と 100 m の走向線の水平距離（走向に直角）が 100 m。傾斜は何度？', ans:45, unit:'°', tol:0.01,
+    hint:'tan θ ＝ 高さの差 ÷ 水平距離。', naru:'tan θ ＝ 100 ÷ 100 ＝ 1 → <b>45°</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e32_7', q:'走向線の高さの差 50 m、水平距離 87 m。傾斜は約何度？（tan 30° ≒ 0.58）', ans:30, unit:'°', tol:0.01,
+    hint:'50 ÷ 87 ≒ 0.57。', naru:'tan θ ≒ 0.57 → 約 <b>30°</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e32_5', q:'境界線が等高線と平行。どんな地層？', opts:['水平な地層','垂直な地層','傾いた地層'], ans:0,
+    hint:'どこでも同じ高さに出ている。', naru:'<b>水平な地層</b>。地形に関係なく直線なら<b>垂直</b>な地層。'},
+  {sec:'3. 半減期で年代を出す（6分）'},
+  {type:'info', tag:'see', q:'半減期', html:`
+    放射性同位体は決まったペースで別の原子に変わる。はじめの量が<b>半分</b>になるまでの時間＝<b>半減期</b>。<br>
+    1回で 1/2、2回で 1/4、3回で 1/8。炭素14 の半減期は約 5700 年（数万年前まで）。`},
+  {type:'num', id:'n3', tag:'solve', vid:'e33_8', vch:'第3章', q:'木片の炭素14 が、生きていたときの 1/8。半減期 5700 年として、何年前にかれた？', ans:17100, unit:'年前', tol:0.01,
+    hint:'1/8 ＝ 1/2 × 1/2 × 1/2。', naru:'半減期 3回 → 5700 × 3 ＝ <b>17100 年前</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e33_10', vch:'第3章', q:'炭素14 が 1/4 に減っていた（半減期 5700 年）。何年前？', ans:11400, unit:'年前', tol:0.01,
+    hint:'1/4 は半減期 2回。', naru:'5700 × 2 ＝ <b>11400 年前</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e33_9', vch:'第3章', q:'半減期が2回たつと、はじめの量はどうなる？', opts:['1/4 が残る','0 になる','1/2 が残る'], ans:0,
+    hint:'半分の、半分。', naru:'<b>1/4</b>。0 にはならない。'},
+  {sec:'4. 紀の名前（3分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e34_6', vch:'第4章', q:'中生代の紀を、古い順にならべよう。', words:['三畳紀','ジュラ紀','白亜紀'], sep:' → ',
+    hint:'恐竜の出現 → 鳥類 → 大量絶滅。', naru:'三畳紀 → ジュラ紀 → 白亜紀（末に大量絶滅）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e34_6', vch:'第4章', q:'史上最大の大量絶滅が起きたのは？', opts:['ペルム紀の末（古生代の終わり）','白亜紀の末','第四紀'], ans:0,
+    hint:'三葉虫・フズリナが消えた。', naru:'<b>ペルム紀末</b>（約2.5億年前）。'},
+  {sec:'5. まちがえやすい所（2分）'},
+  {type:'choice', id:'c7', tag:'boss', vid:'e32_8', q:'正しいのは？', opts:['走向は水平な線の向きで、傾く向きは走向と直角','走向は地層が傾いていく向き','地層は高い走向線の方へ傾く'], ans:0,
+    hint:'走向＝水平な線。', naru:'走向は<b>水平な線</b>の向き。傾く向きはそれと<b>直角</b>で、<b>低い</b>走向線の方。'},
+  {type:'why', q:'なんで？　平らな板のような地層なのに、地質図では境界線が曲がって見えるのは？',
+    a:'地層の境界は、地表の<b>高さ（地形）</b>によって出てくる場所がずれる。谷では低い所、尾根では高い所で地表に出るので、地図の上では曲がって見える。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e41_3:'第1章 p.3 見る「山の上の袋」',e41_4:'第1章 p.4 かたち「成分と気圧」',e41_5:'第1章 p.5 かたち「4つの層」',e41_6:'第1章 p.6 かたち「なぜ気温が変わる」',e41_7:'第1章 p.7 例題1（気温減率）',e41_8:'第1章 p.8 例題2（気圧）',e41_9:'第1章 p.9 つまずき注意',
+e42_3:'第2章 p.3 見る「晴れた夜は冷える」',e42_4:'第2章 p.4 かたち「太陽放射と地球放射」',e42_5:'第2章 p.5 かたち「熱収支の図」',e42_6:'第2章 p.6 かたち「温室効果と緯度」',e42_7:'第2章 p.7 例題1（4分の1）',e42_8:'第2章 p.8 例題2（地表の収支）',e42_9:'第2章 p.9 つまずき注意',
+e43_4:'第3章 p.4 かたち「自転と転向力」',e43_5:'第3章 p.5 かたち「3つの循環」',e43_6:'第3章 p.6 かたち「ジェット気流」',e43_7:'第3章 p.7 例題1（曲がる向き）',e43_8:'第3章 p.8 例題2（追い風）',e43_9:'第3章 p.9 つまずき注意',
+e44_2:'第4章 p.2 ふり返り「飽和水蒸気量」',e44_4:'第4章 p.4 かたち「断熱膨張」',e44_5:'第4章 p.5 かたち「雨のでき方」',e44_6:'第4章 p.6 例題1（雲の高さ）',e44_7:'第4章 p.7 例題2（フェーン現象）',e44_8:'第4章 p.8 つまずき注意',
+e4ap_4:'付録 p.4「動くかべ」',e4ap_6:'付録 p.6「潜熱」',
+e45_3:'第5章 p.3 見る「冬の雪と晴れ」',e45_4:'第5章 p.4 かたち「季節と高気圧」',e45_5:'第5章 p.5 かたち「台風」',e45_6:'第5章 p.6 かたち「前線」',e45_7:'第5章 p.7 かたち「地衡風」',e45_8:'第5章 p.8 例題1（つゆ）',e45_9:'第5章 p.9 例題2（寒冷前線）',e45_10:'第5章 p.10 つまずき注意'
+});
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '大気の層と、地球のエネルギー', sub: '何が大気を温めているか', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野4 第1章「大気の構造」', len:'8分', src:'kiso_e4_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野4 第2章「地球の熱収支」', len:'8分', src:'kiso_e4_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 気圧は上空ほど下がり、気温の変わり方で大気を4つの層に分けられる<br>② 層ごとに「何が温めているか」を言える<br>③ 地球が受け取る量と出す量のつり合いを、数字で追える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野4 第1章 大気の構造」「第2章 地球の熱収支」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 気圧と4つの層</td><td>第1章 p.3〜p.8</td></tr>
+    <tr><td>2. 太陽放射と地球放射</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>3. 温室効果と緯度</td><td>第2章 p.6〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 気圧と4つの層（10分）'},
+  {type:'info', tag:'see', q:'気圧は上空ほど下がる', html:`
+    気圧は、上にある空気の重さによる圧力。上へ行くほど、上にある空気が少なくなる。<br>
+    <div class="naru">高さ約 <b>5.5 km</b> 上がるごとに、気圧は約<b>半分</b>。1000 → 500 → 250 hPa。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'e41_8', q:'地上 1000 hPa、5.5 km ごとに気圧が半分になるとする。高さ 16.5 km の気圧は？', ans:125, unit:'hPa',
+    hint:'16.5 km は 5.5 km の何倍？　半分を何回？', naru:'16.5 ÷ 5.5 ＝ 3。半分を3回で 1000 → 500 → 250 → <b>125 hPa</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'e41_5', q:'大気の層を、地表に近い順に並べよう。', words:['対流圏','成層圏','中間圏','熱圏'], sep:' → ',
+    hint:'天気の変化が起きるのがいちばん下。オゾン層があるのはその上。', naru:'<b>対流圏 → 成層圏 → 中間圏 → 熱圏</b>。境目はおよそ 11 km・50 km・85 km。'},
+  {type:'choice', id:'c1', tag:'think', vid:'e41_6', q:'成層圏で、上ほど気温が高くなるのはなぜ？', opts:['オゾンが太陽の紫外線を吸収するから','太陽に近くなるから','地面からの熱がたまるから'], ans:0,
+    hint:'「何が温めているか」で考える。', naru:'<b>オゾン</b>が紫外線を吸収して温まる。数 km 上がっても太陽までの距離はほとんど変わらない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e41_9', q:'対流圏で、上ほど気温が低いのはなぜ？', opts:['大気は地面から（下から）温められるから','上空は宇宙に近いから','上空ほど太陽の光が弱いから'], ans:0,
+    hint:'太陽の光は、大気をほとんど通りぬけて、まずどこを温める？', naru:'太陽の光はまず<b>地面</b>を温め、大気は地面から温まる。だから地面から遠い上ほど寒い。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e41_7', q:'地表の気温 18 ℃。対流圏の気温減率を 0.65 ℃／100 m とすると、高さ 4000 m の気温は？', ans:-8, unit:'℃', pre:'',
+    hint:'4000 m は 100 m の 40 倍。0.65 × 40 だけ下がる。', naru:'0.65 × 40 ＝ 26 ℃ 下がる。18 − 26 ＝ <b>−8 ℃</b>。'},
+  {sec:'2. 太陽放射と地球放射（8分）'},
+  {type:'info', tag:'see', q:'入るエネルギーと出るエネルギー', html:`
+    太陽放射（おもに<b>可視光線</b>）を受け取り、地球放射（<b>赤外線</b>）を出す。<br>
+    <div class="naru">太陽放射を 100 とすると：反射 約30、大気・雲が吸収 約20、地表が吸収 約50。宇宙へ出ていく量も合計 100 で<b>つり合う</b>。</div>`},
+  {type:'choice', id:'c3', tag:'think', vid:'e42_4', q:'地球放射（地面や大気が出す放射）は、おもにどんな光？', opts:['赤外線','可視光線','紫外線'], ans:0,
+    hint:'温度が低いものほど、波長の長い放射を出す。', naru:'地面・大気は太陽よりずっと低温なので、波長の長い<b>赤外線</b>を出す。'},
+  {type:'num', id:'n3', tag:'do', vid:'e42_5', q:'太陽放射を 100 とする。反射が 30、大気・雲の吸収が 20 のとき、地表が吸収する量は？', ans:50, unit:'',
+    hint:'100 から、地表まで届かなかった分をひく。', naru:'100 − 30 − 20 ＝ <b>50</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e42_7', q:'太陽定数を 1.37 kW/m² とする。地球全体で平均した、表面 1 m² あたりの太陽放射は約何 kW/m²？（小数第2位まで）', ans:0.34, unit:'kW/m²',
+    hint:'光を受けるのは影と同じ円（πR²）、表面積は 4πR²。', naru:'1.37 ÷ 4 ＝ <b>約 0.34 kW/m²</b>。'},
+  {sec:'3. 温室効果と緯度（7分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'e42_3', q:'冬、晴れた日の朝がくもりの日より冷えこむのはなぜ？', opts:['地面の赤外線が宇宙へにげるから','晴れると風が強くなるから','雲が太陽の光を集めるから'], ans:0,
+    hint:'夜は太陽の光が来ない。雲はどんなはたらきをする？', naru:'晴れていると地面の赤外線が宇宙へにげる（<b>放射冷却</b>）。雲は赤外線をとらえて地面へもどす。'},
+  {type:'num', id:'n5', tag:'boss', vid:'e42_8', q:'太陽放射を 100 とする。地表は太陽から 50、大気から 95 を受け取り、水の蒸発などで 30 を大気へわたす。地表の温度が一定のとき、地表が出す赤外線は？', ans:115, unit:'',
+    hint:'温度が一定 → 入る量 ＝ 出る量。', naru:'入る 50 ＋ 95 ＝ 145。出る 赤外線 ＋ 30 ＝ 145 → <b>115</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e42_6', q:'低緯度は熱があまり、高緯度は足りない。それでも低緯度がどんどん熱くならないのはなぜ？', opts:['大気と海洋が熱を高緯度へ運ぶから','低緯度の海が熱を吸いこみ続けるから','低緯度では温室効果がはたらかないから'], ans:0,
+    hint:'次の第3章「大気の大循環」の話につながる。', naru:'<b>大気と海洋</b>が熱を高緯度へ運んでいる。大気の通り道が、次回の「大気の大循環」。'},
+  {type:'why', q:'なんで？　温室効果がなければ、地表の平均気温は約 −18 ℃ になると計算される。それなのに「温室効果は悪いもの」とは言えないのはなぜ？',
+    a:'温室効果があるから、地表は平均 <b>約15 ℃</b> に保たれ、生き物がくらせる。問題なのは、二酸化炭素などがふえて<b>強まりすぎる</b>こと（分野6）。'}
+  ]
+});
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '大気の大循環と、雲のでき方', sub: '風は曲がり、上がる空気は冷える', kamoku: '地学基礎',
+  video: {ch:'第3章', title:'基礎講座 地学 分野4 第3章「大気の大循環」', len:'7分', src:'kiso_e4_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野4 第4章「雲と降水」', len:'7分', src:'kiso_e4_04.mp4'}},
+  apvideo: {ch:'第4章付録', title:'基礎講座 地学 分野4 第4章付録「なぜ、ふくらむと冷える？」', len:'4分', src:'kiso_e4_04ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① 北半球では風が右へ曲がることから、貿易風・偏西風を説明できる<br>② 湿度・露点・雲ができる高さを計算できる<br>③ フェーン現象の気温を、順を追って求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野4 第3章 大気の大循環」「第4章 雲と降水」と、付録「なぜ、ふくらむと冷える？」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 曲がる風と大循環</td><td>第3章 p.4〜p.9</td></tr>
+    <tr><td>2. 湿度と露点</td><td>第4章 p.2・p.9</td></tr>
+    <tr><td>3. 上がる空気と雲</td><td>第4章 p.3〜p.8・付録</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ、ふくらむと冷える？」を見る（約5分）</button>`},
+  {sec:'1. 曲がる風と大循環（10分）'},
+  {type:'info', tag:'see', q:'北半球では、動く空気は右へ曲がる', html:`
+    自転する地球の上で動くものは、北半球では進む向きの<b>右</b>へ曲がる（<b>転向力</b>・コリオリの力）。<br>
+    <div class="naru">赤道で上がった空気は、緯度30°付近で下りる。そこから赤道へ向かう風 → 右へ曲がって<b>北東の貿易風</b>。高緯度へ向かう風 → <b>偏西風</b>。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e43_7', q:'北半球で、南から北へ動き出した空気は、どちらへ曲がる？', opts:['東','西','曲がらない'], ans:0,
+    hint:'北を向いて立ったつもりで、右手はどちら？', naru:'北を向いたときの右は<b>東</b>。だから中緯度では西風（偏西風）になる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e43_9', q:'「西風」とは、どんな風？', opts:['西から東へ吹く風','東から西へ吹く風','西へ向かって吹いていく風'], ans:0,
+    hint:'風の名前は、吹いて「くる」向き。', naru:'風の名前は<b>吹いてくる向き</b>。西風は西から東へ吹く。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e43_5', q:'緯度30°付近に砂漠が多いのはなぜ？', opts:['亜熱帯高圧帯で下降気流が起き、雲ができにくいから','偏西風が雨雲を吹きとばすから','赤道に近く、太陽が強すぎるから'], ans:0,
+    hint:'空気が上がる所では雲ができる。下りる所では？', naru:'緯度30°付近は<b>亜熱帯高圧帯</b>。下りる空気は縮んで温まり、雲ができにくい。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e43_8', q:'風がないとき時速 900 km の飛行機が、西から時速 100 km のジェット気流を向かい風にして 4000 km 飛ぶ。かかる時間は？', ans:5, unit:'時間',
+    hint:'向かい風なので、速さは 900 − 100。', naru:'4000 ÷ 800 ＝ <b>5.0 時間</b>。追い風なら 4000 ÷ 1000 ＝ 4.0 時間。'},
+  {sec:'2. 湿度と露点（8分）'},
+  {type:'info', tag:'see', q:'飽和水蒸気量の表', html:`
+    <table class="vmap"><tr><th>気温（℃）</th><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+    <tr><th>飽和水蒸気量（g/m³）</th><td>4.8</td><td>6.8</td><td>9.4</td><td>12.8</td><td>17.3</td><td>23.0</td><td>30.4</td></tr></table>
+    <div class="naru">湿度（%）＝ 水蒸気量 ÷ 飽和水蒸気量 × 100。<b>露点</b>：水蒸気量が、ちょうど飽和水蒸気量になる温度。</div>`},
+  {type:'num', id:'n2', tag:'do', vid:'e44_2', q:'気温 25 ℃、水蒸気量 12.8 g/m³ の空気の湿度は？（整数で。上の表を使う）', ans:56, unit:'%',
+    hint:'25 ℃ の飽和水蒸気量は 23.0。', naru:'12.8 ÷ 23.0 × 100 ＝ 55.6… → <b>約 56 %</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'e44_2', q:'上の空気（水蒸気量 12.8 g/m³）の露点は？', ans:15, unit:'℃',
+    hint:'飽和水蒸気量が 12.8 になる温度を表でさがす。', naru:'表で 12.8 は <b>15 ℃</b>。15 ℃ まで冷えると水滴ができはじめる。'},
+  {sec:'3. 上がる空気と雲（12分）'},
+  {type:'info', tag:'see', q:'上がる空気は、ふくらんで冷える', html:`
+    上空ほど気圧が低いので、上がる空気はふくらみ、温度が下がる（<b>断熱膨張</b>）。<br>
+    <div class="naru">雲ができるまで：100 m ごとに約 <b>1.0 ℃</b>。雲の中：約 <b>0.5 ℃</b>（水蒸気が水滴になるとき<b>潜熱</b>を出すから）。</div>`},
+  {type:'num', id:'n4', tag:'solve', vid:'e44_6', q:'地上の気温 24 ℃、露点 16 ℃ の空気が上昇する。雲ができはじめる高さは？（露点は変わらないとする）', ans:800, unit:'m',
+    hint:'雲ができるまでは 100 m ごとに 1.0 ℃。何 ℃ 下がればいい？', naru:'24 − 16 ＝ 8 ℃。8 × 100 ＝ <b>800 m</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e4ap_4', q:'上がる空気が冷えるいちばんの理由は？', opts:['ふくらみながら、まわりの空気を押しのけてエネルギーを使うから','上空のまわりの冷たい空気に冷やされるから','太陽から遠ざかるから'], ans:0,
+    hint:'断熱＝まわりと熱のやりとりをしない。', naru:'まわりから冷やされるのではない。<b>自分がふくらむ</b>ことで冷える（付録：動くかべにぶつかる分子は遅くなる）。'},
+  {type:'order', id:'o1', tag:'do', vid:'e44_7', q:'フェーン現象で、風下が暖かくなるまでの順に並べよう。', words:['山の斜面を上がる','雲ができて雨を降らせる','山をこえて下りる','縮んで温まり、乾いた暖かい風になる'], sep:' → ',
+    hint:'上がる → 雲 → 下りる → ？', naru:'上りの雲の中は 0.5 ℃／100 m しか下がらず、雨で水を落としたので、下りは 1.0 ℃／100 m で温まる。だから<b>風下が暖かい</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'e44_7', q:'地上 20 ℃・雲の底 800 m の空気が、高さ 2000 m の山をこえ、反対側の 0 m へ下りた（雨を降らせ、下りは雲なし）。ふもとの気温は？', ans:26, unit:'℃',
+    hint:'0→800 m は 1.0 ℃／100 m、800→2000 m は 0.5 ℃／100 m、2000→0 m は 1.0 ℃／100 m。', naru:'20 − 8 ＝ 12 ℃ → 12 − 6 ＝ 6 ℃ → 6 ＋ 20 ＝ <b>26 ℃</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e44_5', q:'日本の雨の多くは、どうやってできる？', opts:['雲の上部の氷の結晶が大きくなって落ち、とちゅうでとける','雲つぶどうしがぶつかって、0 ℃ より高い雲の中だけで大きくなる','水蒸気が、そのまま雨つぶになる'], ans:0,
+    hint:'「冷たい雨」と「暖かい雨」。日本でふつうなのは？', naru:'日本の雨の多くは<b>冷たい雨</b>。氷の結晶が水蒸気を取りこんで大きくなり、とければ雨、とけなければ雪。'},
+  {type:'why', q:'なんで？　雲の中を上がる空気は、100 m ごとに約 0.5 ℃ しか下がらない。雲がない所の約 1.0 ℃ より、冷え方がゆるいのはなぜ？',
+    a:'水蒸気が水滴になるとき<b>潜熱</b>を出し、その熱が空気を温めるから。差の分だけ、潜熱が温めている。台風のエネルギー源も、この潜熱。'}
+  ]
+});
+LESSONS.push({
+  no: 403, field: 4, label: '分野4 第3回', title: '日本の四季の天気と台風', sub: '高気圧の組み合わせで読む', kamoku: '地学基礎',
+  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4'},
+  goal: '<b>今日のゴール</b><br>① 冬・つゆ・夏の天気を、高気圧（気団）の組み合わせで説明できる<br>② 育った場所から、気団の性質を言える<br>③ 台風のエネルギー源と進み方を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野4 第5章 日本の天気」の<b>前半（地学基礎）</b>と同じことを扱います。後半の前線・地衡風は、次の第4回（地学）です。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 冬の天気</td><td>p.2・p.3</td></tr>
+    <tr><td>2. 季節と高気圧</td><td>p.4・p.8</td></tr>
+    <tr><td>3. 台風</td><td>p.5・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約8分）</button>`},
+  {sec:'1. 冬の天気（8分）'},
+  {type:'info', tag:'see', q:'気団の性質は、育った場所で決まる', html:`
+    <b>大陸</b>育ち → 乾く、<b>海</b>育ち → 湿る。<b>北</b>育ち → 冷たい、<b>南</b>育ち → 暖かい。<br>
+    <div class="naru">冬は大陸の<b>シベリア高気圧</b>から、冷たく乾いた北西の季節風。天気図は<b>西高東低</b>。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e45_4', q:'シベリア高気圧の空気の性質は？', opts:['冷たく乾いている','冷たく湿っている','暖かく湿っている'], ans:0,
+    hint:'北の大陸で育った空気。', naru:'北で育つ → 冷たい、大陸で育つ → 乾く。<b>冷たく乾いている</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'e45_3', q:'冬に日本海側で雪が多くなる流れを、順に並べよう。', words:['シベリア高気圧から冷たく乾いた風','日本海で水蒸気と熱をもらう','山にぶつかって上がり、雲ができる','日本海側に雪が降る'], sep:' → ',
+    hint:'乾いた風が、どこで水蒸気をもらう？', naru:'乾いた風が<b>日本海</b>で水蒸気をもらい、山で上がって雪。山をこえた太平洋側は乾いて晴れる（フェーン現象と同じしくみ）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e45_3', q:'冬、太平洋側で晴れの日が多いのはなぜ？', opts:['山をこえて下りる風が、乾いた風になるから','太平洋高気圧が冬も強いから','太平洋側には季節風が吹かないから'], ans:0,
+    hint:'日本海側で雪として水を落とした風は、山をこえるとどうなる？', naru:'水蒸気を雪で落とし、山を下りて縮んで温まる → <b>乾いた風</b>になるので晴れる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'e45_3', q:'西高東低の気圧配置のとき、日本付近で吹く冬の季節風は、どの方角から吹く？', opts:['北西','南東','南西'], ans:0,
+    hint:'西（大陸）の高気圧から、東の低気圧へ。北半球では右へ曲がる。', naru:'シベリア高気圧から吹き出す<b>北西</b>の季節風。'},
+  {sec:'2. 季節と高気圧（10分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'e45_8', q:'つゆの時期、梅雨前線をはさむ2つの高気圧の組み合わせは？', opts:['オホーツク海高気圧と太平洋高気圧','シベリア高気圧と太平洋高気圧','移動性高気圧とシベリア高気圧'], ans:0,
+    hint:'北の海育ちと、南の海育ち。', naru:'冷たく湿った<b>オホーツク海高気圧</b>と、暖かく湿った<b>太平洋高気圧</b>。力がつり合い、間に前線が停滞する。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e45_4', q:'春や秋に、天気が数日ごとに変わりやすいのはなぜ？', opts:['移動性高気圧と低気圧が、交互に西からやってくるから','台風が毎週やってくるから','季節風の向きが毎日変わるから'], ans:0,
+    hint:'日本は偏西風の帯の中。', naru:'<b>移動性高気圧</b>と低気圧が偏西風に乗って交互に来るので、晴れと雨がくり返す。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e45_4', q:'夏の蒸し暑さをもたらす高気圧は？', opts:['太平洋高気圧','オホーツク海高気圧','シベリア高気圧'], ans:0,
+    hint:'南の海育ち → 暖かく湿る。', naru:'<b>太平洋高気圧</b>が日本をおおう（南高北低）。暖かく湿った空気で蒸し暑い。'},
+  {sec:'3. 台風（7分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'e45_5', q:'台風のおもなエネルギー源は？', opts:['暖かい海から蒸発した水蒸気が、雲になるときに出す潜熱','偏西風の強い風','陸地の温度の高さ'], ans:0,
+    hint:'第4章の付録で学んだ熱。', naru:'<b>潜熱</b>。だから海の上で発達し、上陸したり冷たい海へ進んだりすると弱まる。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e45_5', q:'日本付近まで北上した台風が、北東へ速く進むことが多いのはなぜ？', opts:['偏西風に乗るから','貿易風に押されるから','地球の自転で加速するから'], ans:0,
+    hint:'日本の上空には、西から東へ吹く強い風がある。', naru:'台風は太平洋高気圧のへりにそって北上し、日本付近で<b>偏西風</b>に乗って北東へ進む。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e45_5', q:'台風が時速 40 km で北東へ進んでいる。いま 600 km 南西にあるとき、何時間後に近づく？', ans:15, unit:'時間',
+    hint:'時間 ＝ 距離 ÷ 速さ。', naru:'600 ÷ 40 ＝ <b>15 時間</b>。偏西風に乗ると、さらに速くなることがある。'},
+  {type:'why', q:'なんで？　台風が上陸すると、だんだん弱まるのはなぜ？',
+    a:'エネルギー源は、海から蒸発する水蒸気の<b>潜熱</b>。上陸すると水蒸気が補給されず、地面との<b>摩擦</b>も大きくなるので弱まる。'}
+  ]
+});
+LESSONS.push({
+  no: 404, field: 4, label: '分野4 第4回', title: '前線と地衡風', sub: '寒気と暖気、力のつり合い', kamoku: '地学',
+  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4'},
+  goal: '<b>今日のゴール</b>（地学）<br>① 寒冷前線・温暖前線のしくみと、通過による変化を言える<br>② 地衡風が等圧線に平行に吹く理由を、2つの力で説明できる<br>③ 高気圧・低気圧の風の回り方を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野4 第5章 日本の天気」の<b>後半（地学）</b>と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 前線</td><td>p.6・p.9</td></tr>
+    <tr><td>2. 地衡風と風の回り方</td><td>p.7・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約8分）</button>`},
+  {sec:'1. 前線（12分）'},
+  {type:'info', tag:'see', q:'寒冷前線と温暖前線', html:`
+    <b>寒冷前線</b>：寒気が暖気の<b>下にもぐりこむ</b>。積乱雲 → せまい範囲に短時間の強い雨。通過後は<b>気温が下がり</b>、北よりの風。<br>
+    <b>温暖前線</b>：暖気が寒気の<b>上をはい上がる</b>。乱層雲 → 広い範囲に弱い雨が長く。通過後は<b>気温が上がり</b>、南よりの風。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e45_6', q:'寒冷前線で、積乱雲ができやすいのはなぜ？', opts:['寒気がもぐりこみ、暖気が急に押し上げられるから','暖気がゆっくり寒気の上をはい上がるから','寒気が上から下りてくるから'], ans:0,
+    hint:'急な上昇か、ゆるやかな上昇か。', naru:'寒気が暖気の下にもぐりこみ、暖気を<b>急に</b>押し上げる → 背の高い積乱雲。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e45_9', q:'ある地点で、急に強い雨が降り、そのあと気温が急に下がって北よりの風に変わった。通過したのは？', opts:['寒冷前線','温暖前線','停滞前線'], ans:0,
+    hint:'通過後に冷たい空気の中に入った。', naru:'短時間の強い雨・通過後に気温低下・北よりの風 → <b>寒冷前線</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e45_6', q:'温暖前線が近づくとき、雨のようすは？', opts:['広い範囲で、弱い雨が長く続く','せまい範囲で、短時間の強い雨','雨は降らず、晴れる'], ans:0,
+    hint:'暖気がゆっくりはい上がり、乱層雲が広がる。', naru:'乱層雲による<b>弱い雨が長く</b>続く。通過すると暖気の中に入り、気温が上がる。'},
+  {type:'order', id:'o1', tag:'do', vid:'e45_6', q:'温帯低気圧が西から近づくとき、ある地点で起きる順に並べよう。', words:['温暖前線が通過','暖かい空気の中に入る','寒冷前線が通過','冷たい空気の中に入る'], sep:' → ',
+    hint:'温帯低気圧は、東側に温暖前線、西側に寒冷前線をのばして東へ進む。', naru:'先に東側の<b>温暖前線</b>、あとから西側の<b>寒冷前線</b>が通る。気温は「上がって、下がる」。'},
+  {type:'choice', id:'c8', tag:'think', vid:'e45_8', q:'梅雨前線のような停滞前線ができるのは、どんなとき？', opts:['寒気と暖気の勢力がほぼつり合うとき','寒気が暖気を一気に押しのけるとき','高気圧が1つだけのとき'], ans:0,
+    hint:'「停滞」＝ほとんど動かない。', naru:'2つの空気の<b>勢力がつり合う</b>と、前線はほとんど動かず停滞する。'},
+  {sec:'2. 地衡風と風の回り方（10分）'},
+  {type:'info', tag:'see', q:'地衡風', html:`
+    <b>気圧傾度力</b>（高 → 低へ）と<b>転向力</b>（北半球では右へ）がつり合うと、上空の風は<b>等圧線に平行</b>に吹く。北半球では低圧側を<b>左</b>に見る。<br>
+    <div class="naru">地上付近は摩擦があるので、等圧線をななめに横切り、低気圧へ<b>反時計回り</b>に吹きこむ。</div>`},
+  {type:'choice', id:'c4', tag:'think', vid:'e45_7', q:'上空の地衡風で、つり合っている2つの力は？', opts:['気圧傾度力と転向力','重力と浮力','摩擦力と転向力'], ans:0,
+    hint:'地衡風は摩擦がない上空の風。', naru:'<b>気圧傾度力と転向力</b>。つり合うので、風は等圧線に平行に吹く。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e45_7', q:'北半球の上空で、北に低気圧、南に高気圧がある。地衡風はどちら向きに吹く？', opts:['西から東へ','東から西へ','南から北へ'], ans:0,
+    hint:'低圧側を左に見て吹く。北を左に見るには、どちらを向けばいい？', naru:'北（低圧）を左に見るのは<b>東向き</b>。だから西から東へ。中緯度の偏西風はこれ。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e45_10', q:'北半球で、高気圧から地上の風はどう吹き出す？', opts:['時計回りに吹き出す','反時計回りに吹き出す','まっすぐ外へ吹き出す'], ans:0,
+    hint:'外へ出ようとした風が、右へずれる。', naru:'右へ曲がるので<b>時計回り</b>に吹き出す。低気圧へは反時計回りに吹きこむ。南半球では逆。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e45_7', q:'地上付近の風が、等圧線をななめに横切って低気圧へ吹きこむのはなぜ？', opts:['地面との摩擦で風が弱まり、転向力も弱まるから','地上には転向力がはたらかないから','地上では気圧傾度力がはたらかないから'], ans:0,
+    hint:'上空との差は「摩擦」があるかどうか。', naru:'摩擦で風が弱まると転向力も小さくなり、<b>気圧傾度力が勝って</b>低圧側へ寄る。'},
+  {type:'choice', id:'c9', tag:'think', vid:'e45_10', q:'南半球で、地上の風は低気圧へどう吹きこむ？', opts:['時計回り','反時計回り','まっすぐ中心へ'], ans:0,
+    hint:'南半球では、転向力で左へ曲がる。', naru:'左へ曲がるので<b>時計回り</b>に吹きこむ。北半球（反時計回り）と逆。'},
+  {type:'why', q:'なんで？　寒冷前線は温暖前線より速く進み、やがて温暖前線に追いつく（閉塞前線）。寒冷前線のほうが速いのはなぜ？',
+    a:'重い<b>寒気が暖気の下にもぐりこむ</b>動きは強く速い。暖気が寒気をはい上がって押しのける温暖前線は、ゆっくりしか進めない、と説明されることが多い。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e51_3:'第1章 p.3 見る「熱帯の海の底」',e51_4:'第1章 p.4 かたち「塩分」',e51_5:'第1章 p.5 かたち「3つの層」',e51_6:'第1章 p.6 かたち「なぜ層になる」',e51_7:'第1章 p.7 例題1（塩の量）',e51_8:'第1章 p.8 例題2（層を読む）',e51_9:'第1章 p.9 つまずき注意',
+e52_4:'第2章 p.4 かたち「風が動かす」',e52_5:'第2章 p.5 かたち「日本のまわり」',e52_6:'第2章 p.6 かたち「深層循環」',e52_7:'第2章 p.7 例題1（どちら回り）',e52_8:'第2章 p.8 例題2（速さ）',e52_9:'第2章 p.9 つまずき注意',
+e53_3:'第3章 p.3 見る「ペルー沖」',e53_4:'第3章 p.4 かたち「平常時」',e53_5:'第3章 p.5 かたち「エルニーニョとラニーニャ」',e53_6:'第3章 p.6 かたち「相互作用」',e53_7:'第3章 p.7 例題1',e53_8:'第3章 p.8 例題2',e53_9:'第3章 p.9 つまずき注意'
+});
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: '海の層と海流', sub: '重い水は沈み、風は海を動かす', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野5 第1章「海水の構造」', len:'7分', src:'kiso_e5_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野5 第2章「海流」', len:'7分', src:'kiso_e5_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 塩分から、とけている塩類の量を計算できる<br>② 水温で海を3つの層に分け、深層が冷たい理由を言える<br>③ 表層の海流（風）と深層循環（密度）のちがいを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野5 第1章 海水の構造」「第2章 海流」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 塩分</td><td>第1章 p.4・p.7</td></tr>
+    <tr><td>2. 海の3つの層</td><td>第1章 p.3・p.5〜p.9</td></tr>
+    <tr><td>3. 海流</td><td>第2章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 塩分（6分）'},
+  {type:'info', tag:'see', q:'海水 1 kg に、塩類が約 35 g', html:`
+    塩分は約 <b>3.5 %</b>。いちばん多いのは<b>塩化ナトリウム</b>（約78 %）、次が塩化マグネシウム（約10 %）。<br>
+    <div class="naru">塩分の濃さは場所で少しちがうが、塩類の<b>割合</b>は世界中でほぼ同じ。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'e51_7', q:'塩分 3.5 % の海水 3.0 kg にとけている塩類は何 g？', ans:105, unit:'g',
+    hint:'3.0 kg ＝ 3000 g。その 3.5 %。', naru:'3000 × 0.035 ＝ <b>105 g</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'e51_4', q:'亜熱帯の海で塩分が高めになるのはなぜ？', opts:['蒸発がさかんで、雨が少ないから','川の水がたくさん流れこむから','海底から塩がわき出すから'], ans:0,
+    hint:'塩はそのままで、水だけがへると？', naru:'<b>蒸発</b>で水だけがへり、雨も少ないので濃くなる。雨・川の水・氷がとける所ではうすくなる。'},
+  {sec:'2. 海の3つの層（10分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e51_5', q:'低緯度の海の層を、海面から深い順に並べよう。', words:['表層混合層','水温躍層','深層'], sep:' → ',
+    hint:'風でまざる層 → 水温が急に下がる層 → 冷たく一定の層。', naru:'<b>表層混合層 → 水温躍層 → 深層</b>。深層は 2〜4 ℃ ほどで、海水の大部分をしめる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e51_8', q:'深さ 0 m で 25 ℃、100 m で 24 ℃、500 m で 9 ℃、1000 m で 5 ℃。水温躍層はどこ？', opts:['約 100〜1000 m','約 0〜100 m','約 1000 m より深い所'], ans:0,
+    hint:'水温が「急に」下がる所。', naru:'100 m から 1000 m で 24 → 5 ℃ と急に下がる。ここが<b>水温躍層</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e51_9', q:'熱帯の海でも、深層の水が冷たいのはなぜ？', opts:['高緯度の海面で冷やされて重くなった水が沈んできたから','太陽の光がとどかず暗いから','海底が冷たい岩でできているから'], ans:0,
+    hint:'冷たい水は重い。どこで冷やされた？', naru:'グリーンランド沖や南極のまわりで冷やされた<b>重い水が沈んだ</b>もの。暗いだけでは冷える理由にならない。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e51_6', q:'次のうち、いちばん重い（密度が大きい）海水は？', opts:['冷たく、塩分が高い水','暖かく、塩分が高い水','冷たく、塩分が低い水'], ans:0,
+    hint:'水温が低いほど、塩分が高いほど重い。', naru:'<b>冷たく塩分の高い水</b>がいちばん重い。だから高緯度で海氷ができる所で沈みこむ。'},
+  {sec:'3. 海流（12分）'},
+  {type:'info', tag:'see', q:'表層は風、深層は密度', html:`
+    表層の海流は、おもに<b>風</b>が動かす。北太平洋では貿易風と偏西風にはさまれた<b>時計回り</b>の亜熱帯環流。<br>
+    <div class="naru">深層循環は、水温と塩分による<b>密度の差</b>で動き、約1000〜2000年かけてめぐる。</div>`},
+  {type:'choice', id:'c5', tag:'think', vid:'e52_7', q:'南半球の大洋の亜熱帯環流は、どちら回り？', opts:['反時計回り','時計回り','回らない'], ans:0,
+    hint:'南半球では、北が低緯度（貿易風）、南が中緯度（偏西風）。', naru:'北側で西へ、南側で東へ流れるので<b>反時計回り</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e52_5', q:'日本の南岸を北東へ流れる暖流は？', opts:['黒潮（日本海流）','親潮（千島海流）','カリフォルニア海流'], ans:0,
+    hint:'亜熱帯環流の西のふち。', naru:'<b>黒潮</b>。環流の西のふちの、せまく速い流れ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e52_5', q:'暖流と寒流が出会う潮目が、よい漁場になるのはなぜ？', opts:['栄養分の多い寒流とまじり、プランクトンがふえて魚が集まるから','水温が高く、魚がたくさん卵を産むから','流れが止まって、魚がとりやすいから'], ans:0,
+    hint:'親潮（寒流）の特徴は？', naru:'栄養分の多い<b>親潮</b>と暖流が出会い、プランクトンがふえて魚が集まる。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e52_8', q:'黒潮が毎秒 1.2 m で流れるとき、1日（86400 秒）に約何 km 進む？（整数で）', ans:104, unit:'km',
+    hint:'1.2 × 86400 m を km に直す。', naru:'1.2 × 86400 ＝ 103680 m → <b>約 104 km</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'e52_8', q:'深層の水が 1日に 70 m 進むとする。40000 km を進むのに約何年かかる？（百の位までのおよその数で）', ans:1600, unit:'年', tol:0.05,
+    hint:'40000 km ＝ 40000000 m。1年は 70 × 365 m。', naru:'70 × 365 ＝ 25550 m/年。40000000 ÷ 25550 ≒ 1566 → <b>約1600年</b>。'},
+  {type:'why', q:'なんで？　海流は潮の満ち引き（潮汐）で流れている、というのはまちがい。どうちがう？',
+    a:'潮汐は月や太陽の引力による<b>行ったり来たり</b>の動き。海流は、表層は<b>風</b>、深層は<b>密度の差</b>で動く、一方向にめぐる流れ。'}
+  ]
+});
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: 'エルニーニョとラニーニャ', sub: '風が海を変え、海が風を変える', kamoku: '地学',
+  video: {ch:'第3章', title:'基礎講座 地学 分野5 第3章「大気と海洋の相互作用」', len:'7分', src:'kiso_e5_03.mp4'},
+  goal: '<b>今日のゴール</b>（地学）<br>① 平常時の太平洋赤道域（西に暖水・東で湧昇）を説明できる<br>② エルニーニョ・ラニーニャのしくみを、貿易風の変化から説明できる<br>③ 大気と海洋の相互作用と、日本への影響（傾向）を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野5 第3章 大気と海洋の相互作用」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 平常時</td><td>p.3・p.4・p.7</td></tr>
+    <tr><td>2. エルニーニョとラニーニャ</td><td>p.5・p.8</td></tr>
+    <tr><td>3. 相互作用と日本</td><td>p.6・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 平常時（8分）'},
+  {type:'info', tag:'see', q:'貿易風が、暖かい水を西へ寄せる', html:`
+    太平洋の赤道域では、<b>貿易風</b>（東から）が暖かい海面の水を<b>西</b>へ寄せる。<br>
+    <div class="naru">西（インドネシア付近）：暖水が厚い → 上昇気流 → 雨が多い。<br>東（ペルー沖）：下から冷たい水がわき上がる（<b>湧昇</b>）→ 栄養分が多く、よい漁場。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e53_4', q:'平常時、ペルー沖の海面水温が低いのはなぜ？', opts:['表面の水が西へ運ばれ、下から冷たい水がわき上がるから','南極から冷たい海流が直接流れこむから','雨が多く、海が冷やされるから'], ans:0,
+    hint:'水が運ばれていった分は、どこから補われる？', naru:'貿易風で表面の水が西へ運ばれ、そのぶん下から冷たい水が<b>湧昇</b>する。'},
+  {type:'order', id:'o1', tag:'do', vid:'e53_7', q:'平常時、インドネシア付近で雨が多くなるまでの流れを並べよう。', words:['貿易風が吹く','暖かい水が西へ寄せられる','西の海面水温が高くなる','上昇気流が起き、雨が多い'], sep:' → ',
+    hint:'風 → 海 → 空気、の順。', naru:'<b>風が海を動かし、海が空気（雨）を決める</b>。大気と海洋のつながりの基本形。'},
+  {sec:'2. エルニーニョとラニーニャ（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'e53_5', q:'エルニーニョ現象のとき、貿易風はどうなっている？', opts:['平年より弱い','平年より強い','向きが反対（西から）になる'], ans:0,
+    hint:'暖かい水が東へ広がるのは、西へ寄せる力が弱まったから。', naru:'貿易風が<b>弱まる</b> → 暖水が東へ広がる → 東部の海面水温が平年より高くなる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e53_5', q:'太平洋赤道域の東部で、海面水温が平年より低い状態が続くのは？', opts:['ラニーニャ現象','エルニーニョ現象','フェーン現象'], ans:0,
+    hint:'貿易風が強まると、湧昇はどうなる？', naru:'貿易風が強まり湧昇も強まる → 東部が低温：<b>ラニーニャ現象</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e53_8', q:'エルニーニョ現象のとき、ペルー沖の漁はどうなりやすい？', opts:['不漁になりやすい','大漁になりやすい','変わらない'], ans:0,
+    hint:'湧昇が弱まると、栄養分は？', naru:'栄養分の多い冷たい水が上がってこない → <b>不漁</b>になりやすい。名前の由来もここ。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e53_8', q:'エルニーニョ現象のとき、インドネシア付近の雨は？', opts:['少なくなり、干ばつになりやすい','多くなり、大雨になりやすい','変わらない'], ans:0,
+    hint:'暖かい海（上昇気流の場所）が東へ動く。', naru:'雨の多い場所も東へ移る → インドネシア付近は<b>雨が減る</b>。南米の太平洋側は大雨になりやすい。'},
+  {sec:'3. 相互作用と日本（7分）'},
+  {type:'order', id:'o2', tag:'do', vid:'e53_6', q:'エルニーニョが強まっていく「くり返し」を順に並べよう。', words:['貿易風が弱まる','暖かい水が東へ広がる','東西の水温差が小さくなる','東西の気圧差も小さくなる'], sep:' → ',
+    hint:'最後の「気圧差が小さくなる」と、貿易風はさらにどうなる？', naru:'気圧差が小さくなると貿易風はさらに弱まり、最初にもどる。風と海が<b>おたがいを変える</b>＝相互作用。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e53_6', q:'エルニーニョ現象のとき、日本の天気の傾向は？', opts:['冷夏・暖冬になりやすい','猛暑・寒冬になりやすい','必ず台風が多くなる'], ans:0,
+    hint:'ラニーニャのときは、その逆。', naru:'<b>冷夏・暖冬</b>になりやすい（傾向）。ラニーニャは猛暑・寒冬になりやすい。必ずではない。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e53_9', q:'「エルニーニョの年は、日本は必ず冷夏になる」は正しい？', opts:['正しくない。なりやすい傾向で、ほかの要因もある','正しい。毎回必ず冷夏になる','正しくない。エルニーニョは日本に影響しない'], ans:0,
+    hint:'動画の「つまずき注意」。', naru:'冷夏に「なりやすい」という<b>傾向</b>。ほかの要因もあるので必ずではない。'},
+  {type:'choice', id:'c8', tag:'think', vid:'e53_6', q:'ラニーニャ現象のとき、日本の夏の傾向は？', opts:['猛暑になりやすい','冷夏になりやすい','必ず雨が少なくなる'], ans:0,
+    hint:'エルニーニョのときの逆。', naru:'<b>猛暑</b>（冬は寒冬）になりやすい傾向。'},
+  {type:'why', q:'なんで？　エルニーニョ現象を「ペルー沖の海だけの現象」と考えるのはまちがい。なぜ？',
+    a:'貿易風（<b>大気</b>）が弱まることと、暖水が東へ広がること（<b>海洋</b>）がセットで起き、雨の場所や気圧も変わって世界の天気に影響するから。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e61_3:'第1章 p.3 見る「二酸化炭素のグラフ」',e61_4:'第1章 p.4 かたち「温暖化のしくみ」',e61_5:'第1章 p.5 かたち「温暖化がもたらす変化」',e61_6:'第1章 p.6 かたち「オゾン層」',e61_7:'第1章 p.7 例題1（何倍）',e61_8:'第1章 p.8 例題2（正誤）',e61_9:'第1章 p.9 つまずき注意',
+e62_3:'第2章 p.3 見る「世界の約2割」',e62_4:'第2章 p.4 かたち「災害の種類」',e62_5:'第2章 p.5 かたち「緊急地震速報」',e62_6:'第2章 p.6 例題1（あと何秒）',e62_7:'第2章 p.7 例題2（高潮）',e62_8:'第2章 p.8 つまずき注意'
+});
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '地球温暖化とオゾン層', sub: '赤外線の話と、紫外線の話', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野6 第1章「地球環境の変化」', len:'8分', src:'kiso_e6_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 地球温暖化のしくみを、温室効果と結びつけて説明できる<br>② 温暖化がもたらす変化を言える<br>③ オゾン層の破壊のしくみを、温暖化と区別して説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野6 第1章 地球環境の変化」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 温暖化のしくみ</td><td>p.3・p.4・p.7</td></tr>
+    <tr><td>2. 温暖化がもたらす変化</td><td>p.5</td></tr>
+    <tr><td>3. オゾン層</td><td>p.6・p.8・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>`},
+  {sec:'1. 温暖化のしくみ（10分）'},
+  {type:'info', tag:'see', q:'温室効果が強まる', html:`
+    化石燃料を燃やす・森林をへらす → <b>二酸化炭素がふえる</b> → 地表へもどる赤外線がふえる → 平均気温が上がる。<br>
+    <div class="naru">二酸化炭素の世界平均濃度：産業革命前 約280 ppm → 2024年 約424 ppm（気象庁「WMO温室効果ガス年報」）。<br>世界平均気温：2011〜2020年は1850〜1900年より約1.1 ℃高い（IPCC 第6次評価報告書）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e61_3', q:'マウナロアの二酸化炭素のグラフが、毎年ギザギザに上下するのはなぜ？', opts:['北半球の植物が夏に光合成でたくさん吸収するから','夏は工場が休むから','冬は海が二酸化炭素を出すから'], ans:0,
+    hint:'夏にへって、冬にふえる。', naru:'北半球の植物が夏に<b>光合成</b>で吸収するので、夏にへり冬にふえる。'},
+  {type:'num', id:'n1', tag:'do', vid:'e61_7', q:'二酸化炭素濃度が 280 ppm から 420 ppm になった。何倍？', ans:1.5, unit:'倍',
+    hint:'420 ÷ 280', naru:'420 ÷ 280 ＝ <b>1.5 倍</b>。50 % ふえた。'},
+  {type:'num', id:'n2', tag:'do', vid:'e61_3', q:'400 ppm は何 %？（ppm は 100万分の1）', ans:0.04, unit:'%',
+    hint:'400 ÷ 1000000 × 100', naru:'400 ÷ 1000000 ＝ 0.0004 → <b>0.04 %</b>。わずかな量でも、温室効果に大きくかかわる。'},
+  {type:'order', id:'o1', tag:'do', vid:'e61_4', q:'温暖化が進むしくみを、順に並べよう。', words:['化石燃料を燃やす','大気の二酸化炭素がふえる','地表へもどる赤外線がふえる','地表の平均気温が上がる'], sep:' → ',
+    hint:'温室効果は「赤外線」の話。', naru:'二酸化炭素がふえる → <b>温室効果が強まる</b>（地表へもどる赤外線がふえる）→ 気温が上がる。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e61_4', q:'次のうち、温室効果ガスでないものは？', opts:['窒素','二酸化炭素','メタン'], ans:0,
+    hint:'大気の約78 %をしめる気体は、赤外線をほとんど吸収しない。', naru:'<b>窒素</b>は赤外線をほとんど吸収しない。二酸化炭素・メタン・水蒸気などが温室効果ガス。'},
+  {sec:'2. 温暖化がもたらす変化（6分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'e61_5', q:'温暖化で海面が上がるおもな理由の組み合わせは？', opts:['海水の膨張と、陸の氷河・氷床がとけること','海に浮かぶ氷がとけることと、雨がふえること','海底が盛り上がることと、川の水がふえること'], ans:0,
+    hint:'温まった水はどうなる？　陸の上の氷がとけると？', naru:'海水が温まって<b>ふくらむ</b>ことと、<b>陸の氷</b>がとけて海へ流れこむこと。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e61_5', q:'雪や氷がとけると、温暖化がさらに進みやすくなるのはなぜ？', opts:['太陽の光の反射がへり、地面や海がより多く吸収するから','氷から二酸化炭素が出るから','雲がふえて温室効果が弱まるから'], ans:0,
+    hint:'白い雪や氷は、光をよく反射する。', naru:'白い氷がへると<b>反射がへり</b>、吸収がふえてさらに温まる。変化が変化を進める。'},
+  {sec:'3. オゾン層（9分）'},
+  {type:'info', tag:'see', q:'フロンとオゾン層', html:`
+    <b>フロン</b>が成層圏で紫外線により分解 → 出てきた<b>塩素</b>がくり返しオゾンをこわす → 地表にとどく<b>紫外線がふえる</b>。<br>
+    <div class="naru">南極上空で、南半球の春（9〜10月ごろ）に<b>オゾンホール</b>。1987年の<b>モントリオール議定書</b>でフロンを規制し、回復に向かっている。</div>`},
+  {type:'order', id:'o2', tag:'do', vid:'e61_6', q:'オゾン層がこわれるまでを、順に並べよう。', words:['フロンが大気へ出る','成層圏まで上がる','紫外線で分解され塩素が出る','塩素がオゾンをこわす'], sep:' → ',
+    hint:'フロンはこわれにくいので、ゆっくり上空まで上がる。', naru:'フロン → 成層圏 → <b>塩素</b> → オゾンを破壊。地表の紫外線がふえる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e61_8', q:'「オゾン層がこわれると、地球温暖化が進む」は正しい？', opts:['正しくない。オゾン層は紫外線、温暖化は赤外線（温室効果）の話で、別のしくみ','正しい。オゾンホールから熱が入るから','正しい。オゾンは二酸化炭素に変わるから'], ans:0,
+    hint:'「何の光の話か」で分ける。', naru:'<b>別のしくみ</b>。オゾン層 → 紫外線が地表にとどく。温暖化 → 赤外線が宇宙へにげにくくなる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e61_6', q:'オゾン層の回復につながった国際的な取り組みは？', opts:['モントリオール議定書（1987年）','パリ協定（2015年）','京都議定書（1997年）'], ans:0,
+    hint:'フロンを規制した取り決め。', naru:'<b>モントリオール議定書</b>。京都議定書・パリ協定は温暖化（温室効果ガス）の取り決め。'},
+  {type:'why', q:'なんで？　地球は昔から氷期と間氷期をくり返してきた。それでも、いまの温暖化が問題とされるのはなぜ？',
+    a:'自然の変化にくらべて、変化が<b>とても速い</b>から。二酸化炭素は数十万年の自然の変動の範囲（約180〜300 ppm）を大きくこえ、IPCC は人間の影響によることを「疑う余地がない」とした。'}
+  ]
+});
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: '自然災害と防災', sub: 'しくみを知って、備える', kamoku: '地学基礎',
+  video: {ch:'第2章', title:'基礎講座 地学 分野6 第2章「自然災害と防災」', len:'7分', src:'kiso_e6_02.mp4'},
+  goal: '<b>今日のゴール</b><br>① 日本で自然災害が多い理由を言える<br>② 地震・火山・気象による災害を、しくみで分けられる<br>③ 緊急地震速報と高潮を、計算で確かめられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野6 第2章 自然災害と防災」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 災害の種類としくみ</td><td>p.3・p.4</td></tr>
+    <tr><td>2. 緊急地震速報</td><td>p.5・p.6</td></tr>
+    <tr><td>3. 高潮とハザードマップ</td><td>p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 災害の種類としくみ（10分）'},
+  {type:'info', tag:'see', q:'日本は災害が多い', html:`
+    世界の<b>0.25 %</b>の国土に、世界のマグニチュード6以上の地震の<b>約2割</b>、活火山の<b>約7 %</b>（内閣府「平成22年版 防災白書」）。<br>
+    <div class="naru">プレートの境界にあり、梅雨前線・台風の通り道。山が多く、川が短く急。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e62_4', q:'火山の災害のうち、いちばん危険とされるものは？', opts:['火砕流','溶岩流','火山灰'], ans:0,
+    hint:'高温のガスと火山灰が、高速で流れ下る。', naru:'<b>火砕流</b>は高温・高速で、にげる時間がほとんどない。溶岩流は流れが遅いことが多い。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e62_4', q:'地震のとき、液状化が起きやすい場所は？', opts:['埋め立て地や、砂の多いゆるい地盤','かたい岩盤の山地','高い台地の上'], ans:0,
+    hint:'水をふくんだ砂が、ゆれで液体のようになる。', naru:'<b>埋め立て地・砂の多いゆるい地盤</b>。水をふくんだ砂つぶの結びつきがゆれでくずれる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e62_4', q:'日本で大雨のとき、洪水や土砂災害が起きやすい地形の理由は？', opts:['山が多く、川が短く急だから','平野が広く、川がゆるやかだから','海に囲まれているから'], ans:0,
+    hint:'降った雨が、どれだけ早く集まるか。', naru:'山が多く<b>川が短く急</b>なので、雨がすぐに川へ集まり、斜面もくずれやすい。'},
+  {sec:'2. 緊急地震速報（10分）'},
+  {type:'info', tag:'see', q:'P波とS波の速さの差を使う', html:`
+    震源の近くの地震計で<b>P波</b>（速い・小さなゆれ）をとらえ、ゆれの大きさを計算して、<b>S波</b>（おそい・大きなゆれ）がとどく前に知らせる。<br>
+    <div class="naru">地震を予知するしくみではない。起きた地震をすばやく知らせる。震源に近いと間に合わないこともある。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'e62_6', q:'震源から 105 km の町。S波の速さ 3.5 km/s。S波がとどくのは地震から何秒後？', ans:30, unit:'秒',
+    hint:'時間 ＝ 距離 ÷ 速さ', naru:'105 ÷ 3.5 ＝ <b>30 秒</b>後。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e62_6', q:'上の町で、地震から 6.0 秒後に緊急地震速報が出た。速報から大きなゆれまで何秒？', ans:24, unit:'秒',
+    hint:'S波がとどく時間 − 速報が出た時間', naru:'30 − 6.0 ＝ <b>24 秒</b>。頭を守り、火から離れる時間がある。'},
+  {type:'num', id:'n3', tag:'boss', vid:'e62_6', q:'P波 7.0 km/s、S波 3.5 km/s。P波がとどいてから S波がとどくまで 15 秒だった。震源からの距離は？', ans:105, unit:'km',
+    hint:'距離を x とすると、x ÷ 3.5 − x ÷ 7.0 ＝ 15', naru:'x/3.5 − x/7.0 ＝ x/7.0 ＝ 15 → x ＝ <b>105 km</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e62_8', q:'緊急地震速報についての説明で、正しいのは？', opts:['地震が起きてから、S波がとどく前に知らせる','地震が起きる前に、予知して知らせる','震源のすぐ近くでも、必ず間に合う'], ans:0,
+    hint:'P波とS波の「速さの差」を使う。', naru:'<b>起きてから</b>知らせるしくみ。震源に近いと、速報より先にS波が来ることもある。'},
+  {sec:'3. 高潮とハザードマップ（7分）'},
+  {type:'num', id:'n4', tag:'solve', vid:'e62_7', q:'台風の中心気圧が 960 hPa、まわりは 1010 hPa。1 hPa で海面が約 1 cm 上がるとすると、吸い上げで約何 cm 上がる？', ans:50, unit:'cm',
+    hint:'気圧の差 × 1 cm', naru:'1010 − 960 ＝ 50 → <b>約 50 cm</b>。吹き寄せや満潮が重なると、さらに高くなる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e62_7', q:'高潮が特に高くなりやすいのは、どんなとき？', opts:['台風の接近が満潮と重なり、海から陸へ強い風が吹くとき','干潮のときに、陸から海へ風が吹くとき','気圧が高く、風が弱いとき'], ans:0,
+    hint:'吸い上げ・吹き寄せ・潮の満ち引き。', naru:'<b>吸い上げ＋吹き寄せ＋満潮</b>が重なるとき。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e62_8', q:'ハザードマップで色がぬられていない場所についての考え方で、正しいのは？', opts:['想定をこえる災害もあるので、地形などから自分でも危険を考える','ぜったいに安全なので、何もしなくてよい','色がない所は、地図が未完成なだけ'], ans:0,
+    hint:'ハザードマップは「想定」にもとづく。', naru:'想定をこえる災害もある。低い土地・川や斜面の近くなど、<b>しくみから危険を考える</b>。'},
+  {type:'why', q:'なんで？　日本に災害が多いのと同じ地球の活動が、「めぐみ」ももたらしている。どんなめぐみ？',
+    a:'火山 → <b>温泉・地熱</b>・美しい景色。大雨と急な川 → <b>豊かな水</b>。川が運んだ土砂 → <b>平野</b>（人が住み、田畑になる）。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e71_2:'第1章 p.2 見る「遠くを見る＝昔を見る」',e71_3:'第1章 p.3 かたち「宇宙の歴史」',e71_4:'第1章 p.4 かたち「太陽の誕生」',e71_5:'第1章 p.5 かたち「惑星の誕生」',e71_6:'第1章 p.6 かたち「地球型と木星型」',e71_7:'第1章 p.7 例題「宇宙カレンダー」',e71_8:'第1章 p.8 例題「なかまを決める」',e71_9:'第1章 p.9 つまずき注意',e71_10:'第1章 p.10 練習',
+e72_2:'第2章 p.2 ふり返り「密度」',e72_3:'第2章 p.3 見る「金星・地球・火星」',e72_4:'第2章 p.4 かたち「地球型惑星」',e72_5:'第2章 p.5 かたち「木星型惑星の中身」',e72_6:'第2章 p.6 かたち「小さな天体」',e72_7:'第2章 p.7 例題「土星の密度」',e72_8:'第2章 p.8 例題「金星が熱いわけ」',e72_9:'第2章 p.9 つまずき注意',e72_10:'第2章 p.10 練習',
+e73_2:'第3章 p.2 ふり返り「太陽の大きさ」',e73_3:'第3章 p.3 見る「黒点の移動」',e73_4:'第3章 p.4 かたち「太陽の中」',e73_5:'第3章 p.5 かたち「彩層とコロナ」',e73_6:'第3章 p.6 かたち「黒点とフレア」',e73_7:'第3章 p.7 例題「太陽が出すエネルギー」',e73_8:'第3章 p.8 例題「自転の周期」',e73_9:'第3章 p.9 つまずき注意',e73_10:'第3章 p.10 練習',
+e74_2:'第4章 p.2 ふり返り「日周運動・年周運動」',e74_3:'第4章 p.3 見る「金星の見え方」',e74_4:'第4章 p.4 かたち「内惑星と外惑星」',e74_5:'第4章 p.5 かたち「会合周期」',e74_6:'第4章 p.6 かたち「ケプラーの法則」',e74_7:'第4章 p.7 例題「火星の会合周期」',e74_8:'第4章 p.8 例題「第3法則」',e74_9:'第4章 p.9 つまずき注意',e74_10:'第4章 p.10 練習'
+});
+
+// ===== 第1回：宇宙と太陽系のはじまり（第1章・地学基礎）=====
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: '宇宙と太陽系のはじまり', sub: 'ビッグバン・太陽の誕生・地球型と木星型', kamoku: '地学基礎',
+  video: {ch:'第1章', title:'基礎講座 地学 分野7 第1章「宇宙のはじまりと太陽系の誕生」', len:'8分', src:'kiso_e7_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 宇宙の歴史を、年代の順にならべられる<br>② 太陽と惑星ができた流れを言える<br>③ 地球型と木星型に分かれたわけを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野7 第1章 宇宙のはじまりと太陽系の誕生」（約8分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 宇宙の歴史</td><td>p.2 見る・p.3 かたち・p.7 例題</td></tr>
+    <tr><td>2. 太陽と惑星の誕生</td><td>p.4・p.5 かたち</td></tr>
+    <tr><td>3. 地球型と木星型</td><td>p.6 かたち・p.8 例題</td></tr>
+    <tr><td>4. まちがえやすい所</td><td>p.9 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>`},
+  {sec:'1. 宇宙の歴史（8分）'},
+  {type:'info', tag:'see', q:'遠くを見る ＝ 昔を見る', html:`
+    光が1年に進む距離が <b>1光年</b>（約9.5兆 km）。100万光年先の銀河の光は、100万年前にそこを出た光。
+    <div class="naru">遠い銀河ほど速く遠ざかる → 宇宙は<b>膨張</b>している。時間をもどすと、小さく熱い宇宙にたどりつく。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'e71_2', q:'「光年」は、何の単位？', opts:['距離','時間','明るさ'], ans:0,
+    hint:'「光が1年に<b>進む</b>…」', naru:'光が1年に進む<b>距離</b>。「年」が付いていても、時間の単位ではない。'},
+  {type:'order', id:'o1', tag:'do', vid:'e71_3', q:'宇宙のできごとを、古い順にならべよう。', words:['ビッグバン','宇宙の晴れ上がり','最初の恒星・銀河','太陽系の誕生'], sep:' → ',
+    legend:'左がいちばん古い',
+    hint:'約138億年前 → 約38万年後 → 数億年後 → 約46億年前', naru:'ビッグバン（約138億年前）→ 晴れ上がり（約38万年後）→ 最初の恒星・銀河（数億年後）→ 太陽系（<b>約46億年前</b>）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e71_3', q:'「宇宙の晴れ上がり」で起きたことは？', opts:['電子が原子核にとらえられ、光がまっすぐ進めるようになった','最初の星が光りはじめた','宇宙が膨張を始めた'], ans:0,
+    hint:'光をじゃましていたのは、自由に飛びまわる電子。', naru:'宇宙が冷えて、電子が原子核にとらえられた。光が電子にぶつからず<b>まっすぐ進める</b>ようになった（約38万年後）。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e71_7', q:'宇宙の138億年を1年（365日）にちぢめる。太陽系の誕生（46億年前）は、今から約何日前？', ans:122, unit:'日前', tol:0.03,
+    hint:'46 ÷ 138 は約 1/3。365日にかける。', naru:'365 × 46/138 ≒ <b>122日前</b>（9月はじめ）。人類（約20万年前）は大みそかの夜11時50分ごろ。'},
+  {sec:'2. 太陽と惑星の誕生（8分）'},
+  {type:'info', tag:'see', q:'雲から、太陽と惑星へ', html:`
+    星間雲（ガスとちり）→ 重力で縮む → <b>原始太陽</b>（縮む熱で光る）→ 中心で<b>水素の核融合</b> → 太陽。<br>
+    まわりの円盤では：ちり → <b>微惑星</b>（約10 km）→ 衝突・合体 → 原始惑星 → 惑星。`},
+  {type:'order', id:'o2', tag:'do', vid:'e71_5', q:'惑星ができる順にならべよう。', words:['ちり','微惑星','原始惑星','惑星'], sep:' → ',
+    hint:'小さいものが、ぶつかって大きくなる。', naru:'ちり → 微惑星（直径 約10 km）→ 原始惑星 → 惑星。合体しきれず残ったのが、小惑星やすい星。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e71_4', q:'太陽が長いあいだ光り続けられるエネルギー源は？', opts:['中心での水素の核融合','ガスが酸素と結びついて燃えること','重力で縮み続けること'], ans:0,
+    hint:'水素の原子核 4個 → ヘリウムの原子核 1個。', naru:'<b>核融合</b>。質量がわずかにへり、その分が大きなエネルギーになる。燃える（化学反応）だけなら数千年ほどで燃えつきる計算。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e71_5', q:'できたばかりの地球の表面が、どろどろに融けていた（マグマオーシャン）理由は？', opts:['微惑星がたくさん衝突した熱','太陽に今より近かったから','核融合が起きていたから'], ans:0,
+    hint:'地球は微惑星の衝突・合体でできた。', naru:'微惑星の<b>衝突</b>のエネルギーが熱になった。'},
+  {sec:'3. 地球型と木星型（8分）'},
+  {type:'info', tag:'see', q:'雪線：水が氷になる境目', html:`
+    雪線（火星と木星の間あたり）の<b>内側</b>：材料は岩石と金属だけ → 小さく、密度が大きい<b>地球型</b>。<br>
+    <b>外側</b>：氷も材料になる → 大きな核 → 重力でガスを集める → 大きく、密度が小さい<b>木星型</b>。`},
+  {type:'choice', id:'c5', tag:'think', vid:'e71_6', q:'木星型惑星が大きくなったいちばんの理由は？', opts:['雪線の外で氷も材料になり、大きな核ができてガスを集めた','太陽から遠く、太陽の重力が弱かった','できた時期が地球型より早かった'], ans:0,
+    hint:'材料の量のちがい。', naru:'<b>氷</b>も材料になったので核が大きくなり、その重力で水素などのガスを大量に集めた。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e71_8', q:'半径が地球の約4倍、平均密度 1.3 g/cm³、環と多くの衛星がある惑星は？', opts:['木星型惑星','地球型惑星','どちらとも言えない'], ans:0,
+    hint:'大きい・密度が小さい・環。', naru:'<b>木星型</b>（この惑星は天王星）。密度 1.3 は岩石（約3）よりずっと小さい → 中身の多くはガスや氷。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e71_6', q:'地球型惑星の組み合わせは？', opts:['水星・金星・地球・火星','金星・地球・火星・木星','地球・火星・木星・土星'], ans:0,
+    hint:'雪線（火星と木星の間）より内側。', naru:'<b>水星・金星・地球・火星</b>。木星・土星・天王星・海王星が木星型。'},
+  {sec:'4. まちがえやすい所（3分）'},
+  {type:'choice', id:'c8', tag:'boss', vid:'e71_9', q:'ビッグバンについて正しいのは？', opts:['宇宙全体が、熱く小さい状態からふくらんできた','宇宙のどこか1点で爆発が起き、物質が飛び散った','銀河系の中心で起きた爆発'], ans:0,
+    hint:'どの銀河から見ても、まわりの銀河が遠ざかって見える。', naru:'宇宙<b>全体</b>がふくらんできた。宇宙に中心はない。'},
+  {type:'why', q:'なんで？　地球型惑星は小さいのに、密度が大きいのは？',
+    a:'雪線の内側では、氷が使えず<b>岩石と金属</b>だけが材料になった。重いものだけでできているので、小さくても密度が大きい（地球は約5.5 g/cm³）。'}
+  ]
+});
+
+// ===== 第2回：惑星と太陽（第2章・第3章・地学）=====
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '惑星と太陽', sub: '密度・大気・小天体・太陽のつくりと活動', kamoku: '地学',
+  video: {ch:'第2章', title:'基礎講座 地学 分野7 第2章「惑星」', len:'7分', src:'kiso_e7_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野7 第3章「太陽」', len:'8分', src:'kiso_e7_03.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 質量と半径から、惑星の密度を計算できる<br>② 大気のちがいで、表面の温度を説明できる<br>③ 太陽のつくりを、中から順に言える<br>④ 太陽定数から、太陽の出すエネルギーを計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野7 第2章 惑星」と「第3章 太陽」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 密度で中身を考える</td><td>第2章 p.2・p.7・p.10</td></tr>
+    <tr><td>2. 大気と温度・小さな天体</td><td>第2章 p.3〜p.6・p.8・p.9</td></tr>
+    <tr><td>3. 太陽のつくりと活動</td><td>第3章 p.3〜p.6・p.8・p.9</td></tr>
+    <tr><td>4. 太陽のエネルギー</td><td>第3章 p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約8分）</button>`},
+  {sec:'1. 密度で中身を考える（8分）'},
+  {type:'info', tag:'see', q:'密度 ＝ 質量 ÷ 体積', html:`
+    体積は<b>半径の3乗</b>に比例。地球の何倍かで考えると：<br>
+    <div class="fml">密度（地球の何倍）＝ 質量（何倍）÷ 半径（何倍）³</div>
+    めやす：水 1.0　岩石 約3　鉄 約7.9　地球 約5.5（g/cm³）`},
+  {type:'num', id:'n1', tag:'do', vid:'e72_7', q:'土星の質量は地球の95倍、半径は9.4倍。体積は地球の約何倍？（9.4³）', ans:830, unit:'倍', tol:0.02,
+    hint:'9.4 × 9.4 × 9.4', naru:'9.4³ ≒ <b>830倍</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e72_7', q:'では、土星の平均密度は？（地球 5.5 g/cm³）', ans:0.63, unit:'g/cm³', tol:0.06,
+    hint:'5.5 × 95 ÷ 830', naru:'5.5 × 95 ÷ 830 ≒ <b>0.63 g/cm³</b>（約0.6）。水より小さい → 中身のほとんどが水素とヘリウム。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e72_10', q:'火星の質量は地球の0.11倍、半径は0.53倍。平均密度は？（地球 5.5 g/cm³）', ans:4.1, unit:'g/cm³', tol:0.04,
+    hint:'0.53³ ≒ 0.149。5.5 × 0.11 ÷ 0.149', naru:'5.5 × 0.11 ÷ 0.149 ≒ <b>4.1 g/cm³</b>。岩石と金属の地球型。'},
+  {sec:'2. 大気と温度・小さな天体（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'e72_8', q:'金星（約460℃）が、太陽により近い水星（昼 約430℃）より熱いわけは？', opts:['二酸化炭素の厚い大気の温室効果','金星のほうが大きいから','金星の中心で核融合が起きているから'], ans:0,
+    hint:'地面から出る熱（赤外線）は、どうなる？', naru:'厚い二酸化炭素の大気が熱を吸収し、宇宙へにげにくい（<b>温室効果</b>）。大気が熱を運ぶので夜も冷えない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e72_4', q:'水星や火星の大気が、ほとんどない・うすい理由として正しいのは？', opts:['小さくて重力が弱く、気体をつなぎとめにくい','太陽から遠いから','中心に鉄が多いから'], ans:0,
+    hint:'気体をつなぎとめるのは何の力？', naru:'<b>重力</b>が弱いと、気体が宇宙へにげやすい。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e72_5', q:'天王星・海王星が青く見えるのは？', opts:['大気のメタンが赤い光を吸収するから','表面が海でおおわれているから','温度が高いから'], ans:0,
+    hint:'大気の成分に注目。', naru:'<b>メタン</b>が赤い光を吸収し、青い光が多くもどってくる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e72_9', q:'すい星の尾がのびる向きは？', opts:['いつも太陽と反対側','進む向きの後ろ','いつも太陽のほう'], ans:0,
+    hint:'尾を押しているのは、太陽からの光の圧力や太陽風。', naru:'<b>太陽と反対側</b>。太陽から遠ざかるときは、尾が前を向くこともある。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e72_6', q:'小惑星が多くあるのは？', opts:['火星と木星の間','海王星より外','水星と金星の間'], ans:0,
+    hint:'「小惑星帯」の場所。', naru:'<b>火星と木星の間</b>。海王星より外は太陽系外縁天体（冥王星など）。'},
+  {sec:'3. 太陽のつくりと活動（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e73_4', q:'太陽のつくりを、中心から外へならべよう。', words:['中心核','放射層','対流層','光球','彩層','コロナ'], sep:' → ',
+    hint:'核融合 → 光で運ぶ → 対流で運ぶ → 見える表面 → 外側の大気。', naru:'中心核（核融合）→ 放射層 → 対流層 → <b>光球</b>（見える表面 約5800 K）→ 彩層（約1万 K）→ コロナ（100万 K 以上）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e73_9', q:'黒点が黒く見えるのは？', opts:['まわり（約5800 K）より温度が低い（約4000 K）から','温度が0 K に近い穴だから','月のかげがうつっているから'], ans:0,
+    hint:'黒点も十分熱い。', naru:'約4000 K で熱いが、まわりより<b>低い</b>ので、くらべて暗く見える。強い磁場が対流をおさえている。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e73_8', q:'黒点が6日間で、太陽の中心から見て約80°動いた。地球から見た自転の周期は約何日？', ans:27, unit:'日', tol:0.03,
+    hint:'360° ÷（80° ÷ 6日）', naru:'360 ÷ 13.3 ≒ <b>27日</b>。地球も公転で動くので、本当の自転周期は赤道付近で約25日。'},
+  {type:'choice', id:'c7', tag:'think', vid:'e73_6', q:'大きなフレアのあと、地球で起こることとして<b>まちがっている</b>のは？', opts:['日食が起こる','オーロラ','デリンジャー現象（短波通信の障害）'], ans:0,
+    hint:'日食は、月が太陽をかくす現象。', naru:'フレアで起こるのは、オーロラ・磁気嵐・デリンジャー現象など。<b>日食</b>は月の位置で決まり、フレアとは関係ない。'},
+  {sec:'4. 太陽のエネルギー（5分）'},
+  {type:'num', id:'n5', tag:'boss', vid:'e73_7', q:'太陽定数 1.37 kW/m²、太陽と地球の距離 1.5×10¹¹ m。太陽が1秒間に出す全エネルギーは何×10²⁶ W？', ans:3.9, unit:'×10²⁶ W', tol:0.04,
+    hint:'半径 1.5×10¹¹ m の球の表面積 4πr² に、1.37×10³ W/m² をかける。', naru:'4 × 3.14 × (1.5×10¹¹)² ≒ 2.8×10²³ m²。× 1.37×10³ ≒ <b>3.9×10²⁶ W</b>。'},
+  {type:'why', q:'なんで？　太陽のコロナ（100万 K 以上）は、光球（約5800 K）よりずっと熱いのに、ふだんは見えないのは？',
+    a:'コロナのガスは、とても<b>うすい</b>ので、出す光が弱い。まぶしい光球の光にかき消されてしまう。月が光球をかくす皆既日食のときに見える。'}
+  ]
+});
+
+// ===== 第3回：天体の位置と運動（第4章・地学）=====
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '天体の位置と運動', sub: '日周運動・内惑星と外惑星・会合周期・ケプラー', kamoku: '地学',
+  video: {ch:'第4章', title:'基礎講座 地学 分野7 第4章「天体の位置と運動」', len:'9分', src:'kiso_e7_04.mp4'},
+  goal: '<b>今日のゴール</b><br>① 日周運動・年周運動の角度を計算できる<br>② 内惑星・外惑星がいつ見えるか言える<br>③ 会合周期を計算できる<br>④ ケプラーの第3法則で周期・距離を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野7 第4章 天体の位置と運動」（約8分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 星の見かけの動き</td><td>p.2 ふり返り</td></tr>
+    <tr><td>2. 内惑星と外惑星</td><td>p.3 見る・p.4 かたち</td></tr>
+    <tr><td>3. 会合周期</td><td>p.5 かたち・p.7 例題・p.9 注意</td></tr>
+    <tr><td>4. ケプラーの法則</td><td>p.6 かたち・p.8 例題</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. 星の見かけの動き（6分）'},
+  {type:'info', tag:'see', q:'日周運動と年周運動', html:`
+    <b>日周運動</b>（地球の自転）：1日で360° → <b>1時間に15°</b>、東から西へ。<br>
+    <b>年周運動</b>（地球の公転）：同じ時刻の星は、1日に約1°、1か月に約30° 西へずれる。`},
+  {type:'num', id:'n1', tag:'do', vid:'e74_2', q:'午後8時に真南にあった星。午後11時には、真南から西へ何度動いている？', ans:45, unit:'°', tol:0.001,
+    hint:'1時間に15°。3時間では？', naru:'15° × 3 ＝ <b>45°</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e74_2', q:'今夜の午後9時に真南に見えた星。2か月後の午後9時には、真南から西へ約何度の位置に見える？', ans:60, unit:'°', tol:0.001,
+    hint:'年周運動は1か月に約30°。', naru:'30° × 2 ＝ <b>60°</b> 西。同じ位置に見えるのは、時刻を4時間早めた午後5時ごろ（60 ÷ 15）。'},
+  {sec:'2. 内惑星と外惑星（7分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'e74_4', q:'金星が真夜中に見えないのは？', opts:['内惑星なので、太陽から一定の角度（最大 約47°）以上はなれないから','金星は暗いから','金星の自転が遅いから'], ans:0,
+    hint:'地球から見て、金星はいつも太陽の近くにいる。', naru:'内惑星は<b>最大離角</b>以上、太陽からはなれない。真夜中（太陽と反対側）には来られない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e74_4', q:'夕方、西の空に「よいの明星」が見えるころ、金星はどの位置にある？', opts:['東方最大離角のころ','西方最大離角のころ','外合'], ans:0,
+    hint:'太陽より「東」にあると、太陽が沈んだあとに見える。', naru:'<b>東方最大離角</b>のころ。西方最大離角のころは明け方の東の空（明けの明星）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e74_4', q:'火星が真夜中に南の空に見え、いちばん明るくなる位置は？', opts:['衝','合','内合'], ans:0,
+    hint:'太陽・地球・火星が一直線で、火星が太陽と反対側。', naru:'<b>衝</b>。地球にいちばん近づく。合は太陽の向こう側で見えない。'},
+  {sec:'3. 会合周期（8分）'},
+  {type:'info', tag:'see', q:'会合周期は「追い抜き」', html:`
+    外惑星　<div class="fml">1/<i>S</i> ＝ 1/<i>E</i> − 1/<i>P</i></div>
+    内惑星　<div class="fml">1/<i>S</i> ＝ 1/<i>P</i> − 1/<i>E</i></div>
+    <i>E</i> ＝ 1年（地球）、<i>P</i>：惑星の公転周期、<i>S</i>：会合周期。速いほうが1年に何周多く回るか ＝ 1/<i>S</i>。`},
+  {type:'num', id:'n3', tag:'solve', vid:'e74_7', q:'火星の公転周期は1.88年。会合周期は約何年？', ans:2.1, unit:'年', tol:0.03,
+    hint:'1/S ＝ 1 − 1/1.88', naru:'1 − 0.532 ＝ 0.468。S ≒ <b>2.1年</b>（約2年2か月ごとに火星が接近）。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e74_10', q:'金星の公転周期は0.62年。会合周期は約何年？', ans:1.6, unit:'年', tol:0.04,
+    hint:'内惑星：1/S ＝ 1/0.62 − 1', naru:'1.61 − 1 ＝ 0.61。S ≒ <b>1.6年</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'e74_9', q:'会合周期が1.09年の外惑星（木星）。公転周期は約何年？', ans:12, unit:'年', tol:0.05,
+    hint:'1/1.09 ＝ 1 − 1/P。1/P ＝ 1 − 0.917', naru:'1/P ＝ 1 − 0.917 ＝ 0.083 → P ≒ <b>12年</b>。会合周期と公転周期は別もの。'},
+  {sec:'4. ケプラーの法則（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'e74_6', q:'ケプラーの第2法則から言えることは？', opts:['惑星は太陽に近いところで速く動く','惑星は一定の速さで動く','遠い惑星ほど速く動く'], ans:0,
+    hint:'同じ時間にえがく面積が同じ。距離が短いなら…', naru:'面積速度が一定 → 太陽に<b>近いと速く</b>、遠いとゆっくり。'},
+  {type:'num', id:'n6', tag:'solve', vid:'e74_8', q:'太陽からの平均距離 4.0 天文単位の小惑星。公転周期は何年？', ans:8.0, unit:'年', tol:0.02,
+    hint:'a³ ＝ T²（天文単位と年）。4.0³ ＝ 64', naru:'T ＝ √64 ＝ <b>8.0年</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'e74_10', q:'公転周期が 27 年の天体。太陽からの平均距離は何天文単位？', ans:9.0, unit:'天文単位', tol:0.02,
+    hint:'a³ ＝ 27² ＝ 729。3乗して 729 になる数は？', naru:'a³ ＝ 729 → a ＝ <b>9.0 天文単位</b>。'},
+  {type:'why', q:'なんで？　火星は、衝のころだけ、星座の中を逆向き（東から西）に動いて見えるのは？',
+    a:'衝のころ、内側を速く回る<b>地球が火星を追い抜く</b>。追い抜かれる車が後ろへ下がって見えるのと同じで、火星が逆にもどるように見える（逆行）。'}
+  ]
+});
+
+Object.assign(VMAP,{
+e81_2:'第1章 p.2 見る「オリオン座」',e81_3:'第1章 p.3 かたち「等級」',e81_4:'第1章 p.4 かたち「年周視差」',e81_5:'第1章 p.5 かたち「絶対等級」',e81_6:'第1章 p.6 かたち「色と温度」',e81_7:'第1章 p.7 例題「距離と絶対等級」',e81_8:'第1章 p.8 例題「遠い星の絶対等級」',e81_9:'第1章 p.9 つまずき注意',e81_10:'第1章 p.10 練習',
+ap:'付録「等級と対数」',
+e82_2:'第2章 p.2 見る「HR図」',e82_3:'第2章 p.3 かたち「3つのグループ」',e82_4:'第2章 p.4 かたち「主系列と質量」',e82_5:'第2章 p.5 かたち「恒星の一生」',e82_6:'第2章 p.6 例題「重い星の寿命」',e82_7:'第2章 p.7 例題「大きさを出す」',e82_8:'第2章 p.8 つまずき注意',e82_9:'第2章 p.9 練習',
+e83_2:'第3章 p.2 見る「天の川」',e83_3:'第3章 p.3 かたち「銀河系のつくり」',e83_4:'第3章 p.4 かたち「散開星団と球状星団」',e83_5:'第3章 p.5 かたち「星間物質と回転」',e83_6:'第3章 p.6 例題「1周の時間」',e83_7:'第3章 p.7 例題「星団の年齢」',e83_8:'第3章 p.8 つまずき注意',e83_9:'第3章 p.9 練習',
+e84_2:'第4章 p.2 見る「銀河の形」',e84_3:'第4章 p.3 かたち「銀河の集まり」',e84_4:'第4章 p.4 かたち「赤方偏移」',e84_5:'第4章 p.5 かたち「ハッブル・ルメートルの法則」',e84_6:'第4章 p.6 かたち「宇宙の膨張」',e84_7:'第4章 p.7 例題「後退速度」',e84_8:'第4章 p.8 例題「宇宙の年齢」',e84_9:'第4章 p.9 つまずき注意',e84_10:'第4章 p.10 練習'
+});
+
+// ===== 第1回：恒星の明るさと色（第1章＋付録・地学）=====
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '恒星の明るさと色', sub: '等級・年周視差・絶対等級・スペクトル型', kamoku: '地学',
+  video: {ch:'第1章', title:'基礎講座 地学 分野8 第1章「恒星の明るさと色」', len:'7分', src:'kiso_e8_01.mp4'},
+  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野8 第1章 付録「等級と対数」', len:'5分', src:'kiso_e8_01ap.mp4'},
+  math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① 等級の差から、明るさの比を出せる<br>② 年周視差から距離を出せる<br>③ 見かけの等級と距離から、絶対等級を出せる<br>④ 色（スペクトル型）から温度の高低を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野8 第1章 恒星の明るさと色」（約7分）と、付録「等級と対数」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 等級と明るさ</td><td>第1章 p.3・付録</td></tr>
+    <tr><td>2. 年周視差と距離</td><td>第1章 p.4・p.7</td></tr>
+    <tr><td>3. 絶対等級</td><td>第1章 p.5・p.8・付録 p.6</td></tr>
+    <tr><td>4. 色と温度</td><td>第1章 p.2・p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「等級と対数」を見る（約6分）</button>`},
+  {sec:'1. 等級と明るさ（8分）'},
+  {type:'info', tag:'see', q:'5等級で100倍', html:`
+    等級は<b>数が小さいほど明るい</b>。<b>5等級の差 ＝ 100倍</b>。1等級の差 ＝ 100<sup>1/5</sup> ≒ <b>2.5倍</b>。
+    <div class="naru">2等級差 ≒ 2.5² ≒ 6.3倍、3等級差 ≒ 2.5³ ≒ 16倍。10等級差 ＝ 100 × 100 ＝ 1万倍。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'e81_9', q:'いちばん明るく見える星は？', opts:['−1.5等','0等','3等'], ans:0,
+    hint:'数が小さいほど明るい。', naru:'<b>−1.5等</b>（シリウス）。マイナスは1等より明るい。'},
+  {type:'num', id:'n1', tag:'solve', vid:'e81_3', q:'1等星は、6等星の何倍明るい？', ans:100, unit:'倍', tol:0.001,
+    hint:'差は5等級。', naru:'5等級差なので <b>100倍</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e81_3', q:'2.0等の星は、7.0等の星の何倍明るい？', ans:100, unit:'倍', tol:0.001,
+    hint:'差は何等級？', naru:'7.0 − 2.0 ＝ 5等級 → <b>100倍</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'ap', q:'シリウス（−1.5等）は、6.0等星の約何倍明るい？（ヒント：7.5等級差 ＝ 5等級差 × 1.5）', ans:1000, unit:'倍', tol:0.03,
+    hint:'100 の 1.5乗 ＝ 100 × 10', naru:'100<sup>1.5</sup> ＝ 100 × 10 ＝ <b>約1000倍</b>。'},
+  {sec:'2. 年周視差と距離（6分）'},
+  {type:'info', tag:'see', q:'距離 ＝ 1 ÷ 年周視差', html:`
+    <div class="fml">距離 [パーセク] ＝ 1 ÷ <i>p</i> [秒]</div>
+    1秒 ＝ 1/3600 度。1パーセク ≒ 3.26光年。`},
+  {type:'num', id:'n4', tag:'do', vid:'e81_7', q:'年周視差 0.10 秒の星までの距離は？', ans:10, unit:'パーセク', tol:0.001,
+    hint:'1 ÷ 0.10', naru:'<b>10 パーセク</b>（約33光年）。'},
+  {type:'num', id:'n5', tag:'solve', vid:'e81_10', q:'年周視差 0.25 秒の星までの距離は、約何光年？（1パーセク ＝ 3.26光年）', ans:13, unit:'光年', tol:0.03,
+    hint:'まずパーセク：1 ÷ 0.25 ＝ 4.0', naru:'4.0 パーセク × 3.26 ≒ <b>13光年</b>。'},
+  {sec:'3. 絶対等級（8分）'},
+  {type:'info', tag:'see', q:'10パーセクにならべたら', html:`
+    <b>絶対等級</b>：星を10パーセクの距離に置いたときの等級（本当の明るさ）。<br>
+    明るさは距離の2乗に反比例 → 距離10倍で明るさ 1/100 → <b>5等級</b>暗く見える。
+    <div class="fml"><i>m</i> − <i>M</i> ＝ 5 log₁₀ <i>d</i> − 5</div>`},
+  {type:'num', id:'n6', tag:'solve', vid:'e81_8', q:'見かけの等級 3.0等の星が、100パーセクの距離にある。絶対等級は？（符号も入れる）', ans:-2.0, unit:'等', tol:0.02,
+    hint:'10パーセクに近づける → 距離 1/10 → 明るさ100倍 → 5等級小さく。', naru:'3.0 − 5 ＝ <b>−2.0等</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'ap', q:'1000パーセクにある星が、見かけの等級 12等で見えた。絶対等級は？', ans:2, unit:'等', tol:0.02,
+    hint:'m − M ＝ 5 log₁₀ 1000 − 5 ＝ 15 − 5', naru:'m − M ＝ 10 → M ＝ 12 − 10 ＝ <b>2等</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e81_5', q:'太陽の見かけの等級は約−27等、絶対等級は約4.8等。ここから言えることは？', opts:['太陽は、近いからとても明るく見えるだけの、ふつうの明るさの星','太陽は宇宙でいちばん明るい星','太陽は10パーセクの距離にある'], ans:0,
+    hint:'絶対等級 ＝ 本当の明るさ。', naru:'本当の明るさ（約4.8等）は<b>ふつう</b>。近いので明るく見える。'},
+  {sec:'4. 色と温度（4分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e81_6', q:'スペクトル型を、表面温度が高い順にならべよう。', words:['O','B','A','F','G','K','M'], sep:' ',
+    hint:'青白い星 → 赤い星。', naru:'O → B → A → F → G → K → M。太陽は <b>G型</b>（約5800 K）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e81_2', q:'オリオン座のベテルギウス（赤）とリゲル（青白）。表面温度が高いのは？', opts:['リゲル','ベテルギウス','同じ'], ans:0,
+    hint:'青白いほど高温。', naru:'<b>リゲル</b>（1万 K 以上）。ベテルギウスは約3500 K。'},
+  {type:'why', q:'なんで？　等級は、明るさが100倍ちがっても、5しかちがわないのは？',
+    a:'人の目は、明るさの<b>差</b>ではなく<b>比</b>を感じる。だから「同じ倍率（約2.5倍）ごとに1段」と決めると、目で見た感じと合う。（付録「等級と対数」）'}
+  ]
+});
+
+// ===== 第2回：HR図と恒星の一生（第2章・地学）=====
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: 'HR図と恒星の一生', sub: '主系列星・赤色巨星・白色矮星・質量と寿命', kamoku: '地学',
+  video: {ch:'第2章', title:'基礎講座 地学 分野8 第2章「HR図と恒星の一生」', len:'7分', src:'kiso_e8_02.mp4'},
+  goal: '<b>今日のゴール</b><br>① HR図で、星のグループを見分けられる<br>② 明るさ・半径・温度の関係で計算できる<br>③ 恒星の一生を、質量で分けて言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野8 第2章 HR図と恒星の一生」（約7分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. HR図を読む</td><td>p.2 見る・p.3 かたち・p.8 注意</td></tr>
+    <tr><td>2. 明るさ・半径・温度</td><td>p.3 かたち・p.7 例題</td></tr>
+    <tr><td>3. 質量と寿命</td><td>p.4 かたち・p.6 例題</td></tr>
+    <tr><td>4. 恒星の一生</td><td>p.5 かたち</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. HR図を読む（7分）'},
+  {type:'info', tag:'see', q:'HR図の軸', html:`
+    横軸：表面温度（スペクトル型）。<b>左が高温</b>（ふつうのグラフと逆）。<br>
+    縦軸：絶対等級。<b>上が明るい</b>。<br>
+    左上〜右下の帯 ＝ <b>主系列星</b>／右上 ＝ <b>赤色巨星</b>／左下 ＝ <b>白色矮星</b>。`},
+  {type:'choice', id:'c1', tag:'do', vid:'e82_3', q:'HR図の右上にある星のなかまは？', opts:['赤色巨星','白色矮星','主系列星'], ans:0,
+    hint:'右 ＝ 低温、上 ＝ 明るい。', naru:'<b>赤色巨星</b>。低温なのに明るい → とても大きい。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e82_3', q:'白色矮星が「高温なのに暗い」のは？', opts:['とても小さい（地球くらい）から','とても遠いから','表面温度が低いから'], ans:0,
+    hint:'HR図の縦軸は絶対等級（距離は関係ない）。', naru:'光を出す表面積が<b>小さい</b>から。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e82_8', q:'主系列の帯について正しいのは？', opts:['質量のちがう星のならびで、1つの星は主系列の間ほぼ同じ場所にいる','1つの星が一生で、左上から右下へたどる道','年老いた星ほど左上にある'], ans:0,
+    hint:'主系列のどこにいるかは、何で決まる？', naru:'<b>質量</b>のちがいのならび。主系列を出ると右上（赤色巨星）へ移る。'},
+  {sec:'2. 明るさ・半径・温度（8分）'},
+  {type:'info', tag:'see', q:'明るさ ∝ 半径² × 温度⁴', html:`
+    <div class="fml"><i>L</i> ∝ <i>R</i>² <i>T</i>⁴</div>
+    温度が同じなら、明るさは半径の2乗に比例。半径が同じなら、温度の4乗に比例。`},
+  {type:'num', id:'n1', tag:'solve', vid:'e82_9', q:'表面温度が同じで、半径が10倍の星。明るさは何倍？', ans:100, unit:'倍', tol:0.001,
+    hint:'R² に比例。', naru:'10² ＝ <b>100倍</b>（5等級明るい）。'},
+  {type:'num', id:'n2', tag:'solve', vid:'e82_7', q:'表面温度が同じ星 A・B。A は B より絶対等級が10等級小さい。A の半径は B の何倍？', ans:100, unit:'倍', tol:0.001,
+    hint:'10等級 → 明るさ1万倍。R² ＝ 1万。', naru:'明るさ 1万倍 → R ＝ √10000 ＝ <b>100倍</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'e82_3', q:'半径が同じで、表面温度が2倍の星。明るさは何倍？', ans:16, unit:'倍', tol:0.001,
+    hint:'T⁴ に比例。', naru:'2⁴ ＝ <b>16倍</b>。'},
+  {sec:'3. 質量と寿命（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'e82_4', q:'主系列星で、質量が大きい星ほど…', opts:['高温で明るく、寿命は短い','低温で暗く、寿命は長い','高温で明るく、寿命も長い'], ans:0,
+    hint:'燃料は多いが、それ以上にはげしく使う。', naru:'重い星は左上（高温・明るい）。燃料を使う速さが大きく、<b>寿命は短い</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e82_6', q:'太陽（寿命 約100億年）の10倍の質量で、明るさが1万倍の主系列星。寿命は約何万年？', ans:1000, unit:'万年', tol:0.02,
+    hint:'寿命 ∝ 燃料 ÷ 使う速さ ＝ 10 ÷ 10000', naru:'100億年 × 1/1000 ＝ <b>1000万年</b>。'},
+  {sec:'4. 恒星の一生（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'e82_5', q:'太陽くらいの質量の星の一生を、順にならべよう。', words:['原始星','主系列星','赤色巨星','惑星状星雲と白色矮星'], sep:' → ',
+    hint:'核融合が始まる → 水素が少なくなりふくらむ → 外側が広がり中心が残る。', naru:'原始星 → 主系列星 → 赤色巨星 → 惑星状星雲と<b>白色矮星</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e82_5', q:'太陽の約8倍以上の重い星の最後は？', opts:['超新星爆発 → 中性子星かブラックホール','白色矮星','そのまま主系列星で終わる'], ans:0,
+    hint:'太陽は超新星爆発をしない。', naru:'<b>超新星爆発</b>。あとに中性子星かブラックホールが残る。'},
+  {type:'why', q:'なんで？　「わたしたちの体は星のかけらでできている」と言われるのは？',
+    a:'体をつくる炭素・酸素や、地球の鉄などは、<b>星の中の核融合や超新星爆発</b>で作られ、宇宙にまき散らされたもの。それが太陽系の材料になった。'}
+  ]
+});
+
+// ===== 第3回：銀河系と宇宙の膨張（第3章・第4章・地学）=====
+LESSONS.push({
+  no: 803, field: 8, label: '分野8 第3回', title: '銀河系と宇宙の膨張', sub: '銀河系のつくり・星団・ハッブル・ルメートルの法則', kamoku: '地学',
+  video: {ch:'第3章', title:'基礎講座 地学 分野8 第3章「銀河系」', len:'7分', src:'kiso_e8_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野8 第4章「銀河と宇宙の膨張」', len:'7分', src:'kiso_e8_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 銀河系のつくりと、天の川の正体を言える<br>② 散開星団と球状星団を見分けられる<br>③ ハッブル・ルメートルの法則で計算できる<br>④ 宇宙の膨張の証拠を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「地学 分野8 第3章 銀河系」と「第4章 銀河と宇宙の膨張」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 銀河系のつくり</td><td>第3章 p.2〜p.4・p.7・p.8</td></tr>
+    <tr><td>2. 銀河系の回転</td><td>第3章 p.5・p.6</td></tr>
+    <tr><td>3. 遠ざかる銀河</td><td>第4章 p.4・p.5・p.7・p.10</td></tr>
+    <tr><td>4. 宇宙の膨張</td><td>第4章 p.6・p.8・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. 銀河系のつくり（7分）'},
+  {type:'info', tag:'see', q:'横から見た銀河系', html:`
+    <b>円盤部</b>（直径 約10万光年）・中心のふくらみ <b>バルジ</b>・全体をとりまく <b>ハロー</b>。<br>
+    太陽は中心から 約2.6万光年（教科書により 約2.8万光年）。中心はいて座の方向。`},
+  {type:'choice', id:'c1', tag:'think', vid:'e83_8', q:'天の川の正体は？', opts:['銀河系の円盤を、内側から見た無数の星','銀河系の外にある、別の銀河','大気中の雲'], ans:0,
+    hint:'わたしたちは円盤の中にいる。', naru:'銀河系の<b>円盤を内側から</b>見た姿。だから空をぐるりと一周する帯に見える。'},
+  {type:'choice', id:'c2', tag:'think', vid:'e83_4', q:'球状星団について正しいのは？', opts:['ハローに多く、年老いた星の集まり','円盤部に多く、若い星の集まり','星が数十個のまばらな集まり'], ans:0,
+    hint:'すばる（散開星団）と、くらべてみよう。', naru:'球状星団：ハロー・数万〜数百万個・<b>年老いた</b>。散開星団：円盤部・数十〜数百個・若い。'},
+  {type:'choice', id:'c3', tag:'think', vid:'e83_7', q:'青白く明るい主系列星をふくむ星団は、若い・古いのどちら？', opts:['若い','古い','わからない'], ans:0,
+    hint:'青白い（重い）星の寿命は？', naru:'青白い星は寿命が短い。それが<b>まだ残っている</b> → 若い星団。'},
+  {sec:'2. 銀河系の回転（6分）'},
+  {type:'num', id:'n1', tag:'boss', vid:'e83_6', q:'太陽は中心から 2.6万光年を 220 km/s で回る。1周は約何億年？（1光年 ＝ 9.5×10¹² km、1年 ＝ 3.2×10⁷ 秒、π ＝ 3.14）', ans:2.2, unit:'億年', tol:0.05,
+    hint:'円周 2πr を km に → 220 でわって秒 → 1年の秒数でわる。', naru:'2 × 3.14 × 2.6×10⁴ × 9.5×10¹² ≒ 1.55×10¹⁸ km。÷ 220 ≒ 7.0×10¹⁵ 秒。÷ 3.2×10⁷ ≒ <b>2.2億年</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'e83_5', q:'銀河系の外側でも回る速さがほとんど落ちないことから、考えられているのは？', opts:['見えない質量（ダークマター）がたくさんある','外側ほど星がたくさんある','銀河系は回転していない'], ans:0,
+    hint:'光を出さないのに、重力ははたらくもの。', naru:'<b>ダークマター</b>。光を出さないが、重力で星の運動に影響する。'},
+  {sec:'3. 遠ざかる銀河（8分）'},
+  {type:'info', tag:'see', q:'ハッブル・ルメートルの法則', html:`
+    遠ざかる光は波長がのびる（<b>赤方偏移</b>）。後退速度 ≒ 光速 ×（波長ののび ÷ もとの波長）。
+    <div class="fml"><i>v</i> ＝ <i>H</i>₀ <i>r</i>　（<i>H</i>₀ ≒ 70 km/s/Mpc）</div>`},
+  {type:'num', id:'n2', tag:'do', vid:'e84_10', q:'<i>H</i>₀ ＝ 70 km/s/Mpc。50 Mpc の銀河の後退速度は？', ans:3500, unit:'km/s', tol:0.01,
+    hint:'70 × 50', naru:'<b>3500 km/s</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'e84_10', q:'後退速度 7000 km/s の銀河までの距離は？（<i>H</i>₀ ＝ 70）', ans:100, unit:'Mpc', tol:0.01,
+    hint:'r ＝ v ÷ H₀', naru:'7000 ÷ 70 ＝ <b>100 Mpc</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'e84_7', q:'200 Mpc の銀河の光。波長は約何％のびて見える？（<i>H</i>₀ ＝ 70、光速 3.0×10⁵ km/s）', ans:4.7, unit:'％', tol:0.03,
+    hint:'v ＝ 70 × 200 ＝ 14000 km/s。v ÷ 光速。', naru:'14000 ÷ 300000 ≒ 0.047 → <b>約4.7％</b>。'},
+  {sec:'4. 宇宙の膨張（5分）'},
+  {type:'num', id:'n5', tag:'boss', vid:'e84_8', q:'宇宙の年齢のめやす 1／<i>H</i>₀ は約何億年？（<i>H</i>₀ ＝ 70 km/s/Mpc、1 Mpc ＝ 3.1×10¹⁹ km、1年 ＝ 3.2×10⁷ 秒）', ans:140, unit:'億年', tol:0.04,
+    hint:'3.1×10¹⁹ ÷ 70 で秒。それを1年の秒数でわる。', naru:'4.4×10¹⁷ 秒 ÷ 3.2×10⁷ ≒ 1.4×10¹⁰ 年 ＝ <b>約140億年</b>（観測では約138億年）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'e84_6', q:'ビッグバンの証拠とされる「宇宙背景放射」とは？', opts:['あらゆる方向から来る約3 K の電波。晴れ上がりの光が膨張でのびたもの','太陽から来る電気を帯びた粒子','銀河系の中心のブラックホールから出る光'], ans:0,
+    hint:'分野7 第1章の「晴れ上がり」を思い出そう。', naru:'晴れ上がり（約38万年後）の光が、宇宙の膨張で波長がのび、いま約3 K の電波として<b>あらゆる方向</b>から届く。'},
+  {type:'choice', id:'c6', tag:'think', vid:'e84_9', q:'まわりの銀河がみな遠ざかって見えることについて、正しいのは？', opts:['どの銀河から見ても同じように見える。宇宙に中心はない','銀河系が宇宙の中心にある証拠','すべての銀河が銀河系から逃げている'], ans:0,
+    hint:'レーズンパンがふくらむとき、どのレーズンから見ても…', naru:'空間そのものが膨張しているので、<b>どこから見ても</b>ほかが遠ざかる。近くのアンドロメダ銀河は、重力で近づいている。'},
+  {type:'why', q:'なんで？　遠い銀河ほど、速く遠ざかるのは？',
+    a:'空間そのものが一様にふくらんでいるから。距離が2倍の銀河は、同じ時間に2倍広がるので、速さも2倍になる（<b>速さが距離に比例</b>）。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='num');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+  {n:1,layer:'固体地球',t:'地球の形と内部',s:'形と大きさ・内部構造・重力'},
+  {n:2,layer:'固体地球',t:'プレートの動き',s:'プレート・地震・火山・岩石'},
+  {n:3,layer:'固体地球',t:'地層と地球の歴史',s:'地層・化石・地質年代'},
+  {n:4,layer:'大気と海洋',t:'大気',s:'大気の構造・熱収支・大循環・天気'},
+  {n:5,layer:'大気と海洋',t:'海洋',s:'海水の構造・海流・エルニーニョ'},
+  {n:6,layer:'大気と海洋',t:'地球の環境と自然災害',s:'気候変動・防災'},
+  {n:7,layer:'宇宙',t:'太陽系',s:'太陽系の誕生・惑星・太陽'},
+  {n:8,layer:'宇宙',t:'恒星と宇宙',s:'恒星の一生・銀河・宇宙の膨張'}];
+const KISO="地学基礎";
+let FIELD=null;
+let KMODE=(()=>{try{return localStorage.getItem(KEY+'.kmode')||'all'}catch(e){return 'all'}})();
+const isKiso=l=>String(l.kamoku||'').includes('基礎');
+const visible=l=>KMODE==='all'||isKiso(l);
+function kmk(l){return String(l.kamoku||'').split('・').filter(Boolean).map(k=>`<span class="kmk ${k.includes('基礎')?'kb':'kh'}">${esc(k)}</span>`).join('')}
+function mathHTML(l){if(!l||!l.math||!l.math.length)return '';return `<div class="mathbox"><b>数学のたすけ</b>　この回で使う数学は、数学の基礎講座にあります：`+l.math.map(m=>`<a href="${m.u}" target="_blank" rel="noopener">▶ ${esc(m.t)}</a>`).join(' ')+`</div>`}
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく地学';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)} ${kmk(l)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD&&visible(l));
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく地学</div>
+    <div class="small">高校の地学を、1回30分で「なっとく」する。<br>科目（地学基礎／地学）ではなく、考え方のまとまり（分野）で並べています。各回には科目のラベルが付いています。</div><div class="kmode">表示：<button class="kmb ${KMODE==='all'?'on':''}" data-kmode="all">すべて</button><button class="kmb ${KMODE==='kiso'?'on':''}" data-kmode="kiso">${KISO}だけ</button></div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n&&visible(l)),all=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回${ls.length<all.length?`（${KISO}以外 ${all.length-ls.length}回はかくしています）`:''}</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
+  const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div> ${kmk(L)}<div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。数値は半角でも全角でも入れられます。</p>${mathHTML(L)}</div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='num'){
+    h+=`<div class="numrow">${s.pre?`<span>${fmt(s.pre)}</span>`:''}<input type="text" inputmode="decimal" class="numin" id="nin-${s.id}" ${done?`value="${esc(s.ans)}" disabled`:''} autocomplete="off"><span class="nunit">${fmt(s.unit||'')}</span>
+      <button class="btn" data-num="${s.id}" ${done?'disabled':''}>答え合わせ</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${fmt(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='num'?esc(s.ans)+' '+fmt(s.unit||''):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={};
+function numval(x){x=String(x).trim().replace(/[０-９．－ー−，]/g,c=>({'．':'.','－':'-','ー':'-','−':'-','，':''}[c]||String.fromCharCode(c.charCodeAt(0)-0xFEE0))).replace(/,/g,'').replace(/\s/g,'');
+  const m=x.match(/^(-?\d*\.?\d+)(?:[x×*]10\^?(-?\d+)|e(-?\d+))?$/i);if(!m)return null;return parseFloat(m[1])*Math.pow(10,+(m[2]||m[3]||0))}
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='num'){const el=document.getElementById('nin-'+s.id);if(el){el.value=s.ans;el.disabled=true}document.querySelectorAll(`[data-num="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.num){const s=byId(t.dataset.num),el=document.getElementById('nin-'+s.id),v=numval(el.value);
+    if(v===null){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">数を入れてね（例：12、-5.0、0.25）。</div>';return}
+    const a=+s.ans,tol=s.tol!=null?s.tol:0.02;judge(s,Math.abs(v-a)<=Math.max(Math.abs(a)*tol,1e-9));return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('numin')){const b=document.querySelector(`[data-num="${e.target.id.slice(4)}"]`);if(b)b.click()}});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,3077 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく古典</title>
+<meta name="claude:search" content="高校古典（古文・漢文）の自学アプリ。12の分野のカードから選び、各回を選択・並べかえ・返り点の読む順タップで解く。古文・漢文の本文は縦書き。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kb{writing-mode:vertical-rl;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:34px;line-height:1;display:inline-block;text-orientation:upright;margin:6px auto;padding:4px 18px;vertical-align:top}
+.kc{display:inline-block;position:relative;width:1em;height:1em;text-align:center;margin-bottom:.12em;font:inherit;color:inherit;background:none;border:0;padding:0}
+.kc.kp{height:.6em}
+.kok,.klk,.kkt,.knum{position:absolute;writing-mode:vertical-rl;font-family:system-ui,sans-serif;line-height:1;white-space:nowrap;font-weight:700}
+.kok{left:100%;top:.52em;font-size:.42em;color:#1d4ed8;margin-left:.06em}
+.klk{right:100%;top:.52em;font-size:.42em;color:#1d4ed8;margin-right:.06em}
+.kkt{right:100%;top:.62em;font-size:.4em;color:#dc2626;margin-right:.04em}
+.knum{right:100%;top:-.05em;font-size:.36em;color:#7c3aed}
+.kc.oki{color:#9ca3af}.kre .knum{right:calc(100% + 1.25em)}
+.kjb{cursor:pointer;border-radius:6px}.kjb:hover{background:#eef4ff}.kjb.on{background:#ede9fe}
+.kjwrap{display:flex;justify-content:center;background:#fffdf5;border:1px solid #e7dcc0;border-radius:12px;padding:8px;margin:8px 0}
+.kov{writing-mode:vertical-rl;text-orientation:upright;display:inline-block;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:24px;line-height:1.8;letter-spacing:.05em;vertical-align:top;margin:4px 8px;max-height:16em}
+.kdv{font-size:22px}
+.ck{font-weight:700}.cy{color:#e06500}.cj{color:#15803d}.cp{color:#1d4ed8}.cg{color:#7c3aed}
+.vbox2{display:flex;flex-direction:row-reverse;justify-content:center;gap:18px;flex-wrap:wrap}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく古典</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='koten', APP_VER='v3';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuKoten.v1';
+const YTMAP={"kiso_k1_01": "gY4AVeFLTcY", "kiso_k1_01ap": "oodt3ex2HKo", "kiso_k1_02": "CsShAx7Nxek", "kiso_k1_03": "Xo3EAI5FtFc", "kiso_k1_04": "Gc_eK-qLzi0", "kiso_k1_05": "E4d8ZQdJ4do", "kiso_k2_01": "ER8y5ghdTnA", "kiso_k2_02": "7IAPVpIhP18", "kiso_k2_03": "_oVT8JW8Vr4", "kiso_k2_04": "Q-CEkN2RMQY", "kiso_k3_04ap": "r_tF230OBbw", "kiso_k3_05": "gukCM_pGbXk", "kiso_k4_01": "WQ5wbRyCoac", "kiso_k4_02": "_4FWhe8x0UY", "kiso_k4_03": "QXc1btH0g9A", "kiso_k4_04": "Br3jtu-Ndc8", "kiso_k4_05": "67sGY0zqMLg", "kiso_k4_06": "RcS5pzR6p4A", "kiso_k5_01": "bA14wrn11KY", "kiso_k5_01ap": "_5pd_s5fb8g", "kiso_k5_02": "6wgkMMxpdMA", "kiso_k5_03": "5Gg1kqW0vy4", "kiso_k5_04": "gCqO_xlRStY", "kiso_k6_01": "1CR3CXGH6Kk", "kiso_k6_02": "qFP30gY1tgU", "kiso_k6_03": "xPyjE7WxH9c", "kiso_k6_04": "mP16sLsHFq4", "kiso_k6_05": "4BkRjQdBQ58", "kiso_k7_01": "XwrwBSNjPwU", "kiso_k7_02": "LDJd6U8jf4g", "kiso_k7_03": "hwVXWbZg8Rg", "kiso_k7_04": "sBOPyHBuy-s", "kiso_k7_05": "gAyAEGZOICw", "kiso_k7_05ap": "HDckDe-Ubs8", "kiso_k8_01": "Qu6kfkWt-1s", "kiso_k8_02": "oNasvceWMkg", "kiso_k8_03": "bpLN3VPrXIA", "kiso_k8_04": "VA1jxmKQ04c", "kiso_k8_05": "-vK03x6VJbs", "kiso_k9_01": "SZZMR3sx4Yw", "kiso_k9_01ap": "7uqWxhdsHpU", "kiso_k9_02": "eYHNWlCoR-4", "kiso_k9_03": "ZKKgofBFCkM", "kiso_k9_04": "UqBsueYtn_g", "kiso_k9_05": "GIidS3vAQ3Q", "kiso_k9_06": "KuMmQk2vuh8", "kiso_k10_01": "1gfjem3QLMI", "kiso_k10_02": "0S8cA2LlLw8", "kiso_k10_03": "ZTzm8pmQ_ec", "kiso_k10_04": "t8kenBUYesk", "kiso_k10_05": "Dh6I5w4OFCM", "kiso_k10_06": "pUfV6fWZ1Wg", "kiso_k11_01": "IELIlJtKB8A", "kiso_k11_02": "Yp6Ppudy-Os", "kiso_k11_03": "G6KJ6JqkFRo", "kiso_k11_04": "6Onn5qhay14", "kiso_k11_05": "UatnQ7Z26GU", "kiso_k11_06": "UhjPT7KO-f0", "kiso_k12_01": "nr3govgIf-s", "kiso_k12_02": "n9zAVd2kuB4", "kiso_k12_03": "OVW9e-tBkbM", "kiso_k12_04": "5q8UuOBibhE", "kiso_k2_05": "zgZTQwTD9ug", "kiso_k2_06": "E6zX-oMgx-8", "kiso_k3_01": "MIe2FMBVD94", "kiso_k3_02": "I8qzJY8si2g", "kiso_k3_03": "gLe8dFuB8Xc", "kiso_k3_04": "9JldOybuQkQ"};
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{k11_2:'p.2 問い「いふ」',k11_3:'p.3 見る',k11_4:'p.4 きまり①',k11_5:'p.5 きまり②',k11_6:'p.6 きまり③',k11_7:'p.7 例題1',k11_8:'p.8 例題2「けふ」',k11_9:'p.9 つまずき注意',k11_10:'p.10 練習',
+k12_3:'p.3 見る「2つのタイプ」',k12_4:'p.4 かたち「意味がちがう語」',k12_5:'p.5 かたち「もとの形」',k12_6:'p.6 例題「うつくし」',k12_7:'p.7 例題「ありがたし」',k12_8:'p.8 つまずき注意',k12_9:'p.9 練習',
+k13_3:'p.3 見る「省かれるもの」',k13_4:'p.4 かたち「の＝が」',k13_5:'p.5 かたち「つなぎ」',k13_6:'p.6 例題「主語」',k13_7:'p.7 例題「の」',k13_8:'p.8 つまずき注意',k13_9:'p.9 練習',
+k14_3:'p.3 見る「書く」',k14_4:'p.4 かたち「6つの活用形」',k14_5:'p.5 かたち「已然形」',k14_6:'p.6 例題1',k14_7:'p.7 例題2',k14_8:'p.8 つまずき注意',k14_9:'p.9 練習',
+k15_3:'p.3 見る',k15_4:'p.4 かたち「係り結びの法則」',k15_5:'p.5 かたち「疑問・反語」',k15_6:'p.6 例題1',k15_7:'p.7 例題2',k15_8:'p.8 つまずき注意',k15_9:'p.9 練習'});
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '書いてあるとおりに読まない', sub: '歴史的仮名遣い',
+  video: {ch:'第1章', title:'基礎講座 分野1 第1章「歴史的仮名遣い」', len:'7分', src:'kiso_k1_01.mp4', yt:'gY4AVeFLTcY'},
+  apvideo: {ch:'第1章付録', title:'基礎講座 分野1 第1章付録「なぜ書き方と読み方がずれるのか」', len:'5分', src:'kiso_k1_01ap.mp4', yt:'oodt3ex2HKo'},
+  goal: '<b>今日のゴール</b><br>① 古文は、書いてあるとおりに読まない所がある<br>② 読みかえの3つのきまりを使える<br>③「けふ」のような、2回かえる語も読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野1 第1章 歴史的仮名遣い」（約7分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 書き方と読み方</td><td>p.2 問い・p.3 見る</td></tr>
+    <tr><td>2. きまり①</td><td>p.4 かたち・p.9 つまずき注意</td></tr>
+    <tr><td>3. きまり②③</td><td>p.5・p.6 かたち・p.7 例題</td></tr>
+    <tr><td>4. 2回かえる語</td><td>p.8 例題・p.10 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ書き方と読み方がずれるのか」（約5分）</button>`},
+  {sec:'1. 書き方と読み方（4分）'},
+  {type:'info', tag:'see', q:'古文は、書いてあるとおりに読まない', html:`
+    <table class="vmap"><tr><th>書き方</th><th>読み方</th></tr><tr><td>[ko:けふ]</td><td><b>きょう</b></td></tr><tr><td>[ko:をかし]</td><td><b>おかし</b></td></tr></table>
+    この書き方を<b>歴史的仮名遣い</b>といいます。字は昔のまま、音だけが変わりました。<br>読みかえには<b>3つのきまり</b>があります。`},
+  {type:'choice', id:'c1', tag:'think', vid:'k11_3', q:'[ko:いとをかし]<br>「をかし」の読み方は？',
+    opts:['をかし','おかし','うかし'], ans:1,
+    hint:'「を」は、今のことばでは助詞（〜を）にしか使わない字。音は？',
+    naru:'「を」は「お」と読みます。<b>いと おかし</b>。'},
+  {sec:'2. きまり①　語の中の「は行」（6分）'},
+  {type:'choice', id:'c2', tag:'do', vid:'k11_4', q:'[ko:いふ]<br>読み方は？',
+    opts:['いふ','いう','ゆう'], ans:1,
+    hint:'2字め以降の「は・ひ・ふ・へ・ほ」は「わ・い・う・え・お」。',
+    naru:'2字めの「ふ」を「う」と読んで<b>いう</b>。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k11_4', q:'[ko:かほ]<br>読み方は？（顔のこと）',
+    opts:['かほ','かお','かわ'], ans:1,
+    hint:'2字めの「ほ」は？',
+    naru:'「ほ」→「お」で<b>かお</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k11_9', q:'つまずきポイント：[ko:はな]（花）<br>読み方は？',
+    opts:['わな','はな'], ans:1,
+    hint:'きまり①は、ことばの「2字め以降」だけ。',
+    naru:'ことばの<b>頭</b>の「は行」はそのまま。<b>はな</b>。'},
+  {sec:'3. きまり②③（8分）'},
+  {type:'choice', id:'c5', tag:'do', vid:'k11_5', q:'[ko:ゐなか]<br>読み方は？',
+    opts:['ゐなか','いなか','うぃなか'], ans:1,
+    hint:'「ゐ・ゑ・を」は「い・え・お」。',
+    naru:'わ行の「ゐ」は「い」。<b>いなか</b>。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k11_7', q:'[ko:かはづ]<br>読み方は？（カエルのこと）',
+    opts:['かはず','かわづ','かわず'], ans:2,
+    hint:'2字めの「は」と、「づ」の2か所を直す。',
+    naru:'「は」→「わ」（きまり①）、「づ」→「ず」（きまり②）。<b>かわず</b>。'},
+  {type:'choice', id:'c7', tag:'do', vid:'k11_6', q:'[ko:まうす]<br>読み方は？',
+    opts:['まうす','まいす','もうす'], ans:2,
+    hint:'「まう」は ma-u。a と u が続くと？',
+    naru:'「あう（au）」は「おう（ô）」。<b>もうす</b>。'},
+  {sec:'4. 2回かえる語（6分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k11_8', q:'[ko:けふ]<br>読み方が変わる順に並べよう。', words:['けふ','→けう','→きょう'],
+    hint:'まず、きまり①（ふ→う）。次に、きまり③（eu→yô）。',
+    naru:'けふ →（①）けう →（③）<b>きょう</b>。2つのきまりを順に使います。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k11_10', q:'[ko:てふてふ]<br>読み方は？',
+    opts:['てうてう','ちょうちょう','てふてふ'], ans:1,
+    hint:'「けふ」と同じ。①で「てう」、③で？',
+    naru:'てふ → てう → <b>ちょう</b>。2回ずつで<b>ちょうちょう</b>。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k11_8', q:'『枕草子』[ko:やうやう白くなりゆく]<br>「やうやう」の読み方は？',
+    opts:['やうやう','ようよう','やおやお'], ans:1,
+    hint:'「やう」は ya-u。a と u。',
+    naru:'「やう」→「よう」。<b>ようよう</b>（だんだん）。'},
+  {type:'why', q:'なんで、書き方と読み方がずれているの？',
+    a:'音は、話すうちに少しずつ変わります。でも字は、前の時代に書かれたものを手本にして書くので、昔の書き方のまま残りました。たとえば「は行」の音は、ことばの中では「わ行」の音に変わったと考えられています。だから、ずれ方には<b>きまり</b>があるのです。くわしくは付録の動画で。'}
+  ]
+});
+
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '意味がちがう単語と、書いていない主語', sub: '古文単語・主語の省略',
+  video: {ch:'第2章', title:'基礎講座 分野1 第2章「古文単語（今とちがう意味）」', len:'6分', src:'kiso_k1_02.mp4', yt:'CsShAx7Nxek'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 分野1 第3章「文の組み立てと主語の省略」', len:'6分', src:'kiso_k1_03.mp4', yt:'Xo3EAI5FtFc'}},
+  goal: '<b>今日のゴール</b><br>① 今もあるのに意味がちがう単語に気づける<br>②「が」「を」が省かれても読める。「の」が「が」の意味になる<br>③ つなぎのことばで、書いていない主語を補える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野1 第2章 古文単語」「第3章 文の組み立てと主語の省略」（各約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 今とちがう意味</td><td>第2章 p.3〜p.9</td></tr>
+    <tr><td>2. 省かれる「が」「を」</td><td>第3章 p.3・p.4・p.7</td></tr>
+    <tr><td>3. 主語を補う</td><td>第3章 p.5・p.6・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 今とちがう意味（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k12_3', q:'[ko:雪の降りたるは、いとをかし。]<br>「をかし」の意味は？',
+    opts:['笑える','趣がある','変だ'], ans:1,
+    hint:'雪が降っているのが「笑える」？　意味が通る方は？',
+    naru:'「をかし」＝<b>趣がある・おもしろい</b>。今の「おかしい（笑える）」とはちがいます。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k12_6', q:'『竹取物語』[ko:三寸ばかりなる人、いとうつくしうてゐたり。]<br>「うつくし」の意味は？',
+    opts:['きれいだ','かわいらしい','りっぱだ'], ans:1,
+    hint:'三寸は約9cm。竹の中にいた、小さな人を見て思うのは？',
+    naru:'「うつくし」＝<b>かわいらしい</b>。小さいものを、いとしく思う気持ちです。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k12_7', q:'『枕草子』[ko:ありがたきもの。舅にほめらるる婿。]<br>「ありがたし」の意味は？',
+    opts:['感謝したい','めったにない','うれしい'], ans:1,
+    hint:'「有り＋難し」。あることが、むずかしい。',
+    naru:'「ありがたし」＝<b>めったにない</b>。「妻の父にほめられる婿は、めったにない」。'},
+  {type:'choice', id:'c4', tag:'do', vid:'k12_4', q:'「あさまし」の意味は？',
+    opts:['いやしい','驚きあきれる','あさはかだ'], ans:1,
+    hint:'プラスかマイナスか。「あさむ（あきれる）」から。',
+    naru:'「あさまし」＝<b>驚きあきれる</b>。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k12_9', q:'[ko:文を見て、やがて出でぬ。]<br>「やがて」の意味は？',
+    opts:['そのうち','すぐに','やっと'], ans:1,
+    hint:'今の「やがて（そのうち）」とはちがう。',
+    naru:'「やがて」＝<b>そのまま・すぐに</b>。「手紙を見て、すぐに出ていった」。'},
+  {sec:'2. 省かれる「が」「を」（6分）', vch:'第3章'},
+  {type:'choice', id:'c6', tag:'think', vid:'k13_4', vch:'第3章', q:'[ko:雪の降りたる]<br>この「の」は、何と読む？',
+    opts:['の','が','を'], ans:1,
+    hint:'「の」のあとに「降る」という動きが続いている。',
+    naru:'名詞＋「の」＋動き・様子 → 「の」は<b>「が」</b>。「雪が降っている」。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k13_7', vch:'第3章', q:'[ko:梅の花の咲きたる]<br>「が」と読む「の」はどれ？',
+    opts:['1つめ（梅の）','2つめ（花の）','両方'], ans:1,
+    hint:'うしろに「咲く」という動きが続くのは？',
+    naru:'2つめ。「梅の花<b>が</b>咲いている」。1つめは今と同じ「の」。'},
+  {sec:'3. 主語を補う（8分）', vch:'第3章'},
+  {type:'choice', id:'c8', tag:'do', vid:'k13_5', vch:'第3章', q:'[ko:翁、竹を取りて、家に帰る。]<br>「帰る」のはだれ？',
+    opts:['翁','竹','家'], ans:0,
+    hint:'「て」でつながると、主語は同じことが多い。',
+    naru:'「て」でつながっているので、取るのも帰るのも<b>翁</b>。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k13_6', vch:'第3章', q:'『竹取物語』[ko:あやしがりて寄りて見るに、筒の中光りたり。]<br>「光りたり」の主語は？',
+    opts:['翁','筒の中','竹取物語'], ans:1,
+    hint:'「見るに」の「に」で、主語が変わりやすい。',
+    naru:'見るのは翁、光っているのは<b>筒の中</b>。「筒の中（が）光っている」。'},
+  {type:'choice', id:'c10', tag:'think', vid:'k13_8', vch:'第3章', q:'主語が<b>変わりやすい</b>つなぎのことばは？',
+    opts:['「て」','「に・を・ど・ば」'], ans:1,
+    hint:'同じ人が動作を続けるときによく使うのは「て」。',
+    naru:'「<b>に・を・ど・ば</b>」の前後は、主語が変わりやすい。ただし目安です。'},
+  {type:'why', q:'なんで古文は、主語をよく省くの？',
+    a:'古文の多くは、限られた人たちのあいだで読まれた物語や日記です。だれのことか、読み手にはわかっていたので、くり返し書かなかったと考えられます。今の日本語の会話でも「（わたしは）きのう（映画を）見た」と省きますね。省かれた主語は、<b>つなぎのことば</b>や、のちに学ぶ<b>敬語</b>（分野7）を手がかりに補います。'}
+  ]
+});
+
+LESSONS.push({
+  no: 103, field: 1, label: '分野1 第3回', title: 'うしろのことばで、形が変わる', sub: '活用形・係り結び',
+  video: {ch:'第4章', title:'基礎講座 分野1 第4章「活用と6つの活用形」', len:'6分', src:'kiso_k1_04.mp4', yt:'Gc_eK-qLzi0'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 分野1 第5章「係り結び」', len:'6分', src:'kiso_k1_05.mp4', yt:'E4d8ZQdJ4do'}},
+  goal: '<b>今日のゴール</b><br>① うしろのことばを見て、6つの活用形を言える<br>② 已然形＋ば は「〜ので」<br>③ ぞ・なむ・や・か → 連体形、こそ → 已然形で結べる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野1 第4章 活用と6つの活用形」「第5章 係り結び」（各約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 6つの活用形</td><td>第4章 p.3・p.4・p.6・p.7</td></tr>
+    <tr><td>2. 「ば」の前</td><td>第4章 p.5・p.8</td></tr>
+    <tr><td>3. 係り結び</td><td>第5章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 6つの活用形（10分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k14_4', q:'6つの活用形を、表の順に並べよう。', words:['未然形','連用形','終止形','連体形','已然形','命令形'],
+    hint:'「まだ〜ない」から始まり、「命令」で終わる。みぜん・れんよう…',
+    naru:'未然・連用・終止・連体・已然・命令。声に出して覚えよう。'},
+  {type:'choice', id:'c1', tag:'do', vid:'k14_6', q:'[ko:花咲かず。]<br>「咲か」は何形？',
+    opts:['未然形','連用形','已然形'], ans:0,
+    hint:'「ず」の前の形は？',
+    naru:'「ず」の前は<b>未然形</b>。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k14_6', q:'[ko:花の咲きたる]<br>「咲き」は何形？',
+    opts:['未然形','連用形','連体形'], ans:1,
+    hint:'「たる（たり）」「て」の前は？',
+    naru:'「たり」の前は<b>連用形</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k14_7', q:'[ko:花咲く日]<br>「咲く」は何形？',
+    opts:['終止形','連体形'], ans:1,
+    hint:'形は同じでも、うしろが名詞（日）なら？',
+    naru:'名詞につづくので<b>連体形</b>。「花咲く。」なら終止形。形だけでなく、うしろを見る。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k14_9', q:'[ko:文を読めども]<br>「読め」は何形？',
+    opts:['已然形','命令形','未然形'], ans:0,
+    hint:'「ど・ども」の前は？',
+    naru:'「ども」の前は<b>已然形</b>。'},
+  {sec:'2. 「ば」の前（5分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'k14_5', q:'[ko:雨降れば]<br>意味は？',
+    opts:['もし雨が降ったら','雨が降ったので'], ans:1,
+    hint:'「降れ」は已然形（すでにそうなった）。',
+    naru:'已然形＋ば ＝「<b>〜ので・〜すると</b>」。今の日本語の「降れば（もし）」とちがう。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k14_8', q:'「もし雨が降ったら」を古文で言うと？',
+    opts:['雨降らば','雨降れば'], ans:0,
+    hint:'「もし」は、まだそうなっていない＝未然形。',
+    naru:'未然形＋ば ＝「もし〜なら」。<b>雨降らば</b>。'},
+  {sec:'3. 係り結び（10分）', vch:'第5章'},
+  {type:'choice', id:'c7', tag:'do', vid:'k15_6', vch:'第5章', q:'『竹取物語』[ko:もと光る竹なむ一筋（ありけり）。]<br>（　）を正しい形に。',
+    opts:['ありけり','ありける','ありけれ'], ans:1,
+    hint:'「なむ」があると、結びは何形？',
+    naru:'ぞ・なむ・や・か → <b>連体形</b>。「ありける」。'},
+  {type:'choice', id:'c8', tag:'do', vid:'k15_7', vch:'第5章', q:'[ko:人こそ（知る）。]<br>（　）を正しい形に。',
+    opts:['知る','知れ','知ら'], ans:1,
+    hint:'「こそ」だけは、ちがう形で結ぶ。',
+    naru:'こそ → <b>已然形</b>。「知れ」。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k15_9', vch:'第5章', q:'[ko:花ぞ（散る）。]<br>（　）を正しい形に。',
+    opts:['散る','散れ','散り'], ans:0,
+    hint:'「ぞ」→ 連体形。四段の連体形は？',
+    naru:'連体形「<b>散る</b>」。終止形と同じ形なので、見た目は変わらない。'},
+  {type:'choice', id:'c10', tag:'think', vid:'k15_8', vch:'第5章', q:'つまずきポイント：結びが<b>已然形</b>になる係りの語は？',
+    opts:['ぞ','なむ','こそ','か'], ans:2,
+    hint:'1つだけ、仲間はずれ。',
+    naru:'<b>こそ</b>だけが已然形。ほかは連体形。'},
+  {type:'choice', id:'c11', tag:'solve', vid:'k15_5', vch:'第5章', q:'「や・か」の意味は？',
+    opts:['強調','疑問・反語','命令'], ans:1,
+    hint:'『竹取物語』「いづれの山か天に近き」＝どの山が天に近いか。',
+    naru:'や・か ＝<b>疑問・反語</b>。ぞ・なむ・こそ ＝強調（訳さなくてよい）。'},
+  {type:'why', q:'強調の「ぞ・なむ・こそ」は、なんで訳さなくていいの？',
+    a:'今の日本語には、文の終わりの形を変えて強調するしくみがありません。むりに「〜こそ…なのだ」と訳すと、かえって不自然になります。だから、ふつうの文として訳し、強調は気持ちの強さとして読み取ればよいのです。いっぽう「や・か」は疑問・反語なので、<b>訳に出します</b>。'}
+  ]
+});
+
+Object.assign(VMAP,{
+k10a_3:'p.3 見る「打ち消しの4つの字」',k10a_4:'p.4 かたち「不と無」',k10a_5:'p.5 かたち「非と勿」',k10a_6:'p.6 例題1-1（論語）',k10a_7:'p.7 例題1-2（漢詩）',k10a_8:'p.8 つまずき注意',k10a_9:'p.9 練習',
+k10b_3:'p.3 見る「打ち消し×打ち消し」',k10b_4:'p.4 かたち「二重否定の3つの形」',k10b_5:'p.5 例題2-1',k10b_6:'p.6 かたち「不常と常不」',k10b_7:'p.7 例題2-2（雑説）',k10b_8:'p.8 つまずき注意',k10b_9:'p.9 練習',
+k10c_3:'p.3 見る「文末の乎」',k10c_4:'p.4 かたち「文末のか・や」',k10c_5:'p.5 かたち「疑問詞」',k10c_6:'p.6 例題3-1（論語）',k10c_7:'p.7 例題3-2「何如と如何」',k10c_8:'p.8 つまずき注意',k10c_9:'p.9 練習',
+k10d_3:'p.3 見る「疑問と反語」',k10d_4:'p.4 かたち「反語の形」',k10d_5:'p.5 例題4-1（史記）',k10d_6:'p.6 例題4-2',k10d_7:'p.7 つまずき注意',k10d_8:'p.8 練習',
+k10e_3:'p.3 見る「使はしむ」',k10e_4:'p.4 かたち「使ＡＢ」',k10e_5:'p.5 例題5-1（戦国策）',k10e_6:'p.6 例題5-2',k10e_7:'p.7 つまずき注意',k10e_8:'p.8 練習',
+k10f_3:'p.3 見る「見はる」',k10f_4:'p.4 かたち「見・被と為Ａ所Ｂ」',k10f_5:'p.5 例題6-1（史記）',k10f_6:'p.6 例題6-2（史記）',k10f_7:'p.7 かたち「〜於Ａ」',k10f_8:'p.8 つまずき注意',k10f_9:'p.9 練習'});
+LESSONS.push({
+  no: 1001, field: 10, label: '分野10 第1回', title: '打ち消しを読む', sub: '不・無・非・勿／二重否定・部分否定',
+  video: {ch:'第1章', title:'基礎講座 分野10 第1章「否定 不・無・非・勿」', len:'6分', src:'kiso_k10_01.mp4', yt:'1gfjem3QLMI'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 分野10 第2章「二重否定・部分否定」', len:'6分', src:'kiso_k10_02.mp4', yt:'0S8cA2LlLw8'}},
+  goal: '<b>今日のゴール</b><br>① 不＝ず、無＝なし、非＝あらず、勿＝なかれ<br>② 打ち消し×打ち消し＝強い肯定（二重否定）<br>③「不常」（いつも〜とは限らない）と「常不」（いつも〜ない）を区別する',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野10 第1章 否定」「第2章 二重否定・部分否定」（各約6分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 打ち消しの4つの字</td><td>第1章 p.3〜p.9</td></tr>
+    <tr><td>2. 二重否定</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>3. 部分否定</td><td>第2章 p.6〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 打ち消しの4つの字（10分）'},
+  {type:'info', tag:'see', q:'打ち消しの字は4つ', html:`
+    <table class="vmap"><tr><th>字</th><th>読み</th><th>意味</th></tr>
+    <tr><td>不</td><td>ず</td><td>〜しない（動作）</td></tr>
+    <tr><td>無</td><td>なし</td><td>〜がない（もの）</td></tr>
+    <tr><td>非</td><td>あらず</td><td>〜ではない</td></tr>
+    <tr><td>勿</td><td>なかれ</td><td>〜するな</td></tr></table>
+    <div class="naru">書き下し文で<b>ひらがな</b>にするのは「不（ず）」。「無し」「非ず」「勿かれ」は漢字のまま書くことが多い。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k10a_8', q:'{{kb:不[レ]知(ラ)}}<br>正しい書き下し文は？',
+    opts:['知ら不','知らず','不知ら'], ans:1,
+    hint:'「不」は古文の打消の助動詞「ず」。助動詞は書き下しで、ひらがな？漢字？',
+    naru:'「知らず」。「不」は助動詞「ず」なので、書き下し文では<b>ひらがな</b>にします。'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k10a_4', q:'「人がいない」。読む順にタップしよう。', kb:'無(シ)[レ]人', yomi:'人無し',
+    hint:'「無」にレ点。すぐ下の「人」から。',
+    naru:'人 → 無（シ）。「人無し」。ものや人が「ない」ときは「無」。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k10a_4', q:'「水がない」と言いたい。<br>（　）に入る字は？　「（　）水」',
+    opts:['不','無','勿'], ans:1,
+    hint:'「水」は動作？もの？',
+    naru:'ものが「ない」は<b>無</b>（なし）。「不」は「行かず」のように動作を打ち消します。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k10a_5', q:'{{kb:我(ハ)非(ズ)[レ]王(ニ)}}<br>意味は？',
+    opts:['わたしは王ではない','わたしには王がいない','わたしは王になるな'], ans:0,
+    hint:'「非」＝あらず。「〜に非ず」は？',
+    naru:'「我は王に非ず」＝わたしは王<b>ではない</b>。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k10a_5', q:'「言うな」。読む順にタップしよう。', kb:'勿(カレ)[レ]言(フ)', yomi:'言ふ勿かれ',
+    hint:'レ点の付いた「勿」は、あとまわし。',
+    naru:'言（フ）→ 勿（カレ）。「言ふ勿かれ」＝言うな（禁止）。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k10a_6', q:'論語の一節（前半）。読む順にタップしよう。', kb:'己(ノ)所(ハ)[レ]不(ル)[レ]欲(セ)', yomi:'己の欲せざる所は',
+    hint:'「所」にも「不」にもレ点。まず「己」、次に「欲」、そこから1字ずつ返る。',
+    naru:'己 → 欲 → 不 → 所。「己の欲せざる所は」。「不」に「ル」が付くと「ざる」（「ず」の連体形）。'},
+  {sec:'2. 二重否定（8分）'},
+  {type:'kjun', id:'j4', tag:'do', vid:'k10b_3', vch:'第2章', q:'打ち消しが2つ。読む順にタップしよう。', kb:'無(シ)[レ]不(ル)[レ]知(ラ)', yomi:'知らざる無し',
+    hint:'レ点が2つ続く。いちばん下の「知」から、1字ずつ上へ。',
+    naru:'知 → 不 → 無。「知らざる無し」。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k10b_3', vch:'第2章', q:'「知らざる無し」の意味は？',
+    opts:['何も知らない','知らないことはない＝何でも知っている','知るはずがない'], ans:1,
+    hint:'「知らない」ことが「無い」。',
+    naru:'打ち消し×打ち消し＝<b>強い肯定</b>。「何でも知っている」。'},
+  {type:'order', id:'o1', tag:'do', vid:'k10b_4', vch:'第2章', q:'{{kb:不[レ]可(カラ)[レ]不(ル)[レ]学(バ)}}<br>書き下し文になるよう並べよう。', words:['学ばざる','べからず'],
+    hint:'いちばん下の「学」から返る。「可」は「べし」、打ち消すと「べからず」。',
+    naru:'「学ばざるべからず」＝学ばないのはいけない＝<b>学ばねばならない</b>。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k10b_5', vch:'第2章', q:'{{kb:無(シ)[二]人(トシテ)不(ルハ)[一レ]知(ラ)}}<br>「人として知らざるは無し」の意味は？',
+    opts:['知っている人はいない','だれもが知っている','人は知ってはいけない'], ans:1,
+    hint:'知らない人が「無い」。',
+    naru:'知らない人は1人もいない＝<b>だれもが知っている</b>。'},
+  {sec:'3. 部分否定（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'k10b_6', vch:'第2章', q:'{{kb:伯楽(ハ)不[二]常(ニハ)有(ラ)[一]}}<br>「伯楽は常には有らず」の意味は？',
+    opts:['伯楽はいつもいない','伯楽はいつもいるとは限らない'], ans:1,
+    hint:'「不」が「常」より上。「常に」まで打ち消すと？',
+    naru:'「不＋常」は<b>部分否定</b>。「いつも、ではない」＝いつもいるとは限らない。'},
+  {type:'kjun', id:'j5', tag:'do', vid:'k10b_6', vch:'第2章', q:'読む順にタップしよう。', kb:'不[二]常(ニハ)有(ラ)[一]', yomi:'常には有らず',
+    hint:'「不」に二。一の付いた「有」まで読んでから。',
+    naru:'常（ニハ）→ 有（ラ）→ 不。「常には有らず」。送り仮名の「ハ」が部分否定の目じるし。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k10b_9', vch:'第2章', q:'「必ず勝つとは限らない」と言っている書き下しは？',
+    opts:['必ず勝たず','必ずしも勝たず'], ans:1,
+    hint:'部分否定の目じるしは「は」「しも」。',
+    naru:'「<b>必ずしも</b>勝たず」（不必勝）＝必ず勝つとは限らない。「必ず勝たず」（必不勝）は「絶対に勝たない」。'},
+  {type:'why', q:'なんで字の順番で意味が変わるの？',
+    a:'打ち消しの字は、<b>その下にあるもの</b>を打ち消します。「不常有」は「常に有る」をまるごと打ち消すので「いつもある、わけではない」。「常不有」は「常に」が外にあって「有らず」だけを打ち消すので「いつも、ない」。日本語でも「いつも来るわけではない」と「いつも来ない」はちがいますね。'}
+  ]
+});
+LESSONS.push({
+  no: 1002, field: 10, label: '分野10 第2回', title: 'たずねる文と反語', sub: '〜か・〜や／何・誰・孰／〜ん（や）',
+  video: {ch:'第3章', title:'基礎講座 分野10 第3章「疑問」', len:'6分', src:'kiso_k10_03.mp4', yt:'ZTzm8pmQ_ec'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野10 第4章「反語」', len:'5分', src:'kiso_k10_04.mp4', yt:'t8kenBUYesk'}},
+  goal: '<b>今日のゴール</b><br>① 文末の「乎・哉・也・与・邪」は「か・や」（ひらがな）<br>② 疑問詞（何・誰・孰）でたずねる文を見つける<br>③ 文末が「〜ん（や）」なら反語＝「〜だろうか、いや〜ない」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野10 第3章 疑問」「第4章 反語」（各約5〜6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 文末の「か・や」</td><td>第3章 p.3・p.4・p.8</td></tr>
+    <tr><td>2. 疑問詞</td><td>第3章 p.5〜p.7</td></tr>
+    <tr><td>3. 反語</td><td>第4章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約5分）</button>`},
+  {sec:'1. 文末の「か」「や」（7分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k10c_3', q:'読む順にタップしよう。', kb:'汝(ハ)知(ル)[レ]之(ヲ)乎', yomi:'汝は之を知るか',
+    hint:'「知」にレ点。最後の「乎」も読む字（置き字ではない）。',
+    naru:'汝 → 之 → 知 → 乎。「汝は之を知るか」。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k10c_8', q:'文の終わりの「乎」は、書き下し文でどう書く？',
+    opts:['「乎」と漢字で書く','「か」とひらがなで書く','置き字なので書かない'], ans:1,
+    hint:'文末の「乎」は、古文の係助詞「か」「や」に当たる。助詞は？',
+    naru:'文末の「乎」は助詞「か・や」。書き下しでは<b>ひらがな</b>。置き字になるのは文の途中のとき。'},
+  {sec:'2. 疑問詞（8分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'k10c_5', q:'{{kb:誰(カ)来(タル)}}<br>「誰か来たる」の意味は？',
+    opts:['だれが来たのか','だれも来ない','だれか来てほしい'], ans:0,
+    hint:'「誰」は「たれ」＝だれ。たずねる文。',
+    naru:'「だれが来たのか」。「誰か」の「か」は係助詞なので、文末は連体形「来たる」。'},
+  {type:'kjun', id:'j2', tag:'solve', vid:'k10c_6', q:'論語の一節。読む順にタップしよう。', kb:'弟子(ハ)孰(カ)為(ス)[レ]好(ムト)[レ]学(ヲ)', yomi:'弟子は孰か学を好むと為す',
+    hint:'レ点が2つ続く。「学」まで進んでから、1字ずつ返る。',
+    naru:'弟 → 子 → 孰 → 学 → 好 → 為。「弟子は孰か学を好むと為す」＝弟子のうち、だれが学問を好むか。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k10c_7', q:'{{kb:如[レ]之(ヲ)何(セン)}}<br>「之を如何せん」の意味は？',
+    opts:['これはどうであるか','これをどうしようか'], ans:1,
+    hint:'「如」が先の「如何」は方法、「何」が先の「何如」は状態。',
+    naru:'「如何」＝<b>どうしようか</b>（方法）。「何如」なら「どうであるか」（状態）。'},
+  {sec:'3. 反語（12分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k10d_3', vch:'第4章', q:'「何をか求めん」の意味は？',
+    opts:['何を求めるのか（たずねている）','何を求めようか、いや、何も求めない'], ans:1,
+    hint:'最後が「求むる」ではなく「求め<b>ん</b>」。',
+    naru:'文末が「〜ん」になると<b>反語</b>。問いの形で「何も求めない」と強く打ち消します。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k10d_4', vch:'第4章', q:'反語だと見当をつける目じるしは？',
+    opts:['文末が「〜か」','文末が「〜ん（や）」','文のはじめに「何」'], ans:1,
+    hint:'疑問＝連体形＋か。反語＝未然形＋？',
+    naru:'反語＝未然形＋「<b>ん（や）</b>」。ただし最後は文脈で決める、と説明することが多いです。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k10d_5', vch:'第4章', q:'史記の一文。読む順にタップしよう。', kb:'燕雀安(クンゾ)知(ラン)[二]鴻鵠之志(ヲ)[一]哉', yomi:'燕雀安くんぞ鴻鵠の志を知らんや',
+    hint:'「知」に二。一の付いた「志」まで読んでから「知」へ。最後に「哉」。',
+    naru:'「燕雀安くんぞ鴻鵠の志を知らんや」＝小さな鳥に大きな鳥の志がわかろうか、いや、わからない。'},
+  {type:'order', id:'o1', tag:'do', vid:'k10d_6', vch:'第4章', q:'{{kb:誰(カ)知(ラン)[二]吾(ガ)心(ヲ)[一]}}<br>書き下し文になるよう並べよう。', words:['誰か','吾が心を','知らん'],
+    hint:'一の付いた「心」まで読んでから、二の「知」へ。',
+    naru:'「誰か吾が心を知らん」＝だれがわたしの心をわかろうか、いや、だれもわからない。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k10d_7', vch:'第4章', q:'「豈に之を知らんや」で、言いたいことは？',
+    opts:['知っている','知らない','知るだろう'], ans:1,
+    hint:'反語は「〜だろうか、いや〜ない」。',
+    naru:'言いたいのは「<b>知らない</b>」。「知るだろう」と訳すと意味が反対になります。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k10d_8', vch:'第4章', q:'{{kb:誰(カ)不(ラン)[レ]知(ラ)}}<br>「誰か知らざらん」の意味は？',
+    opts:['だれも知らない','だれもが知っている','だれが知っているのか'], ans:1,
+    hint:'反語（打ち消し）×「ず」（打ち消し）。',
+    naru:'「だれが知らないだろうか、いや、<b>だれもが知っている</b>」。二重否定と同じく強い肯定。'},
+  {type:'why', q:'なんで「ん」が付くと、打ち消しになるの？',
+    a:'「ん」は古文の推量の助動詞「む」、「や」は疑問。「〜だろうか」と問いかける形です。答えがわかりきっていることを、わざと問いかけると「〜だろうか（いや、そんなはずはない）」と強く言い切る言い方になります。日本語の「そんなこと、だれが信じるだろうか」と同じしくみです。'}
+  ]
+});
+LESSONS.push({
+  no: 1003, field: 10, label: '分野10 第3回', title: '「させる」と「される」', sub: '使役 使・令／受身 見・被・為〜所〜',
+  video: {ch:'第5章', title:'基礎講座 分野10 第5章「使役 使・令・教・遣」', len:'5分', src:'kiso_k10_05.mp4', yt:'Dh6I5w4OFCM'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 分野10 第6章「受身 見・被・為〜所〜」', len:'6分', src:'kiso_k10_06.mp4', yt:'pUfV6fWZ1Wg'}},
+  goal: '<b>今日のゴール</b><br>① 使・令・教・遣＝「ＡをしてＢしむ」（〜させる）<br>② 見・被＝「る・らる」（〜される）<br>③「為Ａ所Ｂ」＝「ＡのＢする所と為る」、「〜於Ａ」＝「Ａに〜る」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野10 第5章 使役」「第6章 受身」（各約5〜6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 使役</td><td>第5章 p.3〜p.8</td></tr>
+    <tr><td>2. 受身</td><td>第6章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約5分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約6分）</button>`},
+  {sec:'1. 使役「しむ」（12分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k10e_3', q:'読む順にタップしよう。', kb:'使(ム)[三]人(ヲシテ)読(マ)[二]書(ヲ)[一]', yomi:'人をして書を読ましむ',
+    hint:'「使」に三、「読」に二。一の付いた「書」まで読んでから、二 → 三。',
+    naru:'人 → 書 → 読 → 使。「人をして書を読ましむ」＝人に本を読ませる。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k10e_4', q:'使役の「使」は、書き下し文でどう書く？',
+    opts:['使ふ','しむ（ひらがな）','使む'], ans:1,
+    hint:'古文の使役の助動詞は？　助動詞はひらがな。',
+    naru:'使役の「使」は助動詞「<b>しむ</b>」。書き下しではひらがな。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k10e_7', q:'「しむ」の前の動詞は、何形？',
+    opts:['終止形（読む）','未然形（読ま）','連用形（読み）'], ans:1,
+    hint:'古文の「しむ」は何形につく助動詞だった？',
+    naru:'「しむ」は<b>未然形</b>につく。読む → 読<b>ま</b>しむ。'},
+  {type:'order', id:'o1', tag:'do', vid:'k10e_6', q:'{{kb:王令(ム)[三]臣(ヲシテ)守(ラ)[二]城(ヲ)[一]}}<br>書き下し文になるよう並べよう。', words:['王','臣をして','城を','守らしむ'],
+    hint:'Ａ（させられる人）に「をして」。最後に「しむ」。',
+    naru:'「王臣をして城を守らしむ」＝王が家来に城を守らせる。'},
+  {type:'kjun', id:'j2', tag:'solve', vid:'k10e_5', q:'「虎の威を借る狐」の一節。読む順にタップしよう。', kb:'天帝使(ム)[三]我(ヲシテ)長(タラ)[二]百獣(ニ)[一]', yomi:'天帝我をして百獣に長たらしむ',
+    hint:'天 → 帝 → 我。そのあと一の「獣」まで進んで、二 → 三。',
+    naru:'「天帝我をして百獣に長たらしむ」＝天の神が、わたしをけものたちのかしらにさせた。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k10e_7', q:'{{kb:遣(ム)[二]使者(ヲシテ)往(カ)[一]}}<br>2つめの字「使」は、何？',
+    opts:['使役の「しむ」','「使者（つかい）」という名詞の一部'], ans:1,
+    hint:'「しむ」と読んでいるのは、どの字？',
+    naru:'ここで「しむ」は「<b>遣</b>」。「使者」は名詞。「使者をして往かしむ」＝使いを行かせる。'},
+  {sec:'2. 受身「る・らる」（12分）'},
+  {type:'kjun', id:'j3', tag:'do', vid:'k10f_3', vch:'第6章', q:'読む順にタップしよう。', kb:'見(ル)[レ]笑(ハ)', yomi:'笑はる',
+    hint:'「見」にレ点。下の「笑」から。',
+    naru:'笑（ハ）→ 見（ル）。「笑はる」＝笑われる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k10f_8', vch:'第6章', q:'「見笑」の「見」は、どういう意味？',
+    opts:['見る','〜される（受身）'], ans:1,
+    hint:'下から返って読む「見」は？',
+    naru:'下の動詞から返る「見」「被」は受身の「<b>る・らる</b>」。「笑ふのを見る」ではありません。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k10f_4', vch:'第6章', q:'{{kb:被(ル)[レ]殺(サ)}}<br>意味は？',
+    opts:['殺させる','殺される','殺さない'], ans:1,
+    hint:'「被」＝る・らる。',
+    naru:'「殺さる」＝<b>殺される</b>。「殺させる」は使役（使・令）。'},
+  {type:'kjun', id:'j4', tag:'do', vid:'k10f_4', vch:'第6章', q:'読む順にタップしよう。', kb:'為(ル)[二]人(ノ)所(ト)[一レ]笑(フ)', yomi:'人の笑ふ所と為る',
+    hint:'「所」に一レ。まず「笑」→レ点で「所」→一二点で「為」。',
+    naru:'人 → 笑 → 所 → 為。「人の笑ふ所と為る」＝人に笑われる。'},
+  {type:'order', id:'o2', tag:'solve', vid:'k10f_6', vch:'第6章', q:'{{kb:為(ル)[二]人(ノ)所(ト)[一レ]制(スル)}}<br>書き下し文になるよう並べよう。', words:['人の','制する','所と','為る'],
+    hint:'「為Ａ所Ｂ」＝ＡのＢする所と為る。',
+    naru:'「人の制する所と為る」＝人におさえつけられる。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k10f_7', vch:'第6章', q:'{{kb:治(メラル)[二]~於人(ニ)[一]}}<br>「人に治めらる」。受身の字がないのに受身になるのは、何があるから？',
+    opts:['「見」があるから','送り仮名「ラル」と「於人（人に）」があるから','「為」があるから'], ans:1,
+    hint:'灰色の字と、送り仮名を見よう。',
+    naru:'送り仮名「<b>ラル</b>」と「<b>於Ａ</b>」（Ａに）で受身。「人に治められる」。'},
+  {type:'why', q:'なんで「見」や「被」が「〜される」になるの？',
+    a:'「被」には「こうむる（身に受ける）」という意味があり、「被殺」は「殺されることをこうむる」＝殺される、と考えられます。「見」も同じように「〜されるのを身に受ける」はたらきで受身を表す、と説明されることが多いです。書き下しでは古文の受身の助動詞「る・らる」に当てて、ひらがなで書きます。'}
+  ]
+});
+
+Object.assign(VMAP,{
+k111_2:'p.2 ふり返り「百聞は一見に如かず」',k111_3:'p.3 かたち「如かず・如くは莫し」',k111_4:'p.4 かたち「於」で比べる',k111_5:'p.5 かたち 選択「寧ろ」',k111_6:'p.6 例題1-1',k111_7:'p.7 例題1-2',k111_8:'p.8 つまずき注意',k111_9:'p.9 練習',
+k112_2:'p.2 ふり返り「〜ば、則ち」',k112_3:'p.3 かたち 仮定の4つの字',k112_4:'p.4 例題2-1',k112_5:'p.5 例題2-2',k112_6:'p.6 つまずき注意',k112_7:'p.7 練習',
+k113_2:'p.2 ふり返り「唯だ」',k113_3:'p.3 かたち 限定',k113_4:'p.4 かたち 累加',k113_5:'p.5 例題3-1',k113_6:'p.6 例題3-2',k113_7:'p.7 つまずき注意',k113_8:'p.8 練習',
+k114_2:'p.2 ふり返り「死馬すら且つ」',k114_3:'p.3 かたち 抑揚',k114_4:'p.4 例題4-1',k114_5:'p.5 例題4-2',k114_6:'p.6 つまずき注意',k114_7:'p.7 練習',
+k115_2:'p.2 ふり返り「願はくは」',k115_3:'p.3 かたち 願望',k115_4:'p.4 かたち 詠嘆',k115_5:'p.5 例題5-1',k115_6:'p.6 例題5-2',k115_7:'p.7 つまずき注意',k115_8:'p.8 練習',
+k116_2:'p.2 ふり返り 句法の一覧',k116_3:'p.3 見る「如」の3つの読み',k116_4:'p.4 かたち 見分けの表',k116_5:'p.5 例題6-1',k116_6:'p.6 例題6-2',k116_7:'p.7 つまずき注意',k116_8:'p.8 練習'});
+
+LESSONS.push({
+  no: 1101, field: 11, label: '分野11 第1回', title: '比べる・選ぶ・もしも', sub: '比較・選択・仮定',
+  video: {ch:'第1章', title:'基礎講座 分野11 第1章「比較・選択」', len:'6分', src:'kiso_k11_01.mp4', yt:'IELIlJtKB8A'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 分野11 第2章「仮定」', len:'5分', src:'kiso_k11_02.mp4', yt:'Yp6Ppudy-Os'}},
+  goal: '<b>今日のゴール</b><br>① 「不如・莫如」を「しく（及ぶ）」で読む<br>② 「寧ろ」の付いたほうを選ぶ<br>③ 「ば」（〜ならば）と「とも」（〜しても）を区別する',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野11 第1章 比較・選択」「第2章 仮定」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 如かず・如くは莫し</td><td>第1章 p.2〜3・p.6・p.8</td></tr>
+    <tr><td>2. 於・寧ろ</td><td>第1章 p.4〜5・p.7</td></tr>
+    <tr><td>3. 仮定（もし・たとひ・雖も）</td><td>第2章 p.2〜6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. 如かず・如くは莫し（10分）'},
+  {type:'info', tag:'see', q:'「如」＝しく（及ぶ）', html:`
+    <div class="vbox2">{{kb:百聞(ハ)不[レ]如(カ)[二]一見(ニ)[一]}}<span style="align-self:center">→</span>[kd:百聞は一見に如かず]</div>
+    「如（若）」は「<b>しく</b>」＝及ぶ。「如かず」は<b>及ばない</b>。百回聞くより、一回見るほうがよい。
+    <div class="naru"><b>形</b>　A不如B＝AはBに如かず（<b>Bのほうがよい</b>）／莫如B＝Bに如くは莫し（<b>Bがいちばん</b>）</div>`},
+  {type:'kjun', id:'j1', tag:'do', vid:'k111_2', q:'読む順にタップしよう。', kb:'百聞(ハ)不[レ]如(カ)[二]一見(ニ)[一]', yomi:'百聞は一見に如かず',
+    hint:'「不」はレ点、「如」は二。どちらもあとまわし。一の付いた「見」まで読んだら二へ。',
+    naru:'百 → 聞 → 一 → 見 → 如 → 不。二へ返ったあと、レ点でもう1字返ります。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k111_3', q:'「A は B に如かず」。よいのはどっち？',
+    opts:['A','B','どちらも同じ'], ans:1,
+    hint:'「如かず」は「及ばない」。及ばないのはだれ？',
+    naru:'A が B に<b>及ばない</b>。だから上なのは <b>B</b>（あとに出るほう）。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k111_6', q:'読む順にタップしよう。', kb:'知(ルハ)[レ]子(ヲ)莫(シ)[レ]若(クハ)[レ]父(ニ)', yomi:'子を知るは父に若くは莫し',
+    hint:'「莫」「若」にレ点が続く。「父」を読んでから、下から順に返る。',
+    naru:'子 → 知 → 父 → 若 → 莫。「子を知るは父に若くは莫し」＝子のことは父がいちばんよく知っている。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k111_8', q:'つまずきポイント：「不如」を「〜のようでない」と訳した。正しくは？',
+    opts:['〜に及ばない','〜のようだ','もし〜ならば'], ans:0,
+    hint:'「不・莫」の下の「如」は何と読む？',
+    naru:'「如」には「ごとし（〜のようだ）」の読みもあるが、「不如」は<b>如かず＝及ばない</b>。'},
+  {sec:'2. 於で比べる・寧ろで選ぶ（8分）'},
+  {type:'kjun', id:'j3', tag:'do', vid:'k111_4', q:'読む順にタップしよう。（杜牧「山行」）灰色の字は置き字。', kb:'霜葉(ハ)紅(ナリ)[二]~於二月(ノ)花(ヨリモ)[一]', yomi:'霜葉は二月の花よりも紅なり',
+    hint:'「紅」に二。置き字「於」は読まない。「花」まで読んだら「紅」へ。',
+    naru:'霜 → 葉 → 二 → 月 → 花 → 紅。「於」の代わりに、比べる相手に「ヨリモ」を送ります。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k111_5', q:'{{kb:寧(ロ)為(ルモ)[二]鶏口(ト)[一]、無(カレ)[レ]為(ル)[二]牛後(ト)[一]}}<br>選んでいるのはどっち？',
+    opts:['鶏口（小さなもののかしら）','牛後（大きなもののしっぽ）'], ans:0,
+    hint:'目印は「寧（むしろ）」。寧の付いたほうを選ぶ。',
+    naru:'「寧ろ鶏口と為るも、牛後と為る無かれ」。<b>寧ろ</b>の付いた鶏口を選んでいます。'},
+  {type:'order', id:'o1', tag:'do', vid:'k111_9', q:'{{kb:寧(ロ)死(ストモ)、無(カレ)[レ]降(ル)}}<br>書き下し文になるよう並べよう。', words:['寧ろ','死すとも、','降る','無かれ'],
+    hint:'「無」にレ点。「降」を読んでから「無」。',
+    naru:'「寧ろ死すとも、降る無かれ」＝死んでも、降参するな。'},
+  {sec:'3. 仮定（10分）'},
+  {type:'info', tag:'see', q:'仮定の4つの字', html:`
+    <table class="vmap"><tr><th>字</th><th>形</th><th>意味</th></tr>
+    <tr><td>如・若</td><td>もし〜<b>ば</b></td><td>もし〜ならば</td></tr>
+    <tr><td>苟</td><td>苟くも〜<b>ば</b></td><td>かりにも〜ならば</td></tr>
+    <tr><td>縦・縦令</td><td>縦ひ〜<b>とも</b></td><td>たとえ〜しても</td></tr>
+    <tr><td>雖</td><td>〜と雖も</td><td>〜だとしても</td></tr></table>
+    <div class="naru">「ば」は<b>順接</b>（だから）、「とも・雖も」は<b>逆接</b>（でも）。</div>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約5分）</button>`},
+  {type:'kjun', id:'j4', tag:'do', vid:'k112_4', vch:'第2章', q:'読む順にタップしよう。', kb:'如(シ)有(ラバ)[レ]過(チ)、改(メヨ)[レ]之(ヲ)', yomi:'如し過ち有らば、之を改めよ',
+    hint:'文の頭の「如」は「もし」。そのまま読む。',
+    naru:'如 → 過 → 有 → 之 → 改。もしまちがいがあれば、それを改めなさい。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k112_6', vch:'第2章', q:'{{kb:縦(ヒ)人不(トモ)[レ]知(ラ)}}<br>正しい訳は？',
+    opts:['たとえ人が知らなくても','もし人が知らないならば','人が知らないので'], ans:0,
+    hint:'送り仮名は「ば」？「とも」？',
+    naru:'「縦ひ人知らずとも」。「<b>とも</b>」は逆接＝〜しても。'},
+  {type:'kjun', id:'j5', tag:'solve', vid:'k112_5', vch:'第2章', q:'読む順にタップしよう。（孟子）', kb:'雖(モ)[レ]有(リト)[二]智慧[一]、不[レ]如(カ)[レ]乗(ズルニ)[レ]勢(ヒニ)', yomi:'智慧有りと雖も、勢ひに乗ずるに如かず',
+    hint:'前半：智・慧 → 有 → 雖。後半はレ点が3つ続く。下から順に。',
+    naru:'智慧有りと雖も、勢ひに乗ずるに如かず。前半は逆接の「雖も」、後半は「如かず」。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k112_7', vch:'第2章', q:'{{kb:学(ビテ)~而不(レバ)[レ]思(ハ)則(チ)罔(シ)}}<br>「則ち」の働きは？',
+    opts:['ここから結果だという目印','打消','比べる相手'], ans:0,
+    hint:'「〜ば、則ち…」。「ば」までが条件。',
+    naru:'「ば」までが<b>条件</b>、「則ち」からが<b>結果</b>。学んでも考えなければ、はっきりわからない。'},
+  {type:'why', q:'なんで「如」は、しく・もし・ごとし…と読み方がいくつもあるの？',
+    a:'漢字1字に、日本語の訳し方が何通りもあるからです。「如」は「同じくらいだ」がもとの意味で、そこから「〜のようだ（ごとし）」「及ぶ（しく）」「もし〜ならば（もし）」と使い分けられます。どれになるかは<b>位置</b>で決まります。不・莫の下なら「しく」、文の頭で後ろに「ば」なら「もし」、名詞＋の の下なら「ごとし」。くわしくは第6章。'}
+  ]
+});
+
+LESSONS.push({
+  no: 1102, field: 11, label: '分野11 第2回', title: '「だけ」と「でさえ」', sub: '限定・累加・抑揚',
+  video: {ch:'第3章', title:'基礎講座 分野11 第3章「限定・累加」', len:'6分', src:'kiso_k11_03.mp4', yt:'G6KJ6JqkFRo'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野11 第4章「抑揚」', len:'6分', src:'kiso_k11_04.mp4', yt:'6Onn5qhay14'}},
+  goal: '<b>今日のゴール</b><br>① 唯・独（ただ・ひとり）と、文末の「のみ」で「〜だけ」<br>② 上に「不・非・豈」があれば「〜だけでなく」<br>③ 「すら且つ…況んや〜をや」で「〜でさえ…まして」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野11 第3章 限定・累加」「第4章 抑揚」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 限定（だけ）</td><td>第3章 p.2〜3・p.5</td></tr>
+    <tr><td>2. 累加（だけでなく）</td><td>第3章 p.4・p.6〜7</td></tr>
+    <tr><td>3. 抑揚（でさえ…まして）</td><td>第4章 p.2〜7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 限定（8分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k113_2', q:'読む順にタップしよう。（李白の詩の一句）', kb:'唯(ダ)見(ル)[二]長江(ノ)天際(ニ)流(ルルヲ)[一]', yomi:'唯だ見る長江の天際に流るるを',
+    hint:'「唯」はそのまま読む。「見」は二なのであとまわし。',
+    naru:'唯 → 長 → 江 → 天 → 際 → 流 → 見。見えるのは、ただ長江が空の果てへ流れるところ<b>だけ</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k113_3', q:'文の終わりの「耳・已・而已」は何と読む？',
+    opts:['みみ・すでに','のみ','なり'], ans:1,
+    hint:'文の頭の「唯」とセットになることが多い。',
+    naru:'文末の「耳・已・爾・而已」は「<b>のみ</b>」。書き下しではひらがなで書きます。'},
+  {type:'order', id:'o1', tag:'do', vid:'k113_8', q:'{{kb:唯(ダ)有(ル)[二]一子[一]耳}}<br>書き下し文になるよう並べよう。', words:['唯だ','一子','有る','のみ'],
+    hint:'「有」は二。「一子」を読んでから「有」。最後の「耳」は「のみ」。',
+    naru:'「唯だ一子有るのみ」＝子どもが1人いるだけ。'},
+  {sec:'2. 累加（8分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'k113_4', q:'「<b>不</b>唯 A」の意味は？',
+    opts:['A だけ','A だけでなく','A ではない'], ans:1,
+    hint:'「唯」の上に「不」がある。',
+    naru:'「唯だに A のみならず」＝ A <b>だけでなく</b>。上に不・非・豈があれば累加。'},
+  {type:'kjun', id:'j2', tag:'solve', vid:'k113_6', q:'読む順にタップしよう。（孟子）', kb:'非(ザル)[三]独(リ)賢者(ノミ)有(ルニ)[二]是(ノ)心[一]也', yomi:'独り賢者のみ是の心有るに非ざるなり',
+    hint:'三・二はあとまわし。独 → 賢 → 者 → 是 → 心 のあと、二 → 三。',
+    naru:'独 → 賢 → 者 → 是 → 心 → 有 → 非 → 也。賢者<b>だけが</b>この心をもっているのでは<b>ない</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k113_7', q:'つまずきポイント：「唯」「独」を見たら、まずどこを見る？',
+    opts:['その上の字','その下の字','文の最初の字'], ans:0,
+    hint:'不・非・豈があるかないかで、意味がひっくり返る。',
+    naru:'<b>上</b>に不・非・豈があれば累加（〜だけでなく）、なければ限定（〜だけ）。'},
+  {sec:'3. 抑揚（10分）'},
+  {type:'info', tag:'see', q:'A すら且つ B、況んや C をや', html:`
+    <div class="vbox2">{{kb:死馬(スラ)且(ツ)買(フ)[レ]之(ヲ)、況(ンヤ)生(ケル)者(ヲ)乎}}</div>
+    [kd:死馬すら且つ之を買ふ、況んや生ける者をや]<br>
+    死んだ馬<b>でさえ</b>買う。<b>まして</b>生きた馬は<b>なおさら</b>。
+    <div class="naru">軽いほうを先に言って（抑）、本当に言いたいほうを強める（揚）。「況んや〜をや」は<b>疑問ではない</b>。</div>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {type:'kjun', id:'j3', tag:'do', vid:'k114_2', vch:'第4章', q:'読む順にタップしよう。', kb:'死馬(スラ)且(ツ)買(フ)[レ]之(ヲ)、況(ンヤ)生(ケル)者(ヲ)乎', yomi:'死馬すら且つ之を買ふ、況んや生ける者をや',
+    hint:'「買」にレ点。「之」を読んでから。後半は上から順に。',
+    naru:'死 → 馬 → 且 → 之 → 買 → 況 → 生 → 者 → 乎。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k114_6', vch:'第4章', q:'「況んや生ける者をや」の正しい訳は？',
+    opts:['生きている者を買うだろうか？','まして生きている者は、なおさら（買う）','生きている者は買わない'], ans:1,
+    hint:'「況んや〜をや」は疑問？',
+    naru:'「況んや〜をや」は<b>まして〜はなおさらだ</b>。疑問ではありません。'},
+  {type:'kjun', id:'j4', tag:'solve', vid:'k114_4', vch:'第4章', q:'読む順にタップしよう。（史記・鴻門の会）', kb:'臣死(スラ)且(ツ)不[レ]避(ケ)、卮酒安(クンゾ)足(ランヤ)[レ]辞(スルニ)', yomi:'臣死すら且つ避けず、卮酒安くんぞ辞するに足らんや',
+    hint:'前半：避 → 不。後半：辞 → 足。',
+    naru:'臣は死でさえ避けない。大杯の酒など、どうしてことわろうか。後半が<b>反語</b>になった抑揚です。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k114_5', vch:'第4章', q:'{{kb:禽獣(スラ)猶(ホ)知(ル)[レ]恩(ヲ)}}<br>省かれた後半を補うと？',
+    opts:['まして人間は、なおさら恩を知るべきだ','だから人間は恩を知らない','鳥やけものは恩を知らない'], ans:0,
+    hint:'「すら」があれば、「まして〜はなおさら」が続くはず。',
+    naru:'禽獣すら猶ほ恩を知る。→（まして人は、なおさら）。「すら」を見たら、後半を自分で補います。'},
+  {type:'order', id:'o2', tag:'solve', vid:'k114_7', vch:'第4章', q:'{{kb:小人(スラ)且(ツ)知(ル)[レ]之(ヲ)、況(ンヤ)君子(ヲ)乎}}<br>書き下し文になるよう並べよう。', words:['小人すら','且つ','之を','知る、','況んや','君子をや'],
+    hint:'前半は「知」にレ点。後半は「況んや〜をや」。',
+    naru:'つまらない人でさえ知っている。まして君子はなおさらだ。'},
+  {type:'why', q:'なんで「すら」は送り仮名なのに、こんなに大事なの？',
+    a:'漢文には「すら」に当たる字がないことが多く、日本語で読むときに送り仮名で補います。でも、この「すら」があるだけで、文が「軽い → 重い」の2段がまえ（抑揚）になります。送り仮名は、漢文を日本語の文法で読むための、大事な手がかりです。'}
+  ]
+});
+
+LESSONS.push({
+  no: 1103, field: 11, label: '分野11 第3回', title: '気持ちを読む・字を見分ける', sub: '願望・詠嘆・句法のまとめ',
+  video: {ch:'第5章', title:'基礎講座 分野11 第5章「願望・詠嘆」', len:'6分', src:'kiso_k11_05.mp4', yt:'UatnQ7Z26GU'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 分野11 第6章「句法のまとめ（同じ字の見分け）」', len:'6分', src:'kiso_k11_06.mp4', yt:'UhjPT7KO-f0'}},
+  goal: '<b>今日のゴール</b><br>① 「願はくは・請ふ」の後ろが「せよ」なら相手に、「ん」なら自分が<br>② 「亦た〜ずや」は感動（なんと〜ではないか）<br>③ 同じ字（如・与・且）は位置と送り仮名で読み分ける',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野11 第5章 願望・詠嘆」「第6章 句法のまとめ」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 願望</td><td>第5章 p.2〜3・p.5</td></tr>
+    <tr><td>2. 詠嘆</td><td>第5章 p.4・p.6〜7</td></tr>
+    <tr><td>3. 同じ字の見分け</td><td>第6章 p.3〜8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. 願望（8分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k115_5', q:'読む順にタップしよう。（史記・鴻門の会）', kb:'請(フ)以(テ)[レ]剣(ヲ)舞(ハン)', yomi:'請ふ剣を以て舞はん',
+    hint:'「以」にレ点。「剣」を読んでから。',
+    naru:'請 → 剣 → 以 → 舞。「請ふ剣を以て舞はん」。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k115_3', q:'「請ふ剣を以て舞は<b>ん</b>」。だれの願い？',
+    opts:['自分（話し手）がしたい','相手にしてほしい'], ans:0,
+    hint:'後ろが「せよ」なら相手に、「ん」なら？',
+    naru:'後ろが「<b>ん</b>」→ 自分がしたい。どうか剣で舞わ<b>せてください</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k115_2', q:'{{kb:願(ハクハ)大王急(ギ)渡(レ)}}<br>意味は？',
+    opts:['どうか大王さま、急いで渡ってください','大王は急いで渡りたい','大王は急いで渡ったか？'], ans:0,
+    hint:'「渡れ」は命令形。',
+    naru:'後ろが命令形 → <b>相手</b>にしてほしい。どうか急いで渡ってください。'},
+  {sec:'2. 詠嘆（8分）'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k115_6', q:'読む順にタップしよう。（論語）', kb:'不[二]亦(タ)説(バシカラ)[一]乎', yomi:'亦た説ばしからずや',
+    hint:'「不」に二。亦 → 説 のあと「不」へ。',
+    naru:'亦 → 説 → 不 → 乎。「乎」は「や」と読む。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k115_7', q:'「亦た説ばしからずや」の正しい訳は？',
+    opts:['うれしくないのか？','なんとうれしいことではないか','またうれしくない'], ans:1,
+    hint:'「ずや」は疑問の形を借りた…？',
+    naru:'「ずや」は<b>詠嘆</b>。なんと〜ではないか。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k115_8', q:'上下点がある。読む順にタップしよう。（論語）', kb:'有(リ)[下]朋自(リ)[二]遠方[一]来(タル)[上]', yomi:'朋遠方より来たる有り',
+    hint:'「有」は下、「自」は二。一 → 二 → 上 → 下 の順に返る。',
+    naru:'朋 → 遠 → 方 → 自 → 来 → 有。「自」は「より」。書き下しではひらがな。'},
+  {sec:'3. 同じ字の見分け（10分）'},
+  {type:'info', tag:'see', q:'「如」の3つの読み', html:`
+    <table class="vmap"><tr><th>位置</th><th>読み</th><th>例</th></tr>
+    <tr><td>名詞＋の の下</td><td><b>ごとし</b></td><td>光陰は矢のごとし</td></tr>
+    <tr><td>不・莫 の下</td><td><b>しく</b></td><td>百聞は一見に如かず</td></tr>
+    <tr><td>文の頭、後ろに「ば」</td><td><b>もし</b></td><td>如し過ち有らば</td></tr></table>
+    <div class="naru">手順：① 目印の字 → ② <b>位置</b> → ③ <b>送り仮名</b>で確かめる</div>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約6分）</button>`},
+  {type:'choice', id:'c4', tag:'think', vid:'k116_3', vch:'第6章', q:'{{kb:光陰(ハ)如(シ)[レ]矢(ノ)}}<br>「如」の読みは？',
+    opts:['ごとし','しく','もし'], ans:0,
+    hint:'「矢の」の下にある。',
+    naru:'名詞＋の の下 → <b>ごとし</b>（〜のようだ）。書き下しは「光陰は矢のごとし」。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k116_5', vch:'第6章', q:'{{kb:天(ト)与[レ]地}}<br>「与」の読みは？',
+    opts:['と','か・や','より'], ans:0,
+    hint:'名詞と名詞のあいだ。',
+    naru:'「天と地と」。名詞と名詞のあいだの「与」は「<b>と</b>」。文末なら「か・や」。'},
+  {type:'kjun', id:'j4', tag:'solve', vid:'k116_6', vch:'第6章', q:'2つの句法が入っている。読む順にタップしよう。（史記）', kb:'縦(ヒ)彼不(トモ)[レ]言(ハ)、籍独(リ)不(ラン)[レ]愧(ヂ)[二]~於心(ニ)[一]乎', yomi:'縦ひ彼言はずとも、籍独り心に愧ぢざらんや',
+    hint:'「、」で分ける。前半は仮定、後半は反語。',
+    naru:'縦ひ彼言はずとも（仮定）、籍独り心に愧ぢざらんや（反語）。たとえ彼らが何も言わなくても、私は心に恥じないでいられようか。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k116_8', vch:'第6章', q:'「礼、与<b>其</b>奢也、寧倹」（論語）。選んでいるのは？',
+    opts:['奢（ぜいたく）','倹（質素）'], ans:1,
+    hint:'「与其 A、寧 B」。寧の付いたほうは？',
+    naru:'「其の奢らんよりは、寧ろ倹せよ」。<b>寧ろ</b>の付いた倹（質素）を選ぶ。'},
+  {type:'why', q:'句法って、全部覚えないといけないの？',
+    a:'目印の字は、分野10・11を合わせても50字ほどです。しかも多くは「位置（文の頭・終わり・何の下か）」と「送り仮名」で決まります。全部を暗記するより、<b>目印の字 → 位置 → 送り仮名</b>の順に見るくせをつけるほうが、初めて見る文でも読めるようになります。'}
+  ]
+});
+
+Object.assign(VMAP,{
+k121_2:'p.2 見る「春暁」',k121_3:'p.3 かたち 字数×句数',k121_4:'p.4 かたち 起承転結',k121_5:'p.5 例題1-1',k121_6:'p.6 例題1-2',k121_7:'p.7 つまずき注意',k121_8:'p.8 練習',
+k122_2:'p.2 ふり返り 句の終わりの字',k122_3:'p.3 かたち 押韻',k122_4:'p.4 かたち 対句',k122_5:'p.5 かたち 律詩の決まり',k122_6:'p.6 例題2-1',k122_7:'p.7 例題2-2',k122_8:'p.8 つまずき注意',k122_9:'p.9 練習',
+k123_2:'p.2 見る「矛盾」',k123_3:'p.3 かたち 人物→会話→オチ',k123_4:'p.4 かたち 儒家・道家・法家',k123_5:'p.5 例題3-1',k123_6:'p.6 例題3-2',k123_7:'p.7 つまずき注意',k123_8:'p.8 練習',
+k124_2:'p.2 ふり返り 人物と呼び方',k124_3:'p.3 見る 本文',k124_4:'p.4 かたち 会話の中の会話',k124_5:'p.5 例題4-1',k124_6:'p.6 例題4-2',k124_7:'p.7 つまずき注意',k124_8:'p.8 練習'});
+
+LESSONS.push({
+  no: 1201, field: 12, label: '分野12 第1回', title: '漢詩の形を見分ける', sub: '絶句・律詩・起承転結',
+  video: {ch:'第1章', title:'基礎講座 分野12 第1章「漢詩の形式」', len:'6分', src:'kiso_k12_01.mp4', yt:'nr3govgIf-s'},
+  goal: '<b>今日のゴール</b><br>① 1句の字数（五言・七言）と句数（絶句4・律詩8）で形式を言える<br>② 絶句の「起承転結」、とくに「転」で何が変わるかを見る<br>③ 漢詩も返り点で読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野12 第1章 漢詩の形式」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 漢詩を読む</td><td>p.2 見る・p.5 例題</td></tr>
+    <tr><td>2. 形式を見分ける</td><td>p.3 かたち・p.7 つまずき注意・p.8 練習</td></tr>
+    <tr><td>3. 起承転結</td><td>p.4 かたち・p.6 例題</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. 漢詩を読む（8分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k121_2', q:'孟浩然「春暁」の第1句。読む順にタップしよう。', kb:'春眠不[レ]覚(エ)[レ]暁(ヲ)', yomi:'春眠暁を覚えず',
+    hint:'レ点が2つ続く。「暁」から下 → 上へ1字ずつ返る。',
+    naru:'春 → 眠 → 暁 → 覚 → 不。「春眠暁を覚えず」。'},
+  {type:'order', id:'o0', tag:'do', vid:'k121_2', q:'{{kb:春眠不[レ]覚(エ)[レ]暁(ヲ)}}<br>書き下し文になるよう並べよう。', words:['春眠','暁を','覚え','ず'],
+    hint:'「不」は打消の助動詞「ず」。書き下しではひらがな。',
+    naru:'「春眠暁を覚えず」＝春の眠りは心地よく、夜が明けたのにも気づかない。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k121_2', q:'第2句。読む順にタップしよう。', kb:'処処聞(ク)[二]啼鳥(ヲ)[一]', yomi:'処処啼鳥を聞く',
+    hint:'「聞」は二。「啼鳥」を読んでから。',
+    naru:'処 → 処 → 啼 → 鳥 → 聞。あちこちで鳥の鳴く声が聞こえる。'},
+  {type:'order', id:'o1', tag:'do', vid:'k121_2', q:'{{kb:花落(ツルコト)知(ル)多少}}<br>第4句。書き下し文になるよう並べよう。', words:['花','落つること','知る','多少'],
+    hint:'返り点はない。上から順に。',
+    naru:'「花落つること知る多少」＝花はどれほど散っただろうか。'},
+  {sec:'2. 形式を見分ける（8分）'},
+  {type:'info', tag:'see', q:'字数 × 句数 ＝ 形式', html:`
+    <table class="vmap"><tr><th></th><th>4句</th><th>8句</th></tr>
+    <tr><th>1句5字</th><td><b>五言絶句</b></td><td><b>五言律詩</b></td></tr>
+    <tr><th>1句7字</th><td><b>七言絶句</b></td><td><b>七言律詩</b></td></tr></table>
+    <div class="naru">数えるのは<b>白文（漢字だけ）</b>。「言」は1句の字数、「絶句・律詩」は句の数。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k121_3', q:'「春暁」は1句5字・4句。形式は？',
+    opts:['五言絶句','五言律詩','七言絶句'], ans:0,
+    hint:'5字 → 五言。4句 → ？',
+    naru:'5字 × 4句 → <b>五言絶句</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k121_5', q:'李白の詩：故人西辞黄鶴楼／煙花三月下揚州／孤帆遠影碧空尽／唯見長江天際流。形式は？',
+    opts:['七言絶句','七言律詩','五言律詩'], ans:0,
+    hint:'1句の字数を数えよう。句はいくつ？',
+    naru:'7字 × 4句 → <b>七言絶句</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k121_7', q:'つまずきポイント：「五言」の「五」は何の数？',
+    opts:['1句の字数','句の数','書き下し文の字数'], ans:0,
+    hint:'句の数は「絶句」「律詩」で表す。',
+    naru:'「言」は<b>1句の字数</b>。句の数は絶句（4）・律詩（8）。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k121_8', q:'杜甫「春望」は1句5字・8句。形式は？',
+    opts:['五言律詩','五言絶句','七言律詩'], ans:0,
+    hint:'8句 → 律詩。',
+    naru:'5字 × 8句 → <b>五言律詩</b>。次の回で読みます。'},
+  {sec:'3. 起承転結（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k121_4', q:'絶句で、場面や視点をがらりと変えるのは？',
+    opts:['起（第1句）','承（第2句）','転（第3句）','結（第4句）'], ans:2,
+    hint:'「転」は「転じる（変わる）」。',
+    naru:'<b>転（第3句）</b>。何が変わったかを見ると、詩の言いたいことが見えてくる。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k121_6', q:'李白の詩の「転」＝「孤帆の遠影碧空に尽き」。何に変わった？',
+    opts:['友の旅立ちの説明から、見送る自分の目（遠ざかる帆）へ','春から秋へ','昼から夜へ'], ans:0,
+    hint:'起・承は「友がどこへ行くか」。転では何を見ている？',
+    naru:'起・承は友の旅立ち。転で<b>見送る自分の目</b>に変わる。結で帆も消え、別れのさびしさが残る。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k121_5', q:'李白の詩の第4句。読む順にタップしよう。', kb:'唯(ダ)見(ル)[二]長江(ノ)天際(ニ)流(ルルヲ)[一]', yomi:'唯だ見る長江の天際に流るるを',
+    hint:'分野11 第3章で読んだ文。「見」はあとまわし。',
+    naru:'唯 → 長 → 江 → 天 → 際 → 流 → 見。'},
+  {type:'why', q:'なんで漢詩は、字数や句の数がきっちり決まっているの？',
+    a:'唐の時代に、字数・句数・韻（ひびき）・音の高低の並べ方まで決まった詩の形（<b>近体詩</b>）が完成したからです。決まりの中で、どれだけ深い気持ちを表せるかが詩人の腕の見せどころでした。日本の短歌（五・七・五・七・七）や俳句と似ていますね。'}
+  ]
+});
+
+LESSONS.push({
+  no: 1202, field: 12, label: '分野12 第2回', title: '韻と対句を見つける', sub: '押韻・対句・律詩の決まり',
+  video: {ch:'第2章', title:'基礎講座 分野12 第2章「押韻・対句」', len:'6分', src:'kiso_k12_02.mp4', yt:'n9zAVd2kuB4'},
+  goal: '<b>今日のゴール</b><br>① 押韻＝句の終わりの字の響きをそろえる（五言は偶数句、七言は第1句と偶数句）<br>② 対句＝2つの句で同じ位置の語が同じ働き<br>③ 律詩は3・4句と5・6句が対句',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野12 第2章 押韻・対句」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 押韻</td><td>p.2〜3・p.6</td></tr>
+    <tr><td>2. 対句</td><td>p.4・p.7</td></tr>
+    <tr><td>3. 律詩の決まり</td><td>p.5・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 押韻（8分）'},
+  {type:'info', tag:'see', q:'句の終わりの字を音読みする', html:`
+    「春暁」の句の終わり：暁（ギョ<b>ウ</b>）・鳥（チョ<b>ウ</b>）・声（セイ）・少（ショ<b>ウ</b>）<br>
+    第1・2・4句の響きがそろう。これが<b>押韻</b>（韻をふむ）。
+    <div class="naru">五言は<b>偶数の句</b>（第1句もふむことがある）、七言は<b>第1句と偶数の句</b>。音読みは手がかりの1つ（昔の中国語の発音とはずれることもある）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k122_3', q:'韻をふむのは、句のどこの字？',
+    opts:['句の終わりの字','句のはじめの字','句のまん中の字'], ans:0,
+    hint:'「春暁」では、暁・鳥・少。',
+    naru:'押韻は<b>句の終わり</b>の字。'},
+  {type:'choice', id:'c1b', tag:'think', vid:'k122_3', q:'五言の詩で、韻をふむのは？',
+    opts:['偶数の句（2・4・6・8）','奇数の句（1・3・5・7）','第1句だけ'], ans:0,
+    hint:'「春暁」では第2・第4句（と第1句）。',
+    naru:'五言は<b>偶数の句</b>。第1句もふむことがある。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k122_6', q:'杜甫「春望」（五言律詩）の偶数句の終わりは、深・心・金・簪。音読みでそろうのは？',
+    opts:['〜ン','〜ウ','〜イ'], ans:0,
+    hint:'シン・シン・キン・シン。',
+    naru:'深（シ<b>ン</b>）・心（シ<b>ン</b>）・金（キ<b>ン</b>）・簪（シ<b>ン</b>）。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k122_9', q:'七言絶句「故人西辞黄鶴楼／煙花三月下揚州／孤帆遠影碧空尽／唯見長江天際流」。韻をふむ字は？',
+    opts:['楼・州・流','楼・州・尽・流','州・流'], ans:0,
+    hint:'七言は第1句と偶数の句。',
+    naru:'楼（ロウ）・州（シュウ）・流（リュウ）。第3句の「尽」はふまない。'},
+  {sec:'2. 対句（8分）'},
+  {type:'info', tag:'see', q:'同じ位置の語が向かい合う', html:`
+    <div class="vbox2">{{kb:城春(ニシテ)草木深(シ)}}{{kb:国破(レテ)山河在(リ)}}</div>
+    国 ↔ 城（場所）、破れて ↔ 春にして（ようす）、山河 ↔ 草木（自然）、在り ↔ 深し（ようす）。
+    <div class="naru">2つの句で<b>同じ位置の語が同じ働き</b>をするのが<b>対句</b>。</div>`},
+  {type:'choice', id:'c4', tag:'think', vid:'k122_4', q:'「国破れて山河在り／城春にして草木深し」。「山河」と向かい合う語は？',
+    opts:['草木','城','春'], ans:0,
+    hint:'同じ位置（3・4字め）の語は？',
+    naru:'山河 ↔ <b>草木</b>。どちらも自然。'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k122_7', q:'「春望」第3句。読む順にタップしよう。', kb:'感(ジテハ)[レ]時(ニ)花(ニモ)濺(ギ)[レ]涙(ヲ)', yomi:'時に感じては花にも涙を濺ぎ',
+    hint:'「感」と「濺」にレ点。',
+    naru:'時 → 感 → 花 → 涙 → 濺。'},
+  {type:'choice', id:'c4b', tag:'think', vid:'k122_7', q:'第3句「時に感じては<b>花</b>にも涙を濺ぎ」の「花」と向かい合う、第4句の語は？（第4句：別れを恨んでは鳥にも心を驚かす）',
+    opts:['鳥','別れ','心'], ans:0,
+    hint:'「花にも」と同じ位置・同じ形の語。',
+    naru:'花（ニモ）↔ <b>鳥</b>（ニモ）。送り仮名までそろっている。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k122_7', q:'第4句。第3句と同じ形。読む順にタップしよう。', kb:'恨(ンデハ)[レ]別(レヲ)鳥(ニモ)驚(カス)[レ]心(ヲ)', yomi:'別れを恨んでは鳥にも心を驚かす',
+    hint:'対句なので、返り点の形も第3句と同じ。',
+    naru:'別 → 恨 → 鳥 → 心 → 驚。対句は、片方が読めればもう片方も同じ形で読める。'},
+  {sec:'3. 律詩の決まり（6分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'k122_5', q:'律詩で、必ず対句にするのは？',
+    opts:['第3・4句と第5・6句','第1・2句と第7・8句','すべての句'], ans:0,
+    hint:'頷聯（がんれん）と頸聯（けいれん）。',
+    naru:'<b>第3・4句（頷聯）と第5・6句（頸聯）</b>は対句にするのが決まり。'},
+  {type:'order', id:'o1', tag:'solve', vid:'k122_9', q:'「烽火連三月」（烽火三月に連なり）と対句になる第6句「家書抵万金」。書き下し文になるよう並べよう。', words:['家書','万金に','抵たる'],
+    hint:'「抵」は二。「万金」を読んでから。',
+    naru:'「家書万金に抵たる」＝家族からの手紙は、大金に値する。烽火（のろし）↔ 家書（手紙）。'},
+  {type:'why', q:'なんで、わざわざ対句にするの？',
+    a:'2つの句を並べて比べることで、意味がくっきり浮かび上がるからです。「国は破れた」と「町に春が来た」を並べると、人の世のはかなさと、変わらない自然の対比が強く伝わります。読む側にとっても、対句は<b>片方からもう片方の意味を推し量れる</b>、大きな手がかりになります。'}
+  ]
+});
+
+LESSONS.push({
+  no: 1203, field: 12, label: '分野12 第3回', title: '話を読む', sub: '故事成語・思想・史話',
+  video: {ch:'第3章', title:'基礎講座 分野12 第3章「故事成語と思想」', len:'6分', src:'kiso_k12_03.mp4', yt:'OVW9e-tBkbM'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野12 第4章「史話の読み方（先づ隗より始めよ）」', len:'7分', src:'kiso_k12_04.mp4', yt:'5q8UuOBibhE'}},
+  goal: '<b>今日のゴール</b><br>① 話は 人物 → 会話（曰はく〜と）→ オチ で読む<br>② 儒家・道家・法家の大まかなちがい<br>③ 史話では、人物と呼び方を整理し、会話の中の会話を読み分ける',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野12 第3章 故事成語と思想」「第4章 史話の読み方」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 故事成語</td><td>第3章 p.2〜3・p.5〜7</td></tr>
+    <tr><td>2. 思想</td><td>第3章 p.4・p.8</td></tr>
+    <tr><td>3. 史話（先づ隗より始めよ）</td><td>第4章 p.2〜8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 故事成語（8分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k123_5', q:'「矛盾」の話の一文。読む順にタップしよう。（韓非子）', kb:'以(テ)[二]子之矛(ヲ)[一]、陥(サバ)[二]子之盾(ヲ)[一]、何如', yomi:'子の矛を以て、子の盾を陥さば、何如',
+    hint:'「以」「陥」は二。「之」は「の」と読む。',
+    naru:'子 → 之 → 矛 → 以 → 子 → 之 → 盾 → 陥 → 何 → 如。あなたの矛で、あなたの盾を突いたらどうなるのか。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k123_7', q:'会話の始まりと終わりの目印は？',
+    opts:['「曰はく」で始まり「と」で終わる','「也」で始まり「矣」で終わる','「。」で始まり「、」で終わる'], ans:0,
+    hint:'「或るひと曰はく、『…』と。」',
+    naru:'「<b>曰はく</b>」が会話の始まり、「<b>と</b>」が終わり。'},
+  {type:'kjun', id:'j2', tag:'solve', vid:'k123_6', q:'「守株」の一文。一レ点がある。読む順にタップしよう。', kb:'冀(フ)[二]復(タ)得(ンコトヲ)[一レ]兎(ヲ)', yomi:'復た兎を得んことを冀ふ',
+    hint:'「一レ」はまずレ点で1字返り、そのあと一点として二へ。',
+    naru:'復 → 兎 → 得 → 冀。また兎が手に入ることを願った。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k123_7', q:'「五十歩百歩」の今の意味は？',
+    opts:['大きなちがいはない','50歩のほうがまし','100歩のほうが勇気がある'], ans:0,
+    hint:'50歩でも100歩でも、逃げたことは同じ。',
+    naru:'<b>大きなちがいはない</b>（孟子）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k123_8', q:'「蛇足」の今の意味は？',
+    opts:['よけいなつけ足し','足が速いこと','へびのようにしつこいこと'], ans:0,
+    hint:'蛇の絵に足までかいて、酒を飲みそこねた。',
+    naru:'<b>よけいなつけ足し</b>（戦国策）。'},
+  {sec:'2. 思想（4分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k123_4', q:'「仁」と「礼」で人と国を治める、と考えたのは？',
+    opts:['儒家（孔子・孟子）','道家（老子・荘子）','法家（韓非子）'], ans:0,
+    hint:'論語の孔子。',
+    naru:'<b>儒家</b>。道家は無為自然、法家は法と賞罰。'},
+  {sec:'3. 史話を読む（12分）'},
+  {type:'info', tag:'see', q:'人物と呼び方を整理する', html:`
+    <table class="vmap"><tr><th>人物</th><th>自分の呼び方</th><th>相手の呼び方</th></tr>
+    <tr><td>昭王（燕の王）</td><td>孤</td><td>先生</td></tr>
+    <tr><td>郭隗（家臣）</td><td>隗（自分の名前）</td><td>王</td></tr></table>
+    <div class="naru">郭隗の話の中に、<b>たとえ話</b>（古の君と涓人）が入っている。「君怒る」の君は、昭王ではなく<b>古の君</b>。</div>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {type:'kjun', id:'j3', tag:'do', vid:'k124_5', vch:'第4章', q:'話の中心の一文。読む順にタップしよう。（十八史略）', kb:'今王必(ズ)欲(セバ)[レ]致(サント)[レ]士(ヲ)、先(ヅ)従(リ)[レ]隗始(メヨ)', yomi:'今王必ず士を致さんと欲せば、先づ隗より始めよ',
+    hint:'前半：士 → 致 → 欲。後半：隗 → 従。「従」は「より」。',
+    naru:'王が本当に人材を招きたいなら、まずこの隗（私）を大切にすることから始めなさい。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k124_7', vch:'第4章', q:'「先づ<b>隗</b>より始めよ」の「隗」はだれ？',
+    opts:['話している郭隗自身','昭王','たとえ話の中の使い（涓人）'], ans:0,
+    hint:'郭隗は、自分のことを自分の名前で呼ぶ。',
+    naru:'郭隗が<b>自分の名前で自分を</b>呼んでいる。「まず私から」。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k124_4', vch:'第4章', q:'『死馬すら且つ之を買ふ、況んや生ける者をや』と言ったのは？',
+    opts:['涓人（古の君の使い）','郭隗','昭王'], ans:0,
+    hint:'会話の中の会話（『』）。',
+    naru:'郭隗のたとえ話の中で、<b>涓人</b>が古の君に言ったことば。抑揚の句法（分野11 第4章）。'},
+  {type:'kjun', id:'j4', tag:'solve', vid:'k124_6', vch:'第4章', q:'最後の一文。読む順にタップしよう。', kb:'況(ンヤ)賢(ナル)[二]~於隗(ヨリ)[一]者、豈(ニ)遠(シトセン)[二]千里(ヲ)[一]哉', yomi:'況んや隗より賢なる者、豈に千里を遠しとせんや',
+    hint:'置き字「於」はとばす。賢は二、遠も二。',
+    naru:'抑揚（況んや）・比較（於＝より）・反語（豈に〜んや）が1文に。まして隗より賢い者は、遠くてもきっとやって来る。'},
+  {type:'why', q:'なんで郭隗は、自分を「死んだ馬の骨」にたとえたの？',
+    a:'「たいしたことのない自分でさえ大切にされるなら、もっとすぐれた人は、なおさら大切にされるはずだ」と、ほかの国の人材に思わせるためです。死馬の骨（＝自分）を高く買えば、名馬（＝賢者）が集まる。抑揚の考え方を、そのまま国の政策にしたのです。ここから「隗より始めよ」は「言い出した人から始めよ」の意味で使われます。'}
+  ]
+});
+
+Object.assign(VMAP,{k21_3:'p.3 見る「ずをつける」',k21_4:'p.4 かたち「ずで見分ける」',k21_5:'p.5 かたち「覚える6種類」',k21_6:'p.6 例題1',k21_7:'p.7 例題2「見る」',k21_8:'p.8 つまずき注意',k21_9:'p.9 練習',
+k22_3:'p.3 かたち「四段」',k22_4:'p.4 かたち「上二段」',k22_5:'p.5 かたち「下二段」',k22_6:'p.6 例題1',k22_7:'p.7 例題2',k22_8:'p.8 つまずき注意',k22_9:'p.9 練習',
+k23_3:'p.3 かたち「一段」',k23_4:'p.4 かたち「カ変」',k23_5:'p.5 かたち「サ変」',k23_6:'p.6 例題「来」',k23_7:'p.7 例題2',k23_8:'p.8 つまずき注意',k23_9:'p.9 練習',
+k24_2:'p.2 問い「男ありけり」',k24_3:'p.3 かたち「ナ変」',k24_4:'p.4 かたち「ラ変」',k24_5:'p.5 見る「9種類」',k24_6:'p.6 例題1',k24_7:'p.7 例題2',k24_8:'p.8 つまずき注意',k24_9:'p.9 練習',
+k25_3:'p.3 かたち「なるで見分ける」',k25_4:'p.4 かたち「ク活用」',k25_5:'p.5 かたち「シク活用・カリ活用」',k25_6:'p.6 例題1',k25_7:'p.7 例題2',k25_8:'p.8 つまずき注意',k25_9:'p.9 練習',
+k26_3:'p.3 かたち「ナリ活用」',k26_4:'p.4 かたち「タリ活用」',k26_5:'p.5 見る「なりの見分け」',k26_6:'p.6 例題1',k26_7:'p.7 例題2',k26_8:'p.8 つまずき注意',k26_9:'p.9 練習'});
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: '動詞の活用の種類を見分ける', sub: '「ず」をつける・覚える動詞',
+  video: {ch:'第1章', title:'基礎講座 分野2 第1章「動詞の活用の種類の見分け方」', len:'6分', src:'kiso_k2_01.mp4', yt:'ER8y5ghdTnA'},
+  goal: '<b>今日のゴール</b><br>① まず、覚える6種類の動詞かを見る<br>② ちがえば「ず」をつけて a → 四段、i → 上二段、e → 下二段<br>③ 今の日本語の感覚で決めない',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野2 第1章 動詞の活用の種類の見分け方」（約7分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 「ず」で見分ける</td><td>p.3 見る・p.4 かたち・p.6 例題</td></tr>
+    <tr><td>2. 覚える動詞</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>3. まちがえやすい動詞</td><td>p.8 つまずき注意・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 「ず」で見分ける（10分）'},
+  {type:'info', tag:'see', q:'「ず」をつけて、すぐ前の音を見る', html:`
+    <table class="vmap"><tr><th>「ず」の前</th><th>活用の種類</th></tr>
+    <tr><td>a（書<b>か</b>ず）</td><td><b>四段</b></td></tr>
+    <tr><td>i（起<b>き</b>ず）</td><td><b>上二段</b></td></tr>
+    <tr><td>e（受<b>け</b>ず）</td><td><b>下二段</b></td></tr></table>`},
+  {type:'choice', id:'c1', tag:'do', vid:'k21_4', q:'「書く」の活用の種類は？',
+    opts:['四段','上二段','下二段'], ans:0,
+    hint:'「書かず」。「ず」の前は「か」。a の音？',
+    naru:'書<b>か</b>ず → a → <b>四段</b>。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k21_4', q:'「起く」の活用の種類は？',
+    opts:['四段','上二段','下二段'], ans:1,
+    hint:'「起きず」。「き」は i の音。',
+    naru:'起<b>き</b>ず → i → <b>上二段</b>。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k21_6', q:'「求む」の活用の種類は？',
+    opts:['四段','上二段','下二段'], ans:2,
+    hint:'「求めず」。「め」は何の音？',
+    naru:'求<b>め</b>ず → e → <b>下二段</b>。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k21_6', q:'「思ふ」の活用の種類は？',
+    opts:['四段','上二段','下二段'], ans:0,
+    hint:'「思はず（おもわず）」。「は」は a の音。',
+    naru:'思<b>は</b>ず → a → <b>四段</b>。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k21_9', q:'「落つ」の活用の種類は？',
+    opts:['四段','上二段','下二段'], ans:1,
+    hint:'「落ちず」。',
+    naru:'落<b>ち</b>ず → i → <b>上二段</b>。'},
+  {sec:'2. 覚える動詞（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'k21_7', q:'「見る」の活用の種類は？',
+    opts:['上二段','上一段','四段'], ans:1,
+    hint:'「見ず」で i の音……でも、「見る」は覚える動詞のなかま。',
+    naru:'<b>上一段</b>（ひ・い・き・に・み・ゐ る）。まず覚える動詞かどうかを見る。'},
+  {type:'choice', id:'c7', tag:'do', vid:'k21_5', q:'「死ぬ」の活用の種類は？',
+    opts:['四段','ナ変','下二段'], ans:1,
+    hint:'ナ変は「死ぬ」「往ぬ（去ぬ）」の2つだけ。',
+    naru:'<b>ナ変</b>（ナ行変格活用）。'},
+  {type:'choice', id:'c8', tag:'do', vid:'k21_5', q:'「あり」の活用の種類は？',
+    opts:['ラ変','四段','上一段'], ans:0,
+    hint:'あり・をり・はべり・いまそかり。',
+    naru:'<b>ラ変</b>（ラ行変格活用）。'},
+  {type:'choice', id:'c9', tag:'do', vid:'k21_5', q:'「来（く）」の活用の種類は？',
+    opts:['カ変','サ変','四段'], ans:0,
+    hint:'カ行変格活用は「来」だけ。',
+    naru:'<b>カ変</b>。'},
+  {sec:'3. まちがえやすい動詞（6分）'},
+  {type:'choice', id:'c10', tag:'think', vid:'k21_8', q:'つまずきポイント：古文の「借る」の活用の種類は？',
+    opts:['上一段（今の「借りる」と同じ）','四段'], ans:1,
+    hint:'今の言い方ではなく、古文の「借る」に「ず」をつける。',
+    naru:'借<b>ら</b>ず → a → <b>四段</b>。今の日本語の感覚で決めない。'},
+  {type:'choice', id:'c11', tag:'solve', vid:'k21_8', q:'1字の動詞「得（う）」の活用の種類は？',
+    opts:['四段','下二段','上一段'], ans:1,
+    hint:'「得ず」は「えず」。「え」は e の音。',
+    naru:'<b>下二段</b>（え・え・う・うる・うれ・えよ）。「寝（ぬ）」「経（ふ）」も下二段。'},
+  {type:'why', q:'なんで「四段」「上二段」「下二段」という名前なの？',
+    a:'五十音図の「段」（a・i・u・e・o）のうち、いくつの段を使って変わるかで名前がついています。四段は a・i・u・e の4つ。二段は2つで、u の段の<b>上</b>の i を使うのが上二段、<b>下</b>の e を使うのが下二段です。くわしい表は第2回で。'}
+  ]
+});
+
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: '四段・上二段・下二段の活用表', sub: '二段は「る・れ・よ」',
+  video: {ch:'第2章', title:'基礎講座 分野2 第2章「四段・上二段・下二段」', len:'6分', src:'kiso_k2_02.mp4', yt:'7IAPVpIhP18'},
+  goal: '<b>今日のゴール</b><br>① 四段：か・き・く・く・け・け<br>② 上二段：き・き・く・くる・くれ・きよ／下二段：け・け・く・くる・くれ・けよ<br>③ 二段の連体形・已然形・命令形に「る・れ・よ」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野2 第2章 四段・上二段・下二段」（約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 活用表を作る</td><td>p.3・p.4・p.5 かたち</td></tr>
+    <tr><td>2. 形を決める</td><td>p.6・p.7 例題・p.8 つまずき注意</td></tr>
+    <tr><td>3. 練習</td><td>p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. 活用表を作る（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k22_3', q:'四段「書く」の活用語尾を、未然形から順に並べよう。', words:['か','き','く','く','け','け'],
+    hint:'a・i・u・u・e・e。',
+    naru:'か・き・く・く・け・け。a・i・u・e の<b>4つの段</b>を使うので四段。'},
+  {type:'order', id:'o2', tag:'do', vid:'k22_4', q:'上二段「起く」の活用語尾を、未然形から順に並べよう。', words:['き','き','く','くる','くれ','きよ'],
+    hint:'i・i・u・u＋る・u＋れ・i＋よ。',
+    naru:'き・き・く・<b>くる・くれ・きよ</b>。'},
+  {type:'order', id:'o3', tag:'do', vid:'k22_5', q:'下二段「受く」の活用語尾を、未然形から順に並べよう。', words:['け','け','く','くる','くれ','けよ'],
+    hint:'上二段の「き」を「け」にかえる。',
+    naru:'け・け・く・くる・くれ・けよ。上二段とのちがいは i か e か<b>だけ</b>。'},
+  {sec:'2. 形を決める（10分）'},
+  {type:'choice', id:'c1', tag:'do', vid:'k22_6', q:'[ko:朝早く（起く）とき]<br>（　）を正しい形に。',
+    opts:['起く','起くる','起き'], ans:1,
+    hint:'「とき」の前は連体形。上二段の連体形は？',
+    naru:'上二段の連体形は「くる」。<b>起くるとき</b>。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k22_6', q:'[ko:文を（受く）ども]<br>（　）を正しい形に。',
+    opts:['受け','受くれ','受くる'], ans:1,
+    hint:'「ども」の前は已然形。二段の已然形は「〜くれ」。',
+    naru:'<b>受くれども</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k22_8', q:'つまずきポイント：「過ぐ」の連体形は？',
+    opts:['過ぐ','過ぐる'], ans:1,
+    hint:'「過ぎず」で上二段。二段の連体形には「る」がつく。',
+    naru:'<b>過ぐる</b>。四段と同じにしないこと。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k22_9', q:'「求む」の已然形は？',
+    opts:['求め','求むれ','求むる'], ans:1,
+    hint:'下二段。已然形は「〜むれ」。',
+    naru:'<b>求むれ</b>。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k22_9', q:'「落つ」の命令形は？',
+    opts:['落て','落ちよ','落ち'], ans:1,
+    hint:'上二段の命令形は i の段＋よ。',
+    naru:'<b>落ちよ</b>。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k22_7', q:'『竹取物語』[ko:かぐや姫、いといたく泣きたまふ。]<br>「泣き」は何形？',
+    opts:['未然形','連用形','連体形'], ans:1,
+    hint:'うしろに「たまふ」という用言がつづく。',
+    naru:'用言につづくので<b>連用形</b>。「泣く」は「泣かず」で四段。'},
+  {type:'why', q:'「る・れ」がつく活用は、ほかにもある？',
+    a:'あります。連体形が「〜る」、已然形が「〜れ」になるのは、<b>上二段・下二段・カ変（くる・くれ）・サ変（する・すれ）・ナ変（ぬる・ぬれ）</b>。まとめて覚えると、係り結び（分野1 第5章）で結びの形を作るときにも役に立ちます。'}
+  ]
+});
+
+LESSONS.push({
+  no: 203, field: 2, label: '分野2 第3回', title: '数の少ない活用を覚える', sub: '一段・カ変・サ変・ナ変・ラ変',
+  video: {ch:'第3章', title:'基礎講座 分野2 第3章「上一段・下一段・カ変・サ変」', len:'6分', src:'kiso_k2_03.mp4', yt:'_oVT8JW8Vr4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野2 第4章「ナ変・ラ変」', len:'6分', src:'kiso_k2_04.mp4', yt:'Q-CEkN2RMQY'}},
+  goal: '<b>今日のゴール</b><br>① 一段・カ変・サ変の形を言える。「来」は読みが変わる<br>② ナ変：な・に・ぬ・ぬる・ぬれ・ね<br>③ ラ変の終止形は「あり」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野2 第3章 上一段・下一段・カ変・サ変」「第4章 ナ変・ラ変」（各約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 一段・カ変・サ変</td><td>第3章 p.3〜p.9</td></tr>
+    <tr><td>2. ナ変・ラ変</td><td>第4章 p.2〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. 一段・カ変・サ変（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k23_8', q:'「見る」に「ず」をつけると？',
+    opts:['見らず','見ず','見るず'], ans:1,
+    hint:'上一段：み・み・みる・みる・みれ・みよ。未然形は？',
+    naru:'未然形は「み」。<b>見ず</b>。四段のように「見らず」としない。'},
+  {type:'order', id:'o1', tag:'do', vid:'k23_5', q:'サ変「す」の形を、未然形から順に並べよう。', words:['せ','し','す','する','すれ','せよ'],
+    hint:'せ・し・す で始まる。',
+    naru:'せ・し・す・する・すれ・せよ。「おはす」「旅す」も同じ。'},
+  {type:'order', id:'o2', tag:'do', vid:'k23_4', q:'カ変「来」の形（読み）を、未然形から順に並べよう。', words:['こ','き','く','くる','くれ','こよ'],
+    hint:'「来ず」は「こず」、「来たり」は「きたり」。',
+    naru:'こ・き・く・くる・くれ・こ（こよ）。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k23_6', q:'[ko:春来ず。]<br>「来」の読みは？',
+    opts:['く','き','こ'], ans:2,
+    hint:'「ず」の前は未然形。カ変の未然形は？',
+    naru:'未然形「こ」。<b>こず</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k23_6', q:'[ko:春来にけり。]<br>「来」の読みは？',
+    opts:['く','き','こ'], ans:1,
+    hint:'「に」は連用形につく助動詞。カ変の連用形は？',
+    naru:'連用形「き」。<b>きにけり</b>。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k23_7', q:'[ko:旅（す）ども]<br>（　）を正しい形に。',
+    opts:['せ','する','すれ'], ans:2,
+    hint:'「ども」の前は已然形。',
+    naru:'サ変の已然形は<b>すれ</b>。'},
+  {sec:'2. ナ変・ラ変（10分）', vch:'第4章'},
+  {type:'choice', id:'c5', tag:'do', vid:'k24_6', vch:'第4章', q:'[ko:（死ぬ）とき]<br>（　）を正しい形に。',
+    opts:['死ぬ','死ぬる','死に'], ans:1,
+    hint:'ナ変：な・に・ぬ・ぬる・ぬれ・ね。',
+    naru:'連体形は<b>死ぬる</b>。'},
+  {type:'order', id:'o3', tag:'do', vid:'k24_4', vch:'第4章', q:'ラ変「あり」の活用語尾を、未然形から順に並べよう。', words:['ら','り','り','る','れ','れ'],
+    hint:'四段の「取る」とちがうのは、終止形だけ。',
+    naru:'ら・り・<b>り</b>・る・れ・れ。終止形が「り」。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k24_8', vch:'第4章', q:'つまずきポイント：[ko:山に寺（あり）。]<br>（　）を正しい形に。',
+    opts:['ある','あり'], ans:1,
+    hint:'文の終わり＝終止形。ラ変の終止形は？',
+    naru:'終止形は<b>あり</b>。今の「ある」に引っぱられない。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k24_2', vch:'第4章', q:'[ko:昔、男ありけり。]<br>「あり」は何形？',
+    opts:['終止形','連用形','連体形'], ans:1,
+    hint:'「けり」は連用形につく助動詞。',
+    naru:'<b>連用形</b>。ラ変は連用形も終止形も「あり」。'},
+  {type:'why', q:'「変格活用」の「変格」って、どういう意味？',
+    a:'「格」はきまり、「変」はふつうとちがう、という意味です。四段・二段・一段は、使う段の数でまとめられる「正格」の活用。カ変・サ変・ナ変・ラ変は、どれにもあてはまらない<b>変わった活用</b>なので「変格」とよびます。どれも動詞の数が少ないので、<b>動詞ごと覚える</b>のがいちばん早い方法です。'}
+  ]
+});
+
+LESSONS.push({
+  no: 204, field: 2, label: '分野2 第4回', title: '様子を表すことばの活用', sub: '形容詞・形容動詞',
+  video: {ch:'第5章', title:'基礎講座 分野2 第5章「形容詞」', len:'6分', src:'kiso_k2_05.mp4'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 分野2 第6章「形容動詞」', len:'6分', src:'kiso_k2_06.mp4'}},
+  goal: '<b>今日のゴール</b><br>①「なる」をつけて、ク活用・シク活用を見分ける<br>② うしろに助動詞 → カリ活用<br>③ 形容動詞のナリ活用は「あり」とそっくり。「いと」で見分ける',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野2 第5章 形容詞」「第6章 形容動詞」（各約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ク活用・シク活用</td><td>第5章 p.3・p.6</td></tr>
+    <tr><td>2. カリ活用</td><td>第5章 p.4・p.5・p.7〜p.9</td></tr>
+    <tr><td>3. 形容動詞</td><td>第6章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. ク活用・シク活用（6分）'},
+  {type:'choice', id:'c1', tag:'do', vid:'k25_3', q:'「白し」は？「なる」をつけてみよう。',
+    opts:['ク活用','シク活用'], ans:0,
+    hint:'「白くなる」。「く」なる？「しく」なる？',
+    naru:'白<b>く</b>なる → <b>ク活用</b>。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k25_6', q:'「をかし」は？「なる」をつけてみよう。',
+    opts:['ク活用','シク活用'], ans:1,
+    hint:'「をかしくなる」。',
+    naru:'をか<b>しく</b>なる → <b>シク活用</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k25_9', q:'「うれし」は？',
+    opts:['ク活用','シク活用'], ans:1,
+    hint:'「うれしくなる」。',
+    naru:'<b>シク活用</b>。終止形は「うれし」（「うれしし」ではない）。'},
+  {sec:'2. カリ活用（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k25_7', q:'[ko:山（高し）けり。]<br>（　）を正しい形に。',
+    opts:['高く','高き','高かり'], ans:2,
+    hint:'「けり」は助動詞。助動詞がつづくときは？',
+    naru:'助動詞がつづく → <b>カリ活用</b>の連用形「高かり」。'},
+  {type:'choice', id:'c5', tag:'do', vid:'k25_7', q:'[ko:（高し）山]<br>（　）を正しい形に。',
+    opts:['高き','高かる','高し'], ans:0,
+    hint:'「山」は名詞。助動詞ではない。',
+    naru:'上の段の連体形「<b>高き</b>」。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k25_9', q:'[ko:（高し）ず]<br>（　）を正しい形に。',
+    opts:['高く','高から','高け'], ans:1,
+    hint:'「ず」は助動詞。カリ活用の未然形は？',
+    naru:'<b>高からず</b>。'},
+  {sec:'3. 形容動詞（10分）', vch:'第6章'},
+  {type:'order', id:'o1', tag:'do', vid:'k26_3', vch:'第6章', q:'ナリ活用「静かなり」の活用語尾を、未然形から順に並べよう（連用形は「なり」）。', words:['なら','なり','なり','なる','なれ','なれ'],
+    hint:'ラ変「あり」（ら・り・り・る・れ・れ）に「な」をつける。',
+    naru:'なら・なり・なり・なる・なれ・なれ。連用形には「に」もある。'},
+  {type:'choice', id:'c7', tag:'do', vid:'k26_6', vch:'第6章', q:'[ko:（静かなり）夜]<br>（　）を正しい形に。',
+    opts:['静かなり','静かなる','静かに'], ans:1,
+    hint:'「夜」は名詞。連体形は？',
+    naru:'<b>静かなる夜</b>。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k26_6', vch:'第6章', q:'[ko:（静かなり）歩む]<br>（　）を正しい形に。',
+    opts:['静かなり','静かなる','静かに'], ans:2,
+    hint:'「歩む」は動詞（用言）。用言につづく連用形は？',
+    naru:'<b>静かに</b>歩む。'},
+  {type:'choice', id:'c9', tag:'think', vid:'k26_7', vch:'第6章', q:'つまずきポイント：[ko:これは都なり。]<br>「都なり」は形容動詞？',
+    opts:['形容動詞','名詞＋「なり」'], ans:1,
+    hint:'「いと（とても）都なり」と言える？',
+    naru:'「いと都なり」は変。<b>名詞＋なり</b>（断定の助動詞、分野5）。'},
+  {type:'why', q:'カリ活用やナリ活用は、なんでラ変「あり」に似ているの？',
+    a:'カリ活用は「高<b>く</b>＋<b>あり</b>」、ナリ活用は「静か<b>に</b>＋<b>あり</b>」がくっついて、ちぢまった形だと説明されます（ku-ari → kari、ni-ari → nari）。だから、うしろが「ら・り・る・れ」とラ変「あり」と同じように変わるのです。「あり」は助動詞につながりやすいので、助動詞がつづくときはカリ活用を使います。'}
+  ]
+});
+
+// なっとく古典 分野3「助動詞① 過去・完了」 3回
+function K3ko(s){return '<span class="kov">'+s.replace(/\{y:(.*?)\}/g,'<span class="ck cy">$1</span>').replace(/\{j:(.*?)\}/g,'<span class="ck cj">$1</span>').replace(/\{p:(.*?)\}/g,'<span class="ck cp">$1</span>')+'</span>';}
+Object.assign(VMAP,{k31_3:'第1章 p.3 見る「助動詞は下に付く」',k31_4:'第1章 p.4 かたち「接続」',k31_5:'第1章 p.5 かたち「同じ咲くでも」',k31_6:'第1章 p.6 例題1',k31_7:'第1章 p.7 例題2',k31_9:'第1章 p.9 練習',
+ k32_3:'第2章 p.3 見る「竹取物語」',k32_4:'第2章 p.4 かたち「き」',k32_5:'第2章 p.5 かたち「けり」',k32_6:'第2章 p.6 例題1',k32_7:'第2章 p.7 例題2',k32_9:'第2章 p.9 練習',
+ k33_3:'第3章 p.3 見る',k33_4:'第3章 p.4 かたち「活用」',k33_5:'第3章 p.5 かたち「強意」',k33_7:'第3章 p.7 例題2',k33_9:'第3章 p.9 練習',
+ k34_3:'第4章 p.3 見る「伊勢物語」',k34_4:'第4章 p.4 かたち「たり」',k34_5:'第4章 p.5 かたち「り」',k34_6:'第4章 p.6 例題1',k34_8:'第4章 p.8 つまずき注意',k34_9:'第4章 p.9 練習',k34a_4:'付録 p.4「正体が『あり』だから」',
+ k35_4:'第5章 p.4 見分け①（上）',k35_5:'第5章 p.5 見分け②（下）',k35_6:'第5章 p.6 例題1',k35_7:'第5章 p.7 例題2',k35_8:'第5章 p.8 つまずき注意',k35_9:'第5章 p.9 練習'});
+
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: '助動詞は「上の形」で見る', sub: '接続・き・けり',
+  video: {ch:'第1章', title:'基礎講座 分野3 第1章「助動詞とは（接続で見る）」', len:'6分', src:'kiso_k3_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 分野3 第2章「き・けり」', len:'6分', src:'kiso_k3_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 助動詞は、用言などの下に付いて意味をそえる<br>② 助動詞ごとに、上に来る活用形（接続）が決まっている<br>③ 「き」＝体験した過去、「けり」＝伝え聞いた過去・詠嘆',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野3 第1章 助動詞とは」と「第2章 き・けり」（各約6分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 助動詞と接続</td><td>第1章 p.3〜p.9</td></tr>
+    <tr><td>2. き・けり</td><td>第2章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 助動詞と接続（12分）'},
+  {type:'info', tag:'see', q:'助動詞は、下に付いて意味をそえる', html:`
+    <div class="vbox2">${K3ko('花の{y:咲き}{j:けり}')}</div>
+    オレンジ＝用言（動詞など）、緑＝助動詞。「けり」が「〜た」という過去の意味をそえています。<br>助動詞は、<b>上に来る活用形が決まっている</b>。これを<b>接続</b>といいます。
+    <div class="naru"><b>未然形に付く</b>：ず・む・じ・まし　<b>連用形に付く</b>：き・けり・つ・ぬ・たり・けむ　<b>終止形に付く</b>：べし・らむ・まじ・めり・なり（推定）</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k31_3', q:'助動詞はどれ？<div class="kjwrap">'+K3ko('花の{y:咲き}けり')+'</div>',
+    opts:['花','咲き','けり'], ans:2,
+    hint:'用言（咲く）の下に付いて、意味をそえているのは？',
+    naru:'「けり」が助動詞。「咲き」は動詞「咲く」の連用形です。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k31_4', q:'「む」は、何形に付く助動詞？',
+    opts:['未然形','連用形','終止形'], ans:0,
+    hint:'「行かむ」の「行か」は、「行かず」の「行か」と同じ形。',
+    naru:'「む」は<b>未然形</b>に付きます。行か＋む＝行かむ（いかん）。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k31_5', q:'「けり」は、何形に付く助動詞？',
+    opts:['未然形','連用形','終止形'], ans:1,
+    hint:'「咲きけり」の「咲き」は何形？',
+    naru:'「けり」は<b>連用形</b>に付きます。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k31_7', q:'「見る」（上一段）は未然形も連用形も「見」。<div class="kjwrap">'+K3ko('月を{y:見}{j:けり}')+'</div>この「見」は何形？',
+    opts:['未然形','連用形','どちらとも決まらない'], ans:1,
+    hint:'形だけで決まらないときは、下の助動詞の接続で決める。',
+    naru:'「けり」は連用形に付くので、「見」は<b>連用形</b>。形が同じときは、<b>下の助動詞</b>で決めます。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k31_9', q:'<div class="kjwrap">'+K3ko('{y:知る}{j:べし}')+'</div>「知る」は何形？',
+    opts:['未然形','連用形','終止形'], ans:2,
+    hint:'「べし」は何形に付く助動詞？',
+    naru:'「べし」は<b>終止形</b>に付くので、「知る」は終止形です。'},
+  {sec:'2. き・けり（12分）'},
+  {type:'info', tag:'see', q:'過去の助動詞「き」「けり」', html:`
+    <b>き</b>：自分が体験した過去「〜た」。活用 （せ）・○・き・<b>し</b>・<b>しか</b>・○<br>
+    <b>けり</b>：伝え聞いた過去「〜た・〜たそうだ」／<b>詠嘆</b>「〜だなあ」。活用 （けら）・○・けり・ける・けれ・○<br>どちらも<b>連用形</b>に付く。
+    <div class="naru">物語の地の文の「けり」は過去、<b>和歌・会話の「けり」は詠嘆</b>が多い。</div>`},
+  {type:'choice', id:'c6', tag:'think', vid:'k32_3', vch:'第2章', q:'<div class="kjwrap">'+K3ko('今は昔、竹取の翁といふ者{y:あり}{j:けり}')+'</div>（竹取物語）この「けり」の意味は？',
+    opts:['過去（伝え聞いた過去）','詠嘆','完了'], ans:0,
+    hint:'物語の書き出し。語り手はその場を見ていた？',
+    naru:'語り手が伝え聞いた昔の話として語る<b>過去</b>。「竹取の翁という者がいた（そうだ）」。'},
+  {type:'choice', id:'c7', tag:'think', vid:'k32_6', vch:'第2章', q:'和歌の中です。<div class="kjwrap">'+K3ko('見渡せば花も紅葉も{y:なかり}{j:けり}')+'</div>この「けり」の意味は？',
+    opts:['過去（なかったそうだ）','詠嘆（ないのだなあ）'], ans:1,
+    hint:'目の前の景色に、今気づいた気持ち。',
+    naru:'和歌の「けり」は<b>詠嘆</b>が多い。「花も紅葉もないのだなあ」。'},
+  {type:'choice', id:'c8', tag:'do', vid:'k32_7', vch:'第2章', q:'<div class="kjwrap">'+K3ko('{y:あり}{j:し}人')+'</div>この「し」は何？',
+    opts:['過去の助動詞「き」の連体形','動詞「す」の連用形','過去の助動詞「き」の終止形'], ans:0,
+    hint:'下に「人」（名詞）。名詞に続くのは何形？',
+    naru:'名詞の上なので連体形。「き」の連体形は<b>「し」</b>。「ありし人」＝以前いた人。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k32_9', vch:'第2章', q:'<div class="kjwrap">'+K3ko('京に{y:住み}{j:しか}ど')+'</div>この「しか」は「き」の何形？',
+    opts:['連体形','已然形','終止形'], ans:1,
+    hint:'「ど」に続く形は？',
+    naru:'「ど・ども」に続くのは<b>已然形</b>。「き」の已然形は「しか」。「都に住んでいたけれど」。'},
+  {type:'order', id:'o1', tag:'do', vid:'k32_9', vch:'第2章', q:'「昔、男がいたそうだ」になるよう、古文を並べよう。', words:['昔、','男','あり','けり'],
+    hint:'「あり」（連用形）の下に「けり」。',
+    naru:'「昔、男ありけり」。伊勢物語の多くの段は、この形で始まります。'},
+  {type:'why', q:'なんで物語の書き出しには「けり」が多いの？',
+    a:'物語の語り手は、その場を見ていたわけではなく「昔、こういうことがあったそうだ」と、<b>伝え聞いた話</b>として語るからだ、と説明されます。だから「今は昔、〜ありけり」「昔、男ありけり」のように始まります。'}
+  ]
+});
+
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: '「終わった」「〜ている」を表す', sub: 'つ・ぬ・たり・り',
+  video: {ch:'第3章', title:'基礎講座 分野3 第3章「つ・ぬ」', len:'6分', src:'kiso_k3_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野3 第4章「たり・り」', len:'6分', src:'kiso_k3_04.mp4'},
+           '第4章付録': {ch:'第4章付録', title:'基礎講座 分野3 第4章付録「『り』の正体」', len:'3分', src:'kiso_k3_04ap.mp4', yt:'r_tF230OBbw'}},
+  apvideo: {ch:'第4章付録', title:'基礎講座 分野3 第4章付録「『り』の正体」', len:'3分', src:'kiso_k3_04ap.mp4', yt:'r_tF230OBbw'},
+  goal: '<b>今日のゴール</b><br>① 「つ」「ぬ」＝完了。下に推量が来ると強意「きっと〜」<br>② 「たり」「り」＝存続「〜ている」・完了<br>③ 「り」は サ変の未然形・四段の已然形（さみしい）に付く',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野3 第3章 つ・ぬ」「第4章 たり・り」と付録「『り』の正体」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. つ・ぬ</td><td>第3章 p.3〜p.9</td></tr>
+    <tr><td>2. たり・り</td><td>第4章 p.3〜p.9</td></tr>
+    <tr><td>3. 「り」の正体</td><td>第4章付録</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「『り』の正体」を見る（約3分）</button>`},
+  {sec:'1. つ・ぬ（10分）'},
+  {type:'info', tag:'see', q:'完了の助動詞「つ」「ぬ」', html:`
+    <div class="vbox2">${K3ko('日も{y:暮れ}{j:ぬ}')}${K3ko('{y:書き}{j:つ}')}</div>
+    どちらも<b>連用形</b>に付いて、完了「〜た・〜てしまった」。<br>
+    つ：て・て・つ・つる・つれ・てよ　ぬ：な・に・ぬ・ぬる・ぬれ・ね
+    <div class="naru">下に推量（べし・む など）が来ると、<b>強意</b>「きっと〜」。ぬべし・てむ・なむ。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'k33_3', q:'<div class="kjwrap">'+K3ko('花みな{y:散り}{j:ぬ}')+'</div>この「ぬ」の意味は？',
+    opts:['完了「散ってしまった」','打消「散らない」'], ans:0,
+    hint:'「散り」は連用形。連用形に付く「ぬ」は？',
+    naru:'連用形＋ぬ＝<b>完了</b>。「花はみな散ってしまった」。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k33_4', q:'完了の「ぬ」の<b>連用形</b>は？',
+    opts:['な','に','ね'], ans:1,
+    hint:'な・に・ぬ・ぬる・ぬれ・ね（ナ変型）。',
+    naru:'連用形は<b>「に」</b>。「散りにけり」（散ってしまった）のように、下に「けり」などが付きます。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k33_5', q:'<div class="kjwrap">'+K3ko('雨{y:降り}{j:ぬ}{j:べし}')+'</div>この「ぬ」の意味は？',
+    opts:['完了「降ってしまった」','強意「きっと〜」'], ans:1,
+    hint:'下に推量の「べし」。まだ降っている？',
+    naru:'推量の上の「ぬ」は<b>強意</b>。「きっと雨が降るだろう」。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k33_9', q:'<div class="kjwrap">'+K3ko('{y:忘れ}{j:て}{j:む}')+'</div>この「て」は何？',
+    opts:['接続助詞の「て」','完了「つ」の未然形','完了「ぬ」の命令形'], ans:1,
+    hint:'つ：て・て・つ・つる・つれ・てよ。下の「む」は未然形に付く。',
+    naru:'「む」は未然形に付くので、「て」は「つ」の<b>未然形</b>。下に推量があるので強意「きっと忘れてしまおう」。'},
+  {sec:'2. たり・り（12分）'},
+  {type:'info', tag:'see', q:'存続・完了の助動詞「たり」「り」', html:`
+    <div class="vbox2">${K3ko('{y:咲き}{j:たり}')}${K3ko('{y:咲け}{j:り}')}</div>
+    どちらも<b>存続</b>「〜ている」・完了「〜た」。<br>
+    たり＝<b>連用形</b>に付く。り＝<b>サ変の未然形・四段の已然形</b>に付く（<b>さみしい</b>）。
+    <div class="naru">「り」の上は、いつも<b>エ段の音</b>（咲け・思へ・住め・せ）。活用は ら・り・り・る・れ・れ。</div>`},
+  {type:'choice', id:'c5', tag:'do', vid:'k34_3', vch:'第4章', q:'<div class="kjwrap">'+K3ko('かきつばたいとおもしろく{y:咲き}{j:たり}')+'</div>（伊勢物語）「たり」の意味は？',
+    opts:['存続「咲いている」','過去「咲いたそうだ」','打消「咲かない」'], ans:0,
+    hint:'まず「〜ている」と訳してみる。',
+    naru:'<b>存続</b>。「かきつばたがたいそう美しく咲いている」。'},
+  {type:'choice', id:'c6', tag:'do', vid:'k34_5', vch:'第4章', q:'「り」は、何に付く？',
+    opts:['サ変の未然形・四段の已然形','すべての動詞の連用形','四段の未然形'], ans:0,
+    hint:'覚え方は「さみしい」。',
+    naru:'<b>サ</b>変の<b>未</b>然形・<b>四</b>段の<b>已</b>然形＝さみしい。'},
+  {type:'choice', id:'c7', tag:'think', vid:'k34_8', vch:'第4章', q:'<div class="kjwrap">'+K3ko('京に{y:住め}{j:る}人')+'</div>この「る」は何？',
+    opts:['「り」の連体形','受身の「る」','動詞の一部'], ans:0,
+    hint:'「住め」はエ段の音＝四段の已然形。受身の「る」は未然形（住ま）に付く。',
+    naru:'エ段＋る＝<b>「り」の連体形</b>。「都に住んでいる人」。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k34_9', vch:'第4章', q:'<div class="kjwrap">'+K3ko('旅{y:せ}{j:り}')+'</div>この「せ」は何形？',
+    opts:['サ変の未然形','サ変の連用形','四段の已然形'], ans:0,
+    hint:'「り」はサ変なら何形に付く？',
+    naru:'「り」はサ変の<b>未然形</b>に付く。「旅せり」＝旅をしている。'},
+  {type:'order', id:'o1', tag:'do', vid:'k34_6', vch:'第4章', q:'「咲いている花」になるよう、古文を並べよう。', words:['咲け','る','花'],
+    hint:'「り」の連体形「る」を、四段の已然形「咲け」の下に。',
+    naru:'「咲ける花」。エ段＋る＝「り」の連体形です。'},
+  {sec:'3. 「り」の正体（3分）'},
+  {type:'choice', id:'c9', tag:'think', vid:'k34a_4', vch:'第4章付録', q:'「咲けり」は、もともと「咲き＋○○」がとけあった形と説明される。○○は？',
+    opts:['あり','けり','なり'], ans:0,
+    hint:'saki＋ari → sakeri。',
+    naru:'<b>あり</b>。i＋a がとけて e に。だから「り」の上はエ段、活用はラ変型、意味は「〜ている」。'},
+  {type:'why', q:'なんで「り」だけ、已然形という変なところに付くの？',
+    a:'本当は「連用形＋<b>あり</b>」だった（咲き＋あり → 咲けり）、と説明されます。i と a がとけて e の音になったので、活用表の上では已然形と同じ形に見えるのです。「たり」も「て＋あり」がつまった形とされます。'}
+  ]
+});
+
+LESSONS.push({
+  no: 303, field: 3, label: '分野3 第3回', title: '2つの「ぬ」「ね」を見分ける', sub: '完了の「ぬ」と打消の「ず」',
+  video: {ch:'第5章', title:'基礎講座 分野3 第5章「『ぬ』『ね』の見分け」', len:'6分', src:'kiso_k3_05.mp4', yt:'gukCM_pGbXk'},
+  goal: '<b>今日のゴール</b><br>① 「ぬ」「ね」には、完了「ぬ」と打消「ず」の2つがある<br>② 上が未然形 → 打消、連用形 → 完了<br>③ 上で決まらないときは、下を見る',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野3 第5章 『ぬ』『ね』の見分け」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. 上を見る</td><td>p.4 見分け①・p.6 例題</td></tr>
+    <tr><td>2. 下を見る</td><td>p.5 見分け②・p.7 例題・p.8 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>`},
+  {type:'info', tag:'see', q:'同じ形なのに、意味は正反対', html:`
+    完了「ぬ」：な・に・<b>ぬ</b>（終止形）・ぬる・ぬれ・<b>ね</b>（命令形）　← 連用形に付く<br>
+    打消「ず」：ず・ず・ず・<b>ぬ</b>（連体形）・<b>ね</b>（已然形）・○　← 未然形に付く
+    <div class="naru">見分け①：<b>上</b>が未然形 → 打消、連用形 → 完了。<br>見分け②：上で決まらないときは<b>下</b>。「。」「と」・助動詞（べし など）→ 完了、名詞・ど・ども・ば → 打消。</div>`},
+  {sec:'1. 上を見る（8分）'},
+  {type:'choice', id:'c1', tag:'do', vid:'k35_4', q:'<div class="kjwrap">'+K3ko('花{y:咲か}{j:ぬ}里')+'</div>この「ぬ」は？',
+    opts:['完了','打消'], ans:1,
+    hint:'「咲か」は何形？',
+    naru:'咲か＝未然形 → <b>打消</b>「ず」の連体形。「花が咲かない里」。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k35_4', q:'<div class="kjwrap">'+K3ko('花{y:咲き}{j:ぬ}')+'</div>この「ぬ」は？',
+    opts:['完了','打消'], ans:0,
+    hint:'「咲き」は何形？',
+    naru:'咲き＝連用形 → <b>完了</b>「咲いた」。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k35_9', q:'<div class="kjwrap">'+K3ko('{y:知ら}{j:ぬ}人')+'</div>この「ぬ」は？',
+    opts:['完了','打消'], ans:1,
+    hint:'「知ら」は四段「知る」の何形？',
+    naru:'知ら＝未然形 → <b>打消</b>。「知らない人」。'},
+  {sec:'2. 下を見る（12分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k35_5', q:'「出づ」は下二段で、未然形も連用形も「出で」。<div class="kjwrap">'+K3ko('月{y:出で}{j:ぬ}。')+'</div>この「ぬ」は？',
+    opts:['完了（終止形）','打消（連体形）'], ans:0,
+    hint:'上では決まらない。下は「。」。',
+    naru:'「。」で終わる＝終止形 → <b>完了</b>。「月が出た」。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k35_7', q:'<div class="kjwrap">'+K3ko('目にはさやかに{y:見え}{j:ね}ども')+'</div>この「ね」は？',
+    opts:['完了「ぬ」の命令形','打消「ず」の已然形'], ans:1,
+    hint:'下に「ども」。「ども」に続くのは何形？',
+    naru:'「ども」の上＝已然形 → <b>打消</b>。「（目には）はっきり見えないけれど」。'},
+  {type:'choice', id:'c6', tag:'do', vid:'k35_9', q:'<div class="kjwrap">'+K3ko('雨{y:降ら}{j:ね}ば')+'</div>この「ね」は？',
+    opts:['完了','打消'], ans:1,
+    hint:'上の「降ら」も、下の「ば」も手がかり。',
+    naru:'降ら＝未然形、下に「ば」→ <b>打消</b>の已然形。「雨が降らないので」。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k35_9', q:'<div class="kjwrap">'+K3ko('夜も{y:明け}{j:ぬ}{j:べし}')+'</div>この「ぬ」は？',
+    opts:['完了（ここでは強意）','打消'], ans:0,
+    hint:'「べし」は終止形に付く。',
+    naru:'べし の上＝終止形 → 完了の「ぬ」。推量の上なので<b>強意</b>「きっと夜も明けるだろう」。'},
+  {type:'choice', id:'c8', tag:'think', vid:'k35_8', q:'和歌「秋来ぬと目にはさやかに見えねども」。<br>「秋来ぬと」の「来ぬ」の読みは？',
+    opts:['きぬ（来た）','こぬ（来ない）'], ans:0,
+    hint:'下に「と」。「と」の上は終止形。',
+    naru:'「と」の上＝終止形 → 完了の「ぬ」。完了は連用形「き」に付くので<b>きぬ</b>。「秋が来た」。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k35_6', q:'<div class="kjwrap">'+K3ko('花{y:咲か}{j:ぬ}里')+'</div>この「ぬ」の活用形は？',
+    opts:['終止形','連体形','已然形'], ans:1,
+    hint:'下に「里」（名詞）。',
+    naru:'名詞の上なので<b>連体形</b>。打消「ず」の連体形が「ぬ」です。'},
+  {type:'why', q:'なんで、完了と打消が同じ「ぬ」「ね」なの？',
+    a:'もとは別の言葉で、活用の形がたまたま重なっただけです。完了「ぬ」はナ変型（な・に・ぬ・ぬる・ぬれ・ね）、打消「ず」には古い形「ぬ・ね」が残っています。だから、<b>上の形（接続）</b>と<b>下に続く語（活用形）</b>で見分けるしかありません。分野3 第1章の「接続」が、ここで役に立ちます。'}
+  ]
+});
+
+// なっとく古典 分野4「助動詞② 打消・推量」 3回
+function K4ko(s){return '<span class="kov">'+s.replace(/\{y:(.*?)\}/g,'<span class="ck cy">$1</span>').replace(/\{j:(.*?)\}/g,'<span class="ck cj">$1</span>').replace(/\{p:(.*?)\}/g,'<span class="ck cp">$1</span>')+'</span>';}
+Object.assign(VMAP,{k41_3:'第1章 p.3 見る「伊勢物語」',k41_4:'第1章 p.4 かたち「活用は2列」',k41_5:'第1章 p.5 かたち「ざり」',k41_6:'第1章 p.6 例題1',k41_7:'第1章 p.7 例題2',k41_9:'第1章 p.9 練習',
+ k42_3:'第2章 p.3 見る「主語で変わる」',k42_4:'第2章 p.4 かたち',k42_5:'第2章 p.5 例題1',k42_6:'第2章 p.6 例題2',k42_8:'第2章 p.8 練習',
+ k43_4:'第3章 p.4 かたち「6つの意味」',k43_5:'第3章 p.5 例題1',k43_6:'第3章 p.6 例題2',k43_8:'第3章 p.8 練習',
+ k44_3:'第4章 p.3 見る「時の三兄弟」',k44_4:'第4章 p.4 かたち',k44_5:'第4章 p.5 例題1',k44_6:'第4章 p.6 例題2',k44_7:'第4章 p.7 つまずき注意',
+ k45_3:'第5章 p.3 見る「伊勢物語」',k45_4:'第5章 p.4 かたち',k45_5:'第5章 p.5 例題1',k45_6:'第5章 p.6 例題2',k45_7:'第5章 p.7 つまずき注意',k45_8:'第5章 p.8 練習',
+ k46_3:'第6章 p.3 見る「業平の歌」',k46_4:'第6章 p.4 かたち「まし」',k46_5:'第6章 p.5 かたち「めり・なり」',k46_6:'第6章 p.6 例題1',k46_7:'第6章 p.7 例題2',k46_8:'第6章 p.8 つまずき注意',k46_9:'第6章 p.9 練習'});
+
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '「〜ない」と「〜だろう・〜しよう」', sub: 'ず・む・むず',
+  video: {ch:'第1章', title:'基礎講座 分野4 第1章「ず」', len:'6分', src:'kiso_k4_01.mp4', yt:'WQ5wbRyCoac'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 分野4 第2章「む・むず」', len:'6分', src:'kiso_k4_02.mp4', yt:'_4FWhe8x0UY'}},
+  goal: '<b>今日のゴール</b><br>① 「ず」は未然形に付く。下に助動詞が来たら「ざり」の列<br>② 「む」は未然形に付き、「ん」と読む<br>③ 文末の「む」は主語で、文の途中の「む」は仮定・婉曲',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野4 第1章 ず」と「第2章 む・むず」（各約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ず</td><td>第1章 p.3〜p.9</td></tr>
+    <tr><td>2. む・むず</td><td>第2章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. ず（12分）'},
+  {type:'info', tag:'see', q:'打消の助動詞「ず」', html:`
+    <div class="vbox2">${K4ko('{y:見え}{j:ぬ}鳥')}${K4ko('{y:見知ら}{j:ず}')}</div>
+    <b>未然形</b>に付いて「〜ない」。活用は2列。<br>ず・ず・ず・ぬ・ね・○ ／ ざら・ざり・○・ざる・ざれ・ざれ
+    <div class="naru">下に<b>助動詞</b>が続くときは「ざら・ざり・ざる」の列（行かざりけり・行かざるべし）。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'k41_3', q:'<div class="kjwrap">'+K4ko('京には{y:見え}{j:ぬ}鳥なれば')+'</div>（伊勢物語）この「ぬ」は？',
+    opts:['打消「ず」の連体形','完了「ぬ」の終止形'], ans:0,
+    hint:'下に「鳥」（名詞）。',
+    naru:'名詞の上＝連体形 → 打消「ず」の<b>連体形</b>。「都では見かけない鳥」。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k41_6', q:'「行かなかった」にしたい。<div class="kjwrap">'+K4ko('{y:行か}□{j:けり}')+'</div>□に入る「ず」の形は？',
+    opts:['ず','ざり','ざる'], ans:1,
+    hint:'下に助動詞「けり」（連用形に付く）。',
+    naru:'助動詞の上は「ざり」の列。「けり」は連用形に付くので<b>ざり</b>。「行かざりけり」。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k41_7', q:'<div class="kjwrap">'+K4ko('雨{y:降ら}{j:ね}ど')+'</div>この「ね」は？',
+    opts:['「ず」の已然形','完了「ぬ」の命令形'], ans:0,
+    hint:'上は未然形「降ら」、下は「ど」。',
+    naru:'未然形＋ね＋ど → 打消「ず」の<b>已然形</b>。「雨が降らないけれど」。'},
+  {type:'order', id:'o1', tag:'do', vid:'k41_9', q:'「知らなかった」（き を使う）になるよう並べよう。', words:['知ら','ざり','き'],
+    hint:'知ら（未然形）＋ず（ざりの列）＋き（連用形に付く）。',
+    naru:'「知らざりき」。助動詞「き」の上なので「ざり」。'},
+  {sec:'2. む・むず（12分）'},
+  {type:'info', tag:'see', q:'推量の助動詞「む」', html:`
+    <b>未然形</b>に付く。「<b>ん</b>」と読む（行かむ＝いかん）。活用 ○・○・む・む・め・○<br>
+    文の終わり：主語が<b>わたし</b> → 意志、<b>あなた</b> → 適当・勧誘、<b>ほか</b> → 推量<br>
+    文の途中（下に名詞・助詞）→ <b>仮定・婉曲</b>
+    <div class="naru">「むず」（んず）も意味は「む」とほぼ同じ。</div>`},
+  {type:'choice', id:'c4', tag:'do', vid:'k42_5', vch:'第2章', q:'<div class="kjwrap">'+K4ko('われ、明日都へ{y:上ら}{j:む}')+'</div>この「む」の意味は？',
+    opts:['推量','意志','適当'], ans:1,
+    hint:'主語は「われ」（わたし）。',
+    naru:'文末＋わたし → <b>意志</b>「わたしは明日、都へ上ろう」。'},
+  {type:'choice', id:'c5', tag:'do', vid:'k42_8', vch:'第2章', q:'<div class="kjwrap">'+K4ko('雨{y:降ら}{j:む}')+'</div>この「む」の意味は？',
+    opts:['推量','意志','婉曲'], ans:0,
+    hint:'主語は雨（わたしでもあなたでもない）。',
+    naru:'<b>推量</b>「雨が降るだろう」。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k42_3', vch:'第2章', q:'<div class="kjwrap">'+K4ko('君こそ{y:行か}{j:め}')+'</div>この「め」の意味は？',
+    opts:['意志','適当（〜のがよい）','推量'], ans:1,
+    hint:'「め」は「む」の已然形（こその結び）。主語は「君」＝あなた。',
+    naru:'あなた → <b>適当</b>「あなたが行くのがよい」。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k42_6', vch:'第2章', q:'<div class="kjwrap">'+K4ko('{y:思は}{j:む}子を法師になしたらむこそ心苦しけれ')+'</div>（枕草子）「思はむ子」の「む」は？',
+    opts:['意志','推量','婉曲'], ans:2,
+    hint:'「む」の下に「子」（名詞）。',
+    naru:'文の途中・名詞の上 → <b>婉曲</b>「（かわいく）思うような子」。'},
+  {type:'choice', id:'c8', tag:'think', vid:'k42_4', vch:'第2章', q:'「行かむ」の読みは？',
+    opts:['いかむ','いかん','ゆかぬ'], ans:1,
+    hint:'助動詞の「む」は何と読む？',
+    naru:'助動詞の「む」は<b>「ん」</b>と読む。むず は「んず」。'},
+  {type:'why', q:'なんで「む」は、主語で意味が変わるの？',
+    a:'「む」の芯は「まだ起きていないことを、心の中で思いえがく」こと。自分のことなら「〜しよう（意志）」、相手のことなら「〜したらいい（適当・勧誘）」、ほかのことなら「〜だろう（推量）」になる、と説明されます。だから、主語が手がかりになるのです。'}
+  ]
+});
+
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '強い推量と、時の推量', sub: 'べし・らむ・けむ',
+  video: {ch:'第3章', title:'基礎講座 分野4 第3章「べし」', len:'6分', src:'kiso_k4_03.mp4', yt:'QXc1btH0g9A'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野4 第4章「らむ・けむ」', len:'6分', src:'kiso_k4_04.mp4', yt:'Br3jtu-Ndc8'}},
+  goal: '<b>今日のゴール</b><br>① 「べし」は終止形に付く。意味は スイカトメテ の6つ<br>② 主語と打消（べからず）で意味を見分ける<br>③ む・らむ・けむ ＝ これから・今・過去 の推量',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野4 第3章 べし」と「第4章 らむ・けむ」（各約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. べし</td><td>第3章 p.3〜p.8</td></tr>
+    <tr><td>2. らむ・けむ</td><td>第4章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. べし（12分）'},
+  {type:'info', tag:'see', q:'推量の助動詞「べし」', html:`
+    <b>終止形</b>に付く（ラ変型には連体形：あるべし）。形容詞型。<br>
+    意味は <b>スイカトメテ</b>：推量・意志・可能・当然・命令・適当。芯は「当然そうなるはず」。
+    <div class="naru">わたし → 意志　あなた → 命令・適当　ほか → 推量　打消といっしょ（べからず）→ 可能が多い</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'k43_4', q:'「べし」は何形に付く？',
+    opts:['未然形','連用形','終止形'], ans:2,
+    hint:'「飛ぶべし」「知るべし」。',
+    naru:'<b>終止形</b>。ただし「あり」などラ変型には連体形（あるべし）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k43_5', q:'<div class="kjwrap">'+K4ko('羽なければ、空をも{y:飛ぶ}{j:べから}{j:ず}')+'</div>（方丈記）この「べし」の意味は？',
+    opts:['当然','可能','命令'], ans:1,
+    hint:'打消の「ず」といっしょ。',
+    naru:'<b>可能</b>「羽がないので、空を飛ぶこともできない」。'},
+  {type:'choice', id:'c3', tag:'do', vid:'k43_6', q:'<div class="kjwrap">'+K4ko('汝、とく{y:参る}{j:べし}')+'</div>「汝」＝おまえ。この「べし」は？',
+    opts:['命令','推量','意志'], ans:0,
+    hint:'相手（おまえ）に強く言っている。',
+    naru:'<b>命令</b>「おまえは、すぐに参上せよ」。'},
+  {type:'choice', id:'c4', tag:'do', vid:'k43_8', q:'<div class="kjwrap">'+K4ko('われ、必ず{y:帰る}{j:べし}')+'</div>この「べし」は？',
+    opts:['推量','意志','可能'], ans:1,
+    hint:'主語は「われ」。',
+    naru:'わたし → <b>意志</b>「わたしは必ず帰ろう」。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k43_4', q:'<div class="kjwrap">'+K4ko('家の作りやうは、夏をむねと{y:す}{j:べし}')+'</div>（徒然草）この「べし」は？',
+    opts:['適当「〜のがよい」','可能「〜できる」'], ans:0,
+    hint:'家の造り方について、すすめている。',
+    naru:'<b>適当</b>「家の造り方は、夏を中心に考えるのがよい」。'},
+  {sec:'2. らむ・けむ（12分）'},
+  {type:'info', tag:'see', q:'時の三兄弟「む・らむ・けむ」', html:`
+    <div class="vbox2">${K4ko('{y:降り}{j:けむ}')}${K4ko('{y:降る}{j:らむ}')}${K4ko('{y:降ら}{j:む}')}</div>
+    けむ＝<b>過去</b>の推量（連用形に付く）、らむ＝<b>今</b>の推量（終止形に付く）、む＝<b>これから</b>の推量。<br>らむ＝らん、けむ＝けん と読む。
+    <div class="naru">疑問の語（いかで・など）といっしょ、または目の前のことなら、<b>原因推量</b>「どうして〜のだろう」。</div>`},
+  {type:'choice', id:'c6', tag:'do', vid:'k44_3', vch:'第4章', q:'<div class="kjwrap">'+K4ko('今ごろ雪{y:降る}{j:らむ}')+'</div>この「らむ」は？',
+    opts:['現在推量','過去推量','打消推量'], ans:0,
+    hint:'今、ほかの場所で起きていること。',
+    naru:'<b>現在推量</b>「今ごろ雪が降っているだろう」。'},
+  {type:'choice', id:'c7', tag:'think', vid:'k44_5', vch:'第4章', q:'<div class="kjwrap">'+K4ko('しづ心なく花の{y:散る}{j:らむ}')+'</div>（紀友則）花は目の前で散っている。この「らむ」は？',
+    opts:['現在推量「今ごろ散っているだろう」','原因推量「どうして散るのだろう」'], ans:1,
+    hint:'見えていることを「今ごろ〜だろう」とは言わない。',
+    naru:'<b>原因推量</b>「どうして落ち着いた心もなく花は散るのだろう」。'},
+  {type:'choice', id:'c8', tag:'do', vid:'k44_6', vch:'第4章', q:'<div class="kjwrap">'+K4ko('昔の人も、かく{y:思ひ}{j:けむ}')+'</div>この「けむ」を訳すと？',
+    opts:['このように思っただろう','このように思っているだろう','このように思わないだろう'], ans:0,
+    hint:'けむ＝過去の推量。',
+    naru:'<b>過去推量</b>「昔の人も、このように思っただろう」。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k44_7', vch:'第4章', q:'<div class="kjwrap">'+K4ko('道を{y:知ら}{j:む}')+'</div>この文の助動詞は？',
+    opts:['らむ','む'], ans:1,
+    hint:'「らむ」をとると残りは「知」。これは終止形？',
+    naru:'「知ら」は「知る」の未然形。だから助動詞は<b>む</b>（推量）。「らむ」なら上は終止形（散る・待つ）。'},
+  {type:'why', q:'なんで「らむ」は終止形、「けむ」は連用形に付くの？',
+    a:'はっきりした理由は説が分かれますが、覚え方としては「けむ」は過去の「き・けり」と同じ<b>連用形</b>（過去の仲間）、「らむ」は「べし・めり」などと同じ<b>終止形</b>（今の様子をおしはかる仲間）、と整理すると覚えやすい、と説明されます。'}
+  ]
+});
+
+LESSONS.push({
+  no: 403, field: 4, label: '分野4 第3回', title: '打消の推量・事実とちがう想像・目と耳', sub: 'じ・まじ・まし・めり・なり',
+  video: {ch:'第5章', title:'基礎講座 分野4 第5章「じ・まじ」', len:'6分', src:'kiso_k4_05.mp4', yt:'67sGY0zqMLg'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 分野4 第6章「まし・めり・なり」', len:'7分', src:'kiso_k4_06.mp4', yt:'RcS5pzR6p4A'}},
+  goal: '<b>今日のゴール</b><br>① 「じ」＝「む」の打消、「まじ」＝「べし」の打消<br>② 「まし」＝反実仮想「もし〜なら、…だろうに」<br>③ 「めり」＝目、「なり」＝耳で推定（なりには伝聞も）',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野4 第5章 じ・まじ」と「第6章 まし・めり・なり」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. じ・まじ</td><td>第5章 p.3〜p.8</td></tr>
+    <tr><td>2. まし</td><td>第6章 p.3・p.4・p.6</td></tr>
+    <tr><td>3. めり・なり</td><td>第6章 p.5・p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. じ・まじ（10分）'},
+  {type:'info', tag:'see', q:'「じ」は「む」の、「まじ」は「べし」の裏がえし', html:`
+    <b>じ</b>：未然形に付く。じ・じ・じ（形が変わらない）。打消推量「〜ないだろう」・打消意志「〜まい」<br>
+    <b>まじ</b>：終止形に付く。形容詞型。打消推量・打消意志・<b>不可能</b>・<b>禁止</b>など
+    <div class="naru">わたし → 打消意志、ほか → 打消推量。「いみじ」「すさまじ」の「じ」は形容詞の一部。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'k45_3', q:'<div class="kjwrap">'+K4ko('京には{y:あら}{j:じ}、あづまの方に住むべき国求めに')+'</div>（伊勢物語）主語は男自身。「じ」の意味は？',
+    opts:['打消推量','打消意志'], ans:1,
+    hint:'主語は自分。決心している。',
+    naru:'わたし → <b>打消意志</b>「都にはいるまい」。'},
+  {type:'choice', id:'c2', tag:'do', vid:'k45_5', q:'<div class="kjwrap">'+K4ko('明日は雨{y:降ら}{j:じ}')+'</div>この「じ」は？',
+    opts:['打消推量','打消意志'], ans:0,
+    hint:'主語は雨。',
+    naru:'<b>打消推量</b>「明日は雨が降らないだろう」。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k45_6', q:'相手に言っている言葉。<div class="kjwrap">'+K4ko('ゆめゆめ人に{y:語る}{j:まじ}')+'</div>この「まじ」は？',
+    opts:['禁止','打消推量','不可能'], ans:0,
+    hint:'「ゆめゆめ」＝決して。相手に向けて。',
+    naru:'<b>禁止</b>「決して人に話してはならない」。べし の命令の裏がえし。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k45_7', q:'「いみじ」の「じ」は？',
+    opts:['打消推量の助動詞','形容詞の一部'], ans:1,
+    hint:'「じ」をとった「いみ」は、用言の未然形？',
+    naru:'「いみじ」（とても・すばらしい）は1語の<b>形容詞</b>。助動詞ではありません。'},
+  {sec:'2. まし（7分）'},
+  {type:'info', tag:'see', q:'反実仮想の「まし」', html:`
+    <div class="vbox2">${K4ko('世の中にたえて桜の{y:なかり}{j:せ}ば春の心は{y:のどけから}{j:まし}')}</div>
+    〜ませば／〜ましかば／〜せば／〜（未然形）ば、〜<b>まし</b> ＝「もし〜なら、…だろうに」<br>言っていることの<b>逆</b>が事実。
+    <div class="naru">「せば」の「せ」は過去の「き」の未然形。疑問の語といっしょなら「〜しようかしら」（ためらい）。</div>`},
+  {type:'choice', id:'c5', tag:'think', vid:'k46_6', vch:'第6章', q:'業平の歌「世の中にたえて桜のなかりせば春の心はのどけからまし」。本当の事実は？',
+    opts:['桜はなかった','桜はあった（だから春の心はのどかではない）'], ans:1,
+    hint:'反実仮想は、事実の逆を想像する。',
+    naru:'事実は「桜はある」。だから桜の咲く・散るが気になって、<b>のどかではない</b>。'},
+  {type:'choice', id:'c6', tag:'do', vid:'k46_9', vch:'第6章', q:'<div class="kjwrap">'+K4ko('翼{y:あら}{j:ましか}ば、飛びゆか{j:まし}')+'</div>訳は？',
+    opts:['翼があるので、飛んでいこう','もし翼があったなら、飛んでいくだろうに'], ans:1,
+    hint:'ましかば〜まし。',
+    naru:'<b>反実仮想</b>。事実は「翼はない」。'},
+  {sec:'3. めり・なり（8分）'},
+  {type:'info', tag:'see', q:'「めり」は目、「なり」は耳', html:`
+    <b>めり</b>：目で見て推定「〜ように見える・〜ようだ」<br><b>なり</b>：耳で聞いて推定「〜が聞こえる」／伝聞「〜そうだ・〜という」<br>どちらも<b>終止形</b>に付く（ラ変型には連体形）。
+    <div class="naru">終止形＋なり → 伝聞・推定　連体形・名詞＋なり → 断定（分野5）</div>`},
+  {type:'choice', id:'c7', tag:'do', vid:'k46_7', vch:'第6章', q:'光源氏が、垣根からのぞいている。<div class="kjwrap">'+K4ko('簾少し上げて、花{y:奉る}{j:めり}')+'</div>（源氏物語）この「めり」は？',
+    opts:['推定（見た様子から）','伝聞（人から聞いて）'], ans:0,
+    hint:'めり＝目。',
+    naru:'<b>推定</b>「花をお供えしているようだ」。'},
+  {type:'choice', id:'c8', tag:'think', vid:'k46_8', vch:'第6章', q:'<div class="kjwrap">'+K4ko('男も{y:す}{j:なる}日記といふものを')+'</div>（土佐日記）この「なる」は？',
+    opts:['伝聞「男も書くという」','断定「男も書くのである」'], ans:0,
+    hint:'「す」はサ変の終止形。終止形に付く「なり」は？',
+    naru:'終止形＋なり → <b>伝聞</b>「男も書くという日記」。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k46_9', vch:'第6章', q:'<div class="kjwrap">'+K4ko('笛の音{y:す}{j:なり}')+'</div>この「なり」は？',
+    opts:['推定（音が聞こえる）','断定（〜である）'], ans:0,
+    hint:'「す」は終止形。そして「音」の話。',
+    naru:'耳で聞いた<b>推定</b>「笛の音がするのが聞こえる」。'},
+  {type:'why', q:'なんで「めり」は目、「なり」は耳なの？',
+    a:'「めり」は「見（み）＋あり」、「なり」は「音（ね）＋あり」がもとだ、という説があります（言い切れるほど確かではありません）。覚え方としては、<b>め＝目</b>、<b>な（ね）＝音</b>と結びつけると忘れにくいです。'}
+  ]
+});
+
+// なっとく古典　分野5　助動詞③（受身・使役・断定ほか）
+// kv56('雪{p:の}降りたる') → 縦書きの古文（色つき）。{r:漢字|よみ} でルビ。
+var kv56=function(s,size){return '<span class="kov"'+(size?' style="font-size:'+size+'px"':'')+'>'+s.replace(/\{r:([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\{(y|j|p|g):([^}]+)\}/g,'<span class="ck c$1">$2</span>')+'</span>'};
+Object.assign(VMAP,{k51_2:'p.2 ふり返り「未然形」',k51_3:'p.3 見る「れる・られる」',k51_4:'p.4 かたち「る と らる」',k51_5:'p.5 かたち「4つの意味」',k51_6:'p.6 例題1',k51_7:'p.7 例題2',k51_8:'p.8 つまずき注意',k51_9:'p.9 練習',
+ k52_4:'p.4 かたち「す・さす・しむ」',k52_5:'p.5 かたち「使役か尊敬か」',k52_6:'p.6 例題1',k52_7:'p.7 例題2',k52_8:'p.8 つまずき注意',k52_9:'p.9 練習',
+ k53_4:'第3章 p.4 かたち「接続と活用」',k53_5:'第3章 p.5 かたち「断定と存在」',k53_6:'第3章 p.6 例題1',k53_8:'第3章 p.8 つまずき注意',k53_9:'第3章 p.9 練習',
+ k54_4:'第4章 p.4 かたち「ごとし」',k54_5:'第4章 p.5 かたち「まほし・たし」',k54_8:'第4章 p.8 つまずき注意',k54_9:'第4章 p.9 練習'});
+
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: '「る・らる」の4つの意味', sub: '受身・尊敬・自発・可能',
+  video: {ch:'第1章', title:'基礎講座 分野5 第1章「る・らる」', len:'6分', src:'kiso_k5_01.mp4', yt:'bA14wrn11KY'},
+  apvideo: {ch:'第1章付録', title:'基礎講座 分野5 第1章付録「なぜ『る・らる』に4つも意味があるのか」', len:'4分', src:'kiso_k5_01ap.mp4', yt:'_5pd_s5fb8g'},
+  goal: '<b>今日のゴール</b><br>① 「る」はア段（四段・ナ変・ラ変の未然形）に、「らる」はそれ以外の未然形に<br>② 意味は 受身・尊敬・自発・可能 の4つ<br>③ 手がかり（〜に／身分の高い主語／心の動き／打消）で見分ける',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野5 第1章 る・らる」（約6分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 「る」か「らる」か</td><td>p.2 ふり返り・p.4 かたち・p.8 つまずき注意</td></tr>
+    <tr><td>2. 4つの意味</td><td>p.3 見る・p.5 かたち</td></tr>
+    <tr><td>3. 見分ける</td><td>p.6〜7 例題・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ4つも意味があるのか」（約4分）</button>`},
+  {sec:'1. 「る」か「らる」か（8分）'},
+  {type:'info', tag:'see', q:'「る・らる」は今の「れる・られる」', html:`
+    <div class="vbox2">${kv56('人に{y:笑は}{j:る}')}${kv56('{y:見}{j:らる}')}</div>
+    「る」「らる」は、今のことばの「れる・られる」のもとになった助動詞。<br>どちらも<b>未然形</b>（「ず」をつけた形）につきます。
+    <div class="naru"><b>使い分け</b>　上の音が<b>ア段</b>（四段・ナ変・ラ変の未然形）なら「る」、それ以外なら「らる」。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k51_4', q:'「書く」（四段）に「る・らる」をつけるとき、正しいのは？',
+    opts:['書かる','書からる','書きる'], ans:0,
+    hint:'「書く」の未然形は「書か」。最後の音「か」はア段？',
+    naru:'「書か」はア段 → <b>る</b>。「書かる」。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k51_4', q:'「見る」（上一段）に「る・らる」をつけるとき、正しいのは？',
+    opts:['見る','見らる','見ら'], ans:1,
+    hint:'「見る」の未然形は「見」（み）。ア段ではない。',
+    naru:'「見」はア段ではない → <b>らる</b>。「見らる」。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k51_8', q:'つまずきポイント：<div class="kjwrap">'+kv56('{y:咲け}る花')+'</div>この「る」は「受身などの る」？',
+    opts:['はい。「る」だから','いいえ。上が「け」（エ段）なので、完了「り」の連体形'], ans:1,
+    hint:'「る」のすぐ上の音を見る。ア段？ エ段？',
+    naru:'エ段＋「る」は、完了の助動詞「<b>り</b>」の連体形（分野3）。受身などの「る」はア段の下。'},
+  {sec:'2. 4つの意味（8分）'},
+  {type:'info', tag:'see', q:'意味は4つ。手がかりで見分ける', html:`
+    <table class="vmap"><tr><th>意味</th><th>訳</th><th>手がかり</th></tr>
+    <tr><td>受身</td><td>〜れる・られる</td><td>「〜に」がある</td></tr>
+    <tr><td>尊敬</td><td>お〜になる</td><td>主語が身分の高い人</td></tr>
+    <tr><td>自発</td><td>自然と〜される</td><td>心の動き（思ふ・しのぶ・泣く）</td></tr>
+    <tr><td>可能</td><td>〜できる</td><td>下に打消（ず・じ）</td></tr></table>`},
+  {type:'choice', id:'c4', tag:'think', vid:'k51_6', q:'<div class="kjwrap">'+kv56('その{r:男|をとこ}、人に{y:笑は}{j:る}。')+'</div>「る」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:0,
+    hint:'「人に」がある。だれに笑われたか。',
+    naru:'「〜に」がある → <b>受身</b>。その男は、人に笑われる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k51_7', q:'<div class="kjwrap">'+kv56('{r:故郷|ふるさと}のこと{y:思ひ出で}{j:らる}。')+'</div>「らる」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:2,
+    hint:'「思ひ出づ」は、心の動きの動詞。',
+    naru:'心の動き → <b>自発</b>。故郷のことが、自然と思い出される。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k51_9', q:'<div class="kjwrap">'+kv56('{r:大臣|おとど}、都へ{y:帰ら}{j:る}。')+'</div>「る」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:1,
+    hint:'主語は「大臣」。身分は？',
+    naru:'身分の高い主語 → <b>尊敬</b>。大臣が、都へお帰りになる。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k51_9', q:'<div class="kjwrap">'+kv56('恐ろしくて、{y:寝}{j:られ}ず。')+'</div>「られ」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:3,
+    hint:'下に打消の「ず」がある。',
+    naru:'打消といっしょ → <b>可能</b>。恐ろしくて、寝ることができない。'},
+  {sec:'3. 見分ける（8分）'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k51_9', q:'<div class="kjwrap">'+kv56('{r:舅|しうと}に{y:ほめ}{j:らるる}{r:婿|むこ}')+'</div>（枕草子）「らるる」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:0,
+    hint:'「舅に」がある。',
+    naru:'「舅に」→ <b>受身</b>。舅にほめられる婿（めったにいないもの、として出てくる）。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k51_5', q:'<div class="kjwrap">'+kv56('秋の夕べは、もの{y:思は}{j:る}。')+'</div>「る」の意味は？',
+    opts:['受身','尊敬','自発','可能'], ans:2,
+    hint:'「思ふ」は心の動き。',
+    naru:'<b>自発</b>。秋の夕暮れは、自然ともの思いにふけってしまう。'},
+  {type:'order', id:'o1', tag:'do', vid:'k51_4', q:'「（帝が）文を<b>お書きになる</b>」を古文にしよう。', words:['文を','書か','る'],
+    hint:'「書く」の未然形はア段の「書か」。ア段には「る」。',
+    naru:'「文を書かる」。尊敬の「る」。'},
+  {type:'order', id:'o2', tag:'do', vid:'k51_4', q:'「人に<b>見られる</b>」を古文にしよう。', words:['人に','見','らる'],
+    hint:'「見」はア段ではない。',
+    naru:'「人に見らる」。受身の「らる」。'},
+  {type:'why', q:'なんで1つの「る・らる」に、4つも意味があるの？',
+    a:'もとは「<b>自然にそうなる</b>」（自発）だった、とよく説明されます。他人の動作で自然にそうなる＝受身、えらい人の動作を「自然にそうなる」とぼかして言う＝尊敬、自然と（でき）ない＝可能。だから、手がかりが「〜に」「身分の高い主語」「心の動き」「打消」になるのです。くわしくは付録の動画で。<br><button class="vbtn" data-vid="ap">▶ 付録を見る（約4分）</button>'}
+  ]
+});
+
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: '「す・さす・しむ」使役か尊敬か', sub: '「せ給ふ」の見分け',
+  video: {ch:'第2章', title:'基礎講座 分野5 第2章「す・さす・しむ」', len:'6分', src:'kiso_k5_02.mp4', yt:'6wgkMMxpdMA'},
+  goal: '<b>今日のゴール</b><br>① 「す」はア段に、「さす」はそれ以外の未然形に、「しむ」は未然形に<br>② 意味は 使役（〜させる）と 尊敬（お〜になる）<br>③ 「せ給ふ」は、「〜に」（させる相手）があれば使役',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野5 第2章 す・さす・しむ」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 「す」か「さす」か</td><td>p.2 ふり返り・p.4 かたち</td></tr>
+    <tr><td>2. 使役か尊敬か</td><td>p.5 かたち・p.6〜7 例題・p.8 つまずき注意</td></tr>
+    <tr><td>3. 練習</td><td>p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 「す」か「さす」か（8分）'},
+  {type:'info', tag:'see', q:'「す・さす」は今の「せる・させる」', html:`
+    <div class="vbox2">${kv56('{r:妻|め}の{r:嫗|おうな}に預けて{y:養は}{j:す}')}</div>
+    （竹取物語）おじいさんが、かぐや姫を、妻のおばあさんに預けて<b>育てさせる</b>。<br>人に何かをさせる＝<b>使役</b>。
+    <div class="naru"><b>使い分け</b>　「る・らる」と同じ。ア段（四段・ナ変・ラ変の未然形）→「す」、それ以外の未然形 →「さす」。「しむ」はどの未然形にもつく。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k52_4', q:'「行く」（四段）に「す・さす」をつけるとき、正しいのは？',
+    opts:['行かす','行かさす','行きさす'], ans:0,
+    hint:'未然形「行か」はア段。',
+    naru:'ア段 → <b>す</b>。「行かす」（行かせる）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k52_4', q:'「開く」（下二段：開け・開け・開く…）に「す・さす」をつけるとき、正しいのは？',
+    opts:['開けす','開けさす','開かす'], ans:1,
+    hint:'下二段の未然形は「開け」。ア段ではない。',
+    naru:'ア段でない → <b>さす</b>。「開けさす」（開けさせる）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k52_4', q:'「しむ」は、上の語の何形につく？',
+    opts:['未然形','連用形','終止形'], ans:0,
+    hint:'「す・さす・しむ」は3つとも同じ。',
+    naru:'<b>未然形</b>。「しむ」は漢文を読むとき（使・令）によく出ます。'},
+  {sec:'2. 使役か尊敬か（10分）'},
+  {type:'info', tag:'see', q:'「せ給ふ・させ給ふ」は2通り', html:`
+    下に尊敬語（給ふ など）が<b>ない</b> → ほぼ<b>使役</b>。<br>
+    「せ給ふ・させ給ふ」の形 → 主語がとても身分の高い人なら<b>尊敬</b>、「<b>〜に</b>」（させる相手）があれば<b>使役</b>。`},
+  {type:'choice', id:'c4', tag:'think', vid:'k52_6', q:'<div class="kjwrap">'+kv56('帝、いみじう{y:驚か}{j:せ}{g:給ふ}。')+'</div>「せ」の意味は？',
+    opts:['使役','尊敬'], ans:1,
+    hint:'主語は帝。だれかに驚かせている？',
+    naru:'させる相手がいない・主語は帝 → <b>尊敬</b>。帝は、たいそうお驚きになる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k52_7', q:'<div class="kjwrap">'+kv56('{r:随身|ずいじん}に歌を{y:歌は}{j:せ}{g:給ふ}。')+'</div>「せ」の意味は？',
+    opts:['使役','尊敬'], ans:0,
+    hint:'「随身に」がある。',
+    naru:'「随身に」＝させる相手 → <b>使役</b>。お供の人に歌を歌わせなさる。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k52_8', q:'つまずきポイント：「せ給ふ」を見たら、まず何を探す？',
+    opts:['「給ふ」があるか','「〜に」（させる相手）があるか','文の終わりの形'], ans:1,
+    hint:'「せ給ふ」は2通り。分かれ目は？',
+    naru:'まず「<b>だれに</b>させるか」。いれば使役、いなくて主語がとても身分の高い人なら尊敬。'},
+  {sec:'3. 練習（8分）'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k52_9', q:'<div class="kjwrap">'+kv56('人に戸を{y:開け}{j:さす}。')+'</div>「さす」の意味は？',
+    opts:['使役','尊敬'], ans:0, hint:'下に尊敬語がない。', naru:'<b>使役</b>。人に戸を開けさせる。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k52_9', q:'<div class="kjwrap">'+kv56('帝、{y:御覧ぜ}{j:させ}{g:給ふ}。')+'</div>「させ」の意味は？',
+    opts:['使役','尊敬'], ans:1, hint:'主語は帝。させる相手は？', naru:'<b>尊敬</b>。帝がご覧になる。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k52_9', q:'<div class="kjwrap">'+kv56('人々に{r:琴|こと}を{y:弾か}{j:せ}{g:給ふ}。')+'</div>「せ」の意味は？',
+    opts:['使役','尊敬'], ans:0, hint:'「人々に」がある。', naru:'「せ給ふ」でも「〜に」があるので<b>使役</b>。人々に琴を弾かせなさる。'},
+  {type:'order', id:'o1', tag:'do', vid:'k52_9', q:'「家来に馬を<b>引かせる</b>」を古文にしよう（「しむ」を使う）。', words:['家来に','馬を','引か','しむ'],
+    hint:'「引く」の未然形は「引か」。', naru:'「家来に馬を引かしむ」。使役の「しむ」。'},
+  {type:'why', q:'なんで「使役」の助動詞が「尊敬」にもなるの？',
+    a:'身分の高い人は、自分で動かず、<b>人にさせる</b>ことが多い。「（人に）〜させなさる」と言うことで、その人の身分の高さを表した、と説明されることがあります。だから尊敬の「す・さす」は、帝・中宮のような、とても身分の高い人に使われ、「給ふ」と重ねて強い敬語になります（分野7 敬語）。'}
+  ]
+});
+
+LESSONS.push({
+  no: 503, field: 5, label: '分野5 第3回', title: '「なり・たり」と「ごとし・まほし・たし」', sub: '断定・存在・比況・希望',
+  video: {ch:'第3章', title:'基礎講座 分野5 第3章「なり・たり（断定）」', len:'6分', src:'kiso_k5_03.mp4', yt:'5Gg1kqW0vy4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野5 第4章「ごとし・まほし・たし」', len:'6分', src:'kiso_k5_04.mp4', yt:'gCqO_xlRStY'}},
+  goal: '<b>今日のゴール</b><br>① 断定「なり」は体言・連体形に。「場所＋なる＋名詞」は存在<br>② 「にや・にか」の「に」は断定「なり」の連用形<br>③ ごとし＝〜のようだ、まほし（未然形）・たし（連用形）＝〜したい',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野5 第3章 なり・たり」と「第4章 ごとし・まほし・たし」（各約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 断定の「なり」</td><td>第3章 p.3〜5・p.8</td></tr>
+    <tr><td>2. 「に」も「なり」</td><td>第3章 p.6 例題・p.9 練習</td></tr>
+    <tr><td>3. ごとし・まほし・たし</td><td>第4章 p.3〜9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 断定の「なり」（8分）'},
+  {type:'info', tag:'see', q:'名詞について「〜だ・〜である」', html:`
+    <div class="vbox2">${kv56('われは{r:翁|おきな}{j:なり}。')}${kv56('{r:京|きやう}{j:なる}人')}</div>
+    断定の「なり」は<b>体言（名詞）・連体形</b>につく。意味は<b>断定</b>（〜だ）と<b>存在</b>（場所＋なる＋名詞＝〜にある・〜にいる）。`},
+  {type:'choice', id:'c1', tag:'think', vid:'k53_5', q:'<div class="kjwrap">'+kv56('{r:駿河|するが}の国{j:なる}山')+'</div>「なる」の意味は？',
+    opts:['断定（〜である）','存在（〜にある）'], ans:1,
+    hint:'「駿河の国」は場所。下に名詞「山」。',
+    naru:'場所＋なる＋名詞 → <b>存在</b>。駿河の国にある山。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k53_8', q:'つまずきポイント：<div class="kjwrap">'+kv56('いと{y:静かなり}。')+'</div>この「なり」は？',
+    opts:['断定の助動詞','形容動詞「静かなり」の一部'], ans:1,
+    hint:'「静かが」と言える？ 言えなければ名詞ではない。',
+    naru:'「静か」は名詞ではない → 形容動詞「<b>静かなり</b>」の一部。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k53_9', q:'<div class="kjwrap">'+kv56('われは、この国の{r:者|もの}{j:なり}。')+'</div>「なり」は？',
+    opts:['断定','存在','形容動詞の一部'], ans:0,
+    hint:'「者」は名詞。',
+    naru:'名詞＋なり → <b>断定</b>。わたしは、この国の者である。'},
+  {type:'choice', id:'c3b', tag:'solve', vid:'k53_4', q:'<div class="kjwrap">'+kv56('{r:臣|しん}{j:たる}{r:者|もの}')+'</div>「たる」は何？',
+    opts:['断定「たり」の連体形','完了「たり」の連体形'], ans:0,
+    hint:'上は「臣」（名詞）。完了の「たり」は連用形につく（分野3）。',
+    naru:'名詞につく → 断定「<b>たり</b>」。家来である者。軍記物語や漢文を読むときによく出ます。'},
+  {sec:'2. 「に」も「なり」（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k53_6', q:'<div class="kjwrap">'+kv56('いづれの{r:御時|おほんとき}{j:に}か')+'</div>（源氏物語）下に省かれていることばは？',
+    opts:['あらむ','ありけり','なし'], ans:0,
+    hint:'「に（断定なり の連用形）＋か＋あらむ」。',
+    naru:'「いづれの御時にか<b>あらむ</b>」。どの帝の御代であったろうか。「に」は断定「なり」の連用形。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k53_9', q:'<div class="kjwrap">'+kv56('いかなる人{j:に}かあらむ。')+'</div>「に」は何？',
+    opts:['格助詞「に」','断定「なり」の連用形','完了「ぬ」の連用形'], ans:1,
+    hint:'名詞「人」＋に＋（か）＋あらむ。「〜である」と訳せる？',
+    naru:'断定「なり」の<b>連用形</b>。どんな人であろうか。'},
+  {sec:'3. ごとし・まほし・たし（10分）'},
+  {type:'info', tag:'see', q:'「〜のようだ」と「〜したい」', html:`
+    <div class="vbox2">${kv56('ただ春の夜の夢の{j:ごとし}')}${kv56('{r:先達|せんだち}は{y:あら}{j:まほしき}ことなり')}</div>
+    ごとし＝<b>比況</b>（まるで〜のようだ）・<b>例示</b>（たとえば〜のような）。<br>まほし（<b>未然形</b>に）・たし（<b>連用形</b>に）＝<b>希望</b>（〜したい・〜してほしい）。`},
+  {type:'choice', id:'c6', tag:'think', vid:'k54_4', vch:'第4章', q:'<div class="kjwrap">'+kv56('ただ春の夜の夢の{j:ごとし}。')+'</div>（平家物語）「ごとし」の意味は？',
+    opts:['比況（まるで〜のようだ）','例示（たとえば〜のような）','希望'], ans:0,
+    hint:'栄えを「夢」にたとえている。',
+    naru:'<b>比況</b>。まるで春の夜の夢のようだ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'k54_8', vch:'第4章', q:'つまずきポイント：「都へ行きたい」の正しい古文は？',
+    opts:['都へ行きまほし','都へ行かまほし','都へ行かたし'], ans:1,
+    hint:'まほし＝未然形、たし＝連用形。',
+    naru:'「行か（未然形）＋<b>まほし</b>」。または「行き（連用形）＋<b>たし</b>」。'},
+  {type:'order', id:'o1', tag:'do', vid:'k54_5', vch:'第4章', q:'「家に<b>あってほしい</b>木は、松・桜」（徒然草）を並べよう。', words:['家に','あり','たき','木は'], end:'、松・桜',
+    hint:'「たし」は連用形「あり」につく。木につづくので連体形「たき」。',
+    naru:'「家にありたき木は、松・桜」。'},
+  {type:'choice', id:'c7b', tag:'solve', vid:'k54_5', vch:'第4章', q:'<div class="kjwrap">'+kv56('{r:月|つき}を{y:見}{j:まほし}。')+'</div>意味は？',
+    opts:['月を見たい','月を見るようだ','月を見させる'], ans:0,
+    hint:'まほし＝希望。',
+    naru:'<b>希望</b>。月を見たい。「見」は上一段「見る」の未然形。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k54_9', vch:'第4章', q:'<div class="kjwrap">'+kv56('{r:白楽天|はくらくてん}が{j:ごとき}人')+'</div>「ごとき」の意味は？',
+    opts:['比況','例示','希望'], ans:1,
+    hint:'すぐれた詩人の例として白楽天をあげている。',
+    naru:'<b>例示</b>。白楽天のような（すぐれた詩人）。'},
+  {type:'why', q:'なんで「まほし」と「たし」、同じ意味の助動詞が2つあるの？',
+    a:'時代がちがうからです。平安時代の物語・日記では「<b>まほし</b>」が多く、鎌倉時代ごろから「<b>たし</b>」が多くなります。今のことばの「〜たい」は「たし」から来ています。だから、今と同じ「行き<b>たい</b>」の形（連用形）につくのが「たし」、と覚えると楽です。'}
+  ]
+});
+
+// なっとく古典　分野6　助詞
+// kv56('雪{p:の}降りたる') → 縦書きの古文（色つき）。{r:漢字|よみ} でルビ。（lesson_K5.js と同じ部品）
+var kv56=function(s,size){return '<span class="kov"'+(size?' style="font-size:'+size+'px"':'')+'>'+s.replace(/\{r:([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\{(y|j|p|g):([^}]+)\}/g,'<span class="ck c$1">$2</span>')+'</span>'};
+Object.assign(VMAP,{k61_3:'p.3 見る「の が が になる」',k61_4:'p.4 かたち「4つの使い方」',k61_5:'p.5 かたち「同格の見分け」',k61_6:'p.6 例題1',k61_7:'p.7 例題2',k61_8:'p.8 つまずき注意',k61_9:'p.9 練習',
+ k62_3:'p.3 見る「降らば・降れば」',k62_4:'p.4 かたち「ば」',k62_5:'p.5 かたち「ど・ども・で」',k62_6:'p.6 例題1',k62_7:'p.7 例題2',k62_8:'p.8 つまずき注意',k62_9:'p.9 練習',
+ k63_3:'第3章 p.3 見る「さへ は さえ ではない」',k63_4:'第3章 p.4 かたち「だに・すら・さへ」',k63_5:'第3章 p.5 かたち「し・のみ ほか」',k63_7:'第3章 p.7 例題2',k63_8:'第3章 p.8 つまずき注意',k63_9:'第3章 p.9 練習',
+ k64_4:'第4章 p.4 かたち「疑問か反語か」',k64_5:'第4章 p.5 かたち「結びの省略」',k64_6:'第4章 p.6 例題1',k64_8:'第4章 p.8 つまずき注意',k64_9:'第4章 p.9 練習',
+ k65_3:'p.3 見る「ばや と なむ」',k65_4:'p.4 かたち「願望・禁止」',k65_5:'p.5 かたち「なむの見分け」',k65_6:'p.6 例題1',k65_7:'p.7 例題2',k65_8:'p.8 つまずき注意',k65_9:'p.9 練習'});
+
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '「の」は下を見て決める', sub: '格助詞　主格・同格・準体格',
+  video: {ch:'第1章', title:'基礎講座 分野6 第1章「格助詞」', len:'6分', src:'kiso_k6_01.mp4', yt:'1CR3CXGH6Kk'},
+  goal: '<b>今日のゴール</b><br>① 助詞は活用しない。ことばとことばの関係を表す<br>② 「の」「が」：主格（が）・連体修飾格（の）・同格（で）・準体格（のもの）<br>③ 同格＝下に連体形があり、上の名詞をもう一度補える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野6 第1章 格助詞」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 「の」が「が」になる</td><td>p.3 見る・p.4 かたち</td></tr>
+    <tr><td>2. 同格の「の」</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>3. 練習</td><td>p.6 例題・p.8 つまずき注意・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. 「の」が「が」になる（8分）'},
+  {type:'info', tag:'see', q:'「の」の4つの使い方', html:`
+    <div class="vbox2">${kv56('{r:雪|ゆき}{p:の}{y:降り}{j:たる}')}${kv56('{r:梅|うめ}{p:の}花')}</div>
+    <table class="vmap"><tr><th>使い方</th><th>訳</th><th>例</th></tr>
+    <tr><td>主格</td><td>〜が</td><td>雪の降りたる</td></tr>
+    <tr><td>連体修飾格</td><td>〜の</td><td>梅の花</td></tr>
+    <tr><td>同格</td><td>〜で</td><td>白き鳥の、嘴と脚と赤き</td></tr>
+    <tr><td>準体格</td><td>〜のもの</td><td>唐のはさらなり</td></tr></table>
+    <div class="naru">「が」も同じ4つの使い方をします。決め手は「の」の<b>下</b>。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k61_3', q:'<div class="kjwrap">'+kv56('{r:雪|ゆき}{p:の}{y:降り}{j:たる}')+'</div>今のことばにすると？',
+    opts:['雪が降っている','雪の降ること','雪で降っている'], ans:0,
+    hint:'「の」の下は「降る」という動作。',
+    naru:'下が動作 → <b>主格</b>（〜が）。雪が降っている。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k61_6', q:'<div class="kjwrap">'+kv56('{r:月|つき}{p:の}{y:出で}{j:たる}夜')+'</div>「の」の使い方は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:0,
+    hint:'「月が出ている」と言いかえられる？',
+    naru:'<b>主格</b>。月が出ている夜。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k61_9', q:'<div class="kjwrap">'+kv56('{r:桜|さくら}{p:の}花')+'</div>「の」の使い方は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:1,
+    hint:'「の」の下は名詞。',
+    naru:'下が名詞 → <b>連体修飾格</b>（〜の）。今と同じ。'},
+  {sec:'2. 同格の「の」（10分）'},
+  {type:'info', tag:'see', q:'同格は「下に同じ名詞を補える」', html:`
+    <div class="vbox2">${kv56('白き鳥{p:の}、{r:嘴|はし}と{r:脚|あし}と{y:赤き}〈鳥〉')}</div>
+    （伊勢物語）①「の」の下に<b>連体形</b>（赤き）　② その下に「の」の上の名詞（鳥）を<b>もう一度</b>補える<br>
+    → 白い鳥<b>で</b>、くちばしと脚が赤い（鳥）`},
+  {type:'choice', id:'c4', tag:'think', vid:'k61_5', q:'同格の「の」の見分け方として正しいのは？',
+    opts:['「の」の下に名詞がある','「の」の下に連体形があり、その下に上の名詞を補える','「の」の下が動作'], ans:1,
+    hint:'「白き鳥の、嘴と脚と赤き〈鳥〉」。',
+    naru:'下に<b>連体形</b>＋<b>上の名詞を補える</b> → 同格。訳は「〜で」。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k61_7', q:'<div class="kjwrap">'+kv56('いと{r:清|きよ}げなる{r:僧|そう}{p:の}、{r:黄|き}なる{r:地|ぢ}の{r:袈裟|けさ}{y:着}{j:たる}')+'</div>（更級日記）「僧の」の「の」は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:2,
+    hint:'下に連体形「着たる」。その下に「僧」を補える？',
+    naru:'<b>同格</b>。とても清らかな僧で、黄色の地の袈裟を着ている（僧）。'},
+  {type:'order', id:'o1', tag:'do', vid:'k61_5', q:'「女の、年若き」（同格）を今のことばにしよう。', words:['女で、','年の若い','女'],
+    hint:'同格の「の」は「〜で」。下に「女」を補う。',
+    naru:'「女で、年の若い女」。'},
+  {sec:'3. 練習（8分）'},
+  {type:'choice', id:'c6', tag:'solve', vid:'k61_9', q:'<div class="kjwrap">'+kv56('この{r:扇|あふぎ}は{r:大臣|おとど}{p:の}なり')+'</div>「の」の使い方は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:3,
+    hint:'「大臣の（もの）」。下に名詞がない。',
+    naru:'<b>準体格</b>（〜のもの）。この扇は大臣のものである。'},
+  {type:'choice', id:'c6b', tag:'solve', vid:'k61_4', q:'<div class="kjwrap">'+kv56('草の花はなでしこ。{r:唐|から}{p:の}はさらなり')+'</div>（枕草子）「唐の」の「の」は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:3,
+    hint:'「唐の（なでしこ）」。下に名詞がない。',
+    naru:'<b>準体格</b>。中国のもの（なでしこ）は言うまでもない。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k61_9', q:'<div class="kjwrap">'+kv56('{r:風|かぜ}{p:の}吹く日')+'</div>「の」の使い方は？',
+    opts:['主格','連体修飾格','同格','準体格'], ans:0,
+    hint:'「風が吹く」？',
+    naru:'<b>主格</b>。風が吹く日。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k61_8', q:'つまずきポイント：古文の「の」を訳すとき、まず見るのは？',
+    opts:['「の」の上','「の」の下','文の終わり'], ans:1,
+    hint:'下が名詞？ 動作？ 連体形？',
+    naru:'「の」の<b>下</b>を見る。名詞→連体修飾格、動作→主格、連体形＋名詞を補える→同格、名詞がない→準体格。'},
+  {type:'why', q:'なんで古文の「の」は「が」の意味になるの？',
+    a:'古文では「の」と「が」は、ほとんど同じ働きをする助詞でした。どちらも、名詞と名詞をつなぐことも、主語を示すこともできたのです。今のことばでも「わたし<b>の</b>書いた本」（＝わたしが書いた本）のように、「の」が主語を示す言い方が残っています。'}
+  ]
+});
+
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: '「ば」は上の形で決まる', sub: '接続助詞　仮定・確定・逆接',
+  video: {ch:'第2章', title:'基礎講座 分野6 第2章「接続助詞」', len:'6分', src:'kiso_k6_02.mp4', yt:'qFP30gY1tgU'},
+  goal: '<b>今日のゴール</b><br>① 未然形＋ば＝仮定（もし〜ならば）、已然形＋ば＝確定（〜ので・〜すると）<br>② ど・ども＝已然形について逆接（〜けれども）<br>③ で＝未然形について打消（〜ないで）',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野6 第2章 接続助詞」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 降らば と 降れば</td><td>p.2 ふり返り・p.3 見る・p.4 かたち</td></tr>
+    <tr><td>2. ど・ども・で</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>3. 練習</td><td>p.6 例題・p.8 つまずき注意・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 降らば と 降れば（10分）'},
+  {type:'info', tag:'see', q:'1字ちがいで、意味がかわる', html:`
+    <div class="vbox2">${kv56('雨{y:降ら}{p:ば}、行かじ。')}${kv56('雨{y:降れ}{p:ば}、行かず。')}</div>
+    <b>未然形</b>（降ら）＋ば ＝ 仮定：もし雨が降ったら<br><b>已然形</b>（降れ）＋ば ＝ 確定：雨が降るので／降ると
+    <div class="naru">已然形は「已に然り」＝<b>すでにそうなっている</b>形。今のことばの仮定形とは使い方がちがう。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k62_3', q:'<div class="kjwrap">'+kv56('雨{y:降ら}{p:ば}、行かじ。')+'</div>意味は？',
+    opts:['もし雨が降ったら、行かないつもりだ','雨が降っているので、行かない'], ans:0,
+    hint:'「降ら」はア段。未然形。',
+    naru:'未然形＋ば → <b>仮定</b>。まだ降っていない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k62_3', q:'<div class="kjwrap">'+kv56('雨{y:降れ}{p:ば}、行かず。')+'</div>意味は？',
+    opts:['もし雨が降ったら、行かないつもりだ','雨が降るので、行かない'], ans:1,
+    hint:'「降れ」はエ段。已然形。',
+    naru:'已然形＋ば → <b>確定</b>（原因・理由）。もう降っている。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k62_4', q:'<div class="kjwrap">'+kv56('{r:戸|と}を{y:開くれ}{p:ば}、{r:月|つき}{y:見ゆ}。')+'</div>意味は？',
+    opts:['もし戸を開けたら、月が見えるだろう','戸を開けると、月が見える'], ans:1,
+    hint:'「開くれ」は下二段「開く」の已然形。',
+    naru:'已然形＋ば → 確定（<b>偶然</b>：〜すると・〜したところ）。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k62_6', q:'<div class="kjwrap">'+kv56('{r:命|いのち}{y:長けれ}{p:ば}、{r:恥|はぢ}多し。')+'</div>（徒然草）「長けれ」は何形？',
+    opts:['未然形','已然形'], ans:1,
+    hint:'形容詞「長し」：長から・長く・長し・長き・長けれ。',
+    naru:'<b>已然形</b>＋ば → 確定。長生きすると（いつも）、恥をかくことが多い。'},
+  {sec:'2. ど・ども・で（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'k62_5', q:'<div class="kjwrap">'+kv56('{y:呼べ}{p:ど}、{y:答へ}{j:ず}。')+'</div>意味は？',
+    opts:['呼んだので、答えない','呼んだけれど、答えない','呼ばないで、答えない'], ans:1,
+    hint:'「ど・ども」は已然形について逆接。',
+    naru:'<b>逆接の確定</b>（〜けれども）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k62_5', q:'<div class="kjwrap">'+kv56('{r:物|もの}も{y:言は}{p:で}{y:去り}{j:ぬ}。')+'</div>「で」の意味は？',
+    opts:['〜で（場所）','〜ないで（打消）','〜て'], ans:1,
+    hint:'「言は」は未然形。未然形＋で。',
+    naru:'未然形＋で → <b>打消</b>（〜ないで）。何も言わないで、去ってしまった。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k62_7', q:'<div class="kjwrap">'+kv56('{r:秋|あき}{y:来}{j:ぬ}と目にはさやかに{y:見え}{j:ね}{p:ども}')+'</div>（古今和歌集）意味は？',
+    opts:['秋が来たと、目にははっきり見えないけれども','秋が来たので、目にはっきり見える'], ans:0,
+    hint:'「ね」は打消「ず」の已然形。＋ども。',
+    naru:'<b>逆接の確定</b>。秋が来たと、目にははっきり見えないけれども（風の音で気づいた）。'},
+  {type:'choice', id:'c7b', tag:'solve', vid:'k62_5', q:'<div class="kjwrap">'+kv56('雨{y:降る}{p:とも}{y:行か}{j:む}。')+'</div>意味は？',
+    opts:['雨が降るので、行こう','たとえ雨が降っても、行こう','雨が降ったけれど、行った'], ans:1,
+    hint:'終止形＋とも＝逆接の仮定。',
+    naru:'<b>たとえ雨が降っても、行こう</b>。'},
+  {sec:'3. 練習（6分）'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k62_8', q:'つまずきポイント：古文の「〜ば」を訳すとき、まず見るのは？',
+    opts:['「ば」の上が未然形（ア段）か已然形（エ段）か','文の終わりの形','「ば」の下のことば'], ans:0,
+    hint:'四段なら 降ら（ア段）／降れ（エ段）。',
+    naru:'上の形。<b>未然形＋ば＝仮定</b>、<b>已然形＋ば＝確定</b>。今の「降れば」と同じだと思わないこと。'},
+  {type:'order', id:'o1', tag:'do', vid:'k62_9', q:'「もし風が吹いたら、花は散ってしまうだろう」を古文にしよう。', words:['風','吹か','ば、','花','散り','なむ'],
+    hint:'「もし〜ならば」は未然形「吹か」＋ば。',
+    naru:'「風吹かば、花散りなむ」。'},
+  {type:'why', q:'なんで「已然形＋ば」が「〜ので」になるの？',
+    a:'已然形は「<b>已に然り</b>」＝もうそうなっている、という形です。もう起きていることを受けて「それで〜」とつなぐので、原因・理由（〜ので）や、そうしたら起きたこと（〜すると）になります。今のことばの「降れば」は、まだ起きていないこと（仮定）にも使うように変わったので、ずれが生まれました。'}
+  ]
+});
+
+LESSONS.push({
+  no: 603, field: 6, label: '分野6 第3回', title: '「だに」「さへ」と、疑問・反語', sub: '副助詞・係助詞',
+  video: {ch:'第3章', title:'基礎講座 分野6 第3章「副助詞」', len:'6分', src:'kiso_k6_03.mp4', yt:'xPyjE7WxH9c'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 分野6 第4章「係助詞」', len:'6分', src:'kiso_k6_04.mp4', yt:'mP16sLsHFq4'}},
+  goal: '<b>今日のゴール</b><br>① だに＝類推（〜さえ）・最小限の希望（せめて〜だけでも）、さへ＝添加（〜までも）<br>② や・か＝疑問と反語（〜か、いや〜ない）<br>③ 「にや」の下は〈あらむ〉、「こそ〜已然形、」は逆接',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野6 第3章 副助詞」と「第4章 係助詞」（各約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. だに・さへ</td><td>第3章 p.3〜9</td></tr>
+    <tr><td>2. 疑問か反語か</td><td>第4章 p.3〜4・p.6・p.8</td></tr>
+    <tr><td>3. 結びの省略・逆接</td><td>第4章 p.5・p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. だに・さへ（10分）'},
+  {type:'info', tag:'see', q:'古文の「さへ」は、今の「さえ」ではない', html:`
+    <div class="vbox2">${kv56('{r:光|ひかり}{p:だに}なし')}${kv56('雨{p:さへ}{y:降る}')}</div>
+    だに＝<b>類推</b>（〜さえ）。下に命令・願望などがあると<b>最小限の希望</b>（せめて〜だけでも）。<br>
+    さへ＝<b>添加</b>（〜までも）。今の「さえ」に近いのは「だに・すら」。`},
+  {type:'choice', id:'c1', tag:'think', vid:'k63_3', q:'<div class="kjwrap">'+kv56('雨{p:さへ}{y:降る}')+'</div>意味は？',
+    opts:['雨さえ降る','雨までも降る','せめて雨だけでも降れ'], ans:1,
+    hint:'古文の「さへ」＝添加。',
+    naru:'<b>雨までも降る</b>（風が吹き、そのうえ雨まで）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k63_4', q:'<div class="kjwrap">'+kv56('{r:蛍|ほたる}ばかりの{r:光|ひかり}{p:だに}なし。')+'</div>（竹取物語）意味は？',
+    opts:['蛍くらいの光さえない','蛍くらいの光までもない','せめて蛍くらいの光だけでも'], ans:0,
+    hint:'下は「なし」。命令や願望ではない。',
+    naru:'<b>類推</b>。蛍くらいの光さえない（まして本物の光などない）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k63_7', q:'<div class="kjwrap">'+kv56('{r:香|か}を{p:だに}{y:残せ}梅の花')+'</div>（古今和歌集）意味は？',
+    opts:['香りさえ残せ','せめて香りだけでも残せ','香りまでも残せ'], ans:1,
+    hint:'下に命令「残せ」。',
+    naru:'下に命令 → <b>最小限の希望</b>。せめて香りだけでも残してくれ。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k63_5', q:'<div class="kjwrap">'+kv56('{r:名|な}に{p:し}{y:負は}{p:ば}')+'</div>（伊勢物語）「し」は？',
+    opts:['過去「き」の連体形','強意の副助詞（訳さない）','サ変「す」の連用形'], ans:1,
+    hint:'取りのぞいても「名に負はば」で文になる。',
+    naru:'強意の副助詞「<b>し</b>」。訳さなくてよい。名前としてもっているならば。'},
+  {type:'choice', id:'c4b', tag:'solve', vid:'k63_9', q:'<div class="kjwrap">'+kv56('{r:聖|ひじり}{p:すら}{y:迷ふ}。')+'</div>意味は？',
+    opts:['聖人さえ迷う（まして、ふつうの人は迷う）','聖人までも迷う','せめて聖人だけでも迷え'], ans:0,
+    hint:'すら＝類推（〜さえ）。',
+    naru:'<b>類推</b>。聖人さえ迷う。'},
+  {sec:'2. 疑問か反語か（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'k64_4', vch:'第4章', q:'<div class="kjwrap">'+kv56('いづれの山{p:か}天に{y:近き}')+'</div>（竹取物語）「か」は？',
+    opts:['疑問','反語'], ans:0,
+    hint:'本当にたずねている？',
+    naru:'<b>疑問</b>。どの山が天に近いか。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k64_6', vch:'第4章', q:'<div class="kjwrap">'+kv56('{r:誰|たれ}{p:か}は{y:知ら}{j:む}。')+'</div>意味は？',
+    opts:['誰が知っているのか','誰が知ろうか、いや、誰も知らない'], ans:1,
+    hint:'「かは」＋結び「む」。反語になりやすい形。',
+    naru:'<b>反語</b>。言いたいことは「誰も知らない」。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k64_8', vch:'第4章', q:'つまずきポイント：疑問か反語かを決めるには？',
+    opts:['「や・か」があれば、いつも疑問','「いや、〜ない」をつけて、文脈に合うか試す','文の長さで決める'], ans:1,
+    hint:'反語は、たずねる形で反対を強く言う。',
+    naru:'「<b>いや、〜ない</b>」が合えば反語。'},
+  {sec:'3. 結びの省略・逆接（6分）'},
+  {type:'choice', id:'c8', tag:'solve', vid:'k64_9', vch:'第4章', q:'<div class="kjwrap">'+kv56('これは{r:夢|ゆめ}{j:に}{p:や}〈？〉')+'</div>〈？〉に省かれていることばは？',
+    opts:['あらむ','あらめ','ありけり'], ans:0,
+    hint:'「にや・にか」の下は〈あらむ〉、「にこそ」の下は〈あらめ〉。',
+    naru:'「これは夢にや<b>あらむ</b>」。これは夢であろうか。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'k64_5', vch:'第4章', q:'<div class="kjwrap">'+kv56('{r:中垣|なかがき}{p:こそ}{y:あれ}、一つ家の{j:やうなれ}{p:ば}')+'</div>（土佐日記）「こそあれ、」の意味は？',
+    opts:['垣根があるので','垣根はあるけれども','垣根こそがある'], ans:1,
+    hint:'「こそ〜已然形」で文が終わらず続いている。',
+    naru:'こそ〜已然形、→ <b>逆接</b>。間に垣根はあるけれども、一つの家のようなので。'},
+  {type:'why', q:'なんで「たずねる形」なのに、反対のことを言うの？',
+    a:'「誰が知ろうか」と聞かれると、聞いた人は「……誰も知らないよね」と自分で答えを考えます。答えを相手に言わせることで、ふつうに「誰も知らない」と言うよりも<b>強く</b>伝わるのです。今のことばの「そんなこと、だれがするものか」も同じ反語です。'}
+  ]
+});
+
+LESSONS.push({
+  no: 604, field: 6, label: '分野6 第4回', title: '「ばや」と「なむ」、なむの見分け', sub: '終助詞',
+  video: {ch:'第5章', title:'基礎講座 分野6 第5章「終助詞」', len:'6分', src:'kiso_k6_05.mp4', yt:'4BkRjQdBQ58'},
+  goal: '<b>今日のゴール</b><br>① ばや＝（自分が）〜したい、なむ＝（相手に）〜してほしい<br>② な＝〜するな、な〜そ＝〜しないでくれ<br>③ なむ：未然形＋＝終助詞、連用形＋＝ぬ＋む、名詞など＋＝係助詞',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野6 第5章 終助詞」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. ばや と なむ</td><td>p.3 見る・p.4 かたち・p.8 つまずき注意</td></tr>
+    <tr><td>2. 禁止</td><td>p.4 かたち・p.7 例題</td></tr>
+    <tr><td>3. なむの見分け</td><td>p.5 かたち・p.6 例題・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. ばや と なむ（8分）'},
+  {type:'info', tag:'see', q:'「〜したい」と「〜してほしい」', html:`
+    <div class="vbox2">${kv56('いつしか{r:梅|うめ}{y:咲か}{p:なむ}')}${kv56('{r:時鳥|ほととぎす}の声{y:聞か}{p:ばや}')}</div>
+    ばや＝<b>自分が</b>〜したい、なむ＝<b>相手に</b>〜してほしい。どちらも<b>未然形</b>につく。`},
+  {type:'choice', id:'c1', tag:'think', vid:'k65_3', q:'<div class="kjwrap">'+kv56('いつしか{r:梅|うめ}{y:咲か}{p:なむ}。')+'</div>（更級日記）意味は？',
+    opts:['早く梅が咲きたい','早く梅が咲いてほしい','早く梅が咲くだろう'], ans:1,
+    hint:'未然形＋なむ＝相手への願望。',
+    naru:'<b>早く梅が咲いてほしい</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k65_8', q:'<div class="kjwrap">'+kv56('{r:月|つき}{y:見}{p:ばや}。')+'</div>意味は？',
+    opts:['（わたしは）月を見たい','月に見てほしい','月を見るな'], ans:0,
+    hint:'ばや＝自分が。',
+    naru:'<b>（わたしは）月を見たい</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k65_9', q:'<div class="kjwrap">'+kv56('{r:雨|あめ}{y:降ら}{p:なむ}。')+'</div>意味は？',
+    opts:['雨が降ってほしい','雨が降りたい','雨はきっと降るだろう'], ans:0,
+    hint:'「降ら」は未然形。',
+    naru:'未然形＋なむ → <b>雨が降ってほしい</b>。'},
+  {sec:'2. 禁止（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k65_7', q:'<div class="kjwrap">'+kv56('{r:児|ちご}を、{p:な}{y:起こし}{g:たてまつり}{p:そ}。')+'</div>（宇治拾遺物語）意味は？',
+    opts:['お起こし申し上げよ','お起こし申し上げるな','お起こし申し上げたい'], ans:1,
+    hint:'な＋連用形＋そ。',
+    naru:'「な〜そ」＝<b>やわらかい禁止</b>。（寝ている子を）お起こし申し上げるな。'},
+  {type:'order', id:'o1', tag:'do', vid:'k65_4', q:'「泣かないでくれ」を古文にしよう。', words:['な','泣き','そ'],
+    hint:'な＋連用形＋そ。', naru:'「な泣きそ」。'},
+  {type:'choice', id:'c4b', tag:'solve', vid:'k65_4', q:'「行くな」（強い禁止）を古文で言うと？',
+    opts:['行くな','行かなむ','行かばや'], ans:0,
+    hint:'禁止の終助詞「な」は終止形につく。',
+    naru:'「<b>行くな</b>」。やわらかく言うなら「な行きそ」。'},
+  {sec:'3. なむの見分け（10分）'},
+  {type:'info', tag:'see', q:'「なむ」は上の形で3つに分ける', html:`
+    <table class="vmap"><tr><th>上の形</th><th>なむ の正体</th><th>例</th></tr>
+    <tr><td>未然形</td><td>終助詞（〜してほしい）</td><td>咲か<b>なむ</b></td></tr>
+    <tr><td>連用形</td><td>完了「ぬ」の未然形＋推量「む」（きっと〜だろう）</td><td>咲き<b>なむ</b></td></tr>
+    <tr><td>名詞など</td><td>係助詞（強意）→ 結びは連体形</td><td>花<b>なむ</b>咲きける</td></tr></table>`},
+  {type:'choice', id:'c5', tag:'think', vid:'k65_5', q:'<div class="kjwrap">'+kv56('花{y:散り}{j:なむ}。')+'</div>「なむ」は？',
+    opts:['終助詞（散ってほしい）','完了「ぬ」＋推量「む」（きっと散るだろう）','係助詞'], ans:1,
+    hint:'「散り」は連用形。',
+    naru:'連用形＋なむ → <b>ぬ＋む</b>。花はきっと散ってしまうだろう。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k65_5', q:'<div class="kjwrap">'+kv56('花{p:なむ}{y:咲き}{j:ける}。')+'</div>「なむ」は？',
+    opts:['終助詞','完了「ぬ」＋推量「む」','係助詞（強意）'], ans:2,
+    hint:'「花」は名詞。文の終わり「ける」は連体形。',
+    naru:'名詞＋なむ → <b>係助詞</b>。結びは連体形「ける」。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'k65_6', q:'<div class="kjwrap">'+kv56('{r:人|ひと}{y:{r:来|こ}}{p:なむ}。')+'</div>「来」は「こ」と読む（カ変の未然形）。意味は？',
+    opts:['人が来てほしい','人がきっと来るだろう','人が来た'], ans:0,
+    hint:'未然形「こ」＋なむ。',
+    naru:'未然形＋なむ → 終助詞。<b>人が来てほしい</b>。（連用形「き」なら「来なむ」＝きっと来るだろう）'},
+  {type:'order', id:'o2', tag:'do', vid:'k65_6', q:'「早く梅が咲いてほしい」（更級日記）を古文にしよう。', words:['いつしか','梅','咲か','なむ'],
+    hint:'相手への願望「なむ」は未然形「咲か」につく。', naru:'「いつしか梅咲かなむ」。'},
+  {type:'why', q:'なんで「なむ」が3種類もあるの？',
+    a:'もとはちがうことばが、たまたま同じ「なむ」という音になったからです。だから意味から考えるより、<b>上の形</b>を見るのが近道。助動詞と同じで、助詞も「上の形」で見分けられることが多いのです。'}
+  ]
+});
+
+// なっとく古典 分野7「敬語」（3回）
+Object.assign(VMAP,{
+ k7_1_3:'第1章 p.3 見る', k7_1_4:'第1章 p.4 かたち（3種類）', k7_1_5:'第1章 p.5 かたち（だれから）', k7_1_6:'第1章 p.6 例題1-1', k7_1_7:'第1章 p.7 例題1-2', k7_1_8:'第1章 p.8 つまずき注意',
+ k7_2_4:'第2章 p.4 かたち（尊敬語の動詞）', k7_2_5:'第2章 p.5 かたち（給ふ）', k7_2_6:'第2章 p.6 かたち（最高敬語）', k7_2_8:'第2章 p.8 例題2-2', k7_2_9:'第2章 p.9 つまずき注意',
+ k7_3_4:'第3章 p.4 かたち（謙譲語の動詞）', k7_3_5:'第3章 p.5 かたち（奉る）', k7_3_6:'第3章 p.6 かたち（下二段の給ふ）', k7_3_9:'第3章 p.9 つまずき注意',
+ k7_4_4:'第4章 p.4 かたち（侍り・候ふ）', k7_4_6:'第4章 p.6 かたち（二方向）', k7_4_7:'第4章 p.7 例題4-1', k7_4_8:'第4章 p.8 例題4-2', k7_4_9:'第4章 p.9 つまずき注意',
+ k7_5_3:'第5章 p.3 見る', k7_5_4:'第5章 p.4 かたち（手順）', k7_5_5:'第5章 p.5 かたち（会話文）', k7_5_6:'第5章 p.6 例題5-1', k7_5_7:'第5章 p.7 例題5-2', k7_5_8:'第5章 p.8 つまずき注意'});
+const K7V=(n,t,len)=>({ch:'第'+n+'章', title:'基礎講座 分野7 第'+n+'章「'+t+'」', len:len, src:'kiso_k7_'+String(n).padStart(2,'0')+'.mp4'});
+const K7=t=>`<div class="kjwrap"><span class="kov">${t}</span></div>`;
+
+// ===== 第1回 =====
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: '敬語の矢印をつかむ', sub: '3種類・尊敬語',
+  video: K7V(1,'敬語の3種類','6分'),
+  videos: {'第2章':K7V(2,'尊敬語','6分')},
+  goal: '<b>今日のゴール</b><br>① 尊敬語＝する人、謙譲語＝受ける人、丁寧語＝聞く人を高める<br>② 地の文は作者から、会話文は話し手から<br>③ のたまふ・おはす・御覧ず・給ふ を訳せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野7 第1章・第2章」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 敬語は3種類</td><td>第1章 p.2〜4</td></tr>
+    <tr><td>2. だれから、だれへ</td><td>第1章 p.5〜8</td></tr>
+    <tr><td>3. 尊敬語の動詞</td><td>第2章 p.3〜4</td></tr>
+    <tr><td>4. 給ふ・せ給ふ</td><td>第2章 p.5〜9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. 敬語は3種類（6分）'},
+  {type:'info', tag:'see', q:'今のことばで「行く」を3通りに', html:`
+    <table class="vmap"><tr><th>言い方</th><th>種類</th><th>高める人</th></tr>
+    <tr><td>先生が<b>いらっしゃる</b></td><td>尊敬語</td><td>行く人</td></tr>
+    <tr><td>先生のお宅へ<b>うかがう</b></td><td>謙譲語</td><td>行き先の人</td></tr>
+    <tr><td>会場へ<b>行きます</b></td><td>丁寧語</td><td>聞いている人</td></tr></table>
+    <div class="naru">古文の敬語も、この3種類。しくみは同じです。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k7_1_4', q:'尊敬語が高めるのは、だれ？',
+    opts:['動作をする人（主語）','動作を受ける人（相手）','聞き手・読み手'], ans:0,
+    hint:'「いらっしゃる」の主語に注目。',
+    naru:'尊敬語は<b>動作をする人</b>を高めます。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k7_1_8', q:K7('中納言、姫君に文を[g:奉る]。')+'「奉る」（差し上げる）は謙譲語。高めているのは？',
+    opts:['中納言','姫君','読者'], ans:1,
+    hint:'謙譲語は「受ける人」。手紙を受け取るのは？',
+    naru:'<b>姫君</b>。謙譲語は「主語への敬意」ではなく、<b>動作を受ける人</b>への敬意です。ここがいちばんまちがえやすい所。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k7_1_4', q:K7('「ここに花[g:侍り]。」')+'「侍り」＝あります。種類は？',
+    opts:['尊敬語','謙譲語','丁寧語'], ans:2,
+    hint:'「あります・〜です」にあたるのは？',
+    naru:'<b>丁寧語</b>。聞き手（読み手）を高めます。'},
+  {sec:'2. だれから、だれへ（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k7_1_5', q:'「 」の外（地の文）にある敬語は、だれからの敬意？',
+    opts:['作者から','話し手から','主語から'], ans:0,
+    hint:'地の文を書いているのはだれ？',
+    naru:'地の文は<b>作者</b>から。会話文（「 」の中）は<b>話し手</b>から。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k7_1_7', q:K7('女房、翁に言ふ、「大臣の[g:のたまふ]ぞ。」')+'「のたまふ」の敬意は、だれからだれへ？',
+    opts:['作者から大臣へ','女房から大臣へ','女房から翁へ'], ans:1,
+    hint:'「 」の中。話しているのは？　「のたまふ」（おっしゃる）は尊敬語。',
+    naru:'会話文なので話し手の<b>女房</b>から、言う人（主語）の<b>大臣</b>へ。'},
+  {sec:'3. 尊敬語の動詞（8分）'},
+  {type:'choice', id:'c6', tag:'do', vid:'k7_2_4', q:'「のたまふ」の意味は？',
+    opts:['おっしゃる','申し上げる','いらっしゃる'], ans:0,
+    hint:'「言ふ」の尊敬語。',
+    naru:'のたまふ＝<b>おっしゃる</b>（言ふ の尊敬語）。'},
+  {type:'choice', id:'c7', tag:'do', vid:'k7_2_4', q:'「おはす・おはします」の意味は？',
+    opts:['お思いになる','いらっしゃる','ご覧になる'], ans:1,
+    hint:'「あり・行く・来」の尊敬語。',
+    naru:'おはす＝<b>いらっしゃる</b>。おぼす＝お思いになる、御覧ず＝ご覧になる。'},
+  {type:'choice', id:'c8', tag:'do', vid:'k7_2_4', q:K7('宮、あはれと[g:おぼす]。')+'正しい訳は？',
+    opts:['宮が、しみじみとお思いになる','宮が、しみじみと申し上げる','宮が、しみじみとご覧になる'], ans:0,
+    hint:'おぼす＝「思ふ」の尊敬語。',
+    naru:'おぼす＝<b>お思いになる</b>。あはれ＝しみじみとした気持ち。'},
+  {sec:'4. 給ふ・せ給ふ（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k7_2_5', q:K7('帝、[y:笑ひ][g:給ふ]。')+'現代語訳になるよう並べよう。', words:['帝が','お笑いに','なる'],
+    hint:'動詞＋給ふ＝お〜になる。',
+    naru:'「帝がお笑いになる」。動詞の下の「給ふ」は<b>〜なさる・お〜になる</b>（補助動詞）。'},
+  {type:'choice', id:'c9', tag:'think', vid:'k7_2_6', q:K7('この歌を[g:御覧じ]て、笑は[g:せ給ふ]。')+'主語として、いちばんふさわしいのは？',
+    opts:['帝','女房','翁'], ans:0,
+    hint:'「せ給ふ」は尊敬を2つ重ねた最高敬語。',
+    naru:'「せ給ふ・させ給ふ」は<b>最高敬語</b>。地の文では、ふつう帝・中宮など、とても高い人に使います。'},
+  {type:'choice', id:'c10', tag:'solve', vid:'k7_2_9', q:'「給ふ」がいつも尊敬語とはかぎらない。もう1つの「給ふ」（下二段）は何敬語？',
+    opts:['謙譲語','丁寧語','敬語ではない'], ans:0,
+    hint:'第3章で出てくる「思ひ給ふる」の給ふ。',
+    naru:'下二段の「給ふ」は<b>謙譲語</b>（〜ております）。尊敬の給ふは四段（は・ひ・ふ・ふ・へ・へ）。'},
+  {type:'why', q:'なんで謙譲語は「主語」じゃなくて「相手」への敬意なの？',
+    a:'謙譲語は、主語（自分の側）を<b>下げる</b>ことで、相手を<b>上げる</b>言い方です。「下げる」のは手段で、目的は相手を高めること。だから「だれへの敬意か」と聞かれたら、動作を受ける人を答えます。主語が身分の高い人でも、もっと高めたい相手への動作なら謙譲語を使います。'}
+  ]
+});
+
+// ===== 第2回 =====
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '謙譲語・丁寧語と、2つ並ぶ敬語', sub: '謙譲語・侍り・二方向への敬語',
+  video: K7V(3,'謙譲語','6分'),
+  videos: {'第4章':K7V(4,'丁寧語と二方向への敬語','6分')},
+  goal: '<b>今日のゴール</b><br>① 申す・奉る・参る・まかづ を訳せる<br>② 侍り・候ふ を「謙譲か丁寧か」見分ける<br>③ 申し給ふ＝謙譲（受ける人）＋尊敬（する人）',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野7 第3章・第4章」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 謙譲語の動詞</td><td>第3章 p.3〜5</td></tr>
+    <tr><td>2. 奉る・参るの2つの顔</td><td>第3章 p.6・p.9</td></tr>
+    <tr><td>3. 侍り・候ふ</td><td>第4章 p.3〜4・p.8</td></tr>
+    <tr><td>4. 二方向への敬語</td><td>第4章 p.5〜7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 謙譲語の動詞（8分）'},
+  {type:'choice', id:'d1', tag:'do', vid:'k7_3_4', q:K7('翁、帝に[g:申す]。')+'「申す」の意味と、高めている人は？',
+    opts:['おっしゃる・翁','申し上げる・帝','申し上げる・翁'], ans:1,
+    hint:'謙譲語は「受ける人」。言われる人は？',
+    naru:'申す＝<b>申し上げる</b>。言う相手の<b>帝</b>を高めます。'},
+  {type:'choice', id:'d2', tag:'do', vid:'k7_3_4', q:'「参る・まうづ」の意味は？',
+    opts:['参上する・うかがう','退出する','差し上げる'], ans:0,
+    hint:'「行く・来」の謙譲語。',
+    naru:'参る・まうづ＝<b>参上する</b>。まかる・まかづ＝退出する（高い人の所からさがる）。'},
+  {type:'order', id:'o2', tag:'do', vid:'k7_3_5', q:K7('翁、かぐや姫を[y:養ひ][g:奉る]。')+'現代語訳になるよう並べよう。', words:['翁が','かぐや姫を','お育て','申し上げる'],
+    hint:'動詞＋奉る＝お〜申し上げる。',
+    naru:'「お育て申し上げる」。高めているのは、育てられる<b>かぐや姫</b>。'},
+  {sec:'2. 奉る・参るの2つの顔（5分）'},
+  {type:'choice', id:'d3', tag:'think', vid:'k7_3_9', q:K7('帝、御衣を[g:奉る]。')+'（御衣＝お着物）この「奉る」は？',
+    opts:['謙譲語：差し上げる','尊敬語：お召しになる'], ans:1,
+    hint:'帝がお着物を…どうする？　「着る」の意味なら？',
+    naru:'「食べる・着る・乗る」の意味なら<b>尊敬語</b>。帝がお着物を<b>お召しになる</b>。'},
+  {type:'choice', id:'d4', tag:'think', vid:'k7_3_6', q:K7('「さなむ[y:思ひ][g:給ふる]。」')+'この「給ふる」（下二段の給ふ）の訳は？',
+    opts:['お思いになる','思っております','お思い申し上げる'], ans:1,
+    hint:'下二段の給ふは謙譲。会話文で、話し手自身の「思ふ」につく。',
+    naru:'<b>〜ております</b>。主語は話し手（わたし）。「なむ」の係り結びで連体形「給ふる」。'},
+  {sec:'3. 侍り・候ふ（6分）'},
+  {type:'choice', id:'d5', tag:'think', vid:'k7_4_4', q:K7('女房、中宮の御前に[g:候ふ]。')+'この「候ふ」は？',
+    opts:['謙譲語：お仕えする','丁寧語：あります'], ans:0,
+    hint:'高い人の「そばに」いる？',
+    naru:'中宮のそばにいる＝<b>お仕えする</b>（謙譲語）。中宮を高めます。'},
+  {type:'choice', id:'d6', tag:'think', vid:'k7_4_4', q:K7('「いとをかしう[g:侍り]。」')+'この「侍り」は？',
+    opts:['謙譲語：お仕えする','丁寧語：ございます'], ans:1,
+    hint:'形容詞「をかし」の下についている（補助動詞）。',
+    naru:'補助動詞の侍り・候ふは、いつも<b>丁寧語</b>。「たいそう趣深うございます」。'},
+  {sec:'4. 二方向への敬語（8分）'},
+  {type:'choice', id:'d7', tag:'think', vid:'k7_4_6', q:K7('大納言、帝に[g:申し][g:給ふ]。')+'「申し」と「給ふ」が高めている人の組み合わせは？',
+    opts:['申し→大納言、給ふ→帝','申し→帝、給ふ→大納言','どちらも帝'], ans:1,
+    hint:'謙譲語は受ける人、尊敬語はする人。',
+    naru:'申し（謙譲）→ 言われる<b>帝</b>、給ふ（尊敬）→ 言う<b>大納言</b>。作者は2人とも高めています。'},
+  {type:'order', id:'o3', tag:'do', vid:'k7_4_7', q:K7('中納言、かぐや姫に文を[g:奉り][g:給ふ]。')+'現代語訳になるよう並べよう。', words:['中納言が','かぐや姫に','手紙を','差し上げ','なさる'],
+    hint:'奉り＝差し上げる、給ふ＝〜なさる。',
+    naru:'「差し上げなさる」。並ぶ順はいつも<b>謙譲 → 尊敬</b>。'},
+  {type:'choice', id:'d8', tag:'solve', vid:'k7_4_9', q:'「見奉り給ふ」で、「奉り」が高めているのは？',
+    opts:['見る人','見られる人','聞き手'], ans:1,
+    hint:'奉る＝謙譲語。受ける人は？',
+    naru:'謙譲語なので<b>見られる人</b>。「給ふ」は見る人を高めます。'},
+  {type:'why', q:'なんで「謙譲 → 尊敬」の順番に並ぶの？',
+    a:'謙譲語は「動作そのもの」に近い所で、だれに向けた動作かを表します（申す＝言う＋相手を立てる）。尊敬語の「給ふ」は、そうしてできた動作全体を「その人がなさる」とまとめて、主語を高めます。だから「申し＋給ふ」の順になります。丁寧語はさらにその外側、聞き手への言い方なので、いちばん最後（申し給ひ侍り）。'}
+  ]
+});
+
+// ===== 第3回 =====
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '敬語で主語を見ぬく', sub: '人物の身分・会話文の「わたし」と「あなた」',
+  video: K7V(5,'敬語で主語を見ぬく','6分'),
+  apvideo: {ch:'第5章付録', title:'基礎講座 分野7 第5章付録「なぜ古文は主語を書かないのか」', len:'4分', src:'kiso_k7_05ap.mp4', yt:'HDckDe-Ubs8'},
+  goal: '<b>今日のゴール</b><br>① 尊敬語あり → 高い人、なし → 低い人・作者<br>② 二方向の敬語は、2人とも高い人<br>③ 会話文：尊敬語＝あなた、謙譲語＝わたし',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野7 第5章」と同じことを扱います。「なぜ？」が気になったら付録の動画も。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 手順</td><td>第5章 p.2〜4</td></tr>
+    <tr><td>2. 地の文の主語</td><td>第5章 p.6〜7</td></tr>
+    <tr><td>3. 会話文の主語</td><td>第5章 p.5・p.8</td></tr>
+    <tr><td>4. まとめの1題</td><td>第5章 p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ古文は主語を書かないのか」（約4分）</button>`},
+  {sec:'1. 手順（5分）'},
+  {type:'order', id:'o4', tag:'do', vid:'k7_5_4', q:'主語を見ぬく手順の順に並べよう。', words:['人物を身分順に並べる','尊敬語があるか見る','謙譲語の相手を見る','主語を書きこむ'], sep:' → ',
+    hint:'まず人物。次に「する人」を高める敬語。',
+    naru:'人物 → 尊敬語 → 謙譲語 → 書きこむ。'},
+  {type:'choice', id:'e1', tag:'think', vid:'k7_5_4', q:'登場人物は帝と翁。尊敬語が<b>ない</b>動作の主語は、ふつうどちら？',
+    opts:['帝','翁'], ans:1,
+    hint:'尊敬語は、する人が高いときにつく。',
+    naru:'尊敬語がない → 身分の低い<b>翁</b>（または作者）。'},
+  {sec:'2. 地の文の主語（10分）'},
+  {type:'choice', id:'e2', tag:'solve', vid:'k7_5_3', q:K7('帝、翁を召す。Ａ[g:参り]て、物[g:申す]。')+'Ａの主語は？',
+    opts:['帝','翁'], ans:1,
+    hint:'参り・申す は謙譲語だけ。尊敬語はある？',
+    naru:'謙譲語だけで尊敬語なし → 帝のところへ行く<b>翁</b>。'},
+  {type:'choice', id:'e3', tag:'solve', vid:'k7_5_3', q:K7('Ｂ[g:聞こしめし]て、笑は[g:せ給ふ]。')+'（つづき）Ｂの主語は？',
+    opts:['帝','翁'], ans:0,
+    hint:'せ給ふ＝最高敬語。',
+    naru:'聞こしめす（尊敬）・せ給ふ（最高敬語）→ <b>帝</b>。'},
+  {type:'choice', id:'e4', tag:'solve', vid:'k7_5_7', q:K7('Ａ姫君に文を[g:奉り][g:給ふ]。Ｂ[g:御覧じ]て、返り事もなし。')+'（登場人物：中納言・姫君）Ａ・Ｂの主語は？',
+    opts:['Ａ中納言・Ｂ姫君','Ａ姫君・Ｂ中納言','Ａ中納言・Ｂ中納言'], ans:0,
+    hint:'Ａは姫君に「差し上げなさる」人。Ｂは手紙を「ご覧になる」人。',
+    naru:'Ａ＝<b>中納言</b>（奉り＝姫君へ、給ふ＝中納言へ）、Ｂ＝<b>姫君</b>（受け取った手紙を見る）。'},
+  {sec:'3. 会話文の主語（8分）'},
+  {type:'choice', id:'e5', tag:'think', vid:'k7_5_5', q:K7('「いづちか[g:おはします]。」')+'女房が姫君にたずねた。行くのはだれ？',
+    opts:['話し手（女房）','聞き手（姫君）'], ans:1,
+    hint:'会話文の尊敬語は、ふつう「あなた」の動作。',
+    naru:'尊敬語＝<b>聞き手（あなた）</b>の動作。「どちらへいらっしゃるのですか」。'},
+  {type:'choice', id:'e6', tag:'think', vid:'k7_5_5', q:K7('「寺へ[g:まうで]む。」')+'姫君の答え。寺へ行くのはだれ？',
+    opts:['話し手（姫君）','聞き手（女房）'], ans:0,
+    hint:'会話文の謙譲語は、ふつう「わたし」の動作。',
+    naru:'謙譲語＝<b>話し手（わたし）</b>の動作。寺・仏を高めて「参詣しよう」。'},
+  {type:'choice', id:'e7', tag:'think', vid:'k7_5_8', q:'日記で、主語も敬語もない動作。まず考える主語は？',
+    opts:['身分の高い人','作者自身','読者'], ans:1,
+    hint:'日記の作者は、自分の動作に敬語をつけない。',
+    naru:'まず<b>作者自身</b>。敬語がない＝いつも身分の低い人、とはかぎりません。'},
+  {sec:'4. まとめの1題（6分）'},
+  {type:'choice', id:'e8', tag:'solve', vid:'k7_5_6', q:K7('帝、女房を召す。Ａ[g:参り]て、歌を詠む。Ｂいみじう[y:めで][g:させ給ふ]。')+'Ａ・Ｂの主語は？',
+    opts:['Ａ女房・Ｂ帝','Ａ帝・Ｂ女房','Ａ女房・Ｂ女房'], ans:0,
+    hint:'Ａに尊敬語はある？　Ｂの「させ給ふ」は？',
+    naru:'Ａ＝<b>女房</b>（尊敬語なし）、Ｂ＝<b>帝</b>（最高敬語）。めづ＝ほめる。'},
+  {type:'choice', id:'e9', tag:'solve', vid:'k7_5_6', q:K7('Ｃ「御事[g:承り]て[g:参り]つる」と[g:申し][g:給ふ]。')+'（登場人物：帝・中納言。帝の前で）Ｃの主語は？',
+    opts:['帝','中納言'], ans:1,
+    hint:'申し給ふ＝謙譲（帝へ）＋尊敬（言う人へ）。帝に申し上げる人は？',
+    naru:'<b>中納言</b>。会話の中の「承り・参り」も謙譲語で、話し手（中納言）自身の動作。'},
+  {type:'why', q:'なんで古文は、主語を書かなくても通じたの？',
+    a:'平安の宮廷は身分がはっきりした世界で、書き手も読み手も「だれがどのくらい偉いか」を知っていました。だから敬語の高さ（最高敬語・ふつうの尊敬語・敬語なし）が、人を指す名札になったのです。今の日本語でも「いらっしゃいますか」「うかがいます」だけで、あなた・わたしがわかりますね。くわしくは付録の動画で。'}
+  ]
+});
+
+// なっとく古典 分野8「古文を読む」（3回）
+Object.assign(VMAP,{
+ k8_1_3:'第1章 p.3 見る', k8_1_4:'第1章 p.4 かたち', k8_1_6:'第1章 p.6 例題1-1', k8_1_7:'第1章 p.7 例題1-2', k8_1_8:'第1章 p.8 つまずき注意', k8_1_9:'第1章 p.9 練習',
+ k8_2_2:'第2章 p.2 和歌の形', k8_2_4:'第2章 p.4 かたち（枕詞）', k8_2_5:'第2章 p.5 見る（序詞）', k8_2_6:'第2章 p.6 枕詞と序詞', k8_2_8:'第2章 p.8 例題2-2',
+ k8_3_3:'第3章 p.3 見る', k8_3_4:'第3章 p.4 かたち（掛詞）', k8_3_6:'第3章 p.6 かたち（縁語）', k8_3_7:'第3章 p.7 例題3-1', k8_3_8:'第3章 p.8 例題3-2', k8_3_9:'第3章 p.9 つまずき注意',
+ k8_4_3:'第4章 p.3 月と季節', k8_4_4:'第4章 p.4 十二支', k8_4_5:'第4章 p.5 恋と結婚', k8_4_6:'第4章 p.6 住まいと信仰', k8_4_9:'第4章 p.9 つまずき注意',
+ k8_5_3:'第5章 p.3 ジャンルの表', k8_5_4:'第5章 p.4 書き出し', k8_5_5:'第5章 p.5 日記', k8_5_6:'第5章 p.6 随筆・説話', k8_5_9:'第5章 p.9 つまずき注意'});
+const K8V=(n,t,len)=>({ch:'第'+n+'章', title:'基礎講座 分野8 第'+n+'章「'+t+'」', len:len, src:'kiso_k8_'+String(n).padStart(2,'0')+'.mp4'});
+const K8=t=>`<div class="kjwrap"><span class="kov">${t}</span></div>`;
+
+// ===== 第1回 =====
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '消えた主語を書きこむ', sub: '接続助詞「て」「ば」「ど」',
+  video: K8V(1,'主語の補い方','6分'),
+  goal: '<b>今日のゴール</b><br>① 「て・で」の前後は、主語が同じことが多い<br>② 「を・に・ば・ど」の前後は、主語が変わりやすい<br>③ 書いてある主語 → 敬語 → 接続助詞 の順で確かめる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野8 第1章」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 「て」と「に」</td><td>p.3〜4</td></tr>
+    <tr><td>2. 「ば」「ど」で切りかわる</td><td>p.6〜7</td></tr>
+    <tr><td>3. 目安として使う</td><td>p.8</td></tr>
+    <tr><td>4. 書きこむ</td><td>p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>`},
+  {sec:'1. 「て」と「に」（8分）'},
+  {type:'info', tag:'see', q:'竹取物語の一節', html:`${K8('あやしがり[p:て]、寄り[p:て]見る[p:に]、筒の中光りたり。')}
+    「て」でつながる あやしがる・寄る・見る は、どれも<b>翁</b>。「に」のあとで主語が<b>筒の中</b>に変わります。`},
+  {type:'choice', id:'f1', tag:'think', vid:'k8_1_4', q:'「て・で」の前後の主語は？',
+    opts:['同じことが多い','変わることが多い'], ans:0,
+    hint:'「あやしがりて、寄りて、見る」はだれの動作？',
+    naru:'「て・で」は主語を<b>つなぐ</b>ことが多い。'},
+  {type:'choice', id:'f2', tag:'think', vid:'k8_1_4', q:'主語が変わりやすい接続助詞は？',
+    opts:['て・で','を・に・ば・ど'], ans:1,
+    hint:'「見るに、筒の中光りたり」で主語が変わった。',
+    naru:'「を・に・ば・ど・ども」の前後は、主語が<b>変わりやすい</b>。'},
+  {type:'choice', id:'f3', tag:'solve', vid:'k8_1_3', q:K8('寄りて見る[p:に]、筒の中光りたり。')+'「光りたり」の主語は？',
+    opts:['翁','筒の中'], ans:1,
+    hint:'「に」のあと。光っているのは何？',
+    naru:'<b>筒の中</b>。主語が書いてあるときは、それがいちばん強い手がかり。'},
+  {sec:'2. 「ば」「ど」で切りかわる（8分）'},
+  {type:'choice', id:'f4', tag:'solve', vid:'k8_1_6', q:K8('Ａそれを見れ[p:ば]、三寸ばかりなる人、いとうつくしうてＢゐたり。')+'Ａ・Ｂの主語は？',
+    opts:['Ａ翁・Ｂ三寸ほどの人','Ａ三寸ほどの人・Ｂ翁','Ａ翁・Ｂ翁'], ans:0,
+    hint:'見ているのは翁。「ば」のあとで変わる。',
+    naru:'Ａ＝<b>翁</b>、Ｂ＝<b>三寸（約9cm）ほどの人</b>。うつくし＝かわいらしい。'},
+  {type:'choice', id:'f5', tag:'solve', vid:'k8_1_7', q:K8('男、女のもとに文をやりけれ[p:ど]、Ｂ返り事もせず。')+'Ｂの主語は？',
+    opts:['男','女'], ans:1,
+    hint:'送ったけれど、返事をしないのは？',
+    naru:'手紙を受け取った<b>女</b>。「ど」のあとで主語が変わります。'},
+  {sec:'3. 目安として使う（5分）'},
+  {type:'choice', id:'f6', tag:'think', vid:'k8_1_8', q:K8('日暮れ[p:て]、人々帰りぬ。')+'「て」があるのに主語が変わった。なぜ？',
+    opts:['「て」の後ろに主語（人々）が書いてあるから','「て」はいつも主語を変えるから'], ans:0,
+    hint:'書いてある主語は、いちばん強い手がかり。',
+    naru:'接続助詞は<b>目安</b>。書いてある主語 → 敬語 → 接続助詞 の順で確かめます。'},
+  {type:'choice', id:'f9', tag:'think', vid:'k8_1_8', q:'「ば」があれば、主語は必ず変わる？',
+    opts:['必ず変わる','変わることが多いが、同じ人のこともある'], ans:1,
+    hint:'同じ人が「〜すると、…する」こともある。',
+    naru:'<b>目安</b>です。「ば」は「変わるかも」と注意する合図。最後は敬語と意味で決めます。'},
+  {sec:'4. 書きこむ（6分）'},
+  {type:'choice', id:'f7', tag:'solve', vid:'k8_1_9', q:K8('かぐや姫、月を見[p:て]、（1）いみじく泣く。')+'（1）の主語は？',
+    opts:['かぐや姫','翁'], ans:0,
+    hint:'「て」でつながる。',
+    naru:'<b>かぐや姫</b>。いみじく＝ひどく。'},
+  {type:'choice', id:'f8', tag:'solve', vid:'k8_1_9', q:K8('翁、「何事ぞ」と問へ[p:ば]、（3）「月の都の人なり」と言ふ。')+'（3）の主語は？',
+    opts:['翁','かぐや姫'], ans:1,
+    hint:'「ば」で切りかわる。たずねられて答えたのは？',
+    naru:'<b>かぐや姫</b>。'},
+  {type:'order', id:'p1', tag:'do', vid:'k8_1_4', q:'主語を確かめる手がかりを、強い順に並べよう。', words:['書いてある主語','敬語','接続助詞'], sep:' → ',
+    hint:'いちばん強いのは、本文に書いてあるもの。',
+    naru:'書いてある主語 → 敬語 → 接続助詞。'},
+  {type:'why', q:'なんで「て」だと主語が同じになりやすいの？',
+    a:'「て」は「〜して、そして…」と、ひとつながりの動作を次々につなぐ助詞だからです。一人の人が続けてする動作をつなぐのにぴったり。反対に「ば（〜すると）」「ど（〜けれど）」「に・を（〜と・〜ところ）」は、ある出来事を受けて「別のこと」が起きる場面で使われやすく、そこで別の人物が動き出すことが多いのです。'}
+  ]
+});
+
+// ===== 第2回 =====
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: '和歌のしかけを見ぬく', sub: '枕詞・序詞・掛詞・縁語',
+  video: K8V(2,'和歌の修辞① 枕詞・序詞','6分'),
+  videos: {'第3章':K8V(3,'掛詞・縁語','6分')},
+  goal: '<b>今日のゴール</b><br>① 和歌は5・7・5・7・7。まず区切る<br>② 枕詞は5音・訳さない、序詞は長い前置き<br>③ 掛詞は2つの意味を両方とり出す',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野8 第2章・第3章」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 区切る・枕詞</td><td>第2章 p.2〜4</td></tr>
+    <tr><td>2. 序詞</td><td>第2章 p.5〜8</td></tr>
+    <tr><td>3. 掛詞</td><td>第3章 p.3〜4・p.7〜9</td></tr>
+    <tr><td>4. 縁語</td><td>第3章 p.5〜6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 区切る・枕詞（8分）'},
+  {type:'order', id:'w1', tag:'do', vid:'k8_2_2', q:'持統天皇の歌。5・7・5・7・7 の順に並べよう。', words:['春過ぎて','夏来にけらし','白妙の','衣ほすてふ','天の香具山'], sep:'　',
+    hint:'5音 → 7音 → 5音 → 7音 → 7音。',
+    naru:'5・7・5（上の句）・7・7（下の句）。「てふ」は「ちょう」と読み、「といふ」がつまった形。'},
+  {type:'choice', id:'w2', tag:'think', vid:'k8_2_4', q:'「あしひきの」が導くことばは？',
+    opts:['山','母','神'], ans:0,
+    hint:'「あしひきの山鳥の尾の…」',
+    naru:'あしひきの → <b>山</b>。たらちねの → 母、ちはやぶる → 神。'},
+  {type:'choice', id:'w3', tag:'think', vid:'k8_2_4', q:K8('ひさかたの<br>光のどけき<br>春の日に')+'「ひさかたの」は現代語訳でどうする？',
+    opts:['「久しい方向の」と訳す','ふつう訳さない'], ans:1,
+    hint:'枕詞は、決まった語を導く5音のことば。',
+    naru:'枕詞は<b>ふつう訳さない</b>。「日の光がのどかな春の日に」。'},
+  {sec:'2. 序詞（6分）'},
+  {type:'choice', id:'w4', tag:'think', vid:'k8_2_6', q:'序詞の説明として正しいのは？',
+    opts:['5音で、導く語が決まっている','7音以上の前置きで、作者がその歌ごとに作る'], ans:1,
+    hint:'「山鳥の尾のしだり尾の」は何音？',
+    naru:'序詞は<b>7音以上</b>、作者が作る前置き。枕詞は5音で決まっている。'},
+  {type:'choice', id:'w5', tag:'solve', vid:'k8_2_8', q:K8('みかの原<br>わきて流るる<br>いづみ川<br>いつ見きとてか<br>恋しかるらむ')+'序詞「みかの原わきて流るるいづみ川」が導いているのは？',
+    opts:['恋し','いつ見','みかの原'], ans:1,
+    hint:'「いづみ」と同じ音は？',
+    naru:'いづみ → <b>いつ見</b>（同じ音で引き出す）。言いたいのは後ろの気持ち。'},
+  {sec:'3. 掛詞（8分）'},
+  {type:'choice', id:'w6', tag:'think', vid:'k8_3_3', q:K8('わが身世に[y:ふる]<br>ながめせしまに')+'「ふる」の2つの意味は？',
+    opts:['降る／経る','振る／古る','降る／触る'], ans:0,
+    hint:'雨が○○、月日が○○。',
+    naru:'雨が<b>降る</b>／月日が<b>経る</b>。小野小町の歌。'},
+  {type:'choice', id:'w7', tag:'think', vid:'k8_3_4', q:'掛詞「まつ」の2つの意味は？',
+    opts:['松／待つ','松／末','待つ／祭る'], ans:0,
+    hint:'木の名前と、人を…。',
+    naru:'<b>松／待つ</b>。自然の意味と人の心の意味の組み合わせが多い。'},
+  {type:'choice', id:'w8', tag:'solve', vid:'k8_3_7', q:K8('人目も草も<br>かれぬと思へば')+'「かれ」の2つの意味の組み合わせとして正しいのは？',
+    opts:['人目も → 離れ、草も → 枯れ','人目も → 枯れ、草も → 離れ'], ans:0,
+    hint:'人の訪れが遠のく、草が…。',
+    naru:'人目が<b>離れ</b>（訪れが遠のく）、草が<b>枯れ</b>。'},
+  {type:'choice', id:'w9', tag:'think', vid:'k8_3_9', q:'掛詞を訳すときに大切なのは？',
+    opts:['どちらか1つの意味にしぼる','両方の意味を生かす'], ans:1,
+    hint:'自然のようすに、作者の気持ちが重ねてある。',
+    naru:'<b>両方</b>の意味を取り出す。片方だけだと景色か気持ちが消えてしまう。'},
+  {sec:'4. 縁語（5分）'},
+  {type:'choice', id:'w10', tag:'solve', vid:'k8_3_6', q:K8('玉の緒よ<br>絶えなば絶えね<br>ながらへば<br>忍ぶることの<br>弱りもぞする')+'「緒（ひも）」の縁語でないのは？',
+    opts:['絶え','ながらへ','弱り','忍ぶ'], ans:3,
+    hint:'ひもが「切れる」「のびる」「弱くなる」。',
+    naru:'縁語は 絶え・ながらへ・弱り。「忍ぶ」（こらえる）はひもとは関係がない。'},
+  {type:'why', q:'なんで和歌は、こんなにしかけを使うの？',
+    a:'和歌は31音しかありません。短いことばで多くを伝えるため、1つの音に2つの意味をこめたり（掛詞）、自然のようすを前置きにして気持ちを引き出したり（序詞）しました。また、和歌は恋や贈り物のやりとりで使われたので、しかけのうまさが「教養」や「気持ちの深さ」を示すことにもなりました。'}
+  ]
+});
+
+// ===== 第3回 =====
+LESSONS.push({
+  no: 803, field: 8, label: '分野8 第3回', title: '場面とジャンルで読む', sub: '古文常識・ジャンル別の読み方',
+  video: K8V(4,'古文常識','6分'),
+  videos: {'第5章':K8V(5,'ジャンル別の読み方','6分')},
+  goal: '<b>今日のゴール</b><br>① 旧暦は1〜3月が春。十二支で時刻と方角<br>② 垣間見 → 文 → 返歌 → 通い の流れ<br>③ ジャンルで「どの道具から使うか」を決める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野8 第4章・第5章」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 月と季節・時刻</td><td>第4章 p.3〜4・p.7・p.9</td></tr>
+    <tr><td>2. くらし</td><td>第4章 p.5〜6・p.8</td></tr>
+    <tr><td>3. ジャンル</td><td>第5章 p.3〜4・p.10</td></tr>
+    <tr><td>4. 読み方のコツ</td><td>第5章 p.5〜9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 月と季節・時刻（8分）'},
+  {type:'choice', id:'g1', tag:'do', vid:'k8_4_3', q:'旧暦で「七月」の季節は？',
+    opts:['夏','秋'], ans:1,
+    hint:'1〜3月春、4〜6月夏、7〜9月…',
+    naru:'<b>秋</b>。今のカレンダーより、およそ1か月おそい。'},
+  {type:'choice', id:'g2', tag:'do', vid:'k8_4_3', q:'「弥生」は何月？',
+    opts:['3月','5月','9月'], ans:0,
+    hint:'睦月・如月・弥生。',
+    naru:'弥生＝<b>3月</b>（春の最後の月）。'},
+  {type:'order', id:'g3', tag:'do', vid:'k8_4_3', q:'秋の月を、7月から順に並べよう。', words:['文月','葉月','長月'], sep:'・',
+    hint:'ふみづき・はづき・ながつき。',
+    naru:'文月（7月）・葉月（8月）・長月（9月）。'},
+  {type:'choice', id:'g4', tag:'think', vid:'k8_4_4', q:'「午の刻」は何時ごろ？',
+    opts:['0時ごろ','6時ごろ','12時ごろ'], ans:2,
+    hint:'子＝0時から、2時間ずつ。「正午」の午。',
+    naru:'午の刻＝<b>昼の12時ごろ</b>。方角では南。'},
+  {type:'choice', id:'g5', tag:'think', vid:'k8_4_9', q:'「つごもり」の意味は？',
+    opts:['月のはじめ','月の終わり','満月の夜'], ans:1,
+    hint:'月が「こもる」。',
+    naru:'つごもり＝<b>月の終わり</b>、ついたち＝月のはじめ。'},
+  {sec:'2. くらし（6分）'},
+  {type:'order', id:'g6', tag:'do', vid:'k8_4_5', q:'平安貴族の恋の流れの順に並べよう。', words:['垣間見','文','返歌','通い','後朝の文'], sep:' → ',
+    hint:'のぞき見 → 手紙 → 返事 → 夜に通う → 朝の手紙。',
+    naru:'垣間見 → 文 → 返歌 → 通い → 後朝（きぬぎぬ）の文。'},
+  {type:'choice', id:'g7', tag:'think', vid:'k8_4_6', q:'「方違へ」とは？',
+    opts:['方角が悪いとき、別の所に泊まってから向かう','悪いことをさけて家にこもる','俗世をはなれて仏道に入る'], ans:0,
+    hint:'「方（方角）を違へる」。',
+    naru:'方違へ。家にこもるのは<b>物忌み</b>、仏道に入るのは<b>出家</b>。'},
+  {sec:'3. ジャンル（6分）'},
+  {type:'choice', id:'g8', tag:'think', vid:'k8_5_4', q:K8('昔、男ありけり。')+'この書き出しのジャンルは？',
+    opts:['歌物語','日記','随筆'], ans:0,
+    hint:'伊勢物語の書き出し。',
+    naru:'<b>歌物語</b>（伊勢物語）。和歌の前後で気持ちを読む。'},
+  {type:'choice', id:'g9', tag:'think', vid:'k8_5_6', q:K8('……となむ語り伝へたるとや。')+'この終わり方のジャンルは？',
+    opts:['説話','随筆','作り物語'], ans:0,
+    hint:'「今は昔」で始まる短い話の、お決まりの結び。',
+    naru:'<b>説話</b>。最後の教訓・感想に注目。'},
+  {sec:'4. 読み方のコツ（6分）'},
+  {type:'choice', id:'g10', tag:'solve', vid:'k8_5_5', q:K8('二十一日。卯の時ばかりに船出だす。')+'（土佐日記）船を出したのは？',
+    opts:['作者たち一行','身分の高い人'], ans:0,
+    hint:'日記。主語も敬語もない。',
+    naru:'日記で主語・敬語がない動作は、まず<b>作者</b>。卯の時＝朝6時ごろ。'},
+  {type:'choice', id:'g11', tag:'solve', vid:'k8_5_6', q:K8('家の作りやうは、夏をむねとすべし。')+'（徒然草）作者の考えは？',
+    opts:['家は夏を中心に作るのがよい','家は冬を中心に作るのがよい'], ans:0,
+    hint:'「べし」の言い切りに考えが出る。',
+    naru:'「夏をむねとすべし」＝<b>夏を中心に作るのがよい</b>。理由は「冬はどんな所にも住める」。'},
+  {type:'why', q:'なんで古文常識を知らないと読めないの？',
+    a:'古文の書き手は、読み手が当時のくらしを知っている前提で書いています。「垣間見て文をやる」と書けば、それだけで「恋が始まった」とわかるし、「七月」と書けば秋の場面だとわかる。ことばを訳せても、その「当たり前」を知らないと、場面や気持ちがつかめません。常識は、書いていない部分を補う道具です。'}
+  ]
+});
+
+Object.assign(VMAP,{k91_3:'p.3 見る「同じ文の3つの姿」',k91_5:'p.5 見る「書き下し文は古文」',k91_6:'p.6 例題1-1',k92_3:'p.3 見る「返り点は左下」',k92_4:'p.4 かたち「レ点」',k92_5:'p.5 かたち「一二点」',k92_6:'p.6 例題2-1',k92_7:'p.7 例題2-2',k92_8:'p.8 つまずき注意',k92_9:'p.9 練習'});
+LESSONS.push({
+  no: 901, field: 9, label: '分野9 第1回', title: '訓読と返り点', sub: '白文・訓読文・書き下し文／レ点・一二点',
+  video: {ch:'第2章', title:'基礎講座 分野9 第2章「返り点① レ点・一二点」', len:'6分', src:'kiso_k9_02.mp4', yt:'eYHNWlCoR-4'},
+  videos: {'第1章': {ch:'第1章', title:'基礎講座 分野9 第1章「漢文と訓読」', len:'5分', src:'kiso_k9_01.mp4', yt:'SZZMR3sx4Yw'}},
+  apvideo: {title:'基礎講座 分野9 第1章 付録（もう一歩）「漢文と英語は、語順が似ている」', len:'3分', src:'kiso_k9_01ap.mp4', yt:'7uqWxhdsHpU'},
+  goal: '<b>今日のゴール</b><br>① 漢文は「する → なにを」。だから下から上へ返る<br>② レ点は「すぐ下の1字を読んでから、1字返る」<br>③ 一二点は「一まで読んで、二へ返る」',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野9 第2章 返り点① レ点・一二点」（約6分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>0. 3つの姿</td><td>第1章 p.3・p.5・p.6</td></tr>
+    <tr><td>1. 順番がちがう</td><td>p.2 ふり返り・p.3 見る</td></tr>
+    <tr><td>2. レ点</td><td>p.4 かたち・p.8 つまずき注意</td></tr>
+    <tr><td>3. 一二点</td><td>p.5 かたち・p.7 例題</td></tr>
+    <tr><td>4. 書き下す</td><td>p.6 例題・p.9 練習</td></tr>
+    <tr><td>もっと知りたい</td><td>第1章 付録「漢文と英語は、語順が似ている」</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約6分）</button><button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る（約5分）</button>`},
+  {sec:'0. 漢文の3つの姿（4分）'},
+  {type:'choice', id:'c0', tag:'think', vid:'k91_3', vch:'第1章', q:'<div class="vbox2">{{kb:学而時習之}}</div>漢字だけが並んだ、この形を何という？',
+    opts:['白文','訓読文','書き下し文'], ans:0,
+    hint:'返り点も送り仮名もない、中国語そのままの形。',
+    naru:'<b>白文</b>。返り点・送り仮名を付けると<b>訓読文</b>、日本語の文に書き直すと<b>書き下し文</b>。'},
+  {type:'choice', id:'c00', tag:'think', vid:'k91_5', vch:'第1章', q:'書き下し文「知らず」の「ず」は、何？',
+    opts:['現代語の打消','古文の打消の助動詞「ず」','送り仮名ではない飾り'], ans:1,
+    hint:'書き下し文は、漢文を何語の文にしたもの？',
+    naru:'書き下し文は<b>古文</b>。「ず」は古文の打消の助動詞です。古文の文法がそのまま漢文で役に立ちます。'},
+  {sec:'1. 順番がちがう（5分）'},
+  {type:'info', tag:'see', q:'漢文は「する → なにを」の順', html:`
+    <div class="vbox2">{{kb:読書}}<span style="align-self:center">←</span>[kd:書を読む]</div>
+    漢文はもともと中国語。中国語は「読む → 書」、日本語は「書を → 読む」。<br>だから、<b>下の字を先に読んで、上に返る</b>所が出てきます。
+    <div class="naru"><b>字のまわり</b>　右下の小さいカタカナ＝<b>送り仮名</b>、左下の記号＝<b>返り点</b>。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'k92_3', q:'返り点はどこに付く？<div class="kjwrap">{{kb:読(ム)[レ]書(ヲ)}}</div>',
+    opts:['字の右下（カタカナのそば）','字の左下','字の真上'], ans:1,
+    hint:'右下のカタカナは送り仮名。赤い記号はどちら側？',
+    naru:'返り点は<b>左下</b>、送り仮名は<b>右下</b>。縦書きの漢文では、この2つをいつも見分けます。'},
+  {sec:'2. レ点（8分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k92_4', q:'「読む」の左下にレ点。読む順にタップしよう。', kb:'読(ム)[レ]書(ヲ)', yomi:'書を読む',
+    hint:'レ点の付いた字は、あとまわし。まず下の字から。',
+    naru:'書（ヲ）→ 読（ム）。書き下すと「書を読む」。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k92_4', q:'読む順にタップしよう。', kb:'不[レ]知(ラ)', yomi:'知らず',
+    hint:'「不」にレ点。すぐ下の「知」を先に。',
+    naru:'知（ラ）→ 不。「不」は古文の打消の助動詞「ず」。書き下しでは、ひらがなで「知らず」と書きます。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k92_8', q:'つまずきポイント：<div class="kjwrap">{{kb:不[レ]知(ラ)}}</div>これを「ずしら」と読んだ。どこがまちがい？',
+    opts:['送り仮名を読みわすれた','レ点の付いた字を先に読んだ','置き字を読んだ'], ans:1,
+    hint:'レ点は「ここに返ってきてね」という目印。付いている字は？',
+    naru:'レ点の付いた字は<b>あとまわし</b>。下の字を読んでから返ってきます。'},
+  {type:'kjun', id:'j3', tag:'do', q:'読む順にタップしよう。（論語）', kb:'学(ビテ)~而時(ニ)習(フ)[レ]之(ヲ)', yomi:'学びて時に之を習ふ',
+    hint:'灰色の「而」は読まない字（置き字）。「習」にレ点があるので、先に「之」。',
+    naru:'学（ビテ）→ 時（ニ）→ 之（ヲ）→ 習（フ）。書き下すと「学びて時に之を習ふ」。'},
+  {sec:'3. 一二点（8分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'k92_5', q:'「高山に登る」と読みたい。<div class="kjwrap">{{kb:登(ル)高山(ニ)}}</div>「登」に返るには、どの返り点を使う？',
+    opts:['レ点','一二点'], ans:1,
+    hint:'「登」に返るには、「高」「山」の2字をこえる。レ点は何字返れる？',
+    naru:'レ点は1字しか返れません。2字以上はなれて返るときは<b>一二点</b>。'},
+  {type:'kjun', id:'j4', tag:'do', vid:'k92_5', q:'読む順にタップしよう。', kb:'登(ル)[二]高山(ニ)[一]', yomi:'高山に登る',
+    hint:'二の字はとばす。一の字まで読んだら、二の字へ。',
+    naru:'高 → 山（ニ）→ 登（ル）。一まで読んで、二へ返りました。'},
+  {type:'kjun', id:'j5', tag:'solve', vid:'k92_7', q:'レ点と一二点がいっしょ。読む順にタップしよう。', kb:'欲(ス)[レ]読(マント)[二]書(ヲ)[一]', yomi:'書を読まんと欲す',
+    hint:'書（一）→ 読（二）。「読」に返ったら、すぐ上にレ点がないか見る。',
+    naru:'書（ヲ）→ 読（マント）→ 欲（ス）。二の字に返ったあと、すぐ上のレ点でもう1字返ります。'},
+  {type:'kjun', id:'j6', tag:'solve', vid:'k92_9', q:'読む順にタップしよう。', kb:'欲(ス)[レ]帰(ラント)[二]故郷(ニ)[一]', yomi:'故郷に帰らんと欲す',
+    hint:'さっきと同じ形。故 → 郷 → 帰 → 欲。',
+    naru:'書き下すと「故郷に帰らんと欲す」。'},
+  {sec:'4. 書き下す（6分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k92_9', q:'{{kb:為(ス)[レ]善(ヲ)}}<br>書き下し文になるよう並べよう。', words:['善を','為す'],
+    hint:'レ点。下の「善」から。',
+    naru:'「善を為す」。漢字に送り仮名をつけて、読む順に並べたものが書き下し文です。'},
+  {type:'order', id:'o2', tag:'do', vid:'k92_9', q:'{{kb:登(ル)[二]泰山(ニ)[一]}}<br>書き下し文になるよう並べよう。', words:['泰山に','登る'],
+    hint:'一の付いた「山」まで読んでから「登」。',
+    naru:'「泰山に登る」。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k92_9', q:'{{kb:不[レ]見(エ)}}<br>正しい書き下し文は？',
+    opts:['見えず','見え不','不見え'], ans:0,
+    hint:'「不」は古文の助動詞「ず」。書き下しで、助動詞はひらがなにする。',
+    naru:'「見えず」。漢文の「不」は、書き下すと古文の打消の助動詞「<b>ず</b>」です（くわしくは第4章）。'},
+  {type:'why', q:'なんで「不」は「ず」とひらがなで書くの？',
+    a:'書き下し文は「漢文を日本語（古文）の文にしたもの」。日本語では、助動詞や助詞はふつう<b>ひらがな</b>で書くからです。漢文の「不・可・使・被」などは、書き下すと古文の助動詞「ず・べし・しむ・る」になります。古文の助動詞（分野3〜5）が漢文でも役に立つのは、このためです。'}
+  ]
+});
+
+Object.assign(VMAP,{k93_3:'p.3 かたち「上下点」',k93_4:'p.4 かたち「一レ点」',k93_5:'p.5 例題3-1',k93_6:'p.6 例題3-2',k93_7:'p.7 つまずき注意',k93_8:'p.8 練習'});
+LESSONS.push({
+  no: 902, field: 9, label: '分野9 第2回', title: '長い文も、順番どおりに', sub: '上下点・一レ点・上レ点',
+  video: {ch:'第3章', title:'基礎講座 分野9 第3章「返り点② 上下点・一レ点」', len:'6分', src:'kiso_k9_03.mp4', yt:'ZKKgofBFCkM'},
+  goal: '<b>今日のゴール</b><br>① 上下点は、一二点をはさんで返る<br>② 一レ点・上レ点は、まずレ点で返る<br>③ いつも内側が先：レ → 一二 → 上下',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野9 第3章 返り点② 上下点・一レ点」（約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 上下点</td><td>p.3 かたち・p.5 例題</td></tr>
+    <tr><td>2. 一レ点・上レ点</td><td>p.4 かたち・p.7 つまずき注意</td></tr>
+    <tr><td>3. 書き下す</td><td>p.6 例題・p.8 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 上下点（10分）'},
+  {type:'kjun', id:'j0', tag:'do', q:'ふり返り：読む順にタップしよう。', kb:'登(ル)[二]高山(ニ)[一]', yomi:'高山に登る',
+    hint:'一の字まで読んでから、二へ。', naru:'高 → 山 → 登。一二点は「一まで読んで二へ」。'},
+  {type:'choice', id:'c1', tag:'think', vid:'k93_3', q:'<div class="kjwrap">{{kb:有(リ)[下]朋自(リ)[二]遠方[一]来(タル)[上]}}</div>「有」に付いている「下」は、いつ読む？',
+    opts:['いちばん最初','「上」の字を読んだあと','「二」の字を読んだすぐあと'], ans:1,
+    hint:'上下点は「上 → 下」の順に返る。',
+    naru:'「上」（来）を読んでから「下」（有）へ。上下点は、一二点を<b>はさんで</b>外側で返ります。'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k93_3', q:'読む順にタップしよう。（論語）', kb:'有(リ)[下]朋自(リ)[二]遠方[一]来(タル)[上]', yomi:'朋遠方より来たる有り',
+    hint:'朋 → 遠 → 方（一）→ 自（二）→ 来（上）→ 有（下）。',
+    naru:'書き下すと「朋遠方より来たる有り」。「自」は助詞「より」なので、ひらがな。'},
+  {type:'kjun', id:'j2', tag:'solve', vid:'k93_6', q:'読む順にタップしよう。', kb:'不[下]以(テ)[二]千里(ヲ)[一]称(セ)[上]', yomi:'千里を以て称せず',
+    hint:'千 → 里（一）→ 以（二）→ 称（上）→ 不（下）。',
+    naru:'「千里を以て称せず」。「不」が最後に「ず」として読まれます。'},
+  {sec:'2. 一レ点・上レ点（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'k93_4', q:'<div class="kjwrap">{{kb:欲(ス)[二]為(サント)[一レ]之(ヲ)}}</div>「為」の「一レ」は、どう読む合図？',
+    opts:['まずレ点で返って読み、そのあと一として二へ','まず一として読み、次にレ点でもう1回読む','一とレのどちらかを選ぶ'], ans:0,
+    hint:'1つの字は1回だけ読む。レ点が先。',
+    naru:'之 → 為（レ点で返る）→ 欲（一として二へ）。1つの字は<b>1回だけ</b>読みます。'},
+  {type:'kjun', id:'j3', tag:'do', vid:'k93_4', q:'読む順にタップしよう。', kb:'欲(ス)[二]為(サント)[一レ]之(ヲ)', yomi:'之を為さんと欲す',
+    hint:'之 → 為 → 欲。', naru:'「之を為さんと欲す」。'},
+  {type:'kjun', id:'j4', tag:'solve', vid:'k93_4', q:'読む順にタップしよう。', kb:'欲(ス)[二]登(リテ)[レ]山(ニ)見(ント)[一レ]月(ヲ)', yomi:'山に登りて月を見んと欲す',
+    hint:'山 → 登（レ）→ 月 → 見（一レ）→ 欲（二）。',
+    naru:'「山に登りて月を見んと欲す」。レ点が2つ、一レ点が1つ。'},
+  {type:'kjun', id:'j5', tag:'solve', vid:'k93_5', q:'読む順にタップしよう。', kb:'勿(カレ)[下]以(テ)[二]悪(ノ)小(ナルヲ)[一]為(スコト)[上レ]之(ヲ)', yomi:'悪の小なるを以て之を為すこと勿かれ',
+    hint:'悪 → 小（一）→ 以（二）→ 之 → 為（上レ）→ 勿（下）。',
+    naru:'「悪の小なるを以て之を為すこと勿かれ」（小さな悪でもしてはいけない）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k93_7', q:'返り点が重なるとき、読む順のきまりは？',
+    opts:['外側（上下点）が先','内側（レ点・一二点）が先','上から順にそのまま'], ans:1,
+    hint:'上下点は一二点を「はさんで」いる。',
+    naru:'いつも<b>内側が先</b>：レ → 一二 → 上下（→ 甲乙）。'},
+  {sec:'3. 書き下す（6分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k93_8', q:'{{kb:有(リ)[下]読(ム)[二]書(ヲ)[一]者[上]}}<br>書き下し文になるよう並べよう。', words:['書を','読む','者','有り'],
+    hint:'書（一）→ 読（二）→ 者（上）→ 有（下）。', naru:'「書を読む者有り」。'},
+  {type:'order', id:'o2', tag:'do', vid:'k93_8', q:'{{kb:欲(ス)[レ]帰(ラント)[二]故郷(ニ)[一]}}<br>書き下し文になるよう並べよう。', words:['故郷に','帰らんと','欲す'],
+    hint:'第2章の形。', naru:'「故郷に帰らんと欲す」。'}
+  ]
+});
+
+Object.assign(VMAP,{k94_4:'p.4 かたち「4つのきまり」',k94_5:'p.5 かたち「ひらがなにする字」',k94_8:'p.8 つまずき注意',k94_9:'p.9 練習',k95_3:'p.3 かたち「置き字」',k95_4:'p.4 よく出る置き字',k95_5:'p.5 例題5-1',k95_8:'p.8 練習'});
+LESSONS.push({
+  no: 903, field: 9, label: '分野9 第3回', title: '書き下し文のきまりと置き字', sub: 'ひらがなにする字・読まない字',
+  video: {ch:'第4章', title:'基礎講座 分野9 第4章「送り仮名と書き下し文」', len:'6分', src:'kiso_k9_04.mp4', yt:'UqBsueYtn_g'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 分野9 第5章「置き字」', len:'6分', src:'kiso_k9_05.mp4', yt:'GIidS3vAQ3Q'}},
+  goal: '<b>今日のゴール</b><br>① 書き下し文は古文：歴史的仮名遣い、助動詞・助詞はひらがな<br>② 置き字は読まない・書かない<br>③ 置き字の役目は、まわりの送り仮名が受けもつ',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野9 第4章 送り仮名と書き下し文」「第5章 置き字」（各約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 書き下しのきまり</td><td>第4章 p.4・p.5・p.8</td></tr>
+    <tr><td>2. 置き字</td><td>第5章 p.3〜p.5</td></tr>
+    <tr><td>3. 書き下す</td><td>第4章 p.9・第5章 p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約6分）</button><button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. 書き下しのきまり（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k94_4', q:'<div class="kjwrap">{{kb:言(フ)}}</div>正しい書き下し文は？',
+    opts:['言う','言ふ','言フ'], ans:1,
+    hint:'書き下し文は古文。送り仮名はひらがなにするが、仮名遣いは？',
+    naru:'「言ふ」。送り仮名は<b>ひらがな</b>に、仮名遣いは<b>歴史的仮名遣い</b>のまま。読むときは「いう」。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k94_5', q:'書き下すと、ひらがなになる字は？',
+    opts:['可','書','山'], ans:0,
+    hint:'古文の助動詞になる字は？',
+    naru:'「可」は助動詞「<b>べし</b>」。助動詞・助詞にあたる字（不・可・使・令・見・被・也・自・与）はひらがな。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'k94_5', q:'<div class="kjwrap">{{kb:可(シ)[レ]信(ズ)}}</div>正しい書き下し文は？',
+    opts:['信ず可し','信ずべし','べし信ず'], ans:1,
+    hint:'「可」は助動詞。漢字のまま？ ひらがな？',
+    naru:'「信ずべし」。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'k94_8', q:'<div class="kjwrap">{{kb:使[二]人(ヲシテ)行(カ)[一]}}</div>正しい書き下し文は？',
+    opts:['人をして行かしむ','人をして行か使む','人を使して行かしむ'], ans:0,
+    hint:'「使」は使役の助動詞「しむ」。',
+    naru:'「人をして行かしむ」。「しむ」は古文の使役の助動詞。くわしくは分野10。'},
+  {sec:'2. 置き字（10分）'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k95_3', q:'灰色は置き字。読む順にタップしよう。', kb:'学(ビテ)~而時(ニ)習(フ)[レ]之(ヲ)', yomi:'学びて時に之を習ふ',
+    hint:'灰色の「而」はタップしない。', naru:'「而」の役目（そして）は、「学ビ<b>テ</b>」の「テ」が受けもっています。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k95_4', q:'<div class="kjwrap">{{kb:良薬(ハ)苦(シ)[二]~於口(ニ)[一]}}</div>置き字「於」の役目を受けもっているのは？',
+    opts:['「良薬ハ」の「ハ」','「口ニ」の「ニ」','「苦シ」の「シ」'], ans:1,
+    hint:'於・于・乎は、下の字の送り仮名へ。',
+    naru:'「口<b>ニ</b>」。「良薬は口に苦し」。於・于・乎の役目は<b>下の字</b>の送り仮名（ニ・ヲ・ヨリ）へ。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k95_5', q:'読む順にタップしよう。', kb:'良薬(ハ)苦(シ)[二]~於口(ニ)[一]', yomi:'良薬は口に苦し',
+    hint:'良 → 薬 → 口 → 苦。「於」は読まない。', naru:'「良薬は口に苦し」。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k95_8', q:'読む順にタップしよう。', kb:'冰(ハ)寒(シ)[二]~於水(ヨリモ)[一]', yomi:'冰は水よりも寒し',
+    hint:'冰 → 水 → 寒。', naru:'「冰は水よりも寒し」。くらべる「於」の役目は「ヨリモ」。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k95_8', q:'文の終わりの「乎」は？',
+    opts:['いつも置き字','「か・や」と読むことが多い','「なり」と読む'], ans:1,
+    hint:'文末では疑問・反語を表すことが多い。',
+    naru:'文の終わりの「乎」は「か・や」、「也」は「なり」と<b>読む</b>ことが多い。置き字になるのは、名詞の前の「乎」（＝於）。'},
+  {sec:'3. 書き下す（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k94_9', q:'{{kb:不[レ]可(カラ)[レ]不(ル)[レ]学(バ)}}<br>書き下し文になるよう並べよう。', words:['学ば','ざる','べから','ず'],
+    hint:'いちばん下から。不・可・不 はひらがな。', naru:'「学ばざるべからず」（学ばなければならない）。'},
+  {type:'why', q:'なんで置き字は読まないのに、書いてあるの？',
+    a:'中国語としては意味がある字だからです。「而」は「そして・しかし」、「於」は「〜で・〜に・〜より」。日本語で読むときは、その意味を<b>送り仮名</b>（テ・ドモ・ニ・ヨリ）で表すので、字そのものは読まなくてすむのです。'}
+  ]
+});
+
+Object.assign(VMAP,{k96_3:'p.3 かたち「1回め・2回め」',k96_4:'p.4 おもな再読文字',k96_6:'p.6 例題6-2',k96_7:'p.7 つまずき注意',k96_8:'p.8 練習'});
+LESSONS.push({
+  no: 904, field: 9, label: '分野9 第4回', title: '2回読む字（再読文字）', sub: '未・将・当・宜・須・猶・盍',
+  video: {ch:'第6章', title:'基礎講座 分野9 第6章「再読文字」', len:'6分', src:'kiso_k9_06.mp4', yt:'KuMmQk2vuh8'},
+  goal: '<b>今日のゴール</b><br>① 再読文字は1字を2回読む<br>② 1回めはその場で（副詞・漢字）、2回めは返って（助動詞・ひらがな）<br>③ おもな再読文字の読み方と意味',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「分野9 第6章 再読文字」（約6分）と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第6章（PDF のページ）</th></tr>
+    <tr><td>1. 2回読む</td><td>p.3 かたち・p.7 つまずき注意</td></tr>
+    <tr><td>2. おもな再読文字</td><td>p.4 かたち・p.5〜6 例題</td></tr>
+    <tr><td>3. 書き下す</td><td>p.8 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約6分）</button>`},
+  {sec:'1. 2回読む（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k96_3', q:'<div class="kjwrap">{{kb:未(ダ)[レ]〈ズ〉知(ラ)}}</div>「未」の左右に送り仮名がある。これは？',
+    opts:['置き字','再読文字','書きまちがい'], ans:1,
+    hint:'右と左、2つの読み方がある。',
+    naru:'左右に送り仮名があったら<b>再読文字</b>。右はその場で、左は返ってから読みます。'},
+  {type:'kjun', id:'j1', tag:'do', vid:'k96_3', q:'読む順にタップしよう。再読文字は<b>2回</b>タップ。', kb:'未(ダ)[レ]〈ズ〉知(ラ)', yomi:'未だ知らず',
+    hint:'未（1回め）→ 知 → 未（2回め）。', naru:'「未だ知らず」（まだ知らない）。1回めは副詞「未だ」、2回めは助動詞「ず」。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k96_7', q:'再読文字の2回めは、書き下し文でどう書く？',
+    opts:['漢字で','ひらがなで','書かない'], ans:1,
+    hint:'2回めは古文の何？',
+    naru:'2回めは<b>助動詞</b>（ず・む・べし・ごとし）なので<b>ひらがな</b>。「未だ知らず」。'},
+  {sec:'2. おもな再読文字（12分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'k96_4', q:'「将」の読み方は？',
+    opts:['まさに〜んとす','まさに〜べし','いまだ〜ず'], ans:0,
+    hint:'今にも〜しようとする。',
+    naru:'将・且＝<b>まさに〜んとす</b>（今にも〜しようとする）。'},
+  {type:'kjun', id:'j2', tag:'do', vid:'k96_4', q:'読む順にタップしよう。', kb:'将(ニ)[レ]〈ス〉死(セント)', yomi:'将に死せんとす',
+    hint:'将 → 死 → 将。', naru:'「将に死せんとす」（今にも死にそうだ）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k96_4', q:'「当」の読み方と意味は？',
+    opts:['まさに〜べし（当然〜すべきだ）','よろしく〜べし（〜するのがよい）','なほ〜のごとし（ちょうど〜のようだ）'], ans:0,
+    hint:'「当然」の「当」。', naru:'当＝<b>まさに〜べし</b>。宜＝よろしく〜べし、須＝すべからく〜べし、猶＝なほ〜のごとし。'},
+  {type:'kjun', id:'j3', tag:'solve', vid:'k96_6', q:'読む順にタップしよう。（論語）', kb:'過(ギタルハ)猶(ホ)[レ]〈シ〉不(ルガ)[レ]及(バ)', yomi:'過ぎたるは猶ほ及ばざるがごとし',
+    hint:'過 → 猶（1回め）→ 及 → 不 → 猶（2回め）。',
+    naru:'「過ぎたるは猶ほ及ばざるがごとし」（やりすぎは足りないのと同じ）。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'k96_4', q:'<div class="kjwrap">{{kb:盍(ゾ)[レ]〈ル〉往(カ)}}</div>意味は？',
+    opts:['どうして行かないのか（行けばよいのに）','まだ行かない','行くべきだ'], ans:0,
+    hint:'盍＝なんぞ〜ざる。',
+    naru:'「盍ぞ往かざる」＝どうして行かないのか。つまり「行けばよいのに」とすすめる言い方。'},
+  {sec:'3. 書き下す（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'k96_8', q:'{{kb:当(ニ)[レ]〈シ〉学(ブ)}}<br>書き下し文になるよう並べよう。', words:['当に','学ぶ','べし'],
+    hint:'1回め「当に」、2回め「べし」はひらがな。', naru:'「当に学ぶべし」。'},
+  {type:'order', id:'o2', tag:'do', vid:'k96_8', q:'{{kb:宜(シク)[レ]〈シ〉帰(ル)}}<br>書き下し文になるよう並べよう。', words:['宜しく','帰る','べし'],
+    hint:'宜＝よろしく〜べし。', naru:'「宜しく帰るべし」（帰るのがよい）。'},
+  {type:'why', q:'なんで1字を2回も読むの？',
+    a:'たとえば「未」は、中国語では「まだ〜ない」という1語です。日本語にすると「まだ（副詞）」と「ない（打消）」の2つの部品に分かれます。そこで、1回めで「未だ」、2回めで「ず」と、日本語の2つの部品に読み分けるのです。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\{\{kb:(.*?)\}\}/g,(m,t)=>kbHTML(t)).replace(/\[ko:([^\]]+)\]/g,(m,t)=>`<span class="kov">${t}</span>`).replace(/\[kd:([^\]]+)\]/g,(m,t)=>`<span class="kov kdv">${t}</span>`).replace(/\[(y|j|p|g):([^\]]+)\]/g,(m,k,t)=>`<span class="ck c${k}">${t}</span>`).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+// ===== 漢文（縦書き・返り点） 記法は kanbun.py と同じ：字(送り仮名)[返り点]〈左の送り仮名〉、置き字は ~字 =====
+function kbParse(s){const re=/(~?)([^\s(\[〈{~])((?:\([^)]*\)|\[[^\]]*\]|〈[^〉]*〉|\{[^}]*\})*)/g;const out=[];let m;
+  while((m=re.exec(s))){const d={c:m[2],oki:!!m[1],ok:'',kt:'',lk:'',fu:''};let a;const r2=/\(([^)]*)\)|\[([^\]]*)\]|〈([^〉]*)〉|\{([^}]*)\}/g;
+    while((a=r2.exec(m[3]))){if(a[1])d.ok=a[1];if(a[2])d.kt=a[2];if(a[3])d.lk=a[3];if(a[4])d.fu=a[4]}
+    d.punct='。、，．「」'.includes(d.c);out.push(d)}return out}
+const KCH={'一':'二','二':'三','三':'四','上':'中','中':'下','甲':'乙','乙':'丙'};
+function kbOrder(t){const idx=t.map((x,i)=>i).filter(i=>!t[i].punct),pend=new Set(),out=[];
+  const base=x=>x.kt.replace('レ',''),rev=x=>x.kt.includes('レ');
+  function emit(i){out.push(i);const pv=idx.filter(j=>j<i);const p=pv[pv.length-1];
+    if(p!==undefined&&pend.has(p)&&rev(t[p])){pend.delete(p);emit(p)}
+    let nb=KCH[base(t[i])];
+    while(nb){const c=[...pend].filter(j=>base(t[j])===nb&&j<i);if(!c.length){if(nb==='中'){nb='下';continue}break}
+      const j=Math.max(...c);pend.delete(j);emit(j);break}}
+  for(const i of idx){const x=t[i];if(rev(x)||['二','三','四','中','下','乙','丙'].includes(base(x))){if(x.lk)out.push(i);pend.add(i);continue}emit(i)}
+  return out.filter(i=>!t[i].oki)}
+function kbYomi(s){const t=kbParse(s),seen=new Set();return kbOrder(t).map(i=>{const r=(t[i].lk&&seen.has(i))?t[i].lk:t[i].c+t[i].ok;seen.add(i);return r}).join('')}
+function kbHTML(s,o){o=o||{};const t=kbParse(s),rd={};if(o.nums)kbOrder(t).forEach((i,k)=>(rd[i]=rd[i]||[]).push(k+1));
+  return `<span class="kb">`+t.map((x,i)=>{if(x.punct)return `<span class="kc kp">${x.c}</span>`;
+    const L=Math.max(x.ok.length,x.lk.length+(x.kt?x.kt.length:0),x.kt.length>1?x.kt.length:0),pad=Math.max(0,L*0.46-0.5)+0.12;
+    let inner=x.c+(x.ok?`<span class="kok">${x.ok}</span>`:'')+(x.kt?`<span class="kkt"${x.lk?` style="top:${((0.24+0.44*x.lk.length)/0.4).toFixed(2)}em"`:''}>${x.kt}</span>`:'')+(x.lk?`<span class="klk">${x.lk}</span>`:'');
+    if(o.tap&&!x.oki)inner+=`<span class="knum" id="kn-${o.tap}-${i}"></span>`;
+    else if(rd[i])inner+=`<span class="knum">${rd[i].map(n=>'①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'[n-1]).join('')}</span>`;
+    const tag=(o.tap&&!x.oki)?'button':'span';
+    return `<${tag} class="kc${x.oki?' oki':''}${x.lk?' kre':''}${o.tap&&!x.oki?' kjb':''}" style="margin-bottom:${pad.toFixed(2)}em" ${o.tap&&!x.oki?`data-kj="${o.tap}" data-i="${i}"`:''}>${inner}</${tag}>`}).join('')+`</span>`}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='kjun');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+ {n:1,layer:'古文',t:'古文の入口',s:'歴史的仮名遣い・古文単語・活用形・係り結び'},
+ {n:2,layer:'古文',t:'用言の活用',s:'動詞の9種類・形容詞・形容動詞'},
+ {n:3,layer:'古文',t:'助動詞①　過去・完了',s:'き・けり・つ・ぬ・たり・り'},
+ {n:4,layer:'古文',t:'助動詞②　打消・推量',s:'ず・む・べし・らむ・けむ・じ・まじ・まし'},
+ {n:5,layer:'古文',t:'助動詞③　受身・使役・断定ほか',s:'る・らる・す・さす・しむ・なり・たり・ごとし'},
+ {n:6,layer:'古文',t:'助詞',s:'格助詞・接続助詞・副助詞・係助詞・終助詞'},
+ {n:7,layer:'古文',t:'敬語',s:'尊敬・謙譲・丁寧・敬語で主語を見ぬく'},
+ {n:8,layer:'古文',t:'古文を読む',s:'主語の補い・和歌の修辞・古文常識'},
+ {n:9,layer:'漢文',t:'訓読のしくみ',s:'返り点・送り仮名・書き下し・置き字・再読文字'},
+ {n:10,layer:'漢文',t:'句法①',s:'否定・疑問・反語・使役・受身'},
+ {n:11,layer:'漢文',t:'句法②',s:'比較・仮定・限定・抑揚・願望'},
+ {n:12,layer:'漢文',t:'漢詩と漢文を読む',s:'漢詩の形式・押韻・対句・故事成語'}];
+let FIELD=null;
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく古典';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD);
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく古典</div>
+    <div class="small">高校の古文・漢文を、1回30分で「なっとく」する。<br>古典は積み重ね。漢文の書き下しは古文の文法で書くので、わからないときは古文の分野に戻ればいい。</div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  const y=document.getElementById('vyt');VV.yt=VV.yt||YTMAP[(VV.src||'').replace(/(_v\d)?\.mp4$/,'')];if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);Object.keys(KJ).forEach(k=>delete KJ[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div><div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。</p></div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='kjun'){
+    h+=`<div class="small">読む順に、漢字をタップしよう。（灰色の字は読まない字）</div><div class="kjwrap">${done?kbHTML(s.kb,{nums:1}):kbHTML(s.kb,{tap:s.id})}</div>
+      <div style="margin-top:8px"><button class="btn sub" data-kjreset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${/\{\{kb:|\[(ko|kd|y|j|p|g):/.test(s.opts[k])?fmt(s.opts[k]):esc(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='kjun'?esc(s.yomi||kbYomi(s.kb)):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={},KJ={};
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='kjun'){const w=document.querySelector(`#card-${s.id} .kjwrap`);if(w)w.innerHTML=kbHTML(s.kb,{nums:1});document.querySelectorAll(`[data-kjreset="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.kj){const s=byId(t.dataset.kj),i=+t.dataset.i;KJ[s.id]=KJ[s.id]||[];const q=KJ[s.id],tk0=kbParse(s.kb);if(q.filter(x=>x===i).length>=(tk0[i].lk?2:1))return;q.push(i);t.classList.add('on');
+    document.getElementById('kn-'+s.id+'-'+i).textContent+='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'[q.length-1];
+    const tk=kbParse(s.kb),ans=kbOrder(tk);if(q.length===ans.length){const ok=q.join(',')===ans.join(',');judge(s,ok);if(!ok){KJ[s.id]=[];setTimeout(()=>{document.querySelectorAll(`[data-kj="${s.id}"]`).forEach(b=>b.classList.remove('on'));document.querySelectorAll(`[id^="kn-${s.id}-"]`).forEach(n=>n.textContent='')},700)}}return}
+  if(t.dataset.kjreset){KJ[t.dataset.kjreset]=[];document.querySelectorAll(`[data-kj="${t.dataset.kjreset}"]`).forEach(b=>b.classList.remove('on'));document.querySelectorAll(`[id^="kn-${t.dataset.kjreset}-"]`).forEach(n=>n.textContent='');return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

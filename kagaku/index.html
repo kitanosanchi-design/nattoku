@@ -1,0 +1,2160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく化学</title>
+<meta name="claude:search" content="高校化学の自学アプリ。概念の分野のカードから選び、各回を選択・数値の入力・並べかえで解く。化学基礎だけを表示する切りかえつき。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kmk{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;border:1.5px solid}
+.kmk.kb{color:#0f766e;border-color:#0f766e;background:#f0fdfa}.kmk.kh{color:#9333ea;border-color:#9333ea;background:#faf5ff}
+.kmode{margin-top:10px;font-size:14px}.kmb{border:1.5px solid #94a3b8;background:#fff;border-radius:999px;padding:4px 12px;margin-left:6px;font-size:14px}.kmb.on{background:#1d2733;color:#fff;border-color:#1d2733}
+.mathbox{margin-top:8px;font-size:13px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px}.mathbox a{display:inline-block;margin:2px 6px 0 0;color:#1d4ed8;font-weight:700}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.numrow .numin{width:7.5em !important;flex:0 0 auto;margin:0;font-size:20px;padding:6px 10px;border:2px solid #94a3b8;border-radius:10px}.nunit{font-size:17px}
+.fml{font-family:"Times New Roman",serif;font-size:21px;text-align:center;background:#f8fafc;border-radius:10px;padding:8px;margin:8px 0}
+.cv{color:#2563eb;font-weight:700}.ca{color:#15803d;font-weight:700}.cf{color:#dc2626;font-weight:700}.ce{color:#e06500;font-weight:700}.cm{color:#7c3aed;font-weight:700}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく化学</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='rika_kagaku', APP_VER='v1';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuRika_kagaku.v1';
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{
+ c11_3:'p.3 見る「水と海水を、熱してみると」',c11_4:'p.4 かたち「純物質と混合物」',c11_5:'p.5 かたち「混合物を分ける７つの方法」',c11_6:'p.6 かたち「蒸留の装置」',c11_7:'p.7 例題1',c11_8:'p.8 例題2',c11_9:'p.9 つまずき注意',
+ c12_2:'p.2 見る「水に電流を流すと」',c12_3:'p.3 かたち「単体と化合物」',c12_4:'p.4 かたち「元素と単体は同じ名前」',c12_5:'p.5 かたち「同素体」',c12_6:'p.6 かたち「元素を確かめる方法」',c12_8:'p.8 例題2',c12_9:'p.9 つまずき注意',
+ c13_3:'p.3 かたち「三態」',c13_4:'p.4 かたち「状態変化の名前」',c13_5:'p.5 かたち「加熱すると、温度は？」',c13_6:'p.6 かたち「絶対温度」',c13_7:'p.7 例題1（加熱曲線）',c13_8:'p.8 例題2',c13_9:'p.9 つまずき注意'
+});
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '純物質と混合物・分ける方法', sub: '「まじっているか」を見ぬいて、分け方を選ぶ', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野1 第1章「純物質と混合物・物質の分離」', len:'8分', src:'kiso_c1_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 身のまわりの物質を、純物質と混合物に分けられる<br>② 混合物を分ける方法を、性質のちがいから選べる<br>③ 蒸留の装置のポイントを、理由つきで言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野1 第1章 純物質と混合物・物質の分離」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 純物質と混合物</td><td>第1章 p.2〜p.4・p.7・p.9</td></tr>
+    <tr><td>2. 分ける方法を選ぶ</td><td>第1章 p.5・p.8</td></tr>
+    <tr><td>3. 蒸留の装置</td><td>第1章 p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>`},
+  {sec:'1. 純物質と混合物（6分）'},
+  {type:'info', tag:'see', q:'「1種類か、2種類以上か」で分ける', html:`
+    <b>純物質</b>：1種類の物質だけでできている。とける温度（融点）・ふっとうする温度（沸点）が<b>決まっている</b>。<br>
+    <b>混合物</b>：2種類以上の物質がまじっている。まじり方で、融点・沸点が<b>変わる</b>。<br>
+    <div class="naru">見た目が「すき通っている」「1色」でも、混合物のことがある（例：海水、空気）。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'c11_4', q:'純物質はどれ？', opts:['ドライアイス（二酸化炭素）','空気','牛乳'], ans:0,
+    hint:'1種類の物質だけでできているのは？', naru:'ドライアイスは二酸化炭素だけ＝<b>純物質</b>。空気は窒素・酸素など、牛乳は水・脂肪・たんぱく質などの混合物。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c11_9', q:'海水は、すき通っていて1色に見える。純物質？混合物？', opts:['混合物','純物質','どちらともいえない'], ans:0,
+    hint:'海水を熱して水を蒸発させると、何が残る？', naru:'塩化ナトリウムなどが残る。水に、ほかの物質がとけた<b>混合物</b>。見た目では決められない。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c11_3', q:'ある液体を熱すると、ふっとうしている間に温度が少しずつ上がり続けた。この液体は？', opts:['混合物と考えられる','純物質と考えられる','液体ではなく気体'], ans:0,
+    hint:'純物質は、沸点が決まっている。ふっとう中の温度は一定のはず。', naru:'ふっとう中に温度が上がり続けるのは、沸点が決まっていない＝<b>混合物</b>のしるし（海水など）。'},
+  {type:'choice', id:'c4', tag:'do', vid:'c11_7', q:'混合物はどれ？', opts:['塩酸','塩化水素','水'], ans:0,
+    hint:'塩酸は、何を何にとかしたもの？', naru:'塩酸は、塩化水素（気体）を水にとかした<b>水溶液＝混合物</b>。塩化水素と水は、それぞれ純物質。'},
+  {sec:'2. 分ける方法を選ぶ（8分）'},
+  {type:'info', tag:'see', q:'分け方は「性質のちがい」で選ぶ', html:`
+    <table class="vmap"><tr><th>方法</th><th>使う性質のちがい</th></tr>
+    <tr><td>ろ過</td><td>とける・とけない（粒の大きさ）</td></tr>
+    <tr><td>蒸留</td><td>沸点（液体を気体にして、冷やしてもどす）</td></tr>
+    <tr><td>分留</td><td>沸点（液体どうしの混合物）</td></tr>
+    <tr><td>再結晶</td><td>温度による、とける量のちがい</td></tr>
+    <tr><td>抽出</td><td>溶媒へのとけやすさ</td></tr>
+    <tr><td>昇華法</td><td>固体から直接気体になるかどうか</td></tr>
+    <tr><td>クロマトグラフィー</td><td>ろ紙などへの、くっつきやすさ</td></tr></table>`},
+  {type:'choice', id:'c5', tag:'do', vid:'c11_8', q:'砂がまじった食塩水から、砂を取りのぞく。', opts:['ろ過','蒸留','昇華法'], ans:0,
+    hint:'砂は水にとけない。', naru:'とけない砂は、ろ紙の目を通れない。<b>ろ過</b>。'},
+  {type:'choice', id:'c6', tag:'do', vid:'c11_8', q:'海水から、純粋な水を取り出す。', opts:['蒸留','ろ過','再結晶'], ans:0,
+    hint:'塩化ナトリウムは水にとけていて、ろ紙を通りぬける。', naru:'水だけを気体にして、冷やして液体にもどす＝<b>蒸留</b>。とけているものは、ろ過では分けられない。'},
+  {type:'choice', id:'c7', tag:'do', vid:'c11_5', q:'石油（原油）を、ガソリン・灯油・軽油などに分ける。', opts:['分留','抽出','ろ過'], ans:0,
+    hint:'どれも液体。ふっとうする温度がちがう。', naru:'沸点のちがう液体どうしを、温度ごとに分けて取り出す＝<b>分留</b>。'},
+  {type:'choice', id:'c8', tag:'think', vid:'c11_5', q:'少しだけ塩化ナトリウムがまじった硝酸カリウムから、硝酸カリウムだけを取り出す。', opts:['再結晶','昇華法','分留'], ans:0,
+    hint:'硝酸カリウムは、温度が下がるととける量が大きくへる。塩化ナトリウムはあまり変わらない。', naru:'熱い水にとかして冷やすと、硝酸カリウムだけが結晶として出てくる＝<b>再結晶</b>。'},
+  {type:'choice', id:'c9', tag:'do', vid:'c11_5', q:'ヨウ素がまじった砂から、ヨウ素を取り出す。', opts:['昇華法','ろ過','クロマトグラフィー'], ans:0,
+    hint:'ヨウ素は、熱すると液体にならずに、直接気体になる。', naru:'ヨウ素だけが気体になり、冷たい所で固体にもどる＝<b>昇華法</b>。'},
+  {type:'choice', id:'c10', tag:'do', vid:'c11_5', q:'水性ペンのインクにふくまれる、何色かの色素を分ける。', opts:['クロマトグラフィー','蒸留','再結晶'], ans:0,
+    hint:'ろ紙の上を、水といっしょに動く速さがちがう。', naru:'ろ紙へのくっつきやすさのちがいで、色素が別の高さに分かれる＝<b>クロマトグラフィー</b>。'},
+  {sec:'3. 蒸留の装置（5分）'},
+  {type:'choice', id:'c11', tag:'think', vid:'c11_6', q:'蒸留で、温度計の先（球部）はどこに置く？', opts:['枝つきフラスコの枝の付け根あたり','液体の中','冷却器の出口'], ans:0,
+    hint:'知りたいのは、冷却器へ出ていく「気体」の温度。', naru:'枝へ出ていく<b>蒸気の温度</b>をはかるので、<b>枝の付け根</b>に置く。'},
+  {type:'choice', id:'c12', tag:'think', vid:'c11_6', q:'冷却器の冷却水は、どちらから入れる？', opts:['下から入れて、上から出す','上から入れて、下から出す','どちらでもよい'], ans:0,
+    hint:'上から入れると、冷却器の中に空気が残りやすい。', naru:'<b>下から入れて上から出す</b>。冷却器の中が水でいっぱいになり、よく冷える。'},
+  {type:'choice', id:'c13', tag:'boss', vid:'c11_6', q:'蒸留で、フラスコに沸騰石を入れる理由は？', opts:['急に激しくふっとうする（突沸）のを防ぐ','液体の量をふやす','温度を正しくはかる'], ans:0,
+    hint:'沸騰石から、小さなあわが出る。', naru:'あわのきっかけをつくり、<b>突沸</b>を防ぐ。ほかに、液体はフラスコの半分以下、受け器はふさがない、もポイント。'},
+  {type:'why', q:'なんで？　海水を「ろ過」しても、真水にならないのはなぜ？',
+    a:'塩化ナトリウムは、水の中で<b>とけて</b>、目に見えない小さな粒になって広がっている。ろ紙の目よりずっと小さいので、水といっしょに通りぬけてしまう。<b>とけているもの</b>は、沸点のちがい（蒸留）などで分ける。'}
+  ]
+});
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '元素・単体・化合物と、物質の三態', sub: '「何でできているか」と「どんな状態か」', kamoku: '化学基礎',
+  video: {ch:'第2章', title:'基礎講座 化学 分野1 第2章「元素と単体・化合物」', len:'7分', src:'kiso_c1_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野1 第3章「熱運動と物質の三態」', len:'8分', src:'kiso_c1_03.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 純物質を、単体と化合物に分けられる<br>② 「元素」と「単体」の使い分けができる<br>③ 状態変化の名前を言え、加熱曲線を読める<br>④ セルシウス温度と絶対温度を行き来できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野1 第2章 元素と単体・化合物」「第3章 熱運動と物質の三態」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 単体・化合物・元素</td><td>第2章 p.2〜p.5・p.9</td></tr>
+    <tr><td>2. 元素を確かめる</td><td>第2章 p.6・p.8</td></tr>
+    <tr><td>3. 三態と状態変化</td><td>第3章 p.2〜p.5・p.7・p.9</td></tr>
+    <tr><td>4. 絶対温度</td><td>第3章 p.6・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分半）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約7分半）</button>`},
+  {sec:'1. 単体・化合物・元素（7分）'},
+  {type:'info', tag:'see', q:'純物質は、さらに2つに分かれる', html:`
+    <b>単体</b>：1種類の元素だけでできた純物質（例：水素 H₂、酸素 O₂、鉄 Fe）。<br>
+    <b>化合物</b>：2種類以上の元素が<b>結びついた</b>純物質（例：水 H₂O、二酸化炭素 CO₂）。<br>
+    <b>元素</b>：物質をつくる「成分の種類」。単体と同じ名前で呼ぶので注意。<br>
+    <div class="naru">見分けかた：その物質「そのもの」の話 → 単体。物質の中の「成分」の話 → 元素。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'c12_3', q:'化合物はどれ？', opts:['塩化ナトリウム NaCl','オゾン O₃','ダイヤモンド C'], ans:0,
+    hint:'元素記号の種類を数える。', naru:'NaCl は Na と Cl の2種類＝<b>化合物</b>。O₃ と C は1種類の元素だけの単体。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c12_4', q:'「骨には<b>カルシウム</b>がふくまれる」。このカルシウムは？', opts:['元素','単体','化合物'], ans:0,
+    hint:'骨の中に、金属のカルシウムのかたまりが入っている？', naru:'骨の中にあるのはリン酸カルシウムなど。「成分」としてのカルシウム＝<b>元素</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c12_4', q:'「<b>酸素</b>は、ものが燃えるのを助ける気体だ」。この酸素は？', opts:['単体','元素','混合物'], ans:0,
+    hint:'気体として実際に取り出せる、物質そのものの話。', naru:'気体の酸素 O₂ という物質そのもの＝<b>単体</b>。'},
+  {type:'choice', id:'c4', tag:'do', vid:'c12_5', q:'同素体の組み合わせはどれ？', opts:['ダイヤモンドと黒鉛','水と氷','一酸化炭素と二酸化炭素'], ans:0,
+    hint:'同素体は「同じ元素でできた、性質のちがう単体」。', naru:'どちらも炭素 C だけの単体で、性質がちがう＝<b>同素体</b>。水と氷は状態がちがうだけ、CO と CO₂ は化合物。'},
+  {sec:'2. 元素を確かめる（5分）'},
+  {type:'choice', id:'c5', tag:'do', vid:'c12_6', q:'炎色反応で、炎が<b>黄色</b>になった。ふくまれる元素は？', opts:['ナトリウム Na','カリウム K','銅 Cu'], ans:0,
+    hint:'K は赤紫、Cu は青緑。', naru:'黄色は<b>ナトリウム</b>。食塩水を炎に入れても黄色になる。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c12_8', q:'ある水溶液に硝酸銀水溶液を加えると、白い沈殿ができた。ふくまれている元素は？', opts:['塩素 Cl','炭素 C','水素 H'], ans:0,
+    hint:'白い沈殿は塩化銀 AgCl。', naru:'塩化銀 AgCl の白い沈殿＝<b>塩素</b>があるしるし。'},
+  {type:'choice', id:'c7', tag:'do', vid:'c12_6', q:'物質を燃やして出た気体を石灰水に通すと、白くにごった。ふくまれていた元素は？', opts:['炭素 C','塩素 Cl','ナトリウム Na'], ans:0,
+    hint:'石灰水を白くにごらせる気体は？', naru:'二酸化炭素 CO₂ ができた → もとの物質に<b>炭素</b>がふくまれていた。'},
+  {sec:'3. 三態と状態変化（7分）'},
+  {type:'info', tag:'see', q:'状態変化の名前', html:`
+    固体 →（<b>融解</b>）→ 液体 →（<b>蒸発</b>）→ 気体<br>
+    気体 →（<b>凝縮</b>）→ 液体 →（<b>凝固</b>）→ 固体<br>
+    固体 ⇄ 気体：<b>昇華</b>（気体 → 固体を<b>凝華</b>とよぶ教科書もある）<br>
+    <div class="naru">温度＝粒子の<b>熱運動</b>のはげしさ。状態変化の間は、加えた熱が「粒子を引きはなす」ことに使われ、温度は上がらない。</div>`},
+  {type:'choice', id:'c8', tag:'do', vid:'c13_4', q:'冷たいコップの外側に、水てきがつく。この状態変化は？', opts:['凝縮','蒸発','昇華'], ans:0,
+    hint:'空気中の水蒸気（気体）が、何になった？', naru:'気体 → 液体＝<b>凝縮</b>。'},
+  {type:'choice', id:'c9', tag:'do', vid:'c13_4', q:'ドライアイスが、液体にならずに小さくなっていく。', opts:['昇華','融解','蒸発'], ans:0,
+    hint:'固体から、直接気体になっている。', naru:'固体 → 気体＝<b>昇華</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'c13_5', vch:'第3章', q:'−30 ℃ の氷に熱を加え続けた。起こる順に並べよう。', words:['氷の温度が上がる','0 ℃ で融解','水の温度が上がる','100 ℃ で沸騰','水蒸気の温度が上がる'], sep:' → ',
+    hint:'温度が止まる所が2か所。', naru:'氷が温まる → <b>0 ℃ で融解（温度一定）</b> → 水が温まる → <b>100 ℃ で沸騰（温度一定）</b> → 水蒸気が温まる。'},
+  {type:'choice', id:'c10', tag:'think', vid:'c13_9', vch:'第3章', q:'水が沸騰している間、熱を加えても温度が 100 ℃ から上がらないのはなぜ？', opts:['熱が、水分子どうしの引き合いを断ち切るのに使われるから','熱が、まわりの空気に全部にげるから','水分子の運動が止まるから'], ans:0,
+    hint:'温度は、粒子の熱運動のはげしさ。熱は何に使われている？', naru:'熱は、液体を気体にする（分子を引きはなす）ことに使われ、熱運動をはげしくする＝温度を上げることには使われない。'},
+  {type:'choice', id:'c11', tag:'think', vid:'c13_9', vch:'第3章', q:'蒸発と沸騰のちがいとして正しいのは？', opts:['蒸発は表面から、沸騰は内部からも気体になる','蒸発は 100 ℃ でしか起こらない','沸騰は沸点より低くても起こる'], ans:0,
+    hint:'洗たく物がかわくのは、どっち？', naru:'<b>蒸発</b>は液体の表面から、沸点より低くても起こる。<b>沸騰</b>は内部からも気体になり、沸点で起こる。'},
+  {sec:'4. 絶対温度（4分）'},
+  {type:'info', tag:'see', q:'T ＝ t ＋ 273', html:`
+    熱運動がいちばん小さくなる約 −273 ℃ を 0 とした温度が<b>絶対温度</b>（単位 K、ケルビン）。<br>
+    <div class="fml">絶対温度 T〔K〕＝ セルシウス温度 t〔℃〕＋ 273</div>
+    <div class="small">目もりの間かくは同じ。0 の位置だけがちがう。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'c13_8', vch:'第3章', q:'27 ℃ は何 K？', ans:300, unit:'K', tol:0,
+    hint:'273 をたす。', naru:'27 ＋ 273 ＝ <b>300 K</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c13_8', vch:'第3章', q:'液体窒素の沸点 77 K は何 ℃？', ans:-196, unit:'℃', tol:0,
+    hint:'273 をひく。', naru:'77 − 273 ＝ <b>−196 ℃</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'c13_6', vch:'第3章', q:'温度が 20 ℃ から 50 ℃ に上がった。絶対温度では、何 K 上がった？', ans:30, unit:'K', tol:0,
+    hint:'目もりの間かくは同じ。', naru:'293 K → 323 K で、<b>30 K</b>。温度の「差」は、℃ でも K でも同じ数になる。'},
+  {type:'why', q:'なんで？　なぜ、−273 ℃ より低い温度はないの？',
+    a:'温度は、粒子の<b>熱運動のはげしさ</b>。冷やすほど運動はおだやかになり、約 −273 ℃ で、いちばん小さくなる。それ以上「おだやか」にはできないので、もっと低い温度はない。'}
+  ]
+});
+
+Object.assign(VMAP,{
+ c21_2:'p.2 見る「原子の大きさ」',c21_3:'p.3 かたち「3つの粒子」',c21_4:'p.4 かたち「原子番号と質量数」',c21_5:'p.5 かたち「同位体」',c21_6:'p.6 例題1',c21_7:'p.7 例題2',c21_8:'p.8 つまずき注意',
+ c22_3:'p.3 かたち「電子殻と、入れる数」',c22_4:'p.4 かたち「内側から順に入る」',c22_5:'p.5 かたち「価電子」',c22_6:'p.6 例題1',c22_7:'p.7 例題2',c22_8:'p.8 つまずき注意',
+ c23_3:'p.3 かたち「陽イオンと陰イオン」',c23_4:'p.4 かたち「イオンの式と名前」',c23_5:'p.5 かたち「イオン化エネルギー」',c23_6:'p.6 例題1',c23_7:'p.7 例題2',c23_8:'p.8 つまずき注意',
+ c24_2:'p.2 見る「性質はくり返す」',c24_3:'p.3 かたち「周期と族」',c24_4:'p.4 かたち「元素のグループ分け」',c24_5:'p.5 かたち「周期律」',c24_6:'p.6 例題1',c24_7:'p.7 例題2',c24_8:'p.8 つまずき注意'
+});
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: '原子の中身と電子配置', sub: '陽子・中性子・電子を数え、電子を殻に入れる', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野2 第1章「原子の構造と同位体」', len:'7分', src:'kiso_c2_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野2 第2章「電子配置」', len:'7分', src:'kiso_c2_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 原子番号・質量数から、陽子・中性子・電子の数を出せる<br>② 同位体と同素体を区別できる<br>③ 原子番号 20 までの電子配置をかき、価電子の数を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野2 第1章 原子の構造と同位体」「第2章 電子配置」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 3つの粒子を数える</td><td>第1章 p.2〜p.4・p.6</td></tr>
+    <tr><td>2. 同位体</td><td>第1章 p.5・p.7・p.8</td></tr>
+    <tr><td>3. 電子配置と価電子</td><td>第2章 p.2〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分半）</button>`},
+  {sec:'1. 3つの粒子を数える（6分）'},
+  {type:'info', tag:'see', q:'原子番号と質量数', html:`
+    原子核＝<b>陽子</b>（＋）と<b>中性子</b>（電気なし）。そのまわりに<b>電子</b>（−）。<br>
+    <div class="fml">原子番号 ＝ 陽子の数 ＝ 電子の数（原子のとき）<br>質量数 ＝ 陽子の数 ＋ 中性子の数</div>
+    <div class="small">元素記号の左上に質量数、左下に原子番号をかく。例：²³₁₁Na</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'c21_6', q:'²³₁₁Na の中性子の数は？', ans:12, unit:'個', tol:0,
+    hint:'質量数 − 原子番号', naru:'23 − 11 ＝ <b>12 個</b>。陽子 11、電子 11。'},
+  {type:'num', id:'n2', tag:'do', vid:'c21_6', q:'³⁷₁₇Cl の中性子の数は？', ans:20, unit:'個', tol:0,
+    hint:'37 − 17', naru:'37 − 17 ＝ <b>20 個</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c21_4', q:'陽子 8 個、中性子 10 個の原子の質量数は？', ans:18, unit:'', tol:0,
+    hint:'質量数は、陽子と中性子の合計。', naru:'8 ＋ 10 ＝ <b>18</b>。陽子が 8 個なので酸素（¹⁸O）。'},
+  {type:'choice', id:'c1', tag:'think', vid:'c21_8', q:'質量数について、正しいのは？', opts:['陽子と中性子の数の合計','中性子の数','陽子と電子の数の合計'], ans:0,
+    hint:'電子はとても軽い。重さを決めるのは原子核。', naru:'質量数＝<b>陽子 ＋ 中性子</b>。電子は陽子の約 1/1840 の質量なので数えない。'},
+  {sec:'2. 同位体（4分）'},
+  {type:'choice', id:'c2', tag:'do', vid:'c21_7', q:'たがいに同位体であるのは？', opts:['¹²C と ¹³C','¹⁴C と ¹⁴N','酸素 O₂ とオゾン O₃'], ans:0,
+    hint:'同位体＝原子番号が同じで、質量数（中性子の数）がちがう原子。', naru:'どちらも炭素（原子番号 6）で質量数だけちがう＝<b>同位体</b>。O₂ と O₃ は同素体（単体どうし）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c21_5', q:'¹²C と ¹³C の化学的な性質（反応のしかた）は？', opts:['ほぼ同じ','まったくちがう','¹³C だけ反応しない'], ans:0,
+    hint:'反応を決めるのは、電子。電子の数はどうなっている？', naru:'陽子も電子も 6 個で同じ。だから<b>化学的な性質はほぼ同じ</b>。ちがうのは質量だけ。'},
+  {sec:'3. 電子配置と価電子（10分）'},
+  {type:'info', tag:'see', q:'電子は、内側の殻から入る', html:`
+    電子殻：内側から <b>K・L・M・N</b>。入れる数の上限は 2・8・18・32（2n²）。<br>
+    原子番号 20 までは、K に 2、L に 8、M に 8、残りを N に入れる。<br>
+    <b>価電子</b>：いちばん外側の電子（反応に使われる）。ただし貴ガス（He・Ne・Ar）は <b>0</b> とする。`},
+  {type:'order', id:'o1', tag:'do', vid:'c22_6', vch:'第2章', q:'塩素 Cl（原子番号 17）の電子配置を、K殻から順に並べよう。', words:['K 2','L 8','M 7'], sep:'、',
+    hint:'K に 2、L に 8、残りを M に。', naru:'2 ＋ 8 ＋ 7 ＝ 17。<b>K2、L8、M7</b>。価電子は 7。'},
+  {type:'num', id:'n4', tag:'do', vid:'c22_5', vch:'第2章', q:'窒素 N（原子番号 7）の価電子の数は？', ans:5, unit:'個', tol:0,
+    hint:'K に 2、残りは L に。', naru:'K2、L5。いちばん外側の L 殻に <b>5 個</b>。'},
+  {type:'num', id:'n5', tag:'think', vid:'c22_8', vch:'第2章', q:'カリウム K（原子番号 19）の、N殻に入る電子の数は？', ans:1, unit:'個', tol:0,
+    hint:'M殻は 18 まで入れられるが、原子番号 20 までは 8 で止めて、次は N殻へ。', naru:'K2、L8、M8、<b>N1</b>。M に 9 個目は入れない。価電子は 1。'},
+  {type:'num', id:'n6', tag:'think', vid:'c22_8', vch:'第2章', q:'アルゴン Ar（原子番号 18）の価電子の数は？', ans:0, unit:'個', tol:0,
+    hint:'貴ガスは、ほかの原子と反応しない。', naru:'電子配置は K2、L8、M8 だが、貴ガスは反応しないので価電子は <b>0</b> とする。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'c22_7', vch:'第2章', q:'電子配置が K2、L8、M2 の原子は？', opts:['マグネシウム Mg','ナトリウム Na','カルシウム Ca'], ans:0,
+    hint:'電子の合計＝原子番号。', naru:'2 ＋ 8 ＋ 2 ＝ 12 → 原子番号 12 の<b>マグネシウム</b>。'},
+  {type:'why', q:'なんで？　ヘリウムもネオンもアルゴンも、ほとんど反応しないのはなぜ？',
+    a:'いちばん外側の殻が、電子で<b>うまった安定な形</b>（He は 2 個、Ne・Ar は 8 個）になっているから。ほかの原子と電子をやりとりする必要がない。ほかの原子も、この形に近づこうとして反応する。'}
+  ]
+});
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: 'イオンと周期表', sub: '電子を出し入れする原子と、くり返す性質', kamoku: '化学基礎',
+  video: {ch:'第3章', title:'基礎講座 化学 分野2 第3章「イオン」', len:'7分', src:'kiso_c2_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野2 第4章「周期表と周期律」', len:'7分', src:'kiso_c2_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 原子がどんなイオンになるかを、価電子から言える<br>② イオンの式・名前・電子の数がわかる<br>③ 周期・族を決め、原子の大きさやイオンへのなりやすさを比べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野2 第3章 イオン」「第4章 周期表と周期律」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. イオンのでき方</td><td>第3章 p.2〜p.4・p.6〜p.8</td></tr>
+    <tr><td>2. イオン化エネルギー</td><td>第3章 p.5</td></tr>
+    <tr><td>3. 周期表を読む</td><td>第4章 p.2〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. イオンのでき方（8分）'},
+  {type:'info', tag:'see', q:'電子を失う → 陽イオン、受け取る → 陰イオン', html:`
+    原子は、近い<b>貴ガスと同じ電子配置</b>になるように、電子を出し入れする。<br>
+    価電子 1〜3 個 → 失って<b>陽イオン</b>（Na⁺、Mg²⁺、Al³⁺）。<br>
+    価電子 6・7 個 → 受け取って<b>陰イオン</b>（O²⁻、Cl⁻）。<br>
+    <div class="naru">名前：陽イオンは「元素名＋イオン」（ナトリウムイオン）。単原子の陰イオンは「〜化物イオン」（塩化物イオン、酸化物イオン）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c23_8', q:'ナトリウム原子が電子を 1 個失うと？', opts:['Na⁺（陽イオン）になる','Na⁻（陰イオン）になる','電気を帯びない'], ans:0,
+    hint:'マイナスの電子が 1 個へると、プラスとマイナス、どちらが多くなる？', naru:'陽子 11（＋）に対して電子 10（−）。プラスが 1 つ多い＝<b>Na⁺</b>。「失うのに＋」がつまずきどころ。'},
+  {type:'choice', id:'c2', tag:'do', vid:'c23_6', q:'アルミニウム Al（K2、L8、M3）は、どんなイオンになる？', opts:['Al³⁺','Al³⁻','Al⁵⁻'], ans:0,
+    hint:'3 個失うのと、5 個受け取るのと、どちらが楽？', naru:'価電子 3 個を失って、ネオンと同じ配置に。<b>Al³⁺</b>（3価の陽イオン）。'},
+  {type:'choice', id:'c3', tag:'do', vid:'c23_8', q:'Cl⁻ の名前は？', opts:['塩化物イオン','塩素イオン','塩酸イオン'], ans:0,
+    hint:'単原子の陰イオンは「〜化物イオン」。', naru:'<b>塩化物イオン</b>。O²⁻ は酸化物イオン、S²⁻ は硫化物イオン。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c23_7', q:'酸化物イオン O²⁻（酸素の原子番号 8）がもつ電子の数は？', ans:10, unit:'個', tol:0,
+    hint:'2⁻ は、電子を 2 個受け取ったしるし。', naru:'8 ＋ 2 ＝ <b>10 個</b>。ネオンと同じ電子配置（K2、L8）。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c23_7', q:'マグネシウムイオン Mg²⁺（原子番号 12）がもつ電子の数は？', ans:10, unit:'個', tol:0,
+    hint:'2⁺ は、電子を 2 個失ったしるし。', naru:'12 − 2 ＝ <b>10 個</b>。これもネオンと同じ電子配置。'},
+  {sec:'2. イオン化エネルギー（4分）'},
+  {type:'info', tag:'see', q:'陽イオンへのなりやすさを、数で表す', html:`
+    原子から電子を 1 個取り去るのに必要なエネルギー＝<b>（第一）イオン化エネルギー</b>。<br>
+    <b>小さいほど陽イオンになりやすい</b>。1族（Li、Na、K）が小さく、18族（He、Ne、Ar）が大きい。`},
+  {type:'choice', id:'c4', tag:'think', vid:'c23_5', q:'Na・Mg・Ar のうち、イオン化エネルギーがいちばん小さいのは？', opts:['Na','Mg','Ar'], ans:0,
+    hint:'いちばん陽イオンになりやすいのは？', naru:'1族の <b>Na</b>。電子を 1 個出せば安定になれるので、出しやすい。Ar は貴ガスでいちばん大きい。'},
+  {sec:'3. 周期表を読む（8分）'},
+  {type:'info', tag:'see', q:'周期＝殻の数、族＝価電子で決まる', html:`
+    横の行＝<b>周期</b>（電子が入っている殻の数）。縦の列＝<b>族</b>。<br>
+    典型元素では、1・2族は価電子 1・2 個、13〜17族は族番号の一の位が価電子の数、18族は 0。<br>
+    同じ族＝<b>同族元素</b>は性質が似る。1族（H を除く）＝アルカリ金属、2族＝アルカリ土類金属、17族＝ハロゲン、18族＝貴ガス。`},
+  {type:'choice', id:'c5', tag:'do', vid:'c24_6', vch:'第4章', q:'硫黄 S（原子番号 16）は、第何周期・何族？', opts:['第3周期・16族','第2周期・16族','第3周期・6族'], ans:0,
+    hint:'電子配置は K2、L8、M6。', naru:'殻が 3 つ → <b>第3周期</b>。価電子 6 個の典型元素 → <b>16族</b>（酸素の下）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c24_8', vch:'第4章', q:'水素 H は 1 族。アルカリ金属か？', opts:['ちがう（水素は非金属）','そうだ','2族ならそうだ'], ans:0,
+    hint:'アルカリ金属の定義を思い出す。', naru:'アルカリ金属は「<b>水素を除く</b> 1 族」。水素は非金属元素。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c24_7', vch:'第4章', q:'Li・Na・K のうち、原子半径がいちばん大きいのは？', opts:['K','Na','Li'], ans:0,
+    hint:'同じ族では、下にいくほど殻がふえる。', naru:'第4周期の <b>K</b>。殻が多いほど大きい。外側の電子が原子核から遠いので、イオン化エネルギーはいちばん小さい。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'c24_5', vch:'第4章', q:'同じ周期（例：第3周期）で、右へいくほど原子半径が小さくなるのはなぜ？', opts:['殻の数は同じで、陽子がふえて電子を強く引きつけるから','殻の数がへるから','電子がへるから'], ans:0,
+    hint:'同じ周期では、殻の数は同じ。何がふえる？', naru:'殻の数は同じなのに、<b>陽子（原子核の＋）がふえて</b>、電子を強く引きよせる。だから小さくなる。'},
+  {type:'why', q:'なんで？　周期表で、性質が「くり返す」のはなぜ？',
+    a:'原子番号が増えると、電子は内側から殻をうめていき、殻がうまるたびに、新しい殻に<b>また 1 個目から</b>入る。だから<b>価電子の数</b>が 1, 2, …, 7, 0 とくり返し、価電子で決まる性質もくり返す。'}
+  ]
+});
+
+Object.assign(VMAP,{ap:'付録（全体）',
+ c31_2:'p.2 見る「ナトリウムと塩素」',c31_3:'p.3 かたち「イオン結合」',c31_4:'p.4 かたち「組成式のつくり方」',c31_5:'p.5 かたち「イオン結晶の性質」',c31_6:'p.6 例題1',c31_7:'p.7 例題2（多原子イオン）',c31_8:'p.8 つまずき注意',
+ c32_2:'p.2 見る「水素原子どうし」',c32_3:'p.3 かたち「電子式」',c32_4:'p.4 かたち「電子式と構造式」',c32_5:'p.5 かたち「原子価・二重結合」',c32_6:'p.6 かたち「配位結合」',c32_7:'p.7 例題1',c32_8:'p.8 例題2',c32_9:'p.9 つまずき注意',
+ c33_3:'p.3 かたち「電気陰性度」',c33_4:'p.4 かたち「分子の形と極性」',c33_5:'p.5 かたち「分子間力と沸点」',c33_6:'p.6 例題1',c33_7:'p.7 例題2',c33_8:'p.8 つまずき注意',
+ c3ap_3:'付録 p.3「水素結合の向き」',c3ap_4:'付録 p.4「すき間の多いかご」',c3ap_5:'付録 p.5「4 ℃ で最大」',
+ c34_3:'p.3 かたち「自由電子」',c34_4:'p.4 かたち「金属の性質」',c34_6:'p.6 例題1',c34_7:'p.7 例題2',c34_8:'p.8 つまずき注意',
+ c35_3:'p.3 かたち「4つの結晶」',c35_4:'p.4 かたち「見分け方」',c35_5:'p.5 かたち「ダイヤモンドと黒鉛」',c35_7:'p.7 例題2',c35_8:'p.8 つまずき注意',
+ c36_3:'p.3 かたち「原子の数え方」',c36_4:'p.4 かたち「3つの結晶格子」',c36_5:'p.5 かたち「半径と一辺」',c36_6:'p.6 かたち「密度」',c36_7:'p.7 例題1（銅）',c36_8:'p.8 例題2（NaCl）',c36_9:'p.9 つまずき注意'
+});
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: 'イオン結合と共有結合', sub: '電子を「わたす」か「出し合う」か', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野3 第1章「イオン結合」', len:'6分', src:'kiso_c3_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野3 第2章「共有結合と分子」', len:'7分', src:'kiso_c3_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① イオンの価数から組成式と名前をかける<br>② イオン結晶の性質を説明できる<br>③ 電子式・構造式をかき、共有電子対・非共有電子対を数えられる<br>④ 配位結合がわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野3 第1章 イオン結合」「第2章 共有結合と分子」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 組成式をかく</td><td>第1章 p.2〜p.4・p.6・p.7</td></tr>
+    <tr><td>2. イオン結晶の性質</td><td>第1章 p.5・p.8</td></tr>
+    <tr><td>3. 電子式・構造式</td><td>第2章 p.2〜p.5・p.7〜p.9</td></tr>
+    <tr><td>4. 配位結合</td><td>第2章 p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 組成式をかく（7分）'},
+  {type:'info', tag:'see', q:'（陽イオンの価数 × 数）＝（陰イオンの価数 × 数）', html:`
+    陽イオンと陰イオンが、静電気的な引力（クーロン力）で結びつく＝<b>イオン結合</b>。<br>
+    組成式は、<b>陽イオン → 陰イオン</b>の順にかき、電荷の合計が 0 になるように数をつける（1 はかかない）。<br>
+    名前は<b>陰イオン → 陽イオン</b>の順に読む（「〜化物イオン」「〜イオン」を取る）。例：CaCl₂ 塩化カルシウム。<br>
+    <div class="small">多原子イオンが 2 個以上なら、かっこ：Al₂(SO₄)₃</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'c31_6', q:'Mg²⁺ と Cl⁻ からできる物質の組成式は？', opts:['MgCl₂','Mg₂Cl','MgCl'], ans:0,
+    hint:'＋2 を打ち消すには、−1 が何個？', naru:'Mg²⁺ 1 個（＋2）と Cl⁻ 2 個（−2）で 0。<b>MgCl₂</b>（塩化マグネシウム）。'},
+  {type:'choice', id:'c2', tag:'do', vid:'c31_4', q:'Al³⁺ と O²⁻ からできる物質の組成式は？', opts:['Al₂O₃','Al₃O₂','AlO'], ans:0,
+    hint:'3 と 2 の最小公倍数は 6。', naru:'Al³⁺ 2 個で ＋6、O²⁻ 3 個で −6。<b>Al₂O₃</b>（酸化アルミニウム）。'},
+  {type:'order', id:'o1', tag:'solve', vid:'c31_7', q:'Ca²⁺ と OH⁻（水酸化物イオン）からできる物質の組成式を組み立てよう。', words:['Ca','(OH)','₂'], sep:'',
+    hint:'OH⁻ は多原子イオン。2 個なら、かっこでくくる。', naru:'Ca²⁺ 1 個と OH⁻ 2 個 → <b>Ca(OH)₂</b>（水酸化カルシウム）。CaOH₂ とかくと、H が 2 個の意味になってしまう。'},
+  {type:'choice', id:'c3', tag:'do', vid:'c31_4', q:'Na₂SO₄ の名前は？', opts:['硫酸ナトリウム','ナトリウム硫酸','硫化ナトリウム'], ans:0,
+    hint:'陰イオン（SO₄²⁻＝硫酸イオン）から読む。', naru:'<b>硫酸ナトリウム</b>。硫化ナトリウムは Na₂S（S²⁻＝硫化物イオン）。'},
+  {sec:'2. イオン結晶の性質（4分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c31_8', q:'塩化ナトリウムの固体は電気を通さないが、水にとかすと通す。なぜ？', opts:['水溶液ではイオンが自由に動けるから','水が電気を通すから','とかすと電子が生まれるから'], ans:0,
+    hint:'固体の中のイオンは、決まった位置にある。', naru:'固体ではイオンが動けない。水溶液（や、とかした液体）では<b>イオンが動ける</b>ので電気を通す。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c31_5', q:'イオン結晶の性質として正しいのは？', opts:['融点が高く、かたいが、たたくと割れやすい','融点が低く、やわらかい','たたくと、うすく広がる'], ans:0,
+    hint:'イオンの層がずれると、＋と＋がとなりあう。', naru:'結びつきが強いので<b>融点が高く、かたい</b>。でも層がずれると同じ符号のイオンが反発して<b>割れる（もろい）</b>。'},
+  {sec:'3. 電子式・構造式（8分）'},
+  {type:'info', tag:'see', q:'電子を出し合って、電子対をつくる', html:`
+    非金属の原子どうしは、不対電子を出し合って<b>共有電子対</b>をつくる＝<b>共有結合</b>。<br>
+    結合に使われない電子対＝<b>非共有電子対</b>。共有電子対 1 組を線 1 本で表したのが<b>構造式</b>。<br>
+    原子価（線の数）：H 1、O 2、N 3、C 4。二重結合は 2 本、三重結合は 3 本。`},
+  {type:'num', id:'n1', tag:'do', vid:'c32_7', vch:'第2章', q:'水 H₂O の、非共有電子対は何組？', ans:2, unit:'組', tol:0,
+    hint:'O の価電子 6 個のうち、2 個を共有に使う。', naru:'共有電子対 2 組、残り 4 個で<b>非共有電子対 2 組</b>。O のまわりは合わせて 8 個。'},
+  {type:'num', id:'n2', tag:'do', vid:'c32_8', vch:'第2章', q:'二酸化炭素 O＝C＝O の、共有電子対は全部で何組？', ans:4, unit:'組', tol:0,
+    hint:'二重結合 1 つは、共有電子対 2 組。', naru:'二重結合が 2 つ → 2 × 2 ＝ <b>4 組</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c32_5', vch:'第2章', q:'窒素分子 N₂ の結合は？', opts:['三重結合','二重結合','単結合'], ans:0,
+    hint:'N の原子価は 3。', naru:'N は不対電子 3 個を出し合う → <b>三重結合</b>（N≡N）。非共有電子対は各 N に 1 組。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c32_9', vch:'第2章', q:'アンモニア NH₃ の、非共有電子対は何組？', ans:1, unit:'組', tol:0,
+    hint:'N の価電子 5 個のうち、3 個を共有に使う。', naru:'残り 2 個で<b>1 組</b>。この 1 組が、配位結合のもとになる。'},
+  {sec:'4. 配位結合（3分）'},
+  {type:'choice', id:'c7', tag:'boss', vid:'c32_6', vch:'第2章', q:'アンモニウムイオン NH₄⁺ の 4 本の N−H 結合について、正しいのは？', opts:['できたあとは、4 本とも区別できない','配位結合の 1 本だけ長い','配位結合の 1 本だけ切れやすい'], ans:0,
+    hint:'配位結合も、共有結合の一種。', naru:'NH₃ の非共有電子対を H⁺ と共有してできる（<b>配位結合</b>）。できたあとは、<b>4 本とも同じ</b>で区別できない。'},
+  {type:'why', q:'なんで？　水素と酸素は、どちらも陽イオンになりにくいのに、なぜ結びつけるの？',
+    a:'電子を「わたす」のではなく、<b>出し合って共有</b>すれば、どちらも貴ガスと同じ電子配置（H は 2 個、O は 8 個）に近づけるから。これが共有結合。'}
+  ]
+});
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: '極性・分子間力・金属結合・結晶の種類', sub: '結びつき方で、性質が決まる', kamoku: '化学基礎',
+  video: {ch:'第3章', title:'基礎講座 化学 分野3 第3章「分子の極性と分子間力」', len:'7分', src:'kiso_c3_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野3 第4章「金属結合」', len:'6分', src:'kiso_c3_04.mp4'},
+           '第5章': {ch:'第5章', title:'基礎講座 化学 分野3 第5章「結晶の種類」', len:'7分', src:'kiso_c3_05.mp4'}},
+  apvideo: {ch:'第3章付録', title:'基礎講座 化学 分野3 第3章付録「なぜ氷は水に浮く？」', len:'4分', src:'kiso_c3_03ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① 分子の形から、極性分子かどうかを判断できる<br>② 水素結合と分子量から、沸点の高い・低いを比べられる<br>③ 金属の性質を自由電子で説明できる<br>④ 物質名から、結晶の種類を見分けられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野3 第3章 分子の極性と分子間力」「第4章 金属結合」「第5章 結晶の種類」と、付録「なぜ氷は水に浮く？」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 極性</td><td>第3章 p.2〜p.4・p.6・p.8</td></tr>
+    <tr><td>2. 分子間力と沸点</td><td>第3章 p.5・p.7・付録</td></tr>
+    <tr><td>3. 金属結合</td><td>第4章 p.2〜p.8</td></tr>
+    <tr><td>4. 結晶の種類</td><td>第5章 p.2〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ氷は水に浮く？」を見る（約4分）</button>`},
+  {sec:'1. 極性（6分）'},
+  {type:'info', tag:'see', q:'結合の極性と、分子の極性は別もの', html:`
+    <b>電気陰性度</b>：共有電子対を引きつける強さ。周期表の右上ほど大きく、F が最大（貴ガスを除く）。<br>
+    電気陰性度に差がある結合には<b>極性</b>がある（δ＋、δ−）。<br>
+    でも、分子の<b>形</b>でかたよりが打ち消されると<b>無極性分子</b>。<br>
+    <div class="naru">直線形 CO₂・正四面体形 CH₄ → 打ち消す（無極性）。折れ線形 H₂O・三角すい形 NH₃ → 打ち消さない（極性）。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'c33_6', q:'極性分子はどれ？', opts:['アンモニア NH₃','メタン CH₄','窒素 N₂'], ans:0,
+    hint:'形は？　三角すい形・正四面体形・直線形。', naru:'NH₃ は<b>三角すい形</b>でかたよりが打ち消されない＝<b>極性分子</b>。CH₄ は正四面体形で打ち消し合い、N₂ は同じ原子どうし。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c33_8', q:'CO₂ の C＝O 結合には極性がある。CO₂ 分子は？', opts:['無極性分子','極性分子','イオン'], ans:0,
+    hint:'O＝C＝O は一直線。左右の引っぱり合いは？', naru:'直線形なので、左右の O が同じ強さで反対向きに引っぱり、打ち消し合う＝<b>無極性分子</b>。'},
+  {sec:'2. 分子間力と沸点（7分）'},
+  {type:'info', tag:'see', q:'沸点は、分子間力の強さで決まる', html:`
+    分子どうしの弱い引き合い＝<b>分子間力</b>（ファンデルワールス力・水素結合）。<br>
+    比べる順：① <b>水素結合</b>があるか（F・O・N に結びついた H） → ② <b>分子量</b>が大きいか → ③ 極性があるか。`},
+  {type:'choice', id:'c3', tag:'do', vid:'c33_7', q:'沸点が高いのは？　フッ化水素 HF と 塩化水素 HCl', opts:['HF','HCl','同じ'], ans:0,
+    hint:'分子量は HCl のほうが大きい。でも、まず見るのは？', naru:'HF には<b>水素結合</b>がある。分子量が小さくても、沸点は HF のほうが高い。'},
+  {type:'choice', id:'c4', tag:'do', vid:'c33_7', q:'沸点が高いのは？　メタン CH₄ と シラン SiH₄', opts:['SiH₄','CH₄','同じ'], ans:0,
+    hint:'どちらも無極性分子で、水素結合はない。', naru:'分子量が大きい <b>SiH₄</b> のほうが、ファンデルワールス力が強く、沸点が高い。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c33_8', q:'水が沸騰するとき、切れているのは？', opts:['水分子どうしの間の水素結合','水分子の中の O−H 結合','水素原子の中の結合'], ans:0,
+    hint:'水蒸気になっても、H₂O のまま。', naru:'切れるのは<b>分子と分子の間</b>の引き合い。O−H の共有結合は切れない（水蒸気も H₂O）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'ap', q:'氷が水に浮くのはなぜ？', opts:['水素結合の向きが決まっていて、氷はすき間の多い形になるから','氷の中に空気が入っているから','氷の分子は水の分子より軽いから'], ans:0,
+    hint:'付録の「かご」の図を思い出そう。', naru:'1 つの水分子が 4 方向に水素結合し、<b>すき間の多いかご</b>になる。だから氷は水より密度が小さい。'},
+  {sec:'3. 金属結合（5分）'},
+  {type:'info', tag:'see', q:'価電子が、みんなのものになる', html:`
+    金属原子の価電子は、特定の原子にしばられない<b>自由電子</b>になって、全体を動き回る。これで原子どうしが結びつく＝<b>金属結合</b>。<br>
+    自由電子で説明できる性質：電気・熱を通す、<b>金属光沢</b>、たたくと広がる（<b>展性</b>）、引っぱるとのびる（<b>延性</b>）。`},
+  {type:'choice', id:'c7', tag:'think', vid:'c34_6', vch:'第4章', q:'銅は曲げても割れないが、塩化ナトリウムの結晶はたたくと割れる。銅が割れないのは？', opts:['層がずれても、自由電子が結びつけ続けるから','銅の原子が大きいから','銅には結合がないから'], ans:0,
+    hint:'塩化ナトリウムでは、ずれると＋と＋がとなりあう。銅では？', naru:'金属では層がずれても、まわりの<b>自由電子</b>が結びつけ続ける。だから形が変わるだけで割れない。'},
+  {type:'choice', id:'c8', tag:'do', vid:'c34_7', vch:'第4章', q:'結合の種類の組み合わせとして正しいのは？', opts:['鉄：金属結合、NaCl：イオン結合、H₂O：共有結合','鉄：イオン結合、NaCl：金属結合、H₂O：共有結合','鉄：共有結合、NaCl：イオン結合、H₂O：金属結合'], ans:0,
+    hint:'金属どうし／金属と非金属／非金属どうし。', naru:'金属どうし＝<b>金属結合</b>、金属と非金属＝<b>イオン結合</b>、非金属どうし＝<b>共有結合</b>。これが目安。'},
+  {sec:'4. 結晶の種類（6分）'},
+  {type:'info', tag:'see', q:'4つの結晶', html:`
+    <table class="vmap"><tr><th>結晶</th><th>例</th><th>性質</th></tr>
+    <tr><td>イオン結晶</td><td>NaCl、CaO</td><td>融点が高い・もろい・固体は電気を通さない</td></tr>
+    <tr><td>共有結合の結晶</td><td>ダイヤモンド、Si、SiO₂</td><td>融点が非常に高い・とてもかたい</td></tr>
+    <tr><td>分子結晶</td><td>氷、ドライアイス、ヨウ素</td><td>融点が低い・やわらかい・昇華するものも</td></tr>
+    <tr><td>金属結晶</td><td>Fe、Cu、Al</td><td>電気を通す・光沢・展性・延性</td></tr></table>
+    <div class="small">黒鉛は共有結合の結晶だが、例外的に電気を通す。</div>`},
+  {type:'choice', id:'c9', tag:'do', vid:'c35_4', vch:'第5章', q:'二酸化ケイ素 SiO₂（石英）の結晶の種類は？', opts:['共有結合の結晶','分子結晶','イオン結晶'], ans:0,
+    hint:'Si と O が、つぎつぎに共有結合で網の目のようにつながる。', naru:'分子という単位がなく、全体が共有結合でつながった<b>共有結合の結晶</b>。融点がとても高い。'},
+  {type:'choice', id:'c10', tag:'think', vid:'c35_8', vch:'第5章', q:'CO₂ と SiO₂。式は似ているが、結晶の種類は？', opts:['CO₂ は分子結晶、SiO₂ は共有結合の結晶','どちらも分子結晶','どちらも共有結合の結晶'], ans:0,
+    hint:'ドライアイスは −78 ℃ で昇華。石英は 1500 ℃ 以上でもとけない。', naru:'CO₂ は分子が分子間力で集まった<b>分子結晶</b>。SiO₂ は全体が共有結合でつながった<b>共有結合の結晶</b>。'},
+  {type:'choice', id:'c11', tag:'boss', vid:'c35_7', vch:'第5章', q:'「融点が低く、固体も液体も電気を通さない」物質の結晶は？', opts:['分子結晶','金属結晶','イオン結晶'], ans:0,
+    hint:'金属は固体でも通す。イオン結晶は液体なら通す。', naru:'電気を運ぶもの（自由電子・動けるイオン）がなく、融点が低い＝<b>分子結晶</b>。'},
+  {type:'why', q:'なんで？　同じ炭素だけでできているのに、ダイヤモンドはかたく、黒鉛はやわらかくて電気を通すのはなぜ？',
+    a:'ダイヤモンドは、C が 4 本の共有結合で<b>立体の網目</b>をつくる。黒鉛は、C が 3 本の結合で<b>平面の層</b>をつくり、層どうしは弱い分子間力で重なるだけなので、はがれやすい。残った 1 個の価電子が層の中を動けるので、電気を通す。'}
+  ]
+});
+LESSONS.push({
+  no: 303, field: 3, label: '分野3 第3回', title: '結晶格子', sub: '単位格子で、数・半径・密度を出す', kamoku: '化学',
+  video: {ch:'第6章', title:'基礎講座 化学 分野3 第6章「結晶格子」', len:'8分', src:'kiso_c3_06.mp4'},
+  math: [{t:'数Ⅰ 図形と計量（三平方の定理・立体の見方）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 単位格子の中の原子の数を数えられる<br>② 一辺の長さ a と原子半径 r の関係を、図から出せる<br>③ 結晶の密度を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野3 第6章 結晶格子」と同じことを扱います（科目は「化学」）。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 原子の数を数える</td><td>第6章 p.2〜p.4・p.8・p.9</td></tr>
+    <tr><td>2. 半径と一辺</td><td>第6章 p.5・p.9</td></tr>
+    <tr><td>3. 密度</td><td>第6章 p.6・p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約8分）</button>`},
+  {sec:'1. 原子の数を数える（7分）'},
+  {type:'info', tag:'see', q:'まわりと分け合う分だけ数える', html:`
+    <div class="fml">頂点 1/8 ・ 辺の中点 1/4 ・ 面の中心 1/2 ・ 立方体の中心 1</div>
+    <b>体心立方格子</b>：頂点 8 ＋ 中心 1。<b>面心立方格子</b>：頂点 8 ＋ 面 6。<br>
+    <b>配位数</b>：1 つの原子に接している原子の数。`},
+  {type:'num', id:'n1', tag:'do', vid:'c36_4', q:'体心立方格子の単位格子に含まれる原子の数は？', ans:2, unit:'個', tol:0,
+    hint:'1/8 × 8 ＋ 1', naru:'1/8 × 8 ＝ 1、中心 1 で、<b>2 個</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c36_4', q:'面心立方格子の単位格子に含まれる原子の数は？', ans:4, unit:'個', tol:0,
+    hint:'1/8 × 8 ＋ 1/2 × 6', naru:'1 ＋ 3 ＝ <b>4 個</b>。'},
+  {type:'num', id:'n3', tag:'think', vid:'c36_4', q:'体心立方格子の配位数は？', ans:8, unit:'', tol:0,
+    hint:'中心の原子に、どの原子が接している？', naru:'中心の原子は、8 つの頂点の原子と接する＝<b>8</b>。（面心立方格子は 12）'},
+  {type:'num', id:'n4', tag:'solve', vid:'c36_8', q:'塩化ナトリウムの単位格子（Na⁺ が面心立方の位置）に含まれる Cl⁻ の数は？（Cl⁻ は辺の中点 12 か所と中心）', ans:4, unit:'個', tol:0,
+    hint:'1/4 × 12 ＋ 1', naru:'3 ＋ 1 ＝ <b>4 個</b>。Na⁺ も 4 個で、1：1（NaCl）になっている。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c36_4', q:'面心立方格子と体心立方格子。原子がよりぎっしりつまっている（充塡率が大きい）のは？', opts:['面心立方格子（74％）','体心立方格子（68％）','同じ'], ans:0,
+    hint:'配位数が大きいほうは？', naru:'面心立方格子は配位数 12、充塡率 <b>74％</b>（六方最密構造と同じ、いちばんぎっしり）。体心立方格子は配位数 8、68％。'},
+  {type:'num', id:'n9', tag:'think', vid:'c36_8', q:'塩化ナトリウムの結晶で、1 つの Na⁺ に接している Cl⁻ は何個？', ans:6, unit:'個', tol:0,
+    hint:'上下・左右・前後。', naru:'上下・左右・前後に 1 個ずつで <b>6 個</b>。'},
+  {sec:'2. 半径と一辺（7分）'},
+  {type:'info', tag:'see', q:'どこで接しているか、を見る', html:`
+    <b>体心立方</b>：立方体の<b>対角線</b>（長さ √3 a）上で接する → √3 a ＝ 4r<br>
+    <b>面心立方</b>：面の<b>対角線</b>（長さ √2 a）上で接する → √2 a ＝ 4r<br>
+    <div class="small">対角線の長さは三平方の定理から。√2 ≒ 1.41、√3 ≒ 1.73。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c36_9', q:'面心立方格子で、原子どうしが接しているのは？', opts:['面の対角線の上','辺の上','立方体の対角線の上'], ans:0,
+    hint:'面の中心の原子と、その面の頂点の原子。', naru:'<b>面の対角線</b>上で、頂点・面の中心・頂点が接している。辺の上では接していない（すき間がある）。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c36_5', q:'面心立方格子で、一辺 a ＝ 0.40 nm。原子半径 r は約何 nm？（√2 ＝ 1.41、小数第2位まで）', ans:0.14, unit:'nm', tol:0.05,
+    hint:'r ＝ √2 a ÷ 4', naru:'1.41 × 0.40 ÷ 4 ＝ 0.141 → 約 <b>0.14 nm</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c36_5', q:'体心立方格子で、一辺 a ＝ 0.40 nm。原子半径 r は約何 nm？（√3 ＝ 1.73、小数第2位まで）', ans:0.17, unit:'nm', tol:0.05,
+    hint:'r ＝ √3 a ÷ 4', naru:'1.73 × 0.40 ÷ 4 ＝ 0.173 → 約 <b>0.17 nm</b>。'},
+  {sec:'3. 密度（7分）'},
+  {type:'info', tag:'see', q:'密度 ＝ 単位格子の質量 ÷ 単位格子の体積', html:`
+    <div class="fml">密度〔g/cm³〕＝（原子の数 × 原子 1 個の質量〔g〕）÷ a³〔cm³〕</div>
+    <div class="small">a は cm で入れる。1 nm ＝ 1×10⁻⁷ cm。</div>`},
+  {type:'num', id:'n7', tag:'boss', vid:'c36_7', q:'銅（面心立方格子）。一辺 3.6×10⁻⁸ cm、原子 1 個の質量 1.05×10⁻²² g。密度は約何 g/cm³？（(3.6)³ ＝ 46.7）', ans:9.0, unit:'g/cm³', tol:0.05,
+    hint:'質量：4 × 1.05×10⁻²²。体積：46.7×10⁻²⁴。', naru:'4.2×10⁻²² ÷ 4.67×10⁻²³ ＝ 約 <b>9.0 g/cm³</b>（実際の銅 8.96 に近い）。'},
+  {type:'num', id:'n8', tag:'solve', vid:'c36_6', q:'体心立方格子の金属で、原子 1 個の質量 9.3×10⁻²³ g、一辺 2.9×10⁻⁸ cm。密度は約何 g/cm³？（(2.9)³ ＝ 24.4、小数第1位まで）', ans:7.6, unit:'g/cm³', tol:0.08,
+    hint:'原子の数は 2。2 × 9.3×10⁻²³ ÷ 24.4×10⁻²⁴', naru:'1.86×10⁻²² ÷ 2.44×10⁻²³ ＝ 約 <b>7.6 g/cm³</b>（鉄に近い値）。'},
+  {type:'why', q:'なんで？　頂点の原子を「1/8」と数えるのはなぜ？',
+    a:'結晶は、単位格子を上下左右前後にすき間なく積み重ねたもの。1 つの頂点には<b>8 つの単位格子</b>が集まっていて、その原子を 8 つで分け合っている。だから 1 つの単位格子に入るのは 1/8。'}
+  ]
+});
+
+Object.assign(VMAP,{ap:'付録（全体）',
+ c41_4:'p.4 かたち「相対質量」',c41_5:'p.5 かたち「原子量：同位体の平均」',c41_6:'p.6 かたち「分子量と式量」',c41_7:'p.7 例題1（銅の原子量）',c41_9:'p.9 つまずき注意',
+ c42_3:'p.3 かたち「粒子の数 ⇔ 物質量」',c42_4:'p.4 かたち「質量 ⇔ 物質量」',c42_5:'p.5 かたち「気体の体積」',c42_6:'p.6 かたち「mol が3つの量をつなぐ」',c42_7:'p.7 例題1',c42_8:'p.8 例題2',c42_9:'p.9 つまずき注意',
+ c4ap_3:'付録 p.3「反応は個数で進む」',c4ap_5:'付録 p.5「なぜ 6.0×10²³」',
+ c43_3:'p.3 かたち「質量パーセント濃度」',c43_4:'p.4 かたち「モル濃度」',c43_5:'p.5 かたち「つくり方」',c43_7:'p.7 例題2',c43_8:'p.8 つまずき注意',
+ c44_3:'p.3 かたち「書き方のきまり」',c44_4:'p.4 かたち「目算法」',c44_5:'p.5 かたち「分数が出たら」',c44_6:'p.6 かたち「イオン反応式」',c44_9:'p.9 つまずき注意',
+ c45_2:'p.2 見る「係数をいろいろな量で読む」',c45_3:'p.3 かたち「係数の比は mol の比」',c45_4:'p.4 かたち「4つの手順」',c45_5:'p.5 例題1',c45_6:'p.6 かたち「過不足」',c45_7:'p.7 例題2',c45_8:'p.8 つまずき注意'
+});
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '原子量と物質量（mol）', sub: 'はかれる量と、粒子の数をつなぐ', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野4 第1章「原子量・分子量」', len:'8分', src:'kiso_c4_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野4 第2章「物質量（mol）」', len:'7分', src:'kiso_c4_02.mp4'}},
+  apvideo: {ch:'第2章付録', title:'基礎講座 化学 分野4 第2章付録「なぜ mol という数え方をする？」', len:'4分', src:'kiso_c4_02ap.mp4'},
+  math: [{t:'数Ⅱ 指数・対数関数（10 の累乗）', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① 同位体の存在比から原子量を出せる<br>② 分子量・式量を化学式から計算できる<br>③ 質量・粒子の数・気体の体積を、mol に直せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野4 第1章 原子量・分子量」「第2章 物質量（mol）」と、付録「なぜ mol という数え方をする？」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 原子量・分子量</td><td>第1章 p.4〜p.10</td></tr>
+    <tr><td>2. mol で数える</td><td>第2章 p.2〜p.4・付録</td></tr>
+    <tr><td>3. mol に直して解く</td><td>第2章 p.5〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「なぜ mol という数え方をする？」を見る（約4分）</button>`},
+  {sec:'1. 原子量・分子量（8分）'},
+  {type:'info', tag:'see', q:'原子量＝同位体の平均', html:`
+    原子の質量は、<b>¹²C ＝ 12</b> とした比（相対質量）で表す。単位はない。<br>
+    <div class="fml">原子量 ＝（相対質量 × 存在比）の合計</div>
+    <div class="naru">例：³⁵Cl（35.0）が 75％、³⁷Cl（37.0）が 25％ → 35.0 × 0.75 ＋ 37.0 × 0.25 ＝ <b>35.5</b></div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c41_9', q:'塩素の原子量が 36（35 と 37 のまん中）にならないのはなぜ？', opts:['³⁵Cl のほうがずっと多く存在するから','³⁷Cl は不安定で、すぐ別の原子になるから','電子の質量を足しているから'], ans:0,
+    hint:'原子量は、存在する割合で重みをつけた平均。', naru:'³⁵Cl が約75％と多いので、平均は 35 寄りの <b>35.5</b> になる。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c41_7', q:'ホウ素は ¹⁰B（相対質量 10.0）が 20.0％、¹¹B（相対質量 11.0）が 80.0％。ホウ素の原子量は？', ans:10.8, unit:'',
+    hint:'10.0 × 0.200 ＋ 11.0 × 0.800', naru:'2.00 ＋ 8.80 ＝ <b>10.8</b>。多いほう（11.0）寄りになっている。'},
+  {type:'num', id:'n2', tag:'do', vid:'c41_6', q:'硫酸 H₂SO₄ の分子量は？（H 1.0、O 16、S 32）', ans:98, unit:'',
+    hint:'H が2個、S が1個、O が4個。', naru:'1.0 × 2 ＋ 32 ＋ 16 × 4 ＝ <b>98</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'c41_9', q:'水酸化カルシウム Ca(OH)₂ の式量は？（H 1.0、O 16、Ca 40）', ans:74, unit:'',
+    hint:'かっこの中（OH ＝ 17）全体を 2倍する。', naru:'40 ＋ 17 × 2 ＝ <b>74</b>。かっこを見落とすと 57 になってしまう。'},
+  {sec:'2. mol で数える（7分）'},
+  {type:'info', tag:'see', q:'1 mol ＝ 6.0×10²³ 個', html:`
+    原子・分子は小さすぎて数えられない。そこで <b>6.0×10²³ 個</b>をひとまとまり（<b>1 mol</b>）として数える。<br>
+    <div class="naru">この数にすると、<b>1 mol の質量 ＝ 原子量・分子量に g を付けた値</b>（モル質量）になる。C なら 12 g、H₂O なら 18 g。</div>`},
+  {type:'choice', id:'c2', tag:'think', vid:'ap', q:'水素 1 g と塩素 1 g を反応させる（H₂ ＋ Cl₂ → 2HCl）。どうなる？', opts:['水素がたくさん余る','ちょうど過不足なく反応する','塩素がたくさん余る'], ans:0,
+    hint:'反応は分子「1個と1個」で進む。1 g の中の分子の数は、軽い水素のほうが多い？少ない？', naru:'H₂（2.0）は Cl₂（71）よりずっと軽いので、1 g の中の分子の数は水素が約35倍。<b>水素が余る</b>。だから「個数（mol）」をそろえる必要がある。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c42_3', vch:'第2章', q:'水 H₂O 1 mol の中に、水素原子 H は何 mol ある？', opts:['2 mol','1 mol','3 mol'], ans:0,
+    hint:'水分子1個に H は何個？', naru:'水分子1個に H が2個。だから 1 mol の中に H は <b>2 mol</b>（O は 1 mol）。'},
+  {sec:'3. mol に直して解く（12分）'},
+  {type:'info', tag:'see', q:'どんな量も、まず mol に直す', html:`
+    <div class="fml">mol ＝ 個数 ÷ 6.0×10²³<br>mol ＝ 質量(g) ÷ モル質量(g/mol)<br>mol ＝ 気体の体積(L) ÷ 22.4</div>
+    <div class="small">22.4 L/mol は、気体で 0℃・1.013×10⁵ Pa のときだけ。</div>`},
+  {type:'num', id:'n4', tag:'solve', vid:'c42_4', vch:'第2章', q:'酸素 O₂ 8.0 g は何 mol？（O 16）', ans:0.25, unit:'mol',
+    hint:'O₂ のモル質量は 32 g/mol。', naru:'8.0 ÷ 32 ＝ <b>0.25 mol</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c42_3', vch:'第2章', q:'ナトリウム原子 1.2×10²³ 個は何 mol？', ans:0.20, unit:'mol',
+    hint:'1.2×10²³ ÷ 6.0×10²³', naru:'1.2 ÷ 6.0 ＝ <b>0.20 mol</b>（10²³ どうしは消える）。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c42_8', vch:'第2章', q:'二酸化炭素 CO₂ 11 g は、0℃・1.013×10⁵ Pa で何 L？（C 12、O 16）', ans:5.6, unit:'L',
+    hint:'まず mol：11 ÷ 44。そのあと × 22.4。', naru:'11 ÷ 44 ＝ 0.25 mol。0.25 × 22.4 ＝ <b>5.6 L</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c42_9', vch:'第2章', q:'0℃・1.013×10⁵ Pa で、水 H₂O 18 g（液体）の体積は？', opts:['約 18 mL','22.4 L','11.2 L'], ans:0,
+    hint:'22.4 L/mol が使えるのは、どんな状態のとき？', naru:'22.4 L/mol は<b>気体</b>だけ。液体の水 1 mol（18 g）は約 <b>18 mL</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'c42_6', vch:'第2章', q:'0℃・1.013×10⁵ Pa で 4.48 L の窒素 N₂ の質量は？（N 14）', ans:5.6, unit:'g',
+    hint:'L → mol（÷ 22.4）→ g（× 28）', naru:'4.48 ÷ 22.4 ＝ 0.200 mol。0.200 × 28 ＝ <b>5.60 g</b>。g から L へは、いつも mol を通る。'},
+  {type:'why', q:'なんで？　化学では、なぜ「グラム」ではなく「mol」で考えるの？',
+    a:'反応は<b>粒子の個数</b>（1個と1個、1個と2個…）で進むから。mol は、はかれる「グラム」と、反応の「個数」をつなぐ橋。'}
+  ]
+});
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '濃度と化学反応式', sub: 'モル濃度と、係数の決め方', kamoku: '化学基礎',
+  video: {ch:'第3章', title:'基礎講座 化学 分野4 第3章「溶液の濃度」', len:'6分', src:'kiso_c4_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野4 第4章「化学反応式」', len:'7分', src:'kiso_c4_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 質量パーセント濃度・モル濃度を計算できる<br>② 原子の数がそろうように、係数を決められる<br>③ イオン反応式で電荷もそろえられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野4 第3章 溶液の濃度」「第4章 化学反応式」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 濃度</td><td>第3章 p.3〜p.9</td></tr>
+    <tr><td>2. 係数を決める</td><td>第4章 p.2〜p.5・p.7〜p.10</td></tr>
+    <tr><td>3. イオン反応式</td><td>第4章 p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 濃度（10分）'},
+  {type:'info', tag:'see', q:'濃度の分母は「溶液」', html:`
+    <div class="fml">質量パーセント濃度 ＝ 溶質(g) ÷ 溶液(g) × 100<br>モル濃度(mol/L) ＝ 溶質(mol) ÷ 溶液(L)</div>
+    <div class="naru">溶液 ＝ 溶質 ＋ 溶媒。水（溶媒）でわらない。mL は ÷1000 で L に。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'c43_3', q:'水 160 g に砂糖 40 g をとかした。質量パーセント濃度は？', ans:20, unit:'％',
+    hint:'溶液は 160 ＋ 40 ＝ 200 g。', naru:'40 ÷ 200 × 100 ＝ <b>20 ％</b>。160 でわると 25 ％ になってしまう。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c43_7', q:'水酸化ナトリウム NaOH 2.0 g を水にとかして 250 mL にした。モル濃度は？（式量 40）', ans:0.20, unit:'mol/L',
+    hint:'2.0 ÷ 40 ＝ 0.050 mol。250 mL ＝ 0.250 L。', naru:'0.050 ÷ 0.250 ＝ <b>0.20 mol/L</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c43_4', q:'0.10 mol/L の塩化ナトリウム水溶液 200 mL にふくまれる NaCl は何 g？（式量 58.5）', ans:1.17, unit:'g',
+    hint:'mol ＝ 0.10 × 0.200。そのあと × 58.5。', naru:'0.020 mol × 58.5 ＝ <b>1.17 g</b>（約 1.2 g）。'},
+  {type:'choice', id:'c1', tag:'think', vid:'c43_5', q:'0.10 mol/L の NaCl 水溶液を 1.0 L つくる。正しいのは？', opts:['NaCl 5.85 g を少量の水にとかし、メスフラスコで全体を 1.0 L にする','NaCl 5.85 g を水 1.0 L にとかす','NaCl 5.85 g に水 994 g を加える'], ans:0,
+    hint:'モル濃度の分母は「溶液」の体積。', naru:'水 1.0 L にとかすと、溶液は 1.0 L より多くなる。<b>メスフラスコで溶液全体を標線にあわせる</b>。'},
+  {sec:'2. 係数を決める（12分）'},
+  {type:'info', tag:'see', q:'反応で、原子の種類と数は変わらない', html:`
+    <div class="fml">2H₂ ＋ O₂ → 2H₂O</div>
+    係数で、両辺の原子の数をそろえる。<b>化学式の右下の数字は変えない</b>。<br>
+    <div class="naru">コツ：いちばん複雑な物質を 1 とおく → 1種類の物質にしか出てこない原子から → 何回も出てくる原子（O など）は最後。分数が出たら全体を何倍か。</div>`},
+  {type:'order', id:'o1', tag:'do', vid:'c44_4', vch:'第4章', q:'メタンの燃焼。係数を正しく入れた式に並べよう。<br>（1 の係数は書かない）', words:['CH₄','＋','2O₂','→','CO₂','＋','2H₂O'], sep:' ',
+    legend:'左に反応物（メタン・酸素）、右に生成物（二酸化炭素・水）',
+    hint:'C 1個 → CO₂ は 1。H 4個 → H₂O は 2。右の O は 2 ＋ 2 ＝ 4個 → O₂ は 2。', naru:'CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O。<b>O は最後</b>にそろえるのがコツ。'},
+  {type:'choice', id:'c2', tag:'solve', vid:'c44_4', vch:'第4章', q:'C₃H₈ ＋ □O₂ → 3CO₂ ＋ 4H₂O　□ は？', opts:['5','4','7','10'], ans:0,
+    hint:'右の O を数える：3 × 2 ＋ 4。', naru:'右の O は 6 ＋ 4 ＝ 10個。O₂ は <b>5</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'c44_5', vch:'第4章', q:'□C₂H₆ ＋ □O₂ → □CO₂ ＋ □H₂O　の係数は？', opts:['2, 7, 4, 6','1, 7, 2, 3','2, 5, 4, 6','1, 3, 2, 3'], ans:0,
+    hint:'C₂H₆ を 1 とすると O₂ は 7/2。分数が出たら全体を 2倍。', naru:'1, 7/2, 2, 3 → 2倍して <b>2, 7, 4, 6</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c44_9', vch:'第4章', q:'H₂ ＋ O₂ → H₂O の O の数をそろえたい。正しい直し方は？', opts:['2H₂ ＋ O₂ → 2H₂O','H₂ ＋ O₂ → H₂O₂','H₂ ＋ O → H₂O'], ans:0,
+    hint:'変えてよいのは、化学式の前の数字だけ。', naru:'H₂O₂ は別の物質（過酸化水素）、O は酸素の分子ではない。<b>係数だけ</b>を変える。'},
+  {sec:'3. イオン反応式（5分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'c44_6', vch:'第4章', q:'Zn ＋ □H⁺ → Zn²⁺ ＋ H₂　□ は？', opts:['2','1','4'], ans:0,
+    hint:'原子の数だけでなく、電荷の合計もそろえる。右の電荷は ＋2。', naru:'H が 2個、電荷も 0 ＋ (＋1)×2 ＝ ＋2 で右とそろう。<b>2</b>。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'c44_6', vch:'第4章', q:'□Cu ＋ □Ag⁺ → □Cu²⁺ ＋ □Ag　の係数は？', opts:['1, 2, 1, 2','1, 1, 1, 1','2, 1, 2, 1'], ans:0,
+    hint:'Cu²⁺ の ＋2 とつりあうには、Ag⁺ がいくつ必要？', naru:'電荷：左 ＋1 × 2 ＝ ＋2、右 ＋2。<b>1, 2, 1, 2</b>。1, 1, 1, 1 だと原子はそろうが電荷がそろわない。'},
+  {type:'why', q:'なんで？　化学反応式の係数を「最も簡単な整数の比」にするのは？',
+    a:'係数は粒子の<b>個数の比</b>を表しているから。2：4：2 も 1：2：1 も同じ比なので、いちばん簡単な形に決めておく。'}
+  ]
+});
+LESSONS.push({
+  no: 403, field: 4, label: '分野4 第3回', title: '反応の量的関係', sub: 'mol に直す → 係数の比 → もとに戻す', kamoku: '化学基礎',
+  video: {ch:'第5章', title:'基礎講座 化学 分野4 第5章「反応の量的関係」', len:'6分', src:'kiso_c4_05.mp4'},
+  goal: '<b>今日のゴール</b><br>① 係数の比 ＝ mol の比 と読める<br>② 質量・体積を、mol を通して求められる<br>③ 過不足のとき、先になくなるほうを基準にできる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野4 第5章 反応の量的関係」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. 係数を mol で読む</td><td>p.2・p.3</td></tr>
+    <tr><td>2. 4つの手順で解く</td><td>p.4・p.5・p.9</td></tr>
+    <tr><td>3. 過不足</td><td>p.6〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. 係数を mol で読む（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c45_3', q:'2H₂ ＋ O₂ → 2H₂O の係数の比 2：1：2 が表しているのは？', opts:['分子の数の比、つまり物質量（mol）の比','質量の比','どの量の比でもない'], ans:0,
+    hint:'H₂ 4.0 g と O₂ 32 g から H₂O 36 g ができる。質量は 2：1：2？', naru:'係数の比は<b>物質量の比</b>。質量は 4.0：32：36 で、2：1：2 ではない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c45_2', q:'N₂ ＋ 3H₂ → 2NH₃。同じ温度・圧力で、N₂ 1 L とちょうど反応する H₂ は？', opts:['3 L','1 L','6 L'], ans:0,
+    hint:'同温・同圧の気体なら、体積の比 ＝ mol の比。', naru:'N₂：H₂ ＝ 1：3 なので <b>3 L</b>（できる NH₃ は 2 L）。'},
+  {sec:'2. 4つの手順で解く（12分）'},
+  {type:'info', tag:'see', q:'4つの手順', html:`
+    ① 化学反応式を書く → ② わかっている量を <b>mol</b> に → ③ <b>係数の比</b>で相手の mol → ④ 聞かれている量（g・L）に戻す
+    <div class="fml">CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'c45_5', q:'メタン CH₄ 8.0 g は何 mol？（分子量 16）', ans:0.50, unit:'mol',
+    hint:'8.0 ÷ 16', naru:'<b>0.50 mol</b>。手順②。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c45_5', q:'メタン 8.0 g を完全燃焼させると、CO₂ は何 g できる？（CO₂ 44）', ans:22, unit:'g',
+    hint:'CH₄：CO₂ ＝ 1：1 → CO₂ も 0.50 mol。× 44。', naru:'0.50 × 44 ＝ <b>22 g</b>。8.0 g のままにしないこと。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c45_5', q:'このとき使われる O₂ は、0℃・1.013×10⁵ Pa で何 L？', ans:22.4, unit:'L',
+    hint:'CH₄：O₂ ＝ 1：2 → O₂ は 1.0 mol。', naru:'1.0 × 22.4 ＝ <b>22.4 L</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c45_4', q:'C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O。プロパン 4.4 g（分子量 44）を燃やすと、CO₂ は 0℃・1.013×10⁵ Pa で何 L？', ans:6.72, unit:'L',
+    hint:'4.4 ÷ 44 ＝ 0.10 mol → CO₂ は 3倍 → × 22.4', naru:'0.10 × 3 ＝ 0.30 mol。0.30 × 22.4 ＝ <b>6.72 L</b>（約 6.7 L）。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c45_4', q:'同じ反応で、プロパン 0.20 mol を燃やすと、水は何 g できる？（H₂O 18）', ans:14.4, unit:'g',
+    hint:'C₃H₈：H₂O ＝ 1：4', naru:'0.80 mol × 18 ＝ <b>14.4 g</b>（約 14 g）。'},
+  {type:'num', id:'n7', tag:'solve', vid:'c45_4', q:'N₂ ＋ 3H₂ → 2NH₃。アンモニア NH₃ 3.4 g（分子量 17）をつくるのに必要な水素 H₂ は何 g？（H₂ 2.0）', ans:0.60, unit:'g',
+    hint:'NH₃ 3.4 ÷ 17 ＝ 0.20 mol。H₂：NH₃ ＝ 3：2', naru:'H₂ ＝ 0.20 × 3/2 ＝ 0.30 mol。0.30 × 2.0 ＝ <b>0.60 g</b>。'},
+  {sec:'3. 過不足（8分）'},
+  {type:'info', tag:'see', q:'2つの量が与えられたら、まず「どちらが余るか」', html:`
+    <table class="vmap"><tr><th></th><th>H₂</th><th>O₂</th><th>H₂O</th></tr>
+    <tr><td>はじめ</td><td>3.0 mol</td><td>1.0 mol</td><td>0</td></tr>
+    <tr><td>変化</td><td>−2.0</td><td>−1.0</td><td>＋2.0</td></tr>
+    <tr><td>あと</td><td>1.0 余る</td><td>0</td><td>2.0 mol</td></tr></table>
+    <div class="naru">できる量は、<b>先になくなるほう</b>で決まる。</div>`},
+  {type:'choice', id:'c3', tag:'think', vid:'c45_6', q:'H₂ 2.0 mol と O₂ 2.0 mol を反応させた（2H₂ ＋ O₂ → 2H₂O）。余るのは？', opts:['O₂ が 1.0 mol','H₂ が 1.0 mol','どちらも余らない'], ans:0,
+    hint:'H₂ 2.0 mol とちょうど反応する O₂ は？', naru:'H₂ 2.0 mol に必要な O₂ は 1.0 mol。<b>O₂ が 1.0 mol 余る</b>。'},
+  {type:'num', id:'n6', tag:'boss', vid:'c45_7', q:'Mg 2.4 g（原子量 24）に HCl 0.30 mol をふくむ塩酸を加えた（Mg ＋ 2HCl → MgCl₂ ＋ H₂）。H₂ は 0℃・1.013×10⁵ Pa で何 L？', ans:2.24, unit:'L',
+    hint:'Mg 0.10 mol に必要な HCl は 0.20 mol。HCl は 0.30 mol ある → どちらが先になくなる？', naru:'HCl が余るので、基準は Mg。H₂ 0.10 mol × 22.4 ＝ <b>2.24 L</b>。HCl を基準にすると 3.36 L（まちがい）。'},
+  {type:'why', q:'なんで？　メタン 8.0 g を燃やしてできる CO₂ が 8.0 g にならないのは？',
+    a:'係数の比は<b>mol の比</b>で、質量の比ではないから。CH₄ と CO₂ は 1：1（mol）でも、1個あたりの重さが 16 と 44 でちがう。'}
+  ]
+});
+
+Object.assign(VMAP,{
+ c51_2:'p.2 見る「酸性と塩基性」',c51_3:'p.3 かたち「H⁺ を出す・OH⁻ を出す」',c51_4:'p.4 かたち「H⁺ のやりとり」',c51_5:'p.5 かたち「価数」',c51_6:'p.6 例題1',c51_8:'p.8 つまずき注意',
+ c52_2:'p.2 見る「泡の出方」',c52_3:'p.3 かたち「電離度」',c52_4:'p.4 かたち「強酸・弱酸」',c52_5:'p.5 かたち「[H⁺] ＝ 価数 × c × α」',c52_6:'p.6 例題1',c52_7:'p.7 例題2',c52_8:'p.8 つまずき注意',
+ c53_2:'p.2 見る「身のまわりの pH」',c53_3:'p.3 かたち「水のイオン積」',c53_4:'p.4 かたち「pH ＝ 10 の何乗か」',c53_5:'p.5 かたち「酸性・中性・塩基性」',c53_6:'p.6 例題1',c53_7:'p.7 例題2',c53_8:'p.8 つまずき注意',
+ c54_3:'p.3 かたち「中和の反応式」',c54_4:'p.4 かたち「塩の分類」',c54_5:'p.5 かたち「塩の水溶液の性質」',c54_6:'p.6 例題1',c54_7:'p.7 例題2',c54_8:'p.8 つまずき注意',
+ c55_2:'p.2 かたち「中和の量的関係」',c55_3:'p.3 見る「器具」',c55_4:'p.4 かたち「滴定曲線と指示薬」',c55_5:'p.5 かたち「弱い酸・弱い塩基」',c55_6:'p.6 例題1',c55_7:'p.7 例題2',c55_8:'p.8 つまずき注意'
+});
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: '酸・塩基と、その強さ', sub: 'H⁺ のやりとり・価数・電離度', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野5 第1章「酸・塩基とは」', len:'6分', src:'kiso_c5_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野5 第2章「電離度と酸・塩基の強弱」', len:'6分', src:'kiso_c5_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① H⁺ の動きで、酸か塩基かを判断できる<br>② 価数を答えられる<br>③ [H⁺] ＝ 価数 × 濃度 × 電離度 を使える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野5 第1章 酸・塩基とは」「第2章 電離度と酸・塩基の強弱」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 酸と塩基</td><td>第1章 p.2〜p.4・p.6</td></tr>
+    <tr><td>2. 価数</td><td>第1章 p.5・p.7・p.8</td></tr>
+    <tr><td>3. 強さと [H⁺]</td><td>第2章 p.2〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 酸と塩基（8分）'},
+  {type:'info', tag:'see', q:'2つの考え方', html:`
+    <b>アレニウス</b>：酸 ＝ 水にとけて H⁺ を出す、塩基 ＝ OH⁻ を出す<br>
+    <b>ブレンステッド・ローリー</b>：酸 ＝ H⁺ を<b>あたえる</b>、塩基 ＝ H⁺ を<b>受けとる</b>
+    <div class="naru">BTB：酸性 黄、中性 緑、塩基性 青。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c51_2', q:'BTB 溶液を加えると黄色になった。この水溶液は？', opts:['酸性','中性','塩基性'], ans:0,
+    hint:'BTB は 黄・緑・青 の3色。', naru:'黄色は<b>酸性</b>。緑が中性、青が塩基性。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c51_4', q:'NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻ で、H₂O は？', opts:['酸（H⁺ をあたえている）','塩基（H⁺ を受けとっている）','どちらでもない'], ans:0,
+    hint:'H₂O が OH⁻ になった。H⁺ をあたえた？受けとった？', naru:'H₂O → OH⁻ で H⁺ を1つ失った。NH₃ にあたえたので、この反応では<b>水が酸</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c51_6', q:'HCl ＋ H₂O → H₃O⁺ ＋ Cl⁻ で、H₂O は？', opts:['塩基（H⁺ を受けとっている）','酸（H⁺ をあたえている）','どちらでもない'], ans:0,
+    hint:'H₂O が H₃O⁺ になった。', naru:'H⁺ を受けとって H₃O⁺ になったので、この反応では<b>水が塩基</b>。水は相手によって酸にも塩基にもなる。'},
+  {sec:'2. 価数（5分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c51_8', q:'酢酸 CH₃COOH の価数は？', opts:['1価','4価','2価'], ans:0,
+    hint:'H⁺ になれるのは、COOH の H だけ。', naru:'H は4個あるが、H⁺ になるのは COOH の H だけ。<b>1価</b>。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'c51_5', q:'2価の塩基はどれ？', opts:['Ca(OH)₂','NaOH','NH₃','KOH'], ans:0,
+    hint:'OH⁻ をいくつ出せる？', naru:'Ca(OH)₂ は OH⁻ を2個出せるので<b>2価</b>。ほかは1価。'},
+  {sec:'3. 強さと [H⁺]（12分）'},
+  {type:'info', tag:'see', q:'強弱は「電離度」で決まる', html:`
+    <div class="fml">[H⁺] ＝ 価数 × <i>c</i> × α</div>
+    強酸（HCl・HNO₃・H₂SO₄）・強塩基（NaOH・KOH・Ca(OH)₂・Ba(OH)₂）は α ≒ 1。<br>
+    <div class="naru">価数が大きい ≠ 強い。濃い ≠ 強い。</div>`},
+  {type:'choice', id:'c6', tag:'think', vid:'c52_8', vch:'第2章', q:'正しいのは？', opts:['シュウ酸 (COOH)₂ は2価だが弱酸','2価の酸はすべて強酸','濃い酢酸は強酸'], ans:0,
+    hint:'強い・弱いは電離のしやすさ。価数や濃度とは別。', naru:'シュウ酸は<b>2価の弱酸</b>。強弱は電離度で決まる。濃い酢酸も弱酸。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c52_4', vch:'第2章', q:'強塩基はどれ？', opts:['水酸化バリウム Ba(OH)₂','アンモニア NH₃','水酸化銅(Ⅱ) Cu(OH)₂'], ans:0,
+    hint:'強塩基は、アルカリ金属と Ca・Ba の水酸化物。', naru:'<b>Ba(OH)₂</b> は強塩基。NH₃ と、水に溶けにくい Cu(OH)₂ は弱塩基。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c52_6', vch:'第2章', q:'0.10 mol/L の酢酸（電離度 0.016）の [H⁺] は何 mol/L？（例 0.0016 のように小数で）', ans:0.0016, unit:'mol/L',
+    hint:'1 × 0.10 × 0.016', naru:'<b>1.6×10⁻³ mol/L</b>（0.0016）。同じ濃度の塩酸の約 60分の1。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c52_7', vch:'第2章', q:'0.050 mol/L の硫酸の [H⁺] は？（完全に電離するとする）', ans:0.10, unit:'mol/L',
+    hint:'硫酸は2価。', naru:'2 × 0.050 × 1 ＝ <b>0.10 mol/L</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'c52_5', vch:'第2章', q:'0.10 mol/L 水酸化カルシウム水溶液の [OH⁻] は？（完全に電離）', ans:0.20, unit:'mol/L',
+    hint:'Ca(OH)₂ は2価の強塩基。', naru:'2 × 0.10 × 1 ＝ <b>0.20 mol/L</b>。'},
+  {type:'why', q:'なんで？　同じ 0.1 mol/L なのに、塩酸のほうが酢酸よりマグネシウムとはげしく反応するのは？',
+    a:'塩酸はほぼ全部が電離して H⁺ が多いが、酢酸は<b>ほんの一部</b>（約1〜2％）しか電離しないので、H⁺ がずっと少ないから。'}
+  ]
+});
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: '水の電離と pH', sub: 'pH は「10 の何乗か」', kamoku: '化学基礎',
+  video: {ch:'第3章', title:'基礎講座 化学 分野5 第3章「水の電離と pH」', len:'6分', src:'kiso_c5_03.mp4'},
+  math: [{t:'数Ⅱ 指数・対数関数（10 の累乗と常用対数）', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① [H⁺][OH⁻] ＝ 1.0×10⁻¹⁴ を使える<br>② [H⁺] から pH を出せる<br>③ うすめたときの pH の変化がわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野5 第3章 水の電離と pH」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 水のイオン積</td><td>p.3</td></tr>
+    <tr><td>2. pH を出す</td><td>p.4〜p.7・p.9</td></tr>
+    <tr><td>3. うすめると</td><td>p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 水のイオン積（6分）'},
+  {type:'info', tag:'see', q:'水も少しだけ電離している', html:`
+    <div class="fml">[H⁺][OH⁻] ＝ 1.0×10⁻¹⁴（25℃）</div>
+    純水は [H⁺] ＝ [OH⁻] ＝ 1.0×10⁻⁷ mol/L。酸をとかすと [H⁺] がふえ、[OH⁻] がへる（積は一定）。`},
+  {type:'choice', id:'c1', tag:'think', vid:'c53_3', q:'25℃で [H⁺] ＝ 1.0×10⁻³ mol/L の水溶液。[OH⁻] は？', opts:['1.0×10⁻¹¹ mol/L','1.0×10⁻³ mol/L','1.0×10⁻⁷ mol/L'], ans:0,
+    hint:'10⁻¹⁴ ÷ 10⁻³', naru:'指数は −14 −（−3）＝ −11。<b>1.0×10⁻¹¹ mol/L</b>。'},
+  {sec:'2. pH を出す（12分）'},
+  {type:'info', tag:'see', q:'pH ＝ 10 の何乗か', html:`
+    <div class="fml">[H⁺] ＝ 1.0×10<sup>−<i>n</i></sup> → pH ＝ <i>n</i></div>
+    7 が中性。7 より小さいと酸性、大きいと塩基性。<b>pH が 1 小さい → [H⁺] は 10倍</b>。`},
+  {type:'num', id:'n1', tag:'do', vid:'c53_6', q:'0.010 mol/L の塩酸の pH は？', ans:2, unit:'',
+    hint:'0.010 ＝ 1.0×10⁻²', naru:'[H⁺] ＝ 1.0×10⁻² なので <b>pH 2</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c53_4', q:'0.0010 mol/L の塩酸の pH は？', ans:3, unit:'',
+    hint:'0.0010 ＝ 1.0×10⁻³', naru:'<b>pH 3</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c53_7', q:'0.010 mol/L の水酸化ナトリウム水溶液の pH は？（25℃）', ans:12, unit:'',
+    hint:'[OH⁻] ＝ 10⁻² → [H⁺] ＝ 10⁻¹⁴ ÷ 10⁻²', naru:'[H⁺] ＝ 1.0×10⁻¹² で <b>pH 12</b>。早道：14 − 2 ＝ 12。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c53_5', q:'0.0010 mol/L の水酸化ナトリウム水溶液の pH は？（25℃）', ans:11, unit:'',
+    hint:'[OH⁻] ＝ 10⁻³', naru:'[H⁺] ＝ 10⁻¹¹ で <b>pH 11</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c53_4', q:'0.10 mol/L の酢酸（電離度 0.010）の pH は？', ans:3, unit:'',
+    hint:'[H⁺] ＝ 1 × 0.10 × 0.010', naru:'[H⁺] ＝ 1.0×10⁻³ で <b>pH 3</b>。同じ濃度の塩酸（pH 1）より 2 大きい。'},
+  {type:'num', id:'n7', tag:'solve', vid:'c53_6', q:'0.050 mol/L の硫酸（2価・完全に電離）の pH は？', ans:1, unit:'',
+    hint:'[H⁺] ＝ 2 × 0.050', naru:'[H⁺] ＝ 0.10 ＝ 1.0×10⁻¹ で <b>pH 1</b>。価数を忘れると「0.050」で pH が出せない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c53_8', q:'pH 3 の液は、pH 5 の液にくらべて [H⁺] が何倍？', opts:['100倍','2倍','1/100倍'], ans:0,
+    hint:'pH が 1 小さいと 10倍。', naru:'2 ちがうので 10 × 10 ＝ <b>100倍</b>。'},
+  {sec:'3. うすめると（6分）'},
+  {type:'num', id:'n6', tag:'solve', vid:'c53_8', q:'pH 3 の塩酸を、水で 100倍にうすめた。pH は？', ans:5, unit:'',
+    hint:'[H⁺] が 1/100 になる。', naru:'10⁻³ → 10⁻⁵ で <b>pH 5</b>。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'c53_8', q:'pH 5 の塩酸を、水で 1000倍にうすめた。pH はおよそ？', opts:['7 に近い（7 より少し小さい）','8','5 のまま'], ans:0,
+    hint:'酸をうすめて、塩基性になる？', naru:'計算だと 8 になってしまうが、酸をいくらうすめても塩基性にはならない。水の電離の H⁺ があるので、<b>7 に近づく</b>だけ。'},
+  {type:'why', q:'なんで？　[H⁺] をそのまま書かずに、pH を使うのは？',
+    a:'[H⁺] は 10⁻¹ から 10⁻¹³ まで何けたもちがうので、そのままでは比べにくい。「10 の何乗か」だけを取り出すと、<b>0〜14 の見やすい数</b>になる。'}
+  ]
+});
+LESSONS.push({
+  no: 503, field: 5, label: '分野5 第3回', title: '中和と中和滴定', sub: 'H⁺ の mol ＝ OH⁻ の mol', kamoku: '化学基礎',
+  video: {ch:'第4章', title:'基礎講座 化学 分野5 第4章「中和と塩」', len:'6分', src:'kiso_c5_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野5 第5章「中和滴定」', len:'7分', src:'kiso_c5_05.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 中和の反応式と、塩の水溶液の性質がわかる<br>② 価数 × <i>c</i> × <i>V</i> で中和の計算ができる<br>③ 滴定の器具と指示薬を選べる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野5 第4章 中和と塩」「第5章 中和滴定」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 中和と塩</td><td>第4章 p.2〜p.9</td></tr>
+    <tr><td>2. 中和の計算</td><td>第5章 p.2・p.6・p.7・p.9</td></tr>
+    <tr><td>3. 器具と指示薬</td><td>第5章 p.3〜p.5・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約6分）</button>`},
+  {sec:'1. 中和と塩（10分）'},
+  {type:'info', tag:'see', q:'中和：H⁺ ＋ OH⁻ → H₂O', html:`
+    酸 ＋ 塩基 → 塩 ＋ 水。<br>正塩の水溶液は「<b>強いほうの性質</b>」：強酸＋強塩基 → 中性、弱酸＋強塩基 → 塩基性、強酸＋弱塩基 → 酸性。
+    <div class="naru">正塩・酸性塩・塩基性塩は<b>化学式の形</b>での分類。水溶液の性質とは別。</div>`},
+  {type:'choice', id:'c1', tag:'solve', vid:'c54_6', q:'□HCl ＋ Ca(OH)₂ → CaCl₂ ＋ □H₂O　□ は？', opts:['2, 2','1, 1','2, 1'], ans:0,
+    hint:'Ca(OH)₂ は2価。', naru:'<b>2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c54_7', q:'酢酸ナトリウム CH₃COONa の水溶液は？', opts:['塩基性','酸性','中性'], ans:0,
+    hint:'もとの酸（酢酸）ともとの塩基（NaOH）の強さは？', naru:'弱酸 ＋ 強塩基 → <b>塩基性</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c54_7', q:'塩化アンモニウム NH₄Cl の水溶液は？', opts:['酸性','塩基性','中性'], ans:0,
+    hint:'もとは HCl（強酸）と NH₃（弱塩基）。', naru:'強酸 ＋ 弱塩基 → <b>酸性</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c54_8', q:'炭酸水素ナトリウム NaHCO₃ について正しいのは？', opts:['酸性塩だが、水溶液は弱い塩基性','酸性塩なので、水溶液は酸性','正塩で、水溶液は中性'], ans:0,
+    hint:'分類の名前は、化学式に酸の H が残っているかどうか。', naru:'H が残っているので<b>酸性塩</b>。でも水溶液は<b>弱い塩基性</b>。名前と性質は別。'},
+  {sec:'2. 中和の計算（10分）'},
+  {type:'info', tag:'see', q:'ちょうど中和：H⁺ の mol ＝ OH⁻ の mol', html:`
+    <div class="fml">価数 × <i>c</i> × <i>V</i>（酸）＝ 価数 × <i>c</i>′ × <i>V</i>′（塩基）</div>
+    <div class="naru">酸・塩基の<b>強弱は関係ない</b>。弱酸も最後まで中和される。</div>`},
+  {type:'num', id:'n1', tag:'solve', vid:'c55_6', vch:'第5章', q:'濃度のわからない塩酸 10.0 mL を 0.100 mol/L NaOH で滴定すると 12.5 mL で中和した。塩酸の濃度は？', ans:0.125, unit:'mol/L',
+    hint:'1 × c × 10.0 ＝ 1 × 0.100 × 12.5', naru:'c ＝ 1.25 ÷ 10.0 ＝ <b>0.125 mol/L</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c55_7', vch:'第5章', q:'0.050 mol/L の硫酸 20 mL を中和する 0.10 mol/L NaOH 水溶液は何 mL？', ans:20, unit:'mL',
+    hint:'硫酸は2価。2 × 0.050 × 20 ＝ 1 × 0.10 × V′', naru:'2.0 ＝ 0.10 V′ → <b>20 mL</b>。価数を忘れると 10 mL。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c55_8', vch:'第5章', q:'0.10 mol/L 酢酸 10 mL を中和する 0.10 mol/L NaOH 水溶液は何 mL？', ans:10, unit:'mL',
+    hint:'弱酸でも、中和に必要な量は変わらない。', naru:'<b>10 mL</b>。塩酸のときと同じ。'},
+  {type:'num', id:'n4', tag:'boss', vid:'c55_2', vch:'第5章', q:'食酢を 10倍にうすめた液 10.0 mL を 0.100 mol/L NaOH で滴定し、7.20 mL で中和した。<b>もとの食酢</b>の酢酸の濃度は？', ans:0.72, unit:'mol/L',
+    hint:'まず、うすめた液の濃度を出す。そのあと 10倍。', naru:'うすめた液 0.100 × 7.20 ÷ 10.0 ＝ 0.0720 mol/L。もとは 10倍で <b>0.720 mol/L</b>。'},
+  {sec:'3. 器具と指示薬（7分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'c55_3', vch:'第5章', q:'水でぬれたまま使ってよい器具は？', opts:['コニカルビーカー','ビュレット','ホールピペット'], ans:0,
+    hint:'水がついていても、中に入る酸・塩基の mol が変わらないのは？', naru:'<b>コニカルビーカー</b>（とメスフラスコ）。ビュレット・ホールピペットは使う溶液で<b>共洗い</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c55_5', vch:'第5章', q:'酢酸を NaOH 水溶液で滴定する。指示薬は？', opts:['フェノールフタレイン','メチルオレンジ','どちらでもよい'], ans:0,
+    hint:'中和点の pH は、酸性・中性・塩基性のどれ？', naru:'できる CH₃COONa が塩基性なので、中和点は<b>塩基性</b>側 → <b>フェノールフタレイン</b>（8.0〜9.8）。'},
+  {type:'why', q:'なんで？　酢酸を中和するのに必要な NaOH の量は、塩酸と同じなのに、中和点の pH はちがうのは？',
+    a:'中和に必要な量は <b>H⁺ の総量</b>（酢酸も最後は全部中和される）で決まる。中和点の pH は、<b>できた塩（CH₃COONa）の水溶液の性質</b>で決まる。別のこと。'}
+  ]
+});
+
+Object.assign(VMAP,{
+c61_3:'p.3 見る「赤い銅が黒くなり、また赤にもどる」',c61_4:'p.4 かたち「酸化・還元の3つの見方」',c61_5:'p.5 かたち「酸化数のきまり」',c61_6:'p.6 かたち「酸化数の増減で判定する」',c61_7:'p.7 例題1',c61_8:'p.8 例題2',c61_9:'p.9 つまずき注意',c61_10:'p.10 練習',
+c62_4:'p.4 かたち「酸化剤と還元剤」',c62_5:'p.5 かたち「半反応式を作る4つの手順」',c62_6:'p.6 かたち「電子の数をそろえて」',c62_7:'p.7 例題1',c62_8:'p.8 例題2',c62_9:'p.9 つまずき注意',c62_10:'p.10 練習',
+c63_3:'p.3 見る「亜鉛を、硫酸銅の水溶液に入れる」',c63_4:'p.4 かたち「陽イオンへのなりやすさ」',c63_5:'p.5 かたち「イオン化列」',c63_6:'p.6 かたち「水・酸との反応」',c63_7:'p.7 例題1',c63_8:'p.8 例題2',c63_9:'p.9 つまずき注意',c63_10:'p.10 練習',
+c64_3:'p.3 見る「反応を2つの場所に分ける」',c64_4:'p.4 かたち「負極と正極」',c64_5:'p.5 かたち「ダニエル電池の反応」',c64_6:'p.6 例題1',c64_7:'p.7 かたち「鉛蓄電池」',c64_8:'p.8 かたち「燃料電池」',c64_9:'p.9 例題2',c64_10:'p.10 つまずき注意',c64_11:'p.11 練習',
+c65_3:'p.3 見る「塩化銅(Ⅱ)水溶液に電流を流す」',c65_4:'p.4 かたち「陰極で還元、陽極で酸化」',c65_5:'p.5 かたち「何が反応するかの決まり」',c65_6:'p.6 かたち「電気量と物質の量」',c65_7:'p.7 例題1',c65_8:'p.8 例題2',c65_9:'p.9 つまずき注意',c65_10:'p.10 練習'});
+
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '酸化数と、酸化剤・還元剤', sub: '電子のやりとりを数で追う', kamoku: '化学基礎',
+  video: {ch:'第1章', title:'基礎講座 化学 分野6 第1章「酸化と還元・酸化数」', len:'8分', src:'kiso_c6_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野6 第2章「酸化剤と還元剤」', len:'8分', src:'kiso_c6_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 酸化・還元を「電子」で説明できる<br>② 酸化数を計算し、増減で判定できる<br>③ 半反応式の電子の数から、量の関係を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野6 第1章 酸化と還元・酸化数」「第2章 酸化剤と還元剤」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 酸化と還元</td><td>第1章 p.3・p.4</td></tr>
+    <tr><td>2. 酸化数</td><td>第1章 p.5〜p.10</td></tr>
+    <tr><td>3. 酸化剤・還元剤と量</td><td>第2章 p.4〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 酸化と還元（5分）'},
+  {type:'info', tag:'see', q:'酸化・還元の3つの見方', html:`
+    <table class="vmap"><tr><th>見方</th><th>酸化された</th><th>還元された</th></tr>
+    <tr><td>酸素</td><td>受け取る</td><td>失う</td></tr><tr><td>水素</td><td>失う</td><td>受け取る</td></tr>
+    <tr><td><b>電子</b></td><td><b>失う</b></td><td><b>受け取る</b></td></tr></table>
+    <div class="naru">電子は消えないので、酸化と還元は<b>同時に</b>起こる（酸化還元反応）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c61_3', q:'銅を空気中で加熱すると、黒い酸化銅(Ⅱ)になった。銅は？', opts:['酸化された','還元された','どちらでもない'], ans:0,
+    hint:'銅は、酸素を受け取ったか、失ったか。', naru:'酸素と結びついた＝<b>酸化された</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c61_4', q:'いちばん広く使える見方で、「還元された」とは？', opts:['電子を受け取った','電子を失った','酸素を受け取った'], ans:0,
+    hint:'酸化＝電子を失う。還元はその逆。', naru:'還元＝<b>電子を受け取る</b>。酸素や水素が出てこない反応にも使える。'},
+  {sec:'2. 酸化数（10分）'},
+  {type:'info', tag:'see', q:'酸化数のきまり', html:`
+    ① 単体の原子は <b>0</b>　② 化合物の H は <b>＋1</b>　③ 化合物の O は <b>−2</b><br>
+    ④ 単原子イオンは、その<b>電荷</b>　⑤ 化合物は合計 <b>0</b>　⑥ 多原子イオンは合計＝<b>電荷</b><br>
+    <div class="naru">例外：H₂O₂ の O は −1、NaH の H は −1。<br>酸化数が<b>増える→酸化</b>、<b>減る→還元</b>。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'c61_7', q:'H₂<u>S</u>O₄（硫酸）の S の酸化数は？（＋は書かなくてよい。− は書く）', ans:6, unit:'',
+    hint:'S を x として、2×(＋1) ＋ x ＋ 4×(−2) ＝ 0', naru:'x ＝ <b>＋6</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c61_7', q:'<u>Mn</u>O₄⁻（過マンガン酸イオン）の Mn の酸化数は？', ans:7, unit:'',
+    hint:'イオンなので、合計は −1。x ＋ 4×(−2) ＝ −1', naru:'x ＝ <b>＋7</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'c61_10', q:'<u>N</u>H₃（アンモニア）の N の酸化数は？（符号も入れる）', ans:-3, unit:'',
+    hint:'x ＋ 3×(＋1) ＝ 0', naru:'x ＝ <b>−3</b>。'},
+  {type:'num', id:'n4', tag:'do', vid:'c61_9', q:'Cr₂O₇²⁻（二クロム酸イオン）の Cr の酸化数は？（1原子あたり）', ans:6, unit:'',
+    hint:'Cr は 2 個。2x ＋ 7×(−2) ＝ −2', naru:'2x ＝ 12 → x ＝ <b>＋6</b>。合計の ＋12 と答えないこと。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'c61_8', q:'CuO ＋ H₂ → Cu ＋ H₂O で、<b>酸化された</b>原子は？', opts:['H','Cu','O'], ans:0,
+    hint:'それぞれの酸化数を、反応の前と後で比べる。', naru:'H：0 → ＋1（増えた）＝<b>酸化</b>。Cu：＋2 → 0 は還元。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c61_9', q:'2Na ＋ Cl₂ → 2NaCl は、酸化還元反応？', opts:['はい（Na は 0 → ＋1、Cl は 0 → −1）','いいえ（酸素が出てこないから）'], ans:0,
+    hint:'酸化数が変わっている原子はある？', naru:'酸化数が変わるので<b>酸化還元反応</b>。酸素がなくてもよい。'},
+  {sec:'3. 酸化剤・還元剤と量（12分）'},
+  {type:'info', tag:'see', q:'酸化剤と還元剤', html:`
+    <b>酸化剤</b>：相手を酸化し、自分は電子を<b>受け取る</b>（還元される）　例 KMnO₄、H₂O₂、Cl₂<br>
+    <b>還元剤</b>：相手を還元し、自分は電子を<b>与える</b>（酸化される）　例 H₂S、Fe²⁺、KI、金属<br>
+    <div class="fml">MnO₄⁻ ＋ 8H⁺ ＋ 5e⁻ → Mn²⁺ ＋ 4H₂O</div>
+    <div class="naru">半反応式：①物質 ②O を H₂O ③H を H⁺ ④電荷を e⁻ でそろえる。</div>`},
+  {type:'choice', id:'c5', tag:'think', vid:'c62_4', vch:'第2章', q:'酸化剤は、反応のあいだ、自分自身は？', opts:['還元される（電子を受け取る）','酸化される（電子を失う）','変化しない'], ans:0,
+    hint:'「〜剤」は、相手に対するはたらき。', naru:'相手を酸化する＝相手から電子をうばう → 自分は<b>還元される</b>。'},
+  {type:'num', id:'n5', tag:'do', vid:'c62_10', vch:'第2章', q:'Cr₂O₇²⁻ ＋ 14H⁺ ＋ □e⁻ → 2Cr³⁺ ＋ 7H₂O の □ は？', ans:6, unit:'個',
+    hint:'左の電荷 −2 ＋ 14 ＝ ＋12。右は 2 × (＋3) ＝ ＋6。', naru:'差の <b>6</b> 個。Cr 1 個あたり ＋6 → ＋3 で 3 個ずつ、2 個で 6 個とも考えられる。'},
+  {type:'num', id:'n6', tag:'do', vid:'c62_6', vch:'第2章', q:'2MnO₄⁻ ＋ 5H₂O₂ ＋ □H⁺ → 2Mn²⁺ ＋ 5O₂ ＋ 8H₂O の □ は？', ans:6, unit:'',
+    hint:'MnO₄⁻ の式を 2 倍すると H⁺ は 16、H₂O₂ の式を 5 倍すると右に H⁺ が 10。', naru:'16 − 10 ＝ <b>6</b>。H の数も O の数もそろっている。'},
+  {type:'num', id:'n7', tag:'boss', vid:'c62_7', vch:'第2章', q:'0.050 mol/L の H₂O₂ 水 10.0 mL と、ちょうど反応する 0.020 mol/L KMnO₄ 水溶液は何 mL？（硫酸酸性）', ans:10, unit:'mL',
+    hint:'H₂O₂ は 1 mol で e⁻ 2 mol を出す。MnO₄⁻ は 1 mol で e⁻ 5 mol を受け取る。', naru:'0.050 × 10.0/1000 × 2 ＝ 0.020 × <i>V</i>/1000 × 5 → <i>V</i> ＝ <b>10 mL</b>。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'c62_8', vch:'第2章', q:'H₂O₂ が KI と反応して I₂ ができるとき、H₂O₂ は？', opts:['酸化剤','還元剤'], ans:0,
+    hint:'I⁻ は I₂ になって電子を出している。その電子を受け取るのは？', naru:'H₂O₂ ＋ 2H⁺ ＋ 2e⁻ → 2H₂O。電子を受け取るので<b>酸化剤</b>。KMnO₄ が相手なら還元剤になる。'},
+  {type:'why', q:'なんで？　KMnO₄ と H₂O₂ の係数の比は 2 : 5 になる。',
+    a:'MnO₄⁻ は電子を <b>5 個</b>受け取り、H₂O₂ は <b>2 個</b>出す。電子の数をそろえる（10 個）と、MnO₄⁻ が 2 個、H₂O₂ が 5 個になる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: 'イオン化傾向と、電池のしくみ', sub: '電子を出しやすい金属が負極に', kamoku: '化学基礎',
+  video: {ch:'第3章', title:'基礎講座 化学 分野6 第3章「金属のイオン化傾向」', len:'8分', src:'kiso_c6_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① イオン化傾向で、反応が起こるか判断できる<br>② 電池の負極・正極の反応がわかる<br>③ 電子の物質量から、極板の質量変化を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野6 第3章 金属のイオン化傾向」と「第4章 電池」の前半（化学基礎）を扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. イオン化傾向</td><td>第3章 p.3〜p.10</td></tr>
+    <tr><td>2. 電池のしくみ</td><td>第4章 p.3〜p.6</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. イオン化傾向（12分）'},
+  {type:'info', tag:'see', q:'イオン化傾向とイオン化列', html:`
+    イオン化傾向＝金属が水溶液中で<b>陽イオンになろうとする性質</b>（電子の出しやすさ）。<br>
+    <div class="fml" style="font-size:16px">Li K Ca Na Mg Al Zn Fe Ni Sn Pb (H₂) Cu Hg Ag Pt Au</div>
+    <div class="naru">左ほど大きい＝電子を出しやすい＝<b>酸化されやすい</b>。<br>H₂ より左の金属は、塩酸・希硫酸に溶けて H₂ を出す。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c63_3', q:'亜鉛板を硫酸銅(Ⅱ)水溶液に入れると？', opts:['亜鉛板の表面に銅が出てくる','何も起こらない','亜鉛板の表面に亜鉛が出てくる'], ans:0,
+    hint:'Zn と Cu、イオン化傾向が大きいのは？', naru:'Zn ＞ Cu。Zn が電子を出し、Cu²⁺ が受け取って <b>Cu が出る</b>。Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu'},
+  {type:'choice', id:'c2', tag:'think', vid:'c63_10', q:'銀板を硫酸銅(Ⅱ)水溶液に入れると？', opts:['何も起こらない','銀板の表面に銅が出てくる'], ans:0,
+    hint:'Ag と Cu、イオン化傾向が大きいのは？', naru:'Ag ＜ Cu。銀は Cu²⁺ に電子をわたせないので<b>変化なし</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'c63_5', q:'イオン化傾向の<b>大きい順</b>にならべよう。', words:['K','Na','Mg','Al','Zn','Fe','Cu','Ag'], sep:' ',
+    legend:'左から：いちばん大きい → いちばん小さい',
+    hint:'覚え方「貸そうかな、まあ、あてにすな、ひどすぎる借金」', naru:'K ＞ Na ＞ Mg ＞ Al ＞ Zn ＞ Fe ＞ Cu ＞ Ag。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c63_9', q:'イオン化傾向が<b>大きい</b>金属について、正しいのは？', opts:['電子を出しやすく、酸化されやすい','電子を出しにくく、さびにくい','強い酸化剤としてはたらく'], ans:0,
+    hint:'「陽イオンになりやすい」＝電子を？', naru:'大きい＝<b>酸化されやすい</b>＝強い<b>還元剤</b>。金や白金がさびにくいのは、イオン化傾向が小さいから。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c63_6', q:'希塩酸に溶けて水素を出すのは？', opts:['Fe','Cu','Ag'], ans:0,
+    hint:'H₂ より左にあるのは？', naru:'<b>Fe</b> は H₂ より左。Cu・Ag は右なので溶けない。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c63_6', q:'銅を溶かすことができるのは？', opts:['希硝酸','希塩酸','希硫酸'], ans:0,
+    hint:'Cu は H₂ より右。H⁺ では酸化できない。酸化力の強い酸は？', naru:'<b>硝酸</b>（や熱濃硫酸）なら溶ける。出る気体は H₂ ではなく NO（濃硝酸なら NO₂）。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'c63_8', q:'金属 A・B・C（Zn・Cu・Ag のどれか）。A だけ希塩酸に溶けた。B を C のイオンの水溶液に入れると、B の表面に C が出た。A・B・C は？',
+    opts:['A＝Zn、B＝Cu、C＝Ag','A＝Zn、B＝Ag、C＝Cu','A＝Cu、B＝Zn、C＝Ag'], ans:0,
+    hint:'酸に溶けるのは H₂ より左。B が電子を出した → B ＞ C。', naru:'A ＞ B ＞ C なので <b>A＝Zn、B＝Cu、C＝Ag</b>。'},
+  {sec:'2. 電池のしくみ（12分）'},
+  {type:'info', tag:'see', q:'電池：反応の場所を分ける', html:`
+    <b>負極</b>：電子が出ていく＝<b>酸化</b>（イオン化傾向の大きい金属）<br>
+    <b>正極</b>：電子が流れこむ＝<b>還元</b><br>
+    ダニエル電池　負極 Zn → Zn²⁺ ＋ 2e⁻　正極 Cu²⁺ ＋ 2e⁻ → Cu<br>
+    <div class="naru">電子は導線を<b>負極→正極</b>。電流はその逆。素焼き板は、液が混ざるのを防ぎ、イオンを通す。</div>`},
+  {type:'choice', id:'c7', tag:'think', vid:'c64_4', vch:'第4章', q:'亜鉛板と銅板でつくった電池。負極はどちら？', opts:['亜鉛板','銅板'], ans:0,
+    hint:'電子を出すのは、イオン化傾向の大きい方。', naru:'<b>Zn</b> が電子を出す → 負極。'},
+  {type:'choice', id:'c8', tag:'think', vid:'c64_10', vch:'第4章', q:'その電池で、導線の中の<b>電子</b>はどちら向きに流れる？', opts:['亜鉛板 → 銅板','銅板 → 亜鉛板'], ans:0,
+    hint:'電子は負極から出ていく。', naru:'電子は <b>Zn → Cu</b>。電流は Cu → Zn（電子と逆）。'},
+  {type:'choice', id:'c9', tag:'think', vid:'c64_5', vch:'第4章', q:'ダニエル電池の素焼き板のはたらきは？', opts:['2つの液が混ざるのを防ぎ、イオンは通す','電子を通す','電流を止める'], ans:0,
+    hint:'電子は導線を通る。液の中を動くのは？', naru:'液が混ざると Zn が直接 Cu²⁺ と反応してしまう。でも<b>イオンは通す</b>ので、電荷がかたよらない。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c64_6', vch:'第4章', q:'ダニエル電池で電子 0.020 mol が流れた。銅板の質量は何 g 増える？（Cu ＝ 63.5）', ans:0.64, unit:'g',
+    hint:'Cu²⁺ ＋ 2e⁻ → Cu：e⁻ 2 mol で Cu 1 mol。', naru:'Cu 0.010 mol × 63.5 ＝ <b>0.64 g</b>。'},
+  {type:'num', id:'n2', tag:'boss', vid:'c64_11', vch:'第4章', q:'ダニエル電池で電子 0.10 mol が流れた。亜鉛板の質量は何 g 減る？（Zn ＝ 65.4）', ans:3.3, unit:'g',
+    hint:'Zn → Zn²⁺ ＋ 2e⁻：e⁻ 2 mol で Zn 1 mol がとける。', naru:'Zn 0.050 mol × 65.4 ＝ 3.27 ≒ <b>3.3 g</b>。'},
+  {type:'why', q:'なんで？　亜鉛を硫酸銅水溶液に直接入れても電気はとり出せないのに、ダニエル電池ではとり出せる。',
+    a:'直接だと、電子は Zn から Cu²⁺ へ<b>その場で</b>移り、熱になるだけ。場所を分けると、電子は<b>導線を通るしかない</b>ので、電流としてとり出せる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 603, field: 6, label: '分野6 第3回', title: '実用電池と電気分解', sub: '鉛蓄電池・燃料電池・ファラデーの法則', kamoku: '化学',
+  video: {ch:'第5章', title:'基礎講座 化学 分野6 第5章「電気分解」', len:'8分', src:'kiso_c6_05.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 鉛蓄電池・燃料電池の反応と量がわかる<br>② 電気分解で、各極に何が出るか予想できる<br>③ 電気量（<i>Q</i> ＝ <i>It</i>）から生成物の量を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野6 第4章 電池」の後半（化学）と「第5章 電気分解」を扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 鉛蓄電池・燃料電池</td><td>第4章 p.7〜p.9</td></tr>
+    <tr><td>2. 何が出るか</td><td>第5章 p.3〜p.5・p.8</td></tr>
+    <tr><td>3. 電気量と物質の量</td><td>第5章 p.6・p.7・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約8分）</button>`},
+  {sec:'1. 鉛蓄電池・燃料電池（8分）'},
+  {type:'info', tag:'see', q:'鉛蓄電池と燃料電池', html:`
+    <b>鉛蓄電池</b>（−）Pb｜H₂SO₄ aq｜PbO₂（＋）<br>負極 Pb ＋ SO₄²⁻ → PbSO₄ ＋ 2e⁻<br>正極 PbO₂ ＋ 4H⁺ ＋ SO₄²⁻ ＋ 2e⁻ → PbSO₄ ＋ 2H₂O<br>
+    <b>燃料電池</b>（リン酸形）負極 H₂ → 2H⁺ ＋ 2e⁻　正極 O₂ ＋ 4H⁺ ＋ 4e⁻ → 2H₂O
+    <div class="naru">充電してくり返し使える電池＝<b>二次電池</b>。使いきり＝一次電池。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c64_9', vch:'第4章', q:'鉛蓄電池を放電させると、両極の質量は？', opts:['どちらも増える','負極は減り、正極は増える','どちらも減る'], ans:0,
+    hint:'両極とも、何に変わる？', naru:'両極とも PbSO₄ になって極板につくので、<b>どちらも増える</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c64_9', vch:'第4章', q:'鉛蓄電池で電子 0.10 mol が流れた。負極の質量は何 g 増える？（SO₄ ＝ 96）', ans:4.8, unit:'g',
+    hint:'e⁻ 2 mol で Pb 1 mol が PbSO₄ に。増えるのは SO₄ の分。', naru:'Pb 0.050 mol → SO₄ 0.050 × 96 ＝ <b>4.8 g</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c64_8', vch:'第4章', q:'燃料電池で H₂ 1.0 mol が反応した。流れた電子は何 mol？', ans:2.0, unit:'mol',
+    hint:'H₂ → 2H⁺ ＋ 2e⁻', naru:'H₂ 1 mol で e⁻ <b>2.0 mol</b>。'},
+  {sec:'2. 電気分解で何が出るか（10分）'},
+  {type:'info', tag:'see', q:'陰極で還元、陽極で酸化', html:`
+    <b>陰極</b>（電源の −）：Cu²⁺・Ag⁺ → 金属。K⁺・Na⁺・Al³⁺ のときは<b>水</b>が還元され H₂（2H₂O ＋ 2e⁻ → H₂ ＋ 2OH⁻）<br>
+    <b>陽極</b>（電源の ＋）：電極が Cu・Ag → 電極がとける。Cl⁻ → Cl₂。SO₄²⁻・NO₃⁻ のときは<b>水</b>が酸化され O₂（2H₂O → O₂ ＋ 4H⁺ ＋ 4e⁻）`},
+  {type:'choice', id:'c2', tag:'think', vid:'c65_4', q:'電気分解の陰極で起こるのは？', opts:['還元','酸化'], ans:0,
+    hint:'陰極には、電源から電子が送りこまれる。', naru:'電子を受け取る＝<b>還元</b>。陽極は酸化。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c65_3', q:'CuCl₂ 水溶液を炭素電極で電気分解。陽極に出るのは？', opts:['Cl₂','O₂','H₂'], ans:0,
+    hint:'陽極に Cl⁻ がある。', naru:'2Cl⁻ → Cl₂ ＋ 2e⁻。<b>塩素</b>（黄緑色・刺激臭）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c65_8', q:'NaCl 水溶液を炭素電極で電気分解。陰極に出るのは？', opts:['H₂','Na','Cl₂'], ans:0,
+    hint:'Na⁺ はイオン化傾向が大きい。', naru:'Na⁺ は還元されず、<b>水</b>が還元されて <b>H₂</b>。陰極のまわりは NaOH になる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c65_5', q:'希硫酸を白金電極で電気分解。陽極に出るのは？', opts:['O₂','SO₂','H₂'], ans:0,
+    hint:'SO₄²⁻ は酸化されにくい。', naru:'水が酸化されて <b>O₂</b>。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'c65_5', q:'CuSO₄ 水溶液を<b>銅</b>電極で電気分解。陽極では？', opts:['銅の電極がとける','O₂ が出る','Cu が出る'], ans:0,
+    hint:'陽極が Cu のときは、まず何が酸化される？', naru:'Cu → Cu²⁺ ＋ 2e⁻。<b>電極そのものがとける</b>（銅の精錬に使う）。'},
+  {sec:'3. 電気量と物質の量（10分）'},
+  {type:'info', tag:'see', q:'ファラデーの法則', html:`
+    <div class="fml"><i>Q</i> [C] ＝ <i>I</i> [A] × <i>t</i> [s]</div>
+    e⁻ の物質量 ＝ <i>Q</i> ÷ <i>F</i>　（<i>F</i> ＝ 9.65×10⁴ C/mol）→ 半反応式の係数で物質へ。
+    <div class="naru">時間は必ず<b>秒</b>に直す。</div>`},
+  {type:'num', id:'n3', tag:'do', vid:'c65_7', q:'2.0 A の電流を 16 分 5 秒流した。流れた電子は何 mol？', ans:0.020, unit:'mol',
+    hint:'16 分 5 秒 ＝ 965 秒。Q ＝ 2.0 × 965', naru:'1930 ÷ 96500 ＝ <b>0.020 mol</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c65_7', q:'そのとき CuSO₄ 水溶液（白金電極）の陰極に出る銅は何 g？（Cu ＝ 63.5）', ans:0.64, unit:'g',
+    hint:'Cu²⁺ ＋ 2e⁻ → Cu', naru:'Cu 0.010 mol × 63.5 ＝ <b>0.64 g</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c65_7', q:'同じとき陽極に出る O₂ は、0 ℃・1.013×10⁵ Pa で何 L？', ans:0.112, unit:'L',
+    hint:'2H₂O → O₂ ＋ 4H⁺ ＋ 4e⁻：e⁻ 4 mol で O₂ 1 mol。', naru:'O₂ 0.0050 mol × 22.4 ＝ 0.112 ≒ <b>0.11 L</b>。'},
+  {type:'num', id:'n6', tag:'boss', vid:'c65_10', q:'5.0 A で 386 秒、AgNO₃ 水溶液を電気分解。陰極に出る銀は何 g？（Ag ＝ 108）', ans:2.2, unit:'g',
+    hint:'Q ＝ 1930 C → e⁻ 0.020 mol。Ag⁺ ＋ e⁻ → Ag', naru:'Ag 0.020 mol × 108 ＝ 2.16 ≒ <b>2.2 g</b>。'},
+  {type:'why', q:'なんで？　同じ電気量を流しても、出てくる銀（Ag）の物質量は、銅（Cu）の 2 倍になる。',
+    a:'Ag⁺ は電子 <b>1 個</b>で Ag になるが、Cu²⁺ は電子 <b>2 個</b>いる。同じ数の電子なら、銀は銅の 2 倍の数だけ出てくる。'}
+  ]
+});
+
+Object.assign(VMAP,{
+c71_3:'p.3 見る「氷を加熱し続けると」',c71_4:'p.4 かたち「熱は、引き合いを切るのに使われる」',c71_5:'p.5 かたち「蒸気圧」',c71_6:'p.6 かたち「蒸気圧曲線と沸点」',c71_7:'p.7 例題1',c71_8:'p.8 例題2',c71_9:'p.9 つまずき注意',c71_10:'p.10 練習',
+c72_2:'p.2 ふり返り「気体を表す4つの量」',c72_4:'p.4 かたち「ボイルの法則とシャルルの法則」',c72_5:'p.5 かたち「まとめて1つの式に」',c72_6:'p.6 例題1',c72_7:'p.7 例題2',c72_8:'p.8 つまずき注意',c72_9:'p.9 練習',
+c73_4:'p.4 かたち「分圧と、分圧の法則」',c73_5:'p.5 例題「容器をつないだときの圧力」',c73_6:'p.6 かたち「水上置換と水蒸気」',c73_7:'p.7 かたち「実在気体は、どうずれる？」',c73_9:'p.9 練習',
+c74_3:'p.3 見る「水に溶けるもの、油に溶けるもの」',c74_4:'p.4 かたち「水和」',c74_5:'p.5 かたち「溶解度曲線」',c74_6:'p.6 例題1',c74_7:'p.7 かたち「ヘンリーの法則」',c74_8:'p.8 例題2',c74_9:'p.9 つまずき注意',c74_10:'p.10 練習',
+c75_2:'p.2 ふり返り「質量モル濃度」',c75_4:'p.4 かたち「蒸気圧降下と沸点上昇」',c75_5:'p.5 かたち「どれだけ変わるか」',c75_6:'p.6 例題1',c75_7:'p.7 例題2',c75_8:'p.8 かたち「浸透圧」',c75_9:'p.9 つまずき注意',c75_10:'p.10 練習',
+c76_3:'p.3 見る「光の通り道が見える液体」',c76_4:'p.4 かたち「コロイド粒子の大きさ」',c76_5:'p.5 かたち「コロイドの4つの性質」',c76_6:'p.6 かたち「疎水コロイドと親水コロイド」',c76_7:'p.7 例題1',c76_8:'p.8 例題2',c76_9:'p.9 つまずき注意',c76_10:'p.10 練習'});
+
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: '状態変化と蒸気圧', sub: '沸点は外圧で決まる', kamoku: '化学',
+  video: {ch:'第1章', title:'基礎講座 化学 分野7 第1章「状態変化と蒸気圧」', len:'7分', src:'kiso_c7_01.mp4'},
+  goal: '<b>今日のゴール</b><br>① 状態変化に必要な熱を計算できる<br>② 蒸気圧が「温度だけ」で決まるとわかる<br>③ 蒸気圧曲線から沸点を読める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野7 第1章 状態変化と蒸気圧」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 状態変化と熱</td><td>p.3・p.4・p.7</td></tr>
+    <tr><td>2. 蒸気圧と沸点</td><td>p.5・p.6・p.8〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. 状態変化と熱（12分）'},
+  {type:'info', tag:'see', q:'状態変化のあいだは、温度一定', html:`
+    加えた熱は、粒子の間の<b>引き合いを切る</b>のに使われる。<br>
+    水：融解エンタルピー（融解熱）<b>6.0 kJ/mol</b>、蒸発エンタルピー（蒸発熱）<b>41 kJ/mol</b>（100 ℃）、比熱 4.2 J/(g·K)
+    <div class="naru">蒸発は粒子をほぼ完全に引きはなすので、融解よりずっと多くの熱がいる。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c71_4', q:'氷がとけている間、加熱しても 0 ℃ のまま。なぜ？', opts:['熱が、粒子の間の引き合いを切るのに使われるから','熱が、まわりににげているから','氷は熱を吸収しないから'], ans:0,
+    hint:'熱運動ははげしくなっている？', naru:'熱は<b>引き合いを切る</b>のに使われ、熱運動ははげしくならない → 温度一定。'},
+  {type:'num', id:'n1', tag:'do', vid:'c71_7', q:'0 ℃ の氷 36 g を、すべて 0 ℃ の水にする熱量は？（H₂O ＝ 18、融解 6.0 kJ/mol）', ans:12, unit:'kJ',
+    hint:'36 g ＝ 2.0 mol', naru:'2.0 × 6.0 ＝ <b>12 kJ</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c71_10', q:'100 ℃ の水 9.0 g を、すべて水蒸気にする熱量は？（蒸発 41 kJ/mol）', ans:20.5, unit:'kJ', tol:0.03,
+    hint:'9.0 g ＝ 0.50 mol', naru:'0.50 × 41 ＝ 20.5 ≒ <b>21 kJ</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'c71_7', q:'0 ℃ の氷 18 g を、すべて 100 ℃ の水蒸気にする熱量は？（融解 6.0 kJ/mol、蒸発 41 kJ/mol、水の比熱 4.2 J/(g·K)）', ans:55, unit:'kJ', tol:0.03,
+    hint:'①とかす ②0→100 ℃ に温める ③蒸発、の3つの合計。', naru:'6.0 ＋ 7.56 ＋ 41 ≒ <b>55 kJ</b>。4分の3は蒸発の熱。'},
+  {sec:'2. 蒸気圧と沸点（12分）'},
+  {type:'info', tag:'see', q:'蒸気圧と沸点', html:`
+    密閉容器で、蒸発する数 ＝ 凝縮する数 → <b>気液平衡</b>。そのときの蒸気の圧力＝<b>蒸気圧</b>（温度だけで決まる）。<br>
+    <b>沸点</b>＝蒸気圧が<b>外圧</b>と等しくなる温度。<br>
+    <table class="vmap"><tr><th>温度</th><td>20 ℃</td><td>40 ℃</td><td>60 ℃</td><td>80 ℃</td><td>100 ℃</td></tr>
+    <tr><th>水の蒸気圧 [×10⁵ Pa]</th><td>0.023</td><td>0.074</td><td>0.20</td><td>0.47</td><td>1.013</td></tr></table>`},
+  {type:'choice', id:'c2', tag:'think', vid:'c71_5', q:'「気液平衡」とは？', opts:['蒸発する分子の数と、凝縮する分子の数が等しい状態','蒸発が完全に止まった状態','液体がすべて蒸発した状態'], ans:0,
+    hint:'蒸発は止まっていない。', naru:'蒸発も凝縮も続いているが、数が<b>等しい</b>ので、見かけ上変化しない。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c71_9', q:'60 ℃ で、水が残っている密閉容器の体積を 2 倍にした。しばらくしたあとの水蒸気の圧力は？', opts:['変わらない（0.20×10⁵ Pa）','半分になる','2 倍になる'], ans:0,
+    hint:'蒸気圧は何で決まる？', naru:'液体が残っていれば、蒸発がふえて同じ値にもどる。蒸気圧は<b>温度だけ</b>で決まる。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c71_8', q:'容器の中を 0.47×10⁵ Pa に保つと、水は何 ℃ で沸騰する？', ans:80, unit:'℃',
+    hint:'蒸気圧 ＝ 外圧 になる温度を、表から読む。', naru:'<b>80 ℃</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c71_10', q:'外圧 0.20×10⁵ Pa での水の沸点は？', ans:60, unit:'℃',
+    hint:'表で、蒸気圧が 0.20 の温度。', naru:'<b>60 ℃</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c71_8', q:'富士山の山頂（気圧が低い）で水を加熱すると、沸点は？', opts:['100 ℃ より低い','100 ℃ より高い','100 ℃ のまま'], ans:0,
+    hint:'外圧が低いと、蒸気圧が外圧に届く温度は？', naru:'外圧が低い → <b>低い温度</b>で沸騰。山頂では約 87 ℃ といわれる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c71_10', q:'同じ温度で、蒸気圧が大きいのは？', opts:['ジエチルエーテル（沸点 34 ℃）','水（沸点 100 ℃）'], ans:0,
+    hint:'沸点が低い＝分子間の引き合いが弱い＝蒸発しやすい。', naru:'<b>ジエチルエーテル</b>。だから低い温度で、蒸気圧が外圧に届く。'},
+  {type:'why', q:'なんで？　圧力鍋を使うと、煮物が早くできる。', a:'鍋の中の圧力が高いので、水の沸点が<b>100 ℃ より高く</b>なる。高い温度で煮られるので、早く火が通る。'}
+  ]
+});
+
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '気体の状態方程式と混合気体', sub: 'PV ＝ nRT を使いこなす', kamoku: '化学',
+  video: {ch:'第2章', title:'基礎講座 化学 分野7 第2章「気体の状態方程式」', len:'7分', src:'kiso_c7_02.mp4'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野7 第3章「混合気体と実在気体」', len:'7分', src:'kiso_c7_03.mp4'}},
+  apvideo: {title:'基礎講座 化学 分野7 第2章 付録（もう一歩）「なぜ気体の種類によらない？」', len:'4分', src:'kiso_c7_02ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① <i>PV</i> ＝ <i>nRT</i> で圧力・体積・分子量を求められる<br>② 分圧をモル分率から出せる<br>③ 実在気体が理想気体に近づく条件がわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野7 第2章 気体の状態方程式」「付録（もう一歩）」「第3章 混合気体と実在気体」を扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 状態方程式</td><td>第2章 p.4〜p.9</td></tr>
+    <tr><td>2. なぜ種類によらない？</td><td>付録（もう一歩）</td></tr>
+    <tr><td>3. 混合気体と実在気体</td><td>第3章 p.4〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録（もう一歩）「なぜ気体の種類によらない？」を見る（約5分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約8分）</button>`},
+  {sec:'1. 状態方程式（12分）'},
+  {type:'info', tag:'see', q:'ボイル・シャルル・状態方程式', html:`
+    ボイル（温度一定）<i>PV</i> ＝ 一定　シャルル（圧力一定）<i>V</i>／<i>T</i> ＝ 一定
+    <div class="fml"><i>PV</i> ＝ <i>nRT</i></div>
+    <i>R</i> ＝ 8.3×10³ Pa·L/(K·mol)。<i>P</i>：Pa、<i>V</i>：L、<i>T</i>：K（℃ ＋ 273）`},
+  {type:'num', id:'n1', tag:'do', vid:'c72_8', q:'27 ℃ は、絶対温度で何 K？', ans:300, unit:'K',
+    hint:'℃ に 273 を足す。', naru:'27 ＋ 273 ＝ <b>300 K</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'c72_9', q:'2.0×10⁵ Pa・3.0 L の気体を、温度一定で 6.0 L にした。圧力は？', ans:1.0, unit:'×10⁵ Pa',
+    hint:'ボイルの法則：PV ＝ 一定', naru:'体積 2 倍 → 圧力 ½：<b>1.0×10⁵ Pa</b>。'},
+  {type:'num', id:'n3', tag:'do', vid:'c72_9', q:'27 ℃・6.0 L の気体を、圧力一定で 127 ℃ にした。体積は？', ans:8.0, unit:'L',
+    hint:'シャルル：V/T ＝ 一定。温度は K で。', naru:'6.0 × 400／300 ＝ <b>8.0 L</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c72_6', q:'0.50 mol の気体を 27 ℃ で 10 L の容器に入れた。圧力は？', ans:1.245, unit:'×10⁵ Pa', tol:0.04,
+    hint:'P ＝ nRT／V ＝ 0.50 × 8.3×10³ × 300 ÷ 10', naru:'1.245×10⁵ ≒ <b>1.2×10⁵ Pa</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'c72_7', q:'ある気体 1.0 g は、27 ℃・1.0×10⁵ Pa で 0.83 L を占めた。分子量は？', ans:30, unit:'',
+    hint:'n ＝ w／M を入れて、M ＝ wRT／PV', naru:'1.0 × 8.3×10³ × 300 ÷ (1.0×10⁵ × 0.83) ＝ <b>30</b>。'},
+  {sec:'2. なぜ種類によらない？（5分）'},
+  {type:'choice', id:'c1', tag:'think', q:'27 ℃ で、水素 H₂ と二酸化炭素 CO₂ の分子の平均的な速さをくらべると？', opts:['H₂ のほうがずっと速い','CO₂ のほうが速い','同じ'], ans:0,
+    hint:'同じ温度なら、運動エネルギーの平均は同じ。軽いほうは？', naru:'軽い H₂ は約 1900 m/s、重い CO₂ は約 410 m/s。<b>軽いほど速い</b>。'},
+  {type:'choice', id:'c2', tag:'think', q:'同じ温度・体積・物質量なら、H₂ でも CO₂ でも圧力が同じになるのは？', opts:['重い分子は遅く、「1回の勢い × ぶつかる回数」が同じになるから','どの分子も同じ重さだから','分子どうしが引き合うから'], ans:0,
+    hint:'付録（もう一歩）の、勢いと回数の表。', naru:'重い＝1回の勢いが大きいが<b>回数が少ない</b>。軽い＝その逆。ちょうど打ち消し合う。'},
+  {sec:'3. 混合気体と実在気体（12分）'},
+  {type:'info', tag:'see', q:'分圧と実在気体', html:`
+    全圧 ＝ 分圧の和。分圧 ＝ 全圧 × モル分率。<br>
+    水上置換：<i>p</i><sub>気体</sub> ＝ 大気圧 − 水の蒸気圧<br>
+    <div class="naru">実在気体は、<b>高温・低圧</b>で理想気体に近づく。</div>`},
+  {type:'num', id:'n6', tag:'do', vid:'c73_9', vch:'第3章', q:'He 1.0 mol と Ar 3.0 mol の混合気体。全圧 2.0×10⁵ Pa のとき、He の分圧は？', ans:0.50, unit:'×10⁵ Pa',
+    hint:'He のモル分率は 1.0／4.0', naru:'2.0 × ¼ ＝ <b>0.50×10⁵ Pa</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'c73_5', vch:'第3章', q:'2.0 L の容器に N₂ 3.0×10⁵ Pa、3.0 L の容器に O₂ 1.0×10⁵ Pa。つないで温度一定。全圧は？', ans:1.8, unit:'×10⁵ Pa',
+    hint:'それぞれ 5.0 L に広がる（ボイル）。N₂：3.0 × 2.0／5.0、O₂：1.0 × 3.0／5.0', naru:'1.2 ＋ 0.60 ＝ <b>1.8×10⁵ Pa</b>。'},
+  {type:'num', id:'n8', tag:'solve', vid:'c73_4', vch:'第3章', q:'N₂ 0.80・O₂ 0.20（モル分率）の空気の平均分子量は？', ans:28.8, unit:'',
+    hint:'28 × 0.80 ＋ 32 × 0.20', naru:'22.4 ＋ 6.4 ＝ <b>28.8</b>（約 29）。'},
+  {type:'num', id:'n9', tag:'solve', vid:'c73_6', vch:'第3章', q:'27 ℃・大気圧 1.013×10⁵ Pa で水上置換で H₂ を集めた。H₂ の分圧は？（27 ℃ の水の蒸気圧 0.036×10⁵ Pa）', ans:0.977, unit:'×10⁵ Pa',
+    hint:'中は H₂ と水蒸気の混合気体。', naru:'1.013 − 0.036 ＝ <b>0.977×10⁵ Pa</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c73_7', vch:'第3章', q:'実在気体が理想気体に近づくのは？', opts:['高温・低圧','低温・高圧','高温・高圧'], ans:0,
+    hint:'分子間力と、分子自身の体積が無視できる条件。', naru:'<b>高温</b>なら熱運動が分子間力に勝ち、<b>低圧</b>なら分子の体積が無視できる。'},
+  {type:'why', q:'なんで？　メタンを圧縮していくと、はじめは <i>PV</i>／<i>nRT</i> が 1 より小さくなる。', a:'分子どうしが<b>引き合う</b>ので、かべを押す力が弱まり、圧力が理想気体より小さくなるから。さらに圧縮すると、分子自身の体積がきいて 1 より大きくなる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '溶ける量と、溶液の性質', sub: '溶解度・ヘンリーの法則・沸点上昇・浸透圧', kamoku: '化学',
+  video: {ch:'第4章', title:'基礎講座 化学 分野7 第4章「溶解と溶解度」', len:'7分', src:'kiso_c7_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野7 第5章「希薄溶液の性質」', len:'7分', src:'kiso_c7_05.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 溶解度から、再結晶で出る量を計算できる<br>② ヘンリーの法則を使える<br>③ 沸点上昇・凝固点降下・浸透圧を「粒子の数」で計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野7 第4章 溶解と溶解度」「第5章 希薄溶液の性質」を扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 溶けるもの・溶ける量</td><td>第4章 p.3〜p.10</td></tr>
+    <tr><td>2. 希薄溶液の性質</td><td>第5章 p.2〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約8分）</button>`},
+  {sec:'1. 溶けるもの・溶ける量（14分）'},
+  {type:'info', tag:'see', q:'溶解度', html:`
+    似たものどうしが溶け合う（極性は極性に、無極性は無極性に）。<br>
+    固体の溶解度＝<b>水 100 g</b> に溶ける最大の質量 [g]。KNO₃：20 ℃ 31.6、40 ℃ 63.9、60 ℃ 109<br>
+    <b>ヘンリーの法則</b>：溶ける気体の<b>物質量</b>は、その気体の圧力（分圧）に比例。`},
+  {type:'choice', id:'c1', tag:'think', vid:'c74_3', q:'ヨウ素 I₂ がよく溶けるのは？', opts:['ヘキサン','水'], ans:0,
+    hint:'I₂ は無極性分子。', naru:'無極性どうしの<b>ヘキサン</b>によく溶ける（紫色）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c74_4', q:'NaCl が水に溶けるとき、Na⁺ のまわりで起こっていることは？', opts:['水分子の O 側が Na⁺ を向いてとり囲む（水和）','水分子の H 側が Na⁺ を向く','何もとり囲まない'], ans:0,
+    hint:'水分子の O はわずかに −、H はわずかに ＋。', naru:'O 側（わずかに −）が Na⁺ を向いて<b>水和</b>する。'},
+  {type:'num', id:'n1', tag:'do', vid:'c74_10', q:'40 ℃ の水 50 g に、KNO₃ は最大何 g 溶ける？（40 ℃：63.9）', ans:32, unit:'g',
+    hint:'溶解度は水 100 g あたり。', naru:'63.9 × 50／100 ≒ <b>32 g</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c74_6', q:'60 ℃ の KNO₃ 飽和溶液 209 g を 20 ℃ に冷やすと、何 g 出てくる？', ans:77, unit:'g',
+    hint:'209 g ＝ 水 100 g ＋ KNO₃ 109 g', naru:'109 − 31.6 ＝ 77.4 ≒ <b>77 g</b>。'},
+  {type:'num', id:'n3', tag:'boss', vid:'c74_9', q:'60 ℃ の KNO₃ 飽和溶液 <b>100 g</b> を 20 ℃ に冷やすと、何 g 出てくる？', ans:37, unit:'g',
+    hint:'飽和溶液 209 g で 77.4 g 出る。比で。', naru:'77.4 × 100／209 ≒ <b>37 g</b>。「溶液 100 g」と「水 100 g」を区別する。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c74_8', q:'20 ℃・1.0×10⁵ Pa で水 1.0 L に O₂ は 1.4×10⁻³ mol 溶ける。5.0×10⁵ Pa では？', ans:7.0, unit:'×10⁻³ mol',
+    hint:'物質量は圧力に比例。', naru:'1.4 × 5.0 ＝ <b>7.0×10⁻³ mol</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c74_9', q:'圧力を 2 倍にしたとき、溶けた気体を「その圧力で」測った体積は？', opts:['変わらない','2 倍','½'], ans:0,
+    hint:'物質量は 2 倍。でも圧力 2 倍の気体の体積は？', naru:'物質量 2 倍 × 体積 ½ → <b>変わらない</b>。'},
+  {sec:'2. 希薄溶液の性質（14分）'},
+  {type:'info', tag:'see', q:'沸点上昇・凝固点降下・浸透圧', html:`
+    <div class="fml">Δ<i>t</i> ＝ <i>K</i> × <i>m</i></div>
+    <i>m</i>：質量モル濃度（溶媒 1 kg あたりの<b>粒子</b>の mol）。水 <i>K</i><sub>b</sub> ＝ 0.52、<i>K</i><sub>f</sub> ＝ 1.85 K·kg/mol<br>
+    浸透圧 Π ＝ <i>cRT</i>（<i>c</i>：粒子の mol/L）
+    <div class="naru">電解質は粒子の数で：NaCl ×2、CaCl₂ ×3。</div>`},
+  {type:'num', id:'n5', tag:'do', vid:'c75_6', vch:'第5章', q:'グルコース（分子量 180）18 g を水 500 g に溶かした。質量モル濃度は？', ans:0.20, unit:'mol/kg',
+    hint:'0.10 mol ÷ 0.500 kg', naru:'<b>0.20 mol/kg</b>。割るのは溶媒の kg。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c75_6', vch:'第5章', q:'その溶液の凝固点降下度は？（<i>K</i><sub>f</sub> ＝ 1.85）', ans:0.37, unit:'K',
+    hint:'Δt ＝ 1.85 × 0.20', naru:'<b>0.37 K</b>。凝固点は −0.37 ℃。'},
+  {type:'num', id:'n7', tag:'solve', vid:'c75_7', vch:'第5章', q:'0.10 mol/kg の NaCl 水溶液の沸点上昇度は？（<i>K</i><sub>b</sub> ＝ 0.52、完全に電離）', ans:0.104, unit:'K', tol:0.05,
+    hint:'NaCl → Na⁺ ＋ Cl⁻ で粒子は 2 倍。', naru:'0.52 × 0.20 ＝ 0.104 ≒ <b>0.10 K</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c75_10', vch:'第5章', q:'どれも 0.10 mol/kg。凝固点がいちばん低いのは？', opts:['CaCl₂','NaCl','グルコース'], ans:0,
+    hint:'粒子の濃度がいちばん大きいのは？', naru:'CaCl₂ は粒子 3 倍（0.30 mol/kg）→ <b>いちばん下がる</b>。'},
+  {type:'num', id:'n8', tag:'boss', vid:'c75_8', vch:'第5章', q:'0.020 mol/L のグルコース水溶液の 27 ℃ での浸透圧は？（<i>R</i> ＝ 8.3×10³）', ans:4.98, unit:'×10⁴ Pa', tol:0.03,
+    hint:'Π ＝ cRT ＝ 0.020 × 8.3×10³ × 300', naru:'4.98×10⁴ ≒ <b>5.0×10⁴ Pa</b>。'},
+  {type:'why', q:'なんで？　冬の道路に塩化カルシウムをまくと、凍りにくくなる。', a:'溶けた CaCl₂ が Ca²⁺ と 2Cl⁻ の<b>3つの粒子</b>に分かれ、水の<b>凝固点が下がる</b>から。同じ物質量でも、粒子が多いほど効く。'}
+  ]
+});
+
+LESSONS.push({
+  no: 704, field: 7, label: '分野7 第4回', title: 'コロイド', sub: '大きな粒子が散らばった液', kamoku: '化学',
+  video: {ch:'第6章', title:'基礎講座 化学 分野7 第6章「コロイド」', len:'7分', src:'kiso_c7_06.mp4'},
+  goal: '<b>今日のゴール</b><br>① コロイド粒子の大きさと、半透膜を通らないことがわかる<br>② 4つの性質を区別できる<br>③ 凝析・塩析と、効くイオンを選べる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野7 第6章 コロイド」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第6章（PDF のページ）</th></tr>
+    <tr><td>1. 大きさと性質</td><td>p.3〜p.5・p.8</td></tr>
+    <tr><td>2. 凝析と塩析</td><td>p.6・p.7・p.9・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. 大きさと性質（10分）'},
+  {type:'info', tag:'see', q:'コロイド粒子', html:`
+    直径 約 10⁻⁹〜10⁻⁷ m。ろ紙は通るが、<b>半透膜は通らない</b>。<br>
+    性質：<b>チンダル現象</b>（光の通り道が見える）・<b>ブラウン運動</b>（不規則な動き）・<b>透析</b>（半透膜で小さなイオンを除く）・<b>電気泳動</b>（帯電して電極へ）`},
+  {type:'choice', id:'c1', tag:'think', vid:'c76_4', q:'コロイド粒子の直径はおよそ？', opts:['10⁻⁹〜10⁻⁷ m','10⁻¹⁰ m','10⁻³ m'], ans:0,
+    hint:'イオン・分子（10⁻¹⁰ m）より大きく、沈む粒子より小さい。', naru:'<b>10⁻⁹〜10⁻⁷ m</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c76_4', q:'セロハン（半透膜）を通り<b>ぬけられない</b>のは？', opts:['デンプンのコロイド粒子','Na⁺','水分子'], ans:0,
+    hint:'半透膜は、小さなものだけを通す。', naru:'<b>コロイド粒子</b>は通れない。これを使うのが透析。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c76_5', q:'限外顕微鏡で見ると、コロイド粒子がふるえるように動いている。この現象と原因は？', opts:['ブラウン運動：まわりの水分子が不規則にぶつかる','チンダル現象：光を散乱する','電気泳動：帯電している'], ans:0,
+    hint:'動いているのは粒子自身。', naru:'<b>ブラウン運動</b>。水分子の熱運動の証拠でもある。'},
+  {type:'choice', id:'c4', tag:'solve', vid:'c76_8', q:'人工透析で、血液から小さな不要物を取りのぞく。関係する性質は？', opts:['透析','電気泳動','塩析'], ans:0,
+    hint:'半透膜を使う。', naru:'<b>透析</b>。'},
+  {sec:'2. 凝析と塩析（10分）'},
+  {type:'info', tag:'see', q:'疎水コロイドと親水コロイド', html:`
+    <b>疎水コロイド</b>（Fe(OH)₃、粘土、炭素）＋<b>少量</b>の電解質 → <b>凝析</b><br>
+    <b>親水コロイド</b>（デンプン、ゼラチン、タンパク質）＋<b>多量</b>の電解質 → <b>塩析</b><br>
+    <div class="naru">凝析に効くのは、<b>反対の符号</b>で<b>価数の大きい</b>イオン。保護コロイド：疎水コロイドを親水コロイドで包み、凝析しにくくする。</div>`},
+  {type:'choice', id:'c5', tag:'think', vid:'c76_7', q:'水酸化鉄(Ⅲ)のコロイドを電気泳動すると陰極側へ動いた。粒子の電荷は？', opts:['正','負'], ans:0,
+    hint:'陰極は − の電極。', naru:'− に引かれたので<b>正</b>。'},
+  {type:'choice', id:'c6', tag:'solve', vid:'c76_7', q:'その水酸化鉄(Ⅲ)コロイドを、最も少ない物質量で凝析させるのは？', opts:['Na₃PO₄','Na₂SO₄','NaCl'], ans:0,
+    hint:'正のコロイドには陰イオン。価数が大きいのは？', naru:'PO₄³⁻（3価）が最も効く → <b>Na₃PO₄</b>。'},
+  {type:'choice', id:'c7', tag:'solve', vid:'c76_10', q:'負に帯電した粘土のコロイドを凝析させるのに最も有効なのは？', opts:['AlCl₃','MgCl₂','NaCl'], ans:0,
+    hint:'負のコロイドには陽イオン。', naru:'Al³⁺（3価）→ <b>AlCl₃</b>。'},
+  {type:'choice', id:'c8', tag:'solve', vid:'c76_8', q:'豆乳ににがり（MgCl₂ など）を多めに加えて豆腐をつくる。これは？', opts:['塩析','凝析','透析'], ans:0,
+    hint:'タンパク質は親水コロイド。', naru:'親水コロイド＋多めの電解質 → <b>塩析</b>。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'c76_8', q:'墨汁に「にかわ」を加えると、炭素の粒子が沈みにくくなる。にかわのはたらきは？', opts:['保護コロイド','凝析','チンダル現象'], ans:0,
+    hint:'親水コロイドが、疎水コロイドを包む。', naru:'<b>保護コロイド</b>。'},
+  {type:'why', q:'なんで？　河口には、川が運んだ土砂がたまりやすい。', a:'川の水の粘土は<b>負に帯電した疎水コロイド</b>。海水の電解質（Na⁺・Mg²⁺ など）で電荷が打ち消され、<b>凝析</b>して沈むから。'}
+  ]
+});
+
+// なっとく化学 分野8「反応の速さと平衡」（化学）　4回
+Object.assign(VMAP,{
+ c81_3:'p.3 見る「メタンが燃えると」', c81_4:'p.4 かたち「書き方」', c81_5:'p.5 かたち「名前」', c81_6:'p.6 例題1', c81_7:'p.7 例題2', c81_8:'p.8 つまずき注意', c81_9:'p.9 練習',
+ c82_3:'p.3 見る「2つの道」', c82_4:'p.4 かたち「ヘスの法則」', c82_5:'p.5 かたち「生成・結合」', c82_6:'p.6 例題1', c82_7:'p.7 例題2', c82_8:'p.8 つまずき注意', c82_9:'p.9 練習',
+ c83_3:'p.3 見る「泡の出かた」', c83_4:'p.4 かたち「速さの式」', c83_5:'p.5 かたち「4つの条件」', c83_6:'p.6 かたち「活性化エネルギー」', c83_7:'p.7 例題1', c83_8:'p.8 例題2', c83_9:'p.9 つまずき注意', c83_10:'p.10 練習',
+ c84_3:'p.3 見る「途中で止まる」', c84_4:'p.4 かたち「可逆反応と平衡」', c84_5:'p.5 見る「色で見る」', c84_6:'p.6 かたち「ルシャトリエの原理」', c84_7:'p.7 例題1', c84_8:'p.8 例題2', c84_9:'p.9 つまずき注意', c84_10:'p.10 練習',
+ c85_3:'p.3 見る「濃度のきまり」', c85_4:'p.4 かたち「化学平衡の法則」', c85_5:'p.5 かたち「圧平衡定数・固体」', c85_6:'p.6 例題1', c85_7:'p.7 例題2', c85_8:'p.8 つまずき注意', c85_9:'p.9 練習',
+ c85a_3:'付録 p.3 見る「その瞬間」', c85a_4:'付録 p.4 かたち「Q と K」', c85a_5:'付録 p.5 かたち「圧力」', c85a_6:'付録 p.6 かたち「温度と触媒」', c85a_7:'付録 p.7 例題',
+ c86_3:'p.3 見る「pH がちがう」', c86_4:'p.4 かたち「電離定数」', c86_5:'p.5 かたち「水のイオン積」', c86_6:'p.6 例題1', c86_7:'p.7 かたち「緩衝液」', c86_8:'p.8 例題2', c86_9:'p.9 つまずき注意', c86_10:'p.10 練習',
+ c87_3:'p.3 見る「白い沈殿」', c87_4:'p.4 かたち「溶解度積」', c87_5:'p.5 かたち「沈殿の判定」', c87_6:'p.6 例題1', c87_7:'p.7 例題2', c87_8:'p.8 つまずき注意', c87_9:'p.9 練習'
+});
+
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '反応エンタルピーとヘスの法則', sub: '熱の出入りを Δ<i>H</i> で表し、足し引きで求める', kamoku: '化学',
+  video: {ch:'第1章', title:'基礎講座 化学 分野8 第1章「反応エンタルピー」', len:'7分', src:'kiso_c8_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野8 第2章「ヘスの法則」', len:'8分', src:'kiso_c8_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 発熱は Δ<i>H</i> ＜ 0、吸熱は Δ<i>H</i> ＞ 0<br>② 物質量から熱の量を計算できる<br>③ 反応式の足し引き（ヘスの法則）で Δ<i>H</i> を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野8 第1章 反応エンタルピー」と「第2章 ヘスの法則」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. Δ<i>H</i> の符号</td><td>第1章 p.3〜p.5・p.8</td></tr>
+    <tr><td>2. 熱の量の計算</td><td>第1章 p.6・p.7・p.9</td></tr>
+    <tr><td>3. ヘスの法則</td><td>第2章 p.3〜p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. Δ<i>H</i> の符号（7分）'},
+  {type:'info', tag:'see', q:'Δ<i>H</i> ＝（後のエンタルピー）−（前のエンタルピー）', html:`
+    <div class="fml">CH₄（気）＋ 2O₂（気）→ CO₂（気）＋ 2H₂O（液）　Δ<i>H</i> ＝ −891 kJ</div>
+    物質が持つエネルギー（エンタルピー）が<b>下がった分</b>が、熱としてまわりに出る。
+    <div class="naru"><b>発熱</b>：Δ<i>H</i> ＜ 0（マイナス）　<b>吸熱</b>：Δ<i>H</i> ＞ 0（プラス）。物質の側から見る。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'c81_8', q:'「水素 1 mol が燃えて液体の水になると、286 kJ の熱が出る」。Δ<i>H</i> は？', opts:['−286 kJ','＋286 kJ','0 kJ'], ans:0,
+    hint:'熱がまわりに出る ＝ 物質のエンタルピーは？', naru:'熱が出る → 物質のエンタルピーが<b>へる</b> → <b>−286 kJ</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c81_5', q:'「生成エンタルピー」の式で、正しいのはどれ？', opts:['½N₂（気）＋ 3⁄2H₂（気）→ NH₃（気）','N₂（気）＋ 3H₂（気）→ 2NH₃（気）','NH₃（気）→ ½N₂（気）＋ 3⁄2H₂（気）'], ans:0,
+    hint:'化合物 1 mol を、単体からつくる式。', naru:'生成エンタルピーは<b>化合物 1 mol</b> を単体からつくるときの値。係数に ½ が出てよい。'},
+  {sec:'2. 熱の量の計算（8分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'c81_7', q:'メタンの燃焼エンタルピーは −891 kJ/mol。メタン 8.00 g（CH₄ ＝ 16.0）を完全燃焼させると、何 kJ の熱が出る？', ans:446, unit:'kJ',
+    hint:'まず物質量：8.00 ÷ 16.0。そのあと 891 をかける。', naru:'0.500 mol × 891 ＝ 445.5 → <b>446 kJ</b>。出る熱の量はプラスの数で答える。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c81_9', q:'黒鉛の燃焼エンタルピーは −394 kJ/mol。197 kJ の熱が出たとき、燃えた黒鉛は何 g？（C ＝ 12）', ans:6.0, unit:'g',
+    hint:'197 ÷ 394 で物質量。', naru:'0.500 mol × 12 ＝ <b>6.0 g</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c81_8', q:'H₂O（液）と H₂O（気）をつくる反応で、Δ<i>H</i> がちがうのはなぜ？', opts:['水が蒸発するのに熱が必要だから','気体のほうが重いから','ちがわない'], ans:0,
+    hint:'液体の水を気体にするには？', naru:'水の蒸発には 1 mol あたり約 44 kJ 必要。だから<b>状態（気・液・固）を必ず書く</b>。'},
+  {sec:'3. ヘスの法則（12分）'},
+  {type:'info', tag:'see', q:'ヘスの法則', html:`Δ<i>H</i> の合計は<b>はじめと終わりの状態だけ</b>で決まり、途中の道すじによらない。<br>だから反応式は<b>数式のように足し引き</b>してよい（Δ<i>H</i> もいっしょに）。
+    <div class="fml">C ＋ O₂ → CO₂　−394 kJ<br>CO ＋ ½O₂ → CO₂　−283 kJ</div>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>`},
+  {type:'num', id:'n3', tag:'do', vid:'c82_3', vch:'第2章', q:'上の2つの式から、C（黒鉛）＋ ½O₂ → CO の Δ<i>H</i> を求めよう。（符号も入れる）', ans:-111, unit:'kJ',
+    hint:'1つめの式 − 2つめの式 で CO₂ が消える。', naru:'−394 −（−283）＝ <b>−111 kJ</b>。直接ははかれない反応の Δ<i>H</i> が求まる。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c82_6', vch:'第2章', q:'燃焼エンタルピー C（黒鉛）−394、H₂ −286、CH₄ −891〔kJ/mol〕。メタンの生成エンタルピーは？（符号も）', ans:-75, unit:'kJ/mol',
+    hint:'燃焼エンタルピーからなら（反応物の和）−（生成物の和）。C ＋ 2H₂ → CH₄', naru:'−394 ＋ 2 ×（−286）−（−891）＝ <b>−75 kJ/mol</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c82_7', vch:'第2章', q:'結合エネルギー H−H 436、Cl−Cl 243、H−Cl 432〔kJ/mol〕。H₂ ＋ Cl₂ → 2HCl の Δ<i>H</i> は？（符号も）', ans:-185, unit:'kJ',
+    hint:'（切る結合）−（できる結合）。H−Cl は 2 つできる。', naru:'436 ＋ 243 − 2 × 432 ＝ <b>−185 kJ</b>（発熱）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c82_8', vch:'第2章', q:'生成エンタルピーから Δ<i>H</i> を求める式は？', opts:['（生成物の和）−（反応物の和）','（反応物の和）−（生成物の和）','（生成物の和）＋（反応物の和）'], ans:0,
+    hint:'単体を出発点にして、反応物を経由する道と、生成物に直接行く道。', naru:'生成エンタルピーなら<b>生成物 − 反応物</b>。燃焼エンタルピーのときは逆になる。迷ったら道すじを図に。'},
+  {type:'num', id:'n6', tag:'boss', vid:'c82_9', vch:'第2章', q:'生成エンタルピー CO₂ −394、H₂O（液）−286、C₂H₅OH（液）−277〔kJ/mol〕。エタノールの燃焼エンタルピーは？（符号も）', ans:-1369, unit:'kJ/mol',
+    hint:'C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O。O₂ は単体で 0。', naru:'2 ×（−394）＋ 3 ×（−286）−（−277）＝ −788 − 858 ＋ 277 ＝ <b>−1369 kJ/mol</b>。'},
+  {type:'why', q:'なんで？　はかれない反応の Δ<i>H</i> が、ほかの反応の Δ<i>H</i> の足し引きで求まるのは？',
+    a:'エンタルピーは「高さ」のようなもの。出発点と終点が同じなら、どの道を通っても下がった高さの合計は同じ（<b>ヘスの法則</b>）。だから、はかれる反応をつないだ道で計算できる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: '反応の速さ', sub: '速さの計算と、速さを変える条件', kamoku: '化学',
+  video: {ch:'第3章', title:'基礎講座 化学 分野8 第3章「反応の速さ」', len:'7分', src:'kiso_c8_03.mp4'},
+  goal: '<b>今日のゴール</b><br>① 反応の速さ ＝ 濃度の変化 ÷ 時間 を計算できる<br>② 速度式から、濃度を変えたときの速さを出せる<br>③ 活性化エネルギーと触媒のはたらきを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野8 第3章 反応の速さ」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 速さの計算</td><td>p.3・p.4・p.7</td></tr>
+    <tr><td>2. 速度式</td><td>p.4・p.8</td></tr>
+    <tr><td>3. 条件と触媒</td><td>p.5・p.6・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 速さの計算（8分）'},
+  {type:'info', tag:'see', q:'反応の速さ', html:`<div class="fml"><i>v</i> ＝（濃度の変化の大きさ）÷（かかった時間）</div>
+    単位は mol/(L·s) や mol/(L·min)。反応物ならへった量、生成物ならふえた量。`},
+  {type:'num', id:'n1', tag:'solve', vid:'c83_7', q:'[H₂O₂] が 1.0 分間に 0.80 mol/L から 0.60 mol/L になった。平均の分解速度は？', ans:0.20, unit:'mol/(L·min)',
+    hint:'へった濃度 ÷ 時間', naru:'(0.80 − 0.60) ÷ 1.0 ＝ <b>0.20 mol/(L·min)</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c83_7', q:'同じ 1.0 分間の平均の濃度を使うと、速度定数 <i>k</i>（<i>v</i> ＝ <i>k</i>[H₂O₂]）は？', ans:0.29, unit:'/min',
+    hint:'平均の濃度は (0.80 ＋ 0.60) ÷ 2。k ＝ v ÷ [H₂O₂]', naru:'0.20 ÷ 0.70 ≒ <b>0.29 /min</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c83_10', q:'ある物質の濃度が 40 秒間に 0.50 mol/L から 0.30 mol/L にへった。平均の反応速度は何 × 10⁻³ mol/(L·s)？', ans:5.0, unit:'× 10⁻³ mol/(L·s)',
+    hint:'0.20 ÷ 40', naru:'0.0050 ＝ <b>5.0 × 10⁻³ mol/(L·s)</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'c83_3', q:'過酸化水素の分解で、泡の出かたがだんだん弱くなるのはなぜ？', opts:['過酸化水素の濃度がへるから','触媒がへるから','温度が下がるから'], ans:0,
+    hint:'速さは何に比例している？', naru:'<i>v</i> ＝ <i>k</i>[H₂O₂]。<b>濃度がへる</b>ので、速さも小さくなる。触媒（MnO₂）はへらない。'},
+  {sec:'2. 速度式（6分）'},
+  {type:'num', id:'n4', tag:'solve', vid:'c83_8', q:'<i>v</i> ＝ <i>k</i>[H₂][I₂]。温度を変えずに [H₂] を 2 倍、[I₂] を 3 倍にすると、速さは何倍？', ans:6, unit:'倍',
+    hint:'それぞれの倍率をかける。', naru:'2 × 3 ＝ <b>6 倍</b>。温度が同じなので <i>k</i> は変わらない。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c83_10', q:'<i>v</i> ＝ <i>k</i>[A]² の反応で、[A] を 3 倍にすると速さは何倍？', ans:9, unit:'倍',
+    hint:'2乗に比例。', naru:'3² ＝ <b>9 倍</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c83_9', q:'2H₂O₂ → 2H₂O ＋ O₂ の速度式は、どうやって決まる？', opts:['実験で決める','反応式の係数で決まる（[H₂O₂]²）','いつも 1 乗'], ans:0,
+    hint:'係数が 2 でも、速度式は 1 乗だった。', naru:'速度式の形は<b>実験で決まる</b>。反応式の係数とは限らない。'},
+  {sec:'3. 条件と触媒（10分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'c83_5', q:'温度を上げると反応が速くなる、いちばんの理由は？', opts:['活性化エネルギーをこえられる粒子がふえるから','活性化エネルギーが小さくなるから','Δ<i>H</i> が大きくなるから'], ans:0,
+    hint:'山の高さは変わらない。変わるのは粒子の勢い。', naru:'温度を上げると、<b>勢いのある粒子がふえ</b>、山（活性化エネルギー）をこえられる粒子が多くなる。山を低くするのは触媒。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c83_10', q:'10 K 上げるごとに速さが 2 倍になる反応。温度を 30 K 上げると、速さは何倍？', ans:8, unit:'倍',
+    hint:'10 K ごとに 2 倍を 3 回。', naru:'2 × 2 × 2 ＝ <b>8 倍</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c83_6', q:'触媒を加えると、変わるものはどれ？', opts:['活性化エネルギー','反応エンタルピー Δ<i>H</i>','反応物と生成物のエンタルピーの差'], ans:0,
+    hint:'触媒は「山」に関係する。', naru:'触媒は<b>低い山の道</b>をつくる。はじめと終わりの差 Δ<i>H</i> は変えない。'},
+  {type:'order', id:'o1', tag:'do', vid:'c83_5', q:'速さを変える4つの条件を、「粒子がぶつかる回数・場所がふえる」ものから順に並べよう。<br>（濃度 → 表面積 → 温度 → 触媒）', words:['濃度','表面積','温度','触媒'], sep:'　→　',
+    legend:'濃度・表面積：ぶつかる回数・場所がふえる／温度：山をこえる粒子がふえる／触媒：山が低くなる',
+    hint:'前の2つは「ぶつかる回数」、後ろの2つは「山（活性化エネルギー）」の話。', naru:'濃度・表面積は<b>衝突の回数</b>、温度・触媒は<b>山をこえられるか</b>。理由がちがう2組。'},
+  {type:'why', q:'なんで？　メタンの燃焼は大きな発熱（Δ<i>H</i> ＝ −891 kJ）なのに、ガス栓を開けただけでは燃えないのは？',
+    a:'反応の途中に高い山（<b>活性化エネルギー</b>）があり、常温ではこえられる粒子がほとんどないから。火をつけると山をこえるきっかけになり、出た熱でまわりも山をこえて燃え続ける。Δ<i>H</i> は「どれだけ」、活性化エネルギーは「どれだけ速く」に関係する。'}
+  ]
+});
+
+LESSONS.push({
+  no: 803, field: 8, label: '分野8 第3回', title: '化学平衡と平衡定数', sub: 'ルシャトリエの原理を、K で説明する', kamoku: '化学',
+  video: {ch:'第4章', title:'基礎講座 化学 分野8 第4章「化学平衡とルシャトリエの原理」', len:'7分', src:'kiso_c8_04.mp4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野8 第5章「平衡定数」', len:'7分', src:'kiso_c8_05.mp4'},
+            '付録': {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4'}},
+  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① 条件を変えたとき、平衡がどちらへ動くか言える<br>② 平衡定数 <i>K</i> を計算し、<i>K</i> から量を求められる<br>③ <i>Q</i> と <i>K</i> をくらべて、動く向きを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野8 第4章 化学平衡とルシャトリエの原理」「第5章 平衡定数」と、第5章の付録を扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 平衡の移動</td><td>第4章 p.4〜p.10</td></tr>
+    <tr><td>2. 平衡定数</td><td>第5章 p.3〜p.9</td></tr>
+    <tr><td>3. Q と K</td><td>第5章付録</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. 平衡の移動（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c84_4', q:'化学平衡の状態について、正しいのは？', opts:['正反応と逆反応が同じ速さで起こり続けている','反応が完全に止まっている','生成物と反応物の量が等しい'], ans:0,
+    hint:'見かけ上、変化が止まる。でも…', naru:'<i>v</i>（正）＝ <i>v</i>（逆）。<b>止まったのではなく</b>、行きと帰りが同じ速さで起こっている。量が等しいとは限らない。'},
+  {type:'info', tag:'see', q:'ルシャトリエの原理', html:`条件を変えると、<b>その変化をやわらげる向き</b>に平衡が移動する。
+    <div class="naru">濃度↑ → その物質がへる向き　圧力↑ → 気体の分子数がへる向き　温度↑ → 吸熱の向き　触媒 → 動かない</div>`},
+  {type:'choice', id:'c2', tag:'think', vid:'c84_7', q:'N₂ ＋ 3H₂ ⇄ 2NH₃（Δ<i>H</i> ＝ −92 kJ）。<b>圧力を上げる</b>と？', opts:['右へ','左へ','移動しない'], ans:0,
+    hint:'気体の分子の数：左は 1 ＋ 3、右は 2。', naru:'分子の数がへる向き＝<b>右へ</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c84_7', q:'同じ反応で、<b>温度を上げる</b>と？', opts:['左へ','右へ','移動しない'], ans:0,
+    hint:'右向きは発熱。吸熱の向きは？', naru:'温度↑ → 吸熱の向き＝<b>左へ</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c84_9', q:'H₂ ＋ I₂ ⇄ 2HI（すべて気体）。圧力を上げると？', opts:['移動しない','右へ','左へ'], ans:0,
+    hint:'左右の分子の数をくらべる。', naru:'左右とも 2 で同じ → <b>移動しない</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c84_8', q:'アンモニアの工業的製法で、触媒を使う理由は？', opts:['低めの温度でも速く平衡に着かせるため','平衡を右へ動かすため','Δ<i>H</i> を小さくするため'], ans:0,
+    hint:'触媒は平衡を動かさない。', naru:'低温ほど NH₃ は多いが遅い。触媒で<b>速さをかせぐ</b>。平衡の位置は変わらない。'},
+  {sec:'2. 平衡定数（12分）'},
+  {type:'info', tag:'see', q:'化学平衡の法則', html:`<div class="fml">H₂ ＋ I₂ ⇄ 2HI　　<i>K</i> ＝ [HI]² ÷ ([H₂][I₂])</div>
+    右辺が分子、左辺が分母、<b>係数が指数</b>。<i>K</i> は<b>温度だけ</b>で決まる。いつも<b>濃度（mol/L）</b>で入れる。
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {type:'num', id:'n1', tag:'solve', vid:'c85_6', vch:'第5章', q:'2.0 L の容器で平衡のとき、H₂ 0.40 mol、I₂ 0.40 mol、HI 3.2 mol。<i>K</i> は？', ans:64, unit:'',
+    hint:'まず濃度にする（÷ 2.0）。1.6² ÷ (0.20 × 0.20)', naru:'2.56 ÷ 0.040 ＝ <b>64</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c85_7', vch:'第5章', q:'<i>K</i> ＝ 64 の温度で、H₂ と I₂ を 1.0 mol ずつ入れた。平衡のとき HI は何 mol？', ans:1.6, unit:'mol',
+    hint:'x mol 反応すると、(2x)² ÷ (1.0 − x)² ＝ 64。平方根をとって 2x ÷ (1.0 − x) ＝ 8', naru:'x ＝ 0.80 → HI ＝ 2x ＝ <b>1.6 mol</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c85_9', vch:'第5章', q:'2NO₂ ⇄ N₂O₄ が平衡で [NO₂] ＝ 0.10、[N₂O₄] ＝ 0.050 mol/L。<i>K</i> は？', ans:5.0, unit:'L/mol',
+    hint:'<i>K</i> ＝ [N₂O₄] ÷ [NO₂]²', naru:'0.050 ÷ 0.010 ＝ <b>5.0 L/mol</b>。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c85_8', vch:'第5章', q:'平衡定数 <i>K</i> の値が変わるのは、どれを変えたとき？', opts:['温度','圧力','はじめの物質量'], ans:0,
+    hint:'平衡は動いても、<i>K</i> は…', naru:'<i>K</i> を変えるのは<b>温度だけ</b>。'},
+  {sec:'3. Q と K（8分）'},
+  {type:'info', tag:'see', q:'反応商 <i>Q</i>', html:`<i>K</i> と同じ形の式に<b>今の濃度</b>を入れた値が <i>Q</i>。
+    <div class="naru"><i>Q</i> ＜ <i>K</i> → 右へ　<i>Q</i> ＞ <i>K</i> → 左へ　<i>Q</i> ＝ <i>K</i> → 平衡</div>
+    <button class="vbtn" data-vid="ap">▶ 付録「ルシャトリエの原理の正体」を見る（約5分）</button>`},
+  {type:'num', id:'n4', tag:'do', vid:'c85a_3', vch:'付録', q:'<i>K</i> ＝ 64 で平衡（[H₂] ＝ [I₂] ＝ 0.20、[HI] ＝ 1.6）。H₂ を加えて [H₂] ＝ 0.40 にした瞬間の <i>Q</i> は？', ans:32, unit:'',
+    hint:'1.6² ÷ (0.40 × 0.20)', naru:'<i>Q</i> ＝ <b>32</b> ＜ <i>K</i> ＝ 64 → 右へ動く。加えた H₂ がへる向き＝ルシャトリエの原理どおり。'},
+  {type:'num', id:'n5', tag:'boss', vid:'c85a_7', vch:'付録', q:'2NO₂ ⇄ N₂O₄（<i>K</i> ＝ 5.0）が [NO₂] ＝ 0.10、[N₂O₄] ＝ 0.050 で平衡。体積を半分にした瞬間の <i>Q</i> は？', ans:2.5, unit:'L/mol',
+    hint:'濃度はどちらも 2 倍：0.10 ÷ 0.20²', naru:'<i>Q</i> ＝ <b>2.5</b> ＜ 5.0 → 右へ。赤褐色の NO₂ がへって色がうすくなる。'},
+  {type:'why', q:'なんで？　圧力を上げても H₂ ＋ I₂ ⇄ 2HI の平衡は動かないのに、N₂ ＋ 3H₂ ⇄ 2NH₃ は右へ動くのは？',
+    a:'体積を半分にすると濃度はすべて 2 倍。HI の式は分子も分母も 2 の 2 乗で <i>Q</i> は変わらない。NH₃ の式は分子 2²、分母 2 × 2³ で <i>Q</i> が ¼ になり <i>Q</i> ＜ <i>K</i> → 右へ。<b>分子の数がちがうときだけ <i>Q</i> がずれる</b>。'}
+  ]
+});
+
+LESSONS.push({
+  no: 804, field: 8, label: '分野8 第4回', title: '電離平衡・緩衝液・溶解度積', sub: '水溶液の中の平衡を計算する', kamoku: '化学',
+  video: {ch:'第6章', title:'基礎講座 化学 分野8 第6章「電離平衡と緩衝液」', len:'8分', src:'kiso_c8_06.mp4'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野8 第7章「溶解度積」', len:'6分', src:'kiso_c8_07.mp4'}},
+  math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① 弱酸の [H⁺] と pH を <i>K</i><sub>a</sub> から求められる<br>② 緩衝液のしくみと [H⁺] がわかる<br>③ 溶解度積から溶解度・沈殿の判定ができる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野8 第6章 電離平衡と緩衝液」「第7章 溶解度積」と同じことを扱います。pH の対数は、数学の基礎講座（指数・対数関数）も見られます。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 弱酸の pH</td><td>第6章 p.3〜p.6</td></tr>
+    <tr><td>2. 緩衝液</td><td>第6章 p.7・p.8</td></tr>
+    <tr><td>3. 溶解度積</td><td>第7章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約7分）</button>`},
+  {sec:'1. 弱酸の pH（10分）'},
+  {type:'info', tag:'see', q:'弱酸の電離平衡', html:`<div class="fml">CH₃COOH ⇄ CH₃COO⁻ ＋ H⁺　<i>K</i><sub>a</sub> ＝ [CH₃COO⁻][H⁺] ÷ [CH₃COOH]</div>
+    α が小さいとき <i>K</i><sub>a</sub> ≒ <i>c</i>α²　→　<b>[H⁺] ＝ √(<i>c</i><i>K</i><sub>a</sub>)</b>`},
+  {type:'num', id:'n1', tag:'solve', vid:'c86_6', q:'弱酸 HA 0.10 mol/L、<i>K</i><sub>a</sub> ＝ 1.0 × 10⁻⁵ mol/L。電離度 α は？', ans:0.010, unit:'',
+    hint:'α ＝ √(<i>K</i><sub>a</sub> ÷ <i>c</i>) ＝ √(1.0 × 10⁻⁴)', naru:'α ＝ <b>0.010</b>（1.0 × 10⁻²）。1 よりずっと小さいので、近似してよい。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c86_6', q:'その水溶液の pH は？', ans:3.0, unit:'',
+    hint:'[H⁺] ＝ <i>c</i>α ＝ 0.10 × 0.010', naru:'[H⁺] ＝ 1.0 × 10⁻³ → <b>pH ＝ 3.0</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c86_10', q:'弱酸 0.040 mol/L、<i>K</i><sub>a</sub> ＝ 2.5 × 10⁻⁵ mol/L。pH は？', ans:3.0, unit:'',
+    hint:'[H⁺] ＝ √(0.040 × 2.5 × 10⁻⁵) ＝ √(1.0 × 10⁻⁶)', naru:'[H⁺] ＝ 1.0 × 10⁻³ → <b>pH ＝ 3.0</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'c86_5', q:'25 ℃、[H⁺] ＝ 1.0 × 10⁻³ mol/L の水溶液。[OH⁻] は 10 の何乗 mol/L？（整数で）', ans:-11, unit:'乗',
+    hint:'[H⁺][OH⁻] ＝ 1.0 × 10⁻¹⁴', naru:'10⁻¹⁴ ÷ 10⁻³ ＝ <b>10⁻¹¹</b> mol/L。'},
+  {sec:'2. 緩衝液（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c86_7', q:'酢酸と酢酸ナトリウムの緩衝液に、少量の塩酸を加えた。H⁺ はどうなる？', opts:['CH₃COO⁻ と結びついて CH₃COOH になる','OH⁻ と中和される','そのまま残って pH が大きく下がる'], ans:0,
+    hint:'緩衝液には、酢酸イオンがたくさんある。', naru:'CH₃COO⁻ ＋ H⁺ → CH₃COOH。H⁺ が<b>つかまる</b>ので、pH はほとんど変わらない。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c86_8', q:'酢酸・酢酸ナトリウムどちらも 0.10 mol/L の緩衝液（<i>K</i><sub>a</sub> ＝ 1.8 × 10⁻⁵）。pH は？（log 2 ＝ 0.30、log 3 ＝ 0.48。小数第1位まで）', ans:4.7, unit:'',
+    hint:'[H⁺] ＝ <i>K</i><sub>a</sub> × (0.10 ÷ 0.10)。pH ＝ 5 − log 1.8', naru:'log 1.8 ＝ 0.30 ＋ 0.96 − 1 ＝ 0.26 → pH ＝ 4.74 ≒ <b>4.7</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c86_10', q:'酢酸 0.20 mol/L と酢酸ナトリウム 0.10 mol/L の緩衝液（<i>K</i><sub>a</sub> ＝ 1.8 × 10⁻⁵）。[H⁺] は何 × 10⁻⁵ mol/L？', ans:3.6, unit:'× 10⁻⁵ mol/L',
+    hint:'[H⁺] ＝ <i>K</i><sub>a</sub> × [酸] ÷ [塩]', naru:'1.8 × 10⁻⁵ × 2 ＝ <b>3.6 × 10⁻⁵ mol/L</b>。'},
+  {sec:'3. 溶解度積（12分）'},
+  {type:'info', tag:'see', q:'溶解度積', html:`<div class="fml">AgCl（固）⇄ Ag⁺ ＋ Cl⁻　<i>K</i><sub>sp</sub> ＝ [Ag⁺][Cl⁻]</div>
+    混ぜた<b>直後</b>の積 ＞ <i>K</i><sub>sp</sub> なら沈殿する。同じイオンがあると、とけにくくなる（共通イオン効果）。
+    <button class="vbtn" data-vid="all" data-vch="第7章">▶ 動画 第7章を見る（約7分）</button>`},
+  {type:'num', id:'n7', tag:'solve', vid:'c87_9', vch:'第7章', q:'塩 AB の <i>K</i><sub>sp</sub> ＝ 1.0 × 10⁻¹⁰ (mol/L)²。純水への溶解度は何 × 10⁻⁵ mol/L？', ans:1.0, unit:'× 10⁻⁵ mol/L',
+    hint:'<i>s</i>² ＝ <i>K</i><sub>sp</sub>', naru:'<i>s</i> ＝ √(1.0 × 10⁻¹⁰) ＝ <b>1.0 × 10⁻⁵ mol/L</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c87_7', vch:'第7章', q:'1.0 × 10⁻⁴ mol/L の AgNO₃ 10 mL と 1.0 × 10⁻⁴ mol/L の NaCl 10 mL を混ぜた（<i>K</i><sub>sp</sub> ＝ 1.8 × 10⁻¹⁰）。AgCl は？', opts:['沈殿する','沈殿しない','どちらとも言えない'], ans:0,
+    hint:'混ぜると体積 2 倍 → どちらも 5.0 × 10⁻⁵。積は？', naru:'(5.0 × 10⁻⁵)² ＝ 2.5 × 10⁻⁹ ＞ 1.8 × 10⁻¹⁰ → <b>沈殿する</b>。'},
+  {type:'num', id:'n8', tag:'boss', vid:'c87_8', vch:'第7章', q:'0.010 mol/L の NaCl 水溶液に、AgCl は何 × 10⁻⁸ mol/L とける？（<i>K</i><sub>sp</sub> ＝ 1.8 × 10⁻¹⁰）', ans:1.8, unit:'× 10⁻⁸ mol/L',
+    hint:'[Cl⁻] ≒ 0.010。[Ag⁺] ＝ <i>K</i><sub>sp</sub> ÷ 0.010', naru:'1.8 × 10⁻¹⁰ ÷ 0.010 ＝ <b>1.8 × 10⁻⁸ mol/L</b>。純水（約 1.3 × 10⁻⁵）よりずっと少ない＝共通イオン効果。'},
+  {type:'why', q:'なんで？　0.10 mol/L の塩酸と酢酸で、pH が 1.0 と約 2.9 にちがうのは？',
+    a:'塩酸はほぼ全部電離するが、酢酸の電離は<b>平衡</b>で、<i>K</i><sub>a</sub> が小さいため 100 個に 1 個くらいしか電離しない。[H⁺] が約 75 分の 1 なので、pH が約 1.9 大きくなる。'}
+  ]
+});
+
+// なっとく化学 分野9「無機物質」（化学）　3回
+Object.assign(VMAP,{
+ c91_3:'p.3 見る「4つのハロゲン単体」', c91_4:'p.4 かたち「酸化力の順」', c91_5:'p.5 かたち「塩素のつくり方」', c91_6:'p.6 かたち「ハロゲン化水素・銀」', c91_7:'p.7 例題1', c91_8:'p.8 例題2', c91_9:'p.9 つまずき注意', c91_10:'p.10 練習',
+ c92_2:'p.2 ふり返り「気体の集め方」', c92_3:'p.3 見る「色とにおい」', c92_4:'p.4 かたち「酸素・硫黄」', c92_5:'p.5 かたち「硫酸」', c92_6:'p.6 かたち「窒素・リン」', c92_7:'p.7 例題1', c92_8:'p.8 例題2', c92_9:'p.9 つまずき注意', c92_10:'p.10 練習',
+ c93_3:'p.3 見る「炎色反応」', c93_4:'p.4 かたち「炭素とケイ素」', c93_5:'p.5 かたち「アルカリ金属と2族」', c93_6:'p.6 かたち「両性金属」', c93_7:'p.7 例題1', c93_8:'p.8 例題2', c93_9:'p.9 つまずき注意', c93_10:'p.10 練習',
+ c94_3:'p.3 見る「イオンの色」', c94_4:'p.4 かたち「鉄」', c94_5:'p.5 かたち「銅と銀」', c94_6:'p.6 かたち「錯イオン」', c94_7:'p.7 例題1', c94_8:'p.8 例題2', c94_9:'p.9 つまずき注意', c94_10:'p.10 練習',
+ c95_3:'p.3 見る「1つずつ取り出す」', c95_4:'p.4 かたち「試薬ごとの沈殿」', c95_5:'p.5 かたち「なぜこの順番」', c95_6:'p.6 例題1', c95_7:'p.7 例題2', c95_8:'p.8 つまずき注意', c95_9:'p.9 練習'
+});
+
+LESSONS.push({
+  no: 901, field: 9, label: '分野9 第1回', title: '非金属の元素', sub: 'ハロゲン・酸素・硫黄・窒素・リン', kamoku: '化学',
+  video: {ch:'第1章', title:'基礎講座 化学 分野9 第1章「ハロゲン」', len:'7分', src:'kiso_c9_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野9 第2章「酸素・硫黄・窒素・リン」', len:'8分', src:'kiso_c9_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① ハロゲンの色・状態・酸化力の順がわかる<br>② 気体のつくり方・集め方・乾燥のしかたを選べる<br>③ 製法の反応式から量を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野9 第1章 ハロゲン」「第2章 酸素・硫黄・窒素・リン」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ハロゲン</td><td>第1章 p.3〜p.10</td></tr>
+    <tr><td>2. 気体の性質と集め方</td><td>第2章 p.2〜p.4・p.8</td></tr>
+    <tr><td>3. 硫酸・硝酸の製法</td><td>第2章 p.5〜p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
+  {sec:'1. ハロゲン（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c91_3', q:'常温で<b>液体</b>のハロゲンの単体は？', opts:['臭素 Br₂（赤褐色）','ヨウ素 I₂（黒紫色）','塩素 Cl₂（黄緑色）'], ans:0,
+    hint:'F₂・Cl₂ は気体、I₂ は固体。', naru:'<b>臭素</b>。分子が大きいほど分子間力が強く、気体 → 液体 → 固体。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c91_7', q:'反応が<b>起こる</b>組み合わせは？', opts:['KI 水溶液 ＋ Cl₂','KCl 水溶液 ＋ Br₂','KBr 水溶液 ＋ I₂'], ans:0,
+    hint:'酸化力 F₂ ＞ Cl₂ ＞ Br₂ ＞ I₂。強い単体 ＋ 弱いほうのイオン。', naru:'Cl₂ が I⁻ から電子をうばう：2KI ＋ Cl₂ → 2KCl ＋ I₂。'},
+  {type:'order', id:'o1', tag:'do', vid:'c91_5', q:'塩素をつくって集める順に並べよう。', words:['MnO₂ ＋ 濃塩酸を加熱','水に通す','濃硫酸に通す','下方置換'], sep:'　→　',
+    legend:'水：HCl をとる／濃硫酸：水分をとる／Cl₂ は空気より重く水にとける',
+    hint:'乾燥（濃硫酸）は最後。先に水を通すと、水分が入るから。', naru:'発生 → <b>水</b>（HCl をとる）→ <b>濃硫酸</b>（乾燥）→ 下方置換。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c91_8', q:'MnO₂ 8.7 g（MnO₂ ＝ 87）と十分な濃塩酸を加熱。発生する Cl₂ は標準状態で何 L？（22.4 L/mol）', ans:2.2, unit:'L',
+    hint:'MnO₂ ＋ 4HCl → MnCl₂ ＋ 2H₂O ＋ Cl₂。MnO₂ 1 mol → Cl₂ 1 mol', naru:'0.10 mol × 22.4 ＝ 2.24 ≒ <b>2.2 L</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c91_6', q:'フッ化水素について、正しいのは？', opts:['水溶液は弱酸で、ガラスをとかす','水溶液は強酸','AgF は水にとけない白い沈殿'], ans:0,
+    hint:'H と F の結びつきが強い。', naru:'HF は<b>弱酸</b>でガラス（SiO₂）をとかす。AgF は水にとける。'},
+  {sec:'2. 気体の性質と集め方（10分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c92_3', q:'<b>赤褐色</b>の気体は？', opts:['NO₂','NO','SO₂'], ans:0,
+    hint:'NO は無色。空気にふれると…', naru:'<b>NO₂</b>（二酸化窒素）。NO は無色で、空気中で NO₂ に変わる。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c92_8', q:'アンモニアの乾燥剤として正しいのは？', opts:['ソーダ石灰','濃硫酸','塩化カルシウム'], ans:0,
+    hint:'NH₃ は塩基性。酸と中和する。CaCl₂ とは結びつく。', naru:'塩基性の<b>ソーダ石灰</b>。濃硫酸は中和、CaCl₂ は CaCl₂·8NH₃ をつくってしまう。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c92_2', q:'アンモニアの集め方は？', opts:['上方置換','下方置換','水上置換'], ans:0,
+    hint:'水にとけやすい。分子量 17 と空気 29 をくらべる。', naru:'水にとけやすく空気より軽い → <b>上方置換</b>。'},
+  {sec:'3. 硫酸・硝酸の製法（10分）'},
+  {type:'order', id:'o2', tag:'do', vid:'c92_5', vch:'第2章', q:'接触法で硫酸ができるまでを並べよう。', words:['S','SO₂','SO₃','発煙硫酸','濃硫酸'], sep:'　→　',
+    legend:'SO₂ → SO₃ は V₂O₅ が触媒。SO₃ は濃硫酸に吸収させる。',
+    hint:'硫黄を燃やす → 酸化 → 吸収 → うすめる。', naru:'S → SO₂ →（V₂O₅）→ SO₃ → 発煙硫酸 → 濃硫酸。SO₃ を直接水に入れると霧になる。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c92_7', vch:'第2章', q:'オストワルト法で、NH₃ 3.4 kg から HNO₃ は最大何 kg？（NH₃ ＝ 17、HNO₃ ＝ 63）', ans:13, unit:'kg',
+    hint:'全体で NH₃ ＋ 2O₂ → HNO₃ ＋ H₂O。1 mol → 1 mol', naru:'200 mol × 63 g ＝ 12.6 kg ≒ <b>13 kg</b>。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c92_9', vch:'第2章', q:'銅に<b>希</b>硝酸を加えると出る気体は？', opts:['NO','NO₂','H₂'], ans:0,
+    hint:'濃硝酸なら NO₂。', naru:'希硝酸 → <b>NO</b>、濃硝酸 → NO₂。銅は H₂ より右なので H₂ は出ない。'},
+  {type:'choice', id:'c8', tag:'think', vid:'c92_9', vch:'第2章', q:'濃硫酸をうすめるときの正しい方法は？', opts:['水に濃硫酸を少しずつ加える','濃硫酸に水を少しずつ加える','どちらでもよい'], ans:0,
+    hint:'大量の発熱。はねないようにするには？', naru:'<b>水に濃硫酸を少しずつ</b>。逆だと水が一気に沸とうしてはねる。'},
+  {type:'why', q:'なんで？　SO₂ はふつう還元剤なのに、H₂S と反応するときは酸化剤になるのは？',
+    a:'酸化剤か還元剤かは<b>相手しだい</b>。H₂S は SO₂ より強い還元剤なので、SO₂ のほうが電子を受け取る側（酸化剤）になる：SO₂ ＋ 2H₂S → 3S ＋ 2H₂O。'}
+  ]
+});
+
+LESSONS.push({
+  no: 902, field: 9, label: '分野9 第2回', title: '金属の元素', sub: '典型金属・両性金属・遷移元素', kamoku: '化学',
+  video: {ch:'第3章', title:'基礎講座 化学 分野9 第3章「炭素・ケイ素・典型金属」', len:'7分', src:'kiso_c9_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野9 第4章「遷移元素」', len:'8分', src:'kiso_c9_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 炎色反応・典型金属の性質がわかる<br>② 両性金属の反応で量を計算できる<br>③ 鉄・銅・銀のイオンの反応と錯イオンがわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野9 第3章 炭素・ケイ素・典型金属」「第4章 遷移元素」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 典型金属</td><td>第3章 p.3〜p.5・p.7</td></tr>
+    <tr><td>2. 両性金属</td><td>第3章 p.6・p.8・p.9</td></tr>
+    <tr><td>3. 遷移元素</td><td>第4章 p.3〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約8分）</button>`},
+  {sec:'1. 典型金属（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c93_3', q:'炎色反応が<b>黄緑色</b>の元素は？', opts:['Ba','Ca','Na'], ans:0,
+    hint:'Ca は橙赤、Na は黄。', naru:'<b>バリウム</b>。Li 赤・Na 黄・K 赤紫・Ca 橙赤・Sr 紅・Ba 黄緑・Cu 青緑。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c93_5', q:'ナトリウムを灯油の中に保存するのはなぜ？', opts:['水や空気中の酸素と反応しやすいから','光で分解するから','自然に発火する黄リンと同じだから'], ans:0,
+    hint:'2Na ＋ 2H₂O → 2NaOH ＋ H₂', naru:'Na は<b>水と激しく反応</b>し、空気中でもすぐ酸化される。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c93_7', q:'ナトリウム 2.3 g（Na ＝ 23）を水に入れた。発生する H₂ は何 mol？', ans:0.050, unit:'mol',
+    hint:'Na 2 mol → H₂ 1 mol', naru:'0.10 mol ÷ 2 ＝ <b>0.050 mol</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c93_9', q:'石灰水に CO₂ を<b>通し続ける</b>と、どうなる？', opts:['白くにごったあと、透明にもどる','白くにごったまま','はじめから変化しない'], ans:0,
+    hint:'CaCO₃ ＋ H₂O ＋ CO₂ → ？', naru:'CaCO₃（白）ができたあと、Ca(HCO₃)₂ になって<b>とける</b>。鍾乳洞と同じしくみ。'},
+  {sec:'2. 両性金属（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c93_9', q:'両性金属で<b>ない</b>ものは？', opts:['Mg','Al','Zn'], ans:0,
+    hint:'両性金属は Al・Zn・Sn・Pb。', naru:'<b>Mg</b> は強塩基にとけない。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c93_8', q:'Al 2.7 g（Al ＝ 27）を十分な NaOH 水溶液にとかした。H₂ は標準状態で何 L？（22.4 L/mol）', ans:3.4, unit:'L',
+    hint:'2Al ＋ 2NaOH ＋ 6H₂O → 2Na[Al(OH)₄] ＋ 3H₂。Al 2 mol → H₂ 3 mol', naru:'0.10 × 3/2 ＝ 0.15 mol → 3.36 ≒ <b>3.4 L</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c93_6', q:'Al³⁺ の水溶液に NaOH 水溶液を少しずつ、最後は過剰に加えた。', opts:['白い沈殿ができ、そのあととける','白い沈殿ができたまま','はじめから何も起こらない'], ans:0,
+    hint:'Al(OH)₃ も両性。', naru:'Al(OH)₃（白）→ 過剰で [Al(OH)₄]⁻ になって<b>とける</b>。'},
+  {sec:'3. 遷移元素（14分）'},
+  {type:'info', tag:'see', q:'遷移元素のとくちょう', html:`イオンに<b>色</b>がある・酸化数が<b>いろいろ</b>・<b>錯イオン</b>をつくる・<b>触媒</b>になる。
+    <div class="naru">Fe²⁺ 淡緑　Fe³⁺ 黄褐　Cu²⁺ 青　MnO₄⁻ 赤紫　Cr₂O₇²⁻ 赤橙</div>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {type:'choice', id:'c6', tag:'think', vid:'c94_4', vch:'第4章', q:'Fe³⁺ をふくむ水溶液に KSCN 水溶液を加えると？', opts:['血赤色になる','濃青色の沈殿','緑白色の沈殿'], ans:0,
+    hint:'チオシアン酸カリウムは Fe³⁺ だけに反応する。', naru:'<b>血赤色</b>の水溶液。濃青色の沈殿はヘキサシアニド鉄酸カリウムのとき。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c94_9', vch:'第4章', q:'Fe²⁺ を見つけるのに使う試薬は？', opts:['K₃[Fe(CN)₆]（ヘキサシアニド鉄（Ⅲ）酸カリウム）','K₄[Fe(CN)₆]（ヘキサシアニド鉄（Ⅱ）酸カリウム）','KSCN'], ans:0,
+    hint:'鉄（Ⅱ）には（Ⅲ）の試薬。', naru:'Fe²⁺ ＋ <b>K₃[Fe(CN)₆]</b> → 濃青色沈殿。Fe³⁺ には K₄[Fe(CN)₆]。'},
+  {type:'choice', id:'c8', tag:'think', vid:'c94_7', vch:'第4章', q:'NH₃ 水を<b>過剰</b>に加えても沈殿がとけないのは？', opts:['Fe³⁺','Cu²⁺','Ag⁺'], ans:0,
+    hint:'アンミン錯イオンをつくるのは Cu・Ag・Zn。', naru:'<b>Fe³⁺</b> の赤褐色沈殿はとけない。Cu²⁺ は深青色、Ag⁺ は無色の錯イオンになってとける。'},
+  {type:'choice', id:'c9', tag:'think', vid:'c94_6', vch:'第4章', q:'[Cu(NH₃)₄]²⁺ の名前と形は？', opts:['テトラアンミン銅（Ⅱ）イオン・正方形','テトラアンミン銅（Ⅱ）イオン・正四面体形','ジアンミン銅（Ⅱ）イオン・直線形'], ans:0,
+    hint:'NH₃ が 4 個 → テトラアンミン。正四面体形は亜鉛。', naru:'<b>テトラアンミン銅（Ⅱ）イオン、正方形</b>。[Zn(NH₃)₄]²⁺ は正四面体形。'},
+  {type:'num', id:'n3', tag:'boss', vid:'c94_8', vch:'第4章', q:'K₄[Fe(CN)₆] の Fe の酸化数は？（符号も）', ans:2, unit:'',
+    hint:'錯イオン [Fe(CN)₆] の電荷は −4。CN⁻ は −1 が 6 個。', naru:'Fe ＋（−1）× 6 ＝ −4 → Fe ＝ <b>＋2</b>。だから「鉄（Ⅱ）酸カリウム」。'},
+  {type:'why', q:'なんで？　Zn(OH)₂ は、NaOH 水溶液の過剰でも、NH₃ 水の過剰でもとけるのに、Al(OH)₃ は NH₃ 水の過剰ではとけないのは？',
+    a:'NaOH 過剰でとけるのは<b>両性</b>（Al・Zn どちらも両性）。NH₃ 過剰でとけるのは<b>アンミン錯イオン</b>をつくるもの（Cu・Ag・Zn）。Al はアンミン錯イオンをつくらないので、NH₃ 水ではとけない。'}
+  ]
+});
+
+LESSONS.push({
+  no: 903, field: 9, label: '分野9 第3回', title: '金属イオンの分離', sub: '試薬を選んで、1つずつ取り出す', kamoku: '化学',
+  video: {ch:'第5章', title:'基礎講座 化学 分野9 第5章「金属イオンの分離」', len:'7分', src:'kiso_c9_05.mp4'},
+  goal: '<b>今日のゴール</b><br>① 試薬ごとの沈殿と色がわかる<br>② 系統分離の順番と理由を説明できる<br>③ 2つのイオンを分ける試薬を選べる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野9 第5章 金属イオンの分離」と同じことを扱います。溶解度積（分野8 第7章）と、第3・4章の「過剰でとける」も使います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. 試薬と沈殿</td><td>p.4</td></tr>
+    <tr><td>2. 系統分離の順番</td><td>p.3・p.5・p.6</td></tr>
+    <tr><td>3. 分ける試薬を選ぶ</td><td>p.7〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 試薬と沈殿（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c95_4', q:'希塩酸を加えると<b>白い沈殿</b>をつくるイオンは？', opts:['Ag⁺','Cu²⁺','Zn²⁺'], ans:0,
+    hint:'塩化物で沈殿するのは Ag⁺ と Pb²⁺。', naru:'<b>AgCl</b>（白）。PbCl₂ も白だが熱湯にとける。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c95_4', q:'Ba²⁺ を沈殿させるのに使う陰イオンは？', opts:['SO₄²⁻','Cl⁻','NO₃⁻'], ans:0,
+    hint:'X線の造影剤になる物質。', naru:'<b>BaSO₄</b>（白）。水にも酸にもとけない。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c95_4', q:'<b>酸性</b>の水溶液に H₂S を通すと沈殿するのは？', opts:['Cu²⁺（黒）','Zn²⁺（白）','Fe²⁺（黒）'], ans:0,
+    hint:'酸性では S²⁻ が少ない → 溶解度積がとても小さい硫化物だけ。', naru:'<b>CuS</b>（黒）。ZnS・FeS は中性・塩基性でないと沈殿しない。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c95_4', q:'NaOH 水溶液を少し加えたとき、<b>赤褐色</b>の沈殿をつくるのは？', opts:['Fe³⁺','Cu²⁺','Ag⁺'], ans:0,
+    hint:'Cu(OH)₂ は青白、Ag₂O は褐色。', naru:'<b>Fe³⁺</b>（水酸化鉄（Ⅲ））。'},
+  {sec:'2. 系統分離の順番（10分）'},
+  {type:'order', id:'o1', tag:'do', vid:'c95_3', q:'系統分離で試薬を加える順に並べよう。', words:['希塩酸','H₂S（酸性）','煮沸・希硝酸・NH₃ 水過剰','H₂S（塩基性）','(NH₄)₂CO₃'], sep:'　→　',
+    legend:'沈殿：AgCl → CuS → Fe(OH)₃・Al(OH)₃ → ZnS → CaCO₃・BaCO₃。残りは炎色反応。',
+    hint:'H₂S は酸性が先。硝酸は Fe²⁺ を Fe³⁺ にもどすため。', naru:'希塩酸 → H₂S（酸性）→ 煮沸・希硝酸・NH₃ 水過剰 → H₂S（塩基性）→ (NH₄)₂CO₃。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c95_5', q:'H₂S を通したあと、煮沸して希硝酸を加えるのはなぜ？', opts:['H₂S を追い出し、Fe²⁺ を Fe³⁺ にもどすため','水溶液を酸性にするため','Cu²⁺ を沈殿させるため'], ans:0,
+    hint:'H₂S は還元剤。Fe³⁺ はどうなっていた？', naru:'H₂S が Fe³⁺ を Fe²⁺ に<b>還元</b>してしまう。煮沸で H₂S を除き、希硝酸で<b>酸化</b>して Fe³⁺ にもどす。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c95_8', q:'はじめから塩基性で H₂S を通すと、何がこまる？', opts:['CuS と ZnS がまとめて沈殿して分けられない','何も沈殿しない','Ag⁺ がとける'], ans:0,
+    hint:'塩基性では S²⁻ が多い。', naru:'CuS も ZnS も（FeS も）沈殿してしまう。<b>酸性 → 塩基性</b>の順で分ける。'},
+  {sec:'3. 分ける試薬を選ぶ（10分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'c95_7', q:'Al³⁺ と Fe³⁺ を分ける試薬は？', opts:['NaOH 水溶液（過剰）','NH₃ 水（過剰）','希塩酸'], ans:0,
+    hint:'両性の Al(OH)₃ だけがとける試薬。', naru:'NaOH 過剰で Al(OH)₃ は [Al(OH)₄]⁻ になって<b>とける</b>。Fe(OH)₃ は残る。'},
+  {type:'choice', id:'c8', tag:'think', vid:'c95_7', q:'Al³⁺ と Zn²⁺ を分ける試薬は？', opts:['NH₃ 水（過剰）','NaOH 水溶液（過剰）','希塩酸'], ans:0,
+    hint:'どちらも両性 → NaOH では両方とける。', naru:'NH₃ 過剰で Zn は [Zn(NH₃)₄]²⁺ になって<b>とける</b>。Al(OH)₃ は残る。'},
+  {type:'choice', id:'c9', tag:'think', vid:'c95_9', q:'Ag⁺ と Cu²⁺ を分ける試薬は？', opts:['希塩酸','NH₃ 水（過剰）','NaOH 水溶液（過剰）'], ans:0,
+    hint:'NH₃ 過剰では、どちらも錯イオンになってとけてしまう。', naru:'<b>希塩酸</b>で AgCl だけが沈殿。Cu²⁺ は残る。'},
+  {type:'choice', id:'c10', tag:'boss', vid:'c95_6', q:'ある水溶液に、希塩酸 → 変化なし、酸性で H₂S → 黒い沈殿、ろ液を塩基性にして H₂S → 白い沈殿。ふくまれるイオンは？', opts:['Cu²⁺ と Zn²⁺','Ag⁺ と Zn²⁺','Cu²⁺ と Fe³⁺'], ans:0,
+    hint:'希塩酸で変化なし → Ag⁺ はない。白い硫化物は？', naru:'酸性で黒 → <b>CuS</b>、塩基性で白 → <b>ZnS</b>。'},
+  {type:'why', q:'なんで？　酸性だと CuS は沈殿するのに、ZnS は沈殿しないのは？',
+    a:'H₂S ⇄ 2H⁺ ＋ S²⁻ の平衡。酸性だと H⁺ が多いので平衡が左に寄り、<b>S²⁻ がとても少ない</b>。それでも CuS は溶解度積がとても小さいので [Cu²⁺][S²⁻] ＞ <i>K</i><sub>sp</sub> になって沈殿する。ZnS は溶解度積が大きめなので、S²⁻ が多い塩基性にしないと沈殿しない。'}
+  ]
+});
+
+Object.assign(VMAP,{
+c10_1_4:'p.4 かたち「官能基」',c10_1_5:'p.5 かたち「元素分析」',c10_1_6:'p.6 例題「元素分析の計算」',c10_1_7:'p.7 かたち「異性体」',c10_1_8:'p.8 例題「異性体を数える」',c10_1_9:'p.9 つまずき注意',c10_1_10:'p.10 練習',
+c10_2_2:'p.2 見る「臭素水」',c10_2_3:'p.3 かたち「アルカン・アルケン・アルキン」',c10_2_4:'p.4 かたち「置換と付加」',c10_2_5:'p.5 かたち「シス-トランス異性体」',c10_2_6:'p.6 例題「一般式と付加の量」',c10_2_7:'p.7 例題「C₄H₈ のアルケン」',c10_2_8:'p.8 つまずき注意',
+c10_3_2:'p.2 見る「−OH が付くと」',c10_3_3:'p.3 かたち「アルコールの級」',c10_3_4:'p.4 かたち「酸化」',c10_3_5:'p.5 かたち「還元性とヨードホルム反応」',c10_3_6:'p.6 例題「反応から決める」',c10_3_7:'p.7 例題「Na で出る水素」',c10_3_8:'p.8 つまずき注意',
+c10_4_2:'p.2 見る「酢酸に重そう」',c10_4_3:'p.3 かたち「いろいろなカルボン酸」',c10_4_4:'p.4 かたち「エステル」',c10_4_5:'p.5 かたち「油脂とセッケン」',c10_4_6:'p.6 例題「けん化の NaOH」',c10_4_7:'p.7 例題「エステルを決める」',c10_4_8:'p.8 つまずき注意',c10_4_9:'p.9 練習',
+c10_5_2:'p.2 見る「ベンゼン」',c10_5_3:'p.3 かたち「置換反応」',c10_5_4:'p.4 かたち「フェノール」',c10_5_5:'p.5 かたち「サリチル酸・アニリン」',c10_5_6:'p.6 かたち「分離」',c10_5_7:'p.7 例題「4つを分ける」',c10_5_8:'p.8 例題「アニリンを何 g」',c10_5_9:'p.9 つまずき注意',c10_5_10:'p.10 練習',
+ap:'付録「ベンゼンは、なぜこわれにくい？」p.3',
+c10_6_3:'p.3 かたち「高分子とは」',c10_6_4:'p.4 かたち「単糖と二糖」',c10_6_5:'p.5 かたち「デンプンとセルロース」',c10_6_6:'p.6 かたち「アミノ酸とタンパク質」',c10_6_7:'p.7 例題「重合度と加水分解」',c10_6_8:'p.8 例題「ジペプチド」',c10_6_9:'p.9 つまずき注意',c10_6_10:'p.10 練習',
+c10_7_3:'p.3 かたち「付加重合」',c10_7_4:'p.4 かたち「縮合重合」',c10_7_5:'p.5 かたち「熱可塑性・熱硬化性」',c10_7_6:'p.6 例題「ポリエチレンの重合度」',c10_7_7:'p.7 例題「ナイロン 66」',c10_7_8:'p.8 つまずき注意',c10_7_9:'p.9 練習'
+});
+
+// ===== 第1回：有機化合物の見方と炭化水素（第1章・第2章）=====
+LESSONS.push({
+  no: 1001, field: 10, label: '分野10 第1回', title: '有機化合物の見方と炭化水素', sub: '官能基・元素分析・異性体・付加と置換', kamoku: '化学',
+  video: {ch:'第1章', title:'基礎講座 化学 分野10 第1章「有機化合物の特徴と構造」', len:'9分', src:'kiso_c10_01.mp4'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野10 第2章「炭化水素」', len:'8分', src:'kiso_c10_02.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 官能基の名前と形がわかる<br>② 元素分析から組成式・分子式を出せる<br>③ 異性体をもれなく数えられる<br>④ アルケンの付加とシス-トランス異性体がわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野10 第1章 有機化合物の特徴と構造」と「第2章 炭化水素」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 官能基</td><td>第1章 p.4</td></tr>
+    <tr><td>2. 元素分析</td><td>第1章 p.5・p.6</td></tr>
+    <tr><td>3. 異性体</td><td>第1章 p.7〜p.9</td></tr>
+    <tr><td>4. 炭化水素</td><td>第2章 p.2〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約9分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 官能基（5分）'},
+  {type:'info', tag:'see', q:'性質を決めるのは「官能基」', html:`
+    <table class="vmap"><tr><th>官能基</th><th>名前</th><th>化合物</th></tr>
+    <tr><td>−OH</td><td>ヒドロキシ基</td><td>アルコール</td></tr>
+    <tr><td>−CHO</td><td>アルデヒド基</td><td>アルデヒド</td></tr>
+    <tr><td>&gt;C＝O</td><td>カルボニル基</td><td>ケトン</td></tr>
+    <tr><td>−COOH</td><td>カルボキシ基</td><td>カルボン酸</td></tr>
+    <tr><td>−COO−</td><td>エステル結合</td><td>エステル</td></tr></table>
+    <div class="naru">骨格（炭化水素基）がちがっても、官能基が同じなら、にた性質を示す。</div>`},
+  {type:'choice', id:'c1', tag:'do', vid:'c10_1_4', q:'官能基 −COOH の名前は？', opts:['カルボキシ基','ヒドロキシ基','カルボニル基'], ans:0,
+    hint:'カルボン酸の官能基。', naru:'<b>カルボキシ基</b>。水の中で少し H⁺ を出す（酸）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c10_1_4', q:'アセトアルデヒド CH₃CHO が持つ官能基は？', opts:['アルデヒド基 −CHO','ヒドロキシ基 −OH','カルボキシ基 −COOH'], ans:0,
+    hint:'名前に「アルデヒド」が入っている。', naru:'<b>−CHO（アルデヒド基）</b>。ホルミル基ともいう。'},
+  {sec:'2. 元素分析（8分）'},
+  {type:'info', tag:'see', q:'燃やして、C と H をはかる', html:`
+    <div class="fml">C の質量 ＝ CO₂ × <b>12/44</b>　　H の質量 ＝ H₂O × <b>2.0/18</b></div>
+    O は「試料 −（C ＋ H）」。そのあと<b>原子量でわって</b>、原子の数の比にする。`},
+  {type:'num', id:'n1', tag:'do', vid:'c10_1_6', q:'C・H・O からなる化合物を燃やすと、CO₂ が 8.8 mg できた。試料にふくまれていた C は何 mg？（C 12、O 16）', ans:2.4, unit:'mg',
+    hint:'8.8 × 12/44', naru:'8.8 × 12/44 ＝ <b>2.4 mg</b>。CO₂ 44 のうち C は 12。'},
+  {type:'num', id:'n2', tag:'do', vid:'c10_1_6', q:'同じ試料から H₂O が 5.4 mg できた。H は何 mg？（H 1.0、O 16）', ans:0.60, unit:'mg',
+    hint:'5.4 × 2.0/18', naru:'5.4 × 2.0/18 ＝ <b>0.60 mg</b>。'},
+  {type:'choice', id:'c3', tag:'solve', vid:'c10_1_6', q:'試料 4.6 mg のうち C 2.4 mg、H 0.60 mg、残りが O。組成式は？', opts:['C₂H₆O','CH₃O','C₂H₃O₄'], ans:0,
+    hint:'O ＝ 4.6 − 2.4 − 0.60 ＝ 1.6 mg。それぞれを原子量（12、1.0、16）でわる。', naru:'0.20：0.60：0.10 ＝ 2：6：1 → <b>C₂H₆O</b>。質量の比のままではなく、<b>原子量でわって</b>数の比にする。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c10_1_10', q:'組成式 CH₂O、分子量 60 の化合物の分子式は？', opts:['C₂H₄O₂','CH₂O','C₃H₆O₃'], ans:0,
+    hint:'CH₂O の式量は 30。60 はその何倍？', naru:'60 ÷ 30 ＝ 2 → (CH₂O)×2 ＝ <b>C₂H₄O₂</b>（酢酸など）。'},
+  {sec:'3. 異性体（7分）'},
+  {type:'num', id:'n3', tag:'solve', vid:'c10_1_8', q:'分子式 C₃H₈O の構造異性体はいくつ？', ans:3, unit:'つ', tol:0.001,
+    hint:'C 3つの骨格は1通り。O を「端の C に付ける」「まん中の C に付ける」「C と C の間に入れる」。', naru:'1-プロパノール・2-プロパノール・エチルメチルエーテルの<b>3つ</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c10_1_9', q:'C−C−C−C を、途中で折り曲げて書いたもの（C−C の下に C−C）。これは C−C−C−C と…', opts:['同じ物質','別の異性体','書き方によって決まる'], ans:0,
+    hint:'分子は自由に回転・折れ曲がりできる。つながり方を見よう。', naru:'C が4つ一列につながっているので<b>同じ物質</b>。比べるのは「いちばん長い炭素の列」と「枝の位置」。'},
+  {type:'num', id:'n4', tag:'boss', vid:'c10_1_10', q:'分子式 C₅H₁₂ の構造異性体はいくつ？', ans:3, unit:'つ', tol:0.001,
+    hint:'C 5つ一列／4つの列に枝1つ／3つの列のまん中に枝2つ。', naru:'<b>3つ</b>（ペンタン・2-メチルブタン・2,2-ジメチルプロパン）。'},
+  {sec:'4. 炭化水素（10分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'c10_2_2', vch:'第2章', q:'臭素水（赤褐色）に通すと、色が消えるのは？', opts:['エチレン','エタン','メタン'], ans:0,
+    hint:'二重結合を持つのはどれ？', naru:'<b>エチレン</b>。二重結合に Br₂ が<b>付加</b>する。エタン・メタンは単結合だけ。'},
+  {type:'num', id:'n5', tag:'solve', vid:'c10_2_6', vch:'第2章', q:'鎖式のアルケン C<sub>n</sub>H<sub>2n</sub> の分子量が 56。n は？（H 1.0、C 12）', ans:4, unit:'', tol:0.001, pre:'n ＝',
+    hint:'分子量 ＝ 12n ＋ 2n ＝ 14n', naru:'14n ＝ 56 → n ＝ <b>4</b>。分子式 C₄H₈。'},
+  {type:'num', id:'n6', tag:'solve', vid:'c10_2_6', vch:'第2章', q:'そのアルケン 2.8 g に付加する Br₂ は何 g？（Br₂ ＝ 160）', ans:8.0, unit:'g',
+    hint:'アルケンは 2.8 ÷ 56 mol。二重結合1つに Br₂ 1つ。', naru:'0.050 mol → Br₂ も 0.050 mol → 0.050 × 160 ＝ <b>8.0 g</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'c10_2_7', vch:'第2章', q:'C₄H₈ の鎖式のアルケンは、シス-トランス異性体も区別すると、いくつ？', ans:4, unit:'つ', tol:0.001,
+    hint:'1-ブテン、2-ブテン（シスとトランス）、枝のある 2-メチルプロペン。', naru:'構造異性体3つ ＋ 2-ブテンのシス・トランスで <b>4つ</b>。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c10_2_5', vch:'第2章', q:'シス-トランス異性体があるのは？', opts:['2-ブテン CH₃−CH＝CH−CH₃','プロペン CH₂＝CH−CH₃','1-ブテン CH₂＝CH−CH₂−CH₃'], ans:0,
+    hint:'二重結合の両方の C に、ちがう2つが付いているか？', naru:'<b>2-ブテン</b>。プロペンと 1-ブテンは、端の C に H が2つ付いているので、ない。'},
+  {type:'why', q:'なんで？　シクロブタン C₄H₈ は C<sub>n</sub>H<sub>2n</sub> なのに、臭素水の色を消さないのは？',
+    a:'H が少ないのは、<b>環</b>になっているから。二重結合はないので、付加が起こらない。C<sub>n</sub>H<sub>2n</sub> は「二重結合1つ<b>または</b>環1つ」。'}
+  ]
+});
+
+// ===== 第2回：酸素をふくむ有機化合物（第3章・第4章）=====
+LESSONS.push({
+  no: 1002, field: 10, label: '分野10 第2回', title: 'アルコール・アルデヒド・カルボン酸・エステル', sub: '酸化のつながりと見分ける反応', kamoku: '化学',
+  video: {ch:'第3章', title:'基礎講座 化学 分野10 第3章「アルコールとカルボニル化合物」', len:'8分', src:'kiso_c10_03.mp4'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野10 第4章「カルボン酸とエステル」', len:'7分', src:'kiso_c10_04.mp4'}},
+  goal: '<b>今日のゴール</b><br>① アルコールの級と、酸化でできるものがわかる<br>② 銀鏡反応・ヨードホルム反応で見分けられる<br>③ カルボン酸の強さとエステル・けん化の量を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野10 第3章 アルコールとカルボニル化合物」と「第4章 カルボン酸とエステル」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. アルコールと酸化</td><td>第3章 p.2〜p.4</td></tr>
+    <tr><td>2. 見分ける反応</td><td>第3章 p.5〜p.8</td></tr>
+    <tr><td>3. カルボン酸</td><td>第4章 p.2・p.3</td></tr>
+    <tr><td>4. エステルとけん化</td><td>第4章 p.4〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. アルコールと酸化（7分）'},
+  {type:'info', tag:'see', q:'級で、酸化のゆくえが決まる', html:`
+    <div class="fml" style="font-size:1em">第一級 → アルデヒド → カルボン酸<br>第二級 → ケトン<br>第三級 → 酸化されにくい</div>
+    級＝ −OH が付いた C に、<b>ほかの C がいくつ</b>付いているか。`},
+  {type:'choice', id:'c1', tag:'do', vid:'c10_3_3', q:'2-プロパノール CH₃−CH(OH)−CH₃ は第何級アルコール？', opts:['第二級','第一級','第三級'], ans:0,
+    hint:'OH が付いた C に、ほかの C はいくつ付いている？', naru:'両どなりに C が2つ → <b>第二級</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'c10_3_4', q:'エタノールを酸化していくと、どう変わる？ 順にならべよう。', words:['エタノール','→','アセトアルデヒド','→','酢酸'], sep:' ',
+    hint:'第一級アルコール → アルデヒド → カルボン酸', naru:'エタノール → アセトアルデヒド CH₃CHO → 酢酸 CH₃COOH。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c10_3_4', q:'2-プロパノールを酸化してできるのは？', opts:['アセトン（ケトン）','プロピオンアルデヒド（アルデヒド）','酸化されない'], ans:0,
+    hint:'第二級アルコールは、酸化すると？', naru:'第二級 → <b>ケトン</b>（アセトン CH₃COCH₃）。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c10_3_7', q:'エタノール 4.6 g に十分な Na を加えた。出る H₂ は何 mol？（C₂H₅OH ＝ 46）', ans:0.050, unit:'mol',
+    hint:'2 C₂H₅OH ＋ 2 Na → 2 C₂H₅ONa ＋ H₂。エタノール2つで H₂ 1つ。', naru:'0.10 mol の半分で <b>0.050 mol</b>。'},
+  {sec:'2. 見分ける反応（7分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'c10_3_5', q:'銀鏡反応を示すのは？', opts:['アセトアルデヒド','アセトン','エタノール'], ans:0,
+    hint:'還元性があるのは −CHO を持つもの。', naru:'<b>アセトアルデヒド</b>（−CHO）。アセトンは C＝O を持つが、H が付いていないので示さない。'},
+  {type:'choice', id:'c4', tag:'think', vid:'c10_3_8', q:'ヨードホルム反応を<b>示さない</b>のは？', opts:['1-プロパノール','エタノール','2-プロパノール'], ans:0,
+    hint:'目じるしは CH₃−CO− か CH₃−CH(OH)−。', naru:'<b>1-プロパノール</b> CH₃CH₂CH₂OH は CH₃−CH(OH)− を持たない。エタノール・2-プロパノールは持つ。'},
+  {type:'choice', id:'c5', tag:'solve', vid:'c10_3_6', q:'C₃H₈O のアルコール B を酸化すると、銀鏡反応は示さないがヨードホルム反応を示す物質ができた。B は？', opts:['2-プロパノール','1-プロパノール','エチルメチルエーテル'], ans:0,
+    hint:'銀鏡× → アルデヒドではない → ケトン → 第二級。', naru:'<b>2-プロパノール</b> → アセトン（CH₃−CO− を持つ）。'},
+  {sec:'3. カルボン酸（5分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'c10_4_2', vch:'第4章', q:'炭酸水素ナトリウム水溶液に加えると、CO₂ のあわが出るのは？', opts:['酢酸','エタノール','フェノール'], ans:0,
+    hint:'炭酸より強い酸なら、炭酸を追い出す。', naru:'<b>酢酸</b>（カルボン酸は炭酸より強い）。フェノールは炭酸より弱いので出ない。'},
+  {type:'choice', id:'c7', tag:'think', vid:'c10_4_3', vch:'第4章', q:'カルボン酸なのに、還元性（銀鏡反応）を示すのは？', opts:['ギ酸 HCOOH','酢酸 CH₃COOH','シュウ酸 (COOH)₂'], ans:0,
+    hint:'H−COOH をよく見ると、−CHO の形がかくれている。', naru:'<b>ギ酸</b>。アルデヒド基をふくむ。'},
+  {sec:'4. エステルとけん化（8分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'c10_4_8', vch:'第4章', q:'酢酸とエタノールのエステル化。とれる水 H₂O の O は、どちらから来た？', opts:['酢酸の −OH','エタノールの −OH','両方から半分ずつ'], ans:0,
+    hint:'酸の OH ＋ アルコールの H。', naru:'<b>酸の −OH</b> とアルコールの H。エステル結合の O はアルコールから来たもの。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c10_4_6', vch:'第4章', q:'酢酸エチル CH₃COOC₂H₅ 8.8 g を完全にけん化するのに必要な NaOH は何 g？（酢酸エチル 88、NaOH 40）', ans:4.0, unit:'g',
+    hint:'エステル結合1つに NaOH 1つ。', naru:'0.10 mol → NaOH 0.10 mol × 40 ＝ <b>4.0 g</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c10_4_9', vch:'第4章', q:'油脂 0.10 mol を完全にけん化するのに必要な NaOH は何 mol？', ans:0.30, unit:'mol',
+    hint:'油脂は、グリセリンと脂肪酸3分子のエステル。', naru:'エステル結合が3つ → 0.10 × 3 ＝ <b>0.30 mol</b>。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'c10_4_7', vch:'第4章', q:'C₄H₈O₂ のエステルを加水分解すると、銀鏡反応を示すカルボン酸 A と、酸化するとアセトンになるアルコール B ができた。エステルは？', opts:['H−COO−CH(CH₃)₂','CH₃−COO−C₂H₅','H−COO−CH₂CH₂CH₃'], ans:0,
+    hint:'A はギ酸（C 1つ）。B は C 3つの第二級アルコール。', naru:'ギ酸 ＋ 2-プロパノール → <b>H−COO−CH(CH₃)₂</b>（ギ酸イソプロピル）。'},
+  {type:'why', q:'なんで？　セッケンは、水だけでは落ちない油よごれを落とせるのは？',
+    a:'セッケンの分子は、<b>油になじむ長い部分</b>と<b>水になじむ −COO⁻</b> を持つ。油になじむ側を内側にして油を取り囲み、水の中にちらばらせる（<b>乳化</b>）。'}
+  ]
+});
+
+// ===== 第3回：芳香族化合物（第5章＋付録）=====
+LESSONS.push({
+  no: 1003, field: 10, label: '分野10 第3回', title: '芳香族化合物', sub: 'ベンゼンの置換・フェノール・分離', kamoku: '化学',
+  video: {ch:'第5章', title:'基礎講座 化学 分野10 第5章「芳香族化合物」', len:'8分', src:'kiso_c10_05.mp4'},
+  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野10 第5章 付録「ベンゼンは、なぜこわれにくい？」', len:'4分', src:'kiso_c10_05ap.mp4'},
+  goal: '<b>今日のゴール</b><br>① ベンゼンの置換反応がわかる<br>② フェノール・サリチル酸・アニリンの反応を言える<br>③ 酸・塩基の強さで、混合物を分離できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野10 第5章 芳香族化合物」と、その付録と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ベンゼンの反応</td><td>p.2・p.3（なぜ置換？→付録）</td></tr>
+    <tr><td>2. フェノール・薬・アニリン</td><td>p.4・p.5・p.9</td></tr>
+    <tr><td>3. 分離</td><td>p.6・p.7</td></tr>
+    <tr><td>4. 量の計算</td><td>p.8・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約8分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「ベンゼンは、なぜこわれにくい？」を見る（約4分）</button>`},
+  {sec:'1. ベンゼンの反応（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'c10_5_3', q:'ベンゼンが起こしやすい反応は？', opts:['置換反応（H が入れかわる）','付加反応（二重結合が開く）','どちらも起こさない'], ans:0,
+    hint:'臭素水の色は消えない。でも鉄を触媒にすると Cl₂ と反応する。', naru:'<b>置換</b>。ハロゲン化・ニトロ化・スルホン化。付加は特別な条件のときだけ。'},
+  {type:'choice', id:'c2', tag:'do', vid:'c10_5_3', q:'ベンゼンに濃硝酸と濃硫酸の混合物を反応させると？', opts:['ニトロベンゼン','ベンゼンスルホン酸','クロロベンゼン'], ans:0,
+    hint:'硝酸 → ニトロ基 −NO₂', naru:'<b>ニトロベンゼン</b>（ニトロ化）。黄色の油状の液体。'},
+  {type:'choice', id:'c3', tag:'think', vid:'ap', q:'ベンゼンの C と C の間の長さは？', opts:['6つとも同じで、単結合と二重結合の中間','短い結合と長い結合が交互','6つとも単結合と同じ'], ans:0,
+    hint:'付録「結合の長さ」を思い出そう。', naru:'<b>6つとも同じ</b>（約 0.140 nm）。電子が環全体に広がっていて安定 → 付加しにくい。'},
+  {sec:'2. フェノール・薬・アニリン（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c10_5_4', q:'塩化鉄(Ⅲ) FeCl₃ 水溶液で紫色になるのは？', opts:['フェノール','ベンジルアルコール C₆H₅CH₂OH','安息香酸'], ans:0,
+    hint:'ベンゼン環に −OH が<b>直接</b>付いているもの。', naru:'<b>フェノール</b>（フェノール類の検出）。ベンジルアルコールは −OH が環に直接付いていない。'},
+  {type:'choice', id:'c5', tag:'think', vid:'c10_5_9', q:'フェノールが反応するのは？', opts:['NaOH 水溶液だけ','NaHCO₃ 水溶液と NaOH 水溶液の両方','どちらとも反応しない'], ans:0,
+    hint:'フェノールは酸。でも炭酸より強い？弱い？', naru:'炭酸より<b>弱い</b>酸なので、<b>NaOH とだけ</b>反応する。'},
+  {type:'choice', id:'c6', tag:'do', vid:'c10_5_5', q:'サリチル酸に無水酢酸を反応させてできる、解熱鎮痛剤は？', opts:['アセチルサリチル酸','サリチル酸メチル','安息香酸'], ans:0,
+    hint:'−OH がアセチル化される。', naru:'<b>アセチルサリチル酸</b>。メタノールとエステルにすると、サリチル酸メチル（湿布薬）。'},
+  {type:'choice', id:'c7', tag:'do', vid:'c10_5_5', q:'さらし粉水溶液で赤紫色になるのは？', opts:['アニリン','フェノール','ニトロベンゼン'], ans:0,
+    hint:'アミノ基 −NH₂ を持つ芳香族。', naru:'<b>アニリン</b>（検出反応）。アニリンは弱い塩基。'},
+  {sec:'3. 分離（8分）'},
+  {type:'info', tag:'see', q:'塩にすると、水層へ移る', html:`
+    酸の強さ：スルホン酸 ＞ カルボン酸 ＞ 炭酸 ＞ フェノール類<br>
+    <table class="vmap"><tr><th>加える</th><th>水層へ</th></tr><tr><td>塩酸</td><td>アニリン（塩基）</td></tr><tr><td>NaHCO₃</td><td>カルボン酸</td></tr><tr><td>NaOH</td><td>フェノール類</td></tr></table>`},
+  {type:'choice', id:'c8', tag:'solve', vid:'c10_5_7', q:'アニリン・安息香酸・フェノール・トルエンのエーテル溶液に、まず希塩酸を加えた。水層に移るのは？', opts:['アニリン','安息香酸','フェノール'], ans:0,
+    hint:'塩酸と反応して塩になるのは、塩基。', naru:'<b>アニリン</b>（アニリン塩酸塩として）。'},
+  {type:'choice', id:'c9', tag:'solve', vid:'c10_5_7', q:'残りのエーテル層に NaHCO₃ 水溶液を加えた。水層に移るのは？', opts:['安息香酸','フェノール','トルエン'], ans:0,
+    hint:'炭酸より強い酸だけが反応する。', naru:'<b>安息香酸</b>（CO₂ が出る）。フェノールは炭酸より弱いので残る。'},
+  {type:'choice', id:'c10', tag:'boss', vid:'c10_5_7', q:'最後に NaOH 水溶液を加えた。エーテル層に<b>残る</b>のは？', opts:['トルエン','フェノール','安息香酸'], ans:0,
+    hint:'NaOH で、残っていた酸（フェノール）が水層へ。', naru:'フェノールが水層へ移り、<b>トルエン</b>だけが残る。'},
+  {sec:'4. 量の計算（5分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'c10_5_8', q:'ニトロベンゼン（123）12.3 g をすべてアニリン（93）に変えた。アニリンは何 g？', ans:9.3, unit:'g',
+    hint:'1分子から1分子。物質量で追う。', naru:'0.100 mol × 93 ＝ <b>9.30 g</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c10_5_10', q:'安息香酸（122）12.2 g と十分な NaHCO₃ から出る CO₂ は何 mol？', ans:0.100, unit:'mol',
+    hint:'−COOH 1つで CO₂ 1つ。', naru:'12.2 ÷ 122 ＝ <b>0.100 mol</b>。'},
+  {type:'why', q:'なんで？　ベンゼンは二重結合が3つあるように書くのに、付加より置換が起こりやすいのは？',
+    a:'電子が環全体に広がっていて、とても<b>安定</b>（水素付加の熱が、予想より約150 kJ 少ない）。付加するとこの安定さを失うが、置換なら<b>ベンゼン環がそのまま残る</b>。'}
+  ]
+});
+
+// ===== 第4回：天然高分子と合成高分子（第6章・第7章）=====
+LESSONS.push({
+  no: 1004, field: 10, label: '分野10 第4回', title: '天然高分子と合成高分子', sub: '糖・タンパク質・プラスチック', kamoku: '化学',
+  video: {ch:'第6章', title:'基礎講座 化学 分野10 第6章「天然高分子」', len:'9分', src:'kiso_c10_06.mp4'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野10 第7章「合成高分子」', len:'7分', src:'kiso_c10_07.mp4'}},
+  goal: '<b>今日のゴール</b><br>① 糖の分類と還元性、デンプンとセルロースのちがいがわかる<br>② ペプチド結合と検出反応がわかる<br>③ 付加重合・縮合重合を見分け、重合度を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「化学 分野10 第6章 天然高分子」と「第7章 合成高分子」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 糖</td><td>第6章 p.3〜p.5・p.7</td></tr>
+    <tr><td>2. タンパク質</td><td>第6章 p.6・p.8</td></tr>
+    <tr><td>3. 合成高分子</td><td>第7章 p.3〜p.5</td></tr>
+    <tr><td>4. 重合度の計算</td><td>第7章 p.6〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約9分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第7章">▶ 動画 第7章を見る（約7分）</button>`},
+  {sec:'1. 糖（8分）'},
+  {type:'choice', id:'c1', tag:'do', vid:'c10_6_5', q:'ヨウ素液で青紫色になるのは？', opts:['デンプン','セルロース','グルコース'], ans:0,
+    hint:'らせん状の多糖。', naru:'<b>デンプン</b>（ヨウ素デンプン反応）。セルロースはまっすぐで、示さない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'c10_6_9', q:'還元性が<b>ない</b>糖は？', opts:['スクロース（ショ糖）','マルトース（麦芽糖）','グルコース（ブドウ糖）'], ans:0,
+    hint:'還元性のもとになる部分どうしで結合している二糖。', naru:'<b>スクロース</b>。加水分解すると還元性が出る。'},
+  {type:'num', id:'n1', tag:'solve', vid:'c10_6_7', q:'分子量 3.24 × 10⁵ のデンプン (C₆H₁₀O₅)<sub>n</sub> の重合度 n は？（C₆H₁₀O₅ ＝ 162）', ans:2000, unit:'', pre:'n ＝',
+    hint:'162n ＝ 3.24 × 10⁵', naru:'n ＝ <b>2.00 × 10³（2000）</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'c10_6_7', q:'デンプン 16.2 g を完全に加水分解すると、グルコース（180）は何 g？', ans:18.0, unit:'g',
+    hint:'くり返しの単位 C₆H₁₀O₅（162）1つから、グルコース1つ。', naru:'0.100 mol × 180 ＝ <b>18.0 g</b>。水が加わったぶん、ふえる。'},
+  {type:'num', id:'n3', tag:'solve', vid:'c10_6_10', q:'グルコース 18 g をアルコール発酵させると、エタノール（46）は何 g？', ans:9.2, unit:'g',
+    hint:'C₆H₁₂O₆ → 2 C₂H₅OH ＋ 2 CO₂', naru:'0.10 mol → エタノール 0.20 mol × 46 ＝ <b>9.2 g</b>。'},
+  {sec:'2. タンパク質（6分）'},
+  {type:'num', id:'n4', tag:'solve', vid:'c10_6_8', q:'グリシン（75）とアラニン（89）が1分子ずつ結合したジペプチドの分子量は？', ans:146, unit:'',
+    hint:'ペプチド結合1つで H₂O（18）が1つとれる。', naru:'75 ＋ 89 − 18 ＝ <b>146</b>。'},
+  {type:'num', id:'n5', tag:'think', vid:'c10_6_8', q:'そのジペプチドは何種類できる？', ans:2, unit:'種類', tol:0.001,
+    hint:'どちらの −COOH と、どちらの −NH₂ がつながる？', naru:'Gly−Ala と Ala−Gly の <b>2種類</b>。ペプチドには向きがある。'},
+  {type:'choice', id:'c3', tag:'think', vid:'c10_6_6', q:'NaOH 水溶液と CuSO₄ 水溶液で赤紫色になる「ビウレット反応」が見つけるのは？', opts:['ペプチド結合が2つ以上','ベンゼン環','アミノ酸1分子'], ans:0,
+    hint:'ジペプチドは示さない。トリペプチド以上で示す。', naru:'<b>ペプチド結合2つ以上</b>。ベンゼン環はキサントプロテイン反応（黄色）。'},
+  {sec:'3. 合成高分子（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'c10_7_3', vch:'第7章', q:'付加重合でつくられるのは？', opts:['ポリエチレン','ナイロン 66','ポリエチレンテレフタラート（PET）'], ans:0,
+    hint:'単量体に C＝C があるのはどれ？', naru:'<b>ポリエチレン</b>（エチレン CH₂＝CH₂）。ナイロン 66・PET は縮合重合。'},
+  {type:'choice', id:'c5', tag:'do', vid:'c10_7_4', vch:'第7章', q:'ナイロン 66 の単量体どうしをつなぐ結合は？', opts:['アミド結合 −CO−NH−','エステル結合 −COO−','エーテル結合 −O−'], ans:0,
+    hint:'アジピン酸の −COOH ＋ ヘキサメチレンジアミンの −NH₂', naru:'<b>アミド結合</b>（ポリアミド）。PET はエステル結合（ポリエステル）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'c10_7_5', vch:'第7章', q:'立体網目状で、加熱してもやわらかくならないのは？', opts:['フェノール樹脂（熱硬化性樹脂）','ポリエチレン（熱可塑性樹脂）','ナイロン 66'], ans:0,
+    hint:'鎖状か、網目状か。', naru:'<b>フェノール樹脂</b>。鎖状のポリエチレン・ナイロンは加熱でやわらかくなる。'},
+  {sec:'4. 重合度の計算（6分）'},
+  {type:'num', id:'n6', tag:'solve', vid:'c10_7_6', vch:'第7章', q:'平均分子量 5.6 × 10⁴ のポリエチレン −[CH₂−CH₂]<sub>n</sub>− の重合度 n は？', ans:2000, unit:'', pre:'n ＝',
+    hint:'くり返しの単位 C₂H₄ ＝ 28', naru:'5.6 × 10⁴ ÷ 28 ＝ <b>2.0 × 10³（2000）</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'c10_7_8', vch:'第7章', q:'ナイロン 66 のくり返しの単位の式量は？（アジピン酸 146、ヘキサメチレンジアミン 116、H₂O 18）', ans:226, unit:'',
+    hint:'つながるたびに水がとれる。くり返しの単位1つで水は2つ。', naru:'146 ＋ 116 − 2 × 18 ＝ <b>226</b>。そのまま足して 262 にしない。'},
+  {type:'num', id:'n8', tag:'solve', vid:'c10_7_7', vch:'第7章', q:'平均分子量 2.26 × 10⁴ のナイロン 66 の、1分子の中のアミド結合はおよそいくつ？', ans:200, unit:'',
+    hint:'まず n ＝ 2.26 × 10⁴ ÷ 226。くり返しの単位1つにアミド結合は2つ。', naru:'n ＝ 100 → 2 × 100 ＝ およそ <b>200</b>。'},
+  {type:'why', q:'なんで？　付加重合では、くり返しの単位の式量が単量体と同じなのに、縮合重合では小さくなるのは？',
+    a:'付加重合は二重結合が開くだけで<b>なにもとれない</b>。縮合重合は、つながるたびに<b>水などがとれる</b>ので、その分だけ軽くなる。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='num');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+  {n:1,layer:'理論',t:'物質の成り立ち',s:'純物質と混合物・元素・三態'},
+  {n:2,layer:'理論',t:'原子と周期表',s:'原子の構造・電子配置・イオン・周期律'},
+  {n:3,layer:'理論',t:'化学結合',s:'イオン結合・共有結合・分子間力・結晶'},
+  {n:4,layer:'理論',t:'物質量と化学反応式',s:'mol・濃度・反応式・量的関係'},
+  {n:5,layer:'理論',t:'酸と塩基',s:'pH・中和・滴定'},
+  {n:6,layer:'理論',t:'酸化還元・電池・電気分解',s:'酸化数・イオン化傾向・電池・電気分解'},
+  {n:7,layer:'理論',t:'物質の状態と溶液',s:'気体の状態方程式・溶解度・希薄溶液・コロイド'},
+  {n:8,layer:'理論',t:'反応の速さと平衡',s:'反応エンタルピー・反応速度・化学平衡'},
+  {n:9,layer:'無機',t:'無機物質',s:'非金属・典型金属・遷移元素・イオンの分離'},
+  {n:10,layer:'有機',t:'有機化合物と高分子',s:'官能基・脂肪族・芳香族・高分子'}];
+const KISO="化学基礎";
+let FIELD=null;
+let KMODE=(()=>{try{return localStorage.getItem(KEY+'.kmode')||'all'}catch(e){return 'all'}})();
+const isKiso=l=>String(l.kamoku||'').includes('基礎');
+const visible=l=>KMODE==='all'||isKiso(l);
+function kmk(l){return String(l.kamoku||'').split('・').filter(Boolean).map(k=>`<span class="kmk ${k.includes('基礎')?'kb':'kh'}">${esc(k)}</span>`).join('')}
+function mathHTML(l){if(!l||!l.math||!l.math.length)return '';return `<div class="mathbox"><b>数学のたすけ</b>　この回で使う数学は、数学の基礎講座にあります：`+l.math.map(m=>`<a href="${m.u}" target="_blank" rel="noopener">▶ ${esc(m.t)}</a>`).join(' ')+`</div>`}
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく化学';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)} ${kmk(l)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD&&visible(l));
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく化学</div>
+    <div class="small">高校の化学を、1回30分で「なっとく」する。<br>科目（化学基礎／化学）ではなく、考え方のまとまり（分野）で並べています。各回には科目のラベルが付いています。</div><div class="kmode">表示：<button class="kmb ${KMODE==='all'?'on':''}" data-kmode="all">すべて</button><button class="kmb ${KMODE==='kiso'?'on':''}" data-kmode="kiso">${KISO}だけ</button></div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n&&visible(l)),all=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回${ls.length<all.length?`（${KISO}以外 ${all.length-ls.length}回はかくしています）`:''}</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
+  const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div> ${kmk(L)}<div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。数値は半角でも全角でも入れられます。</p>${mathHTML(L)}</div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='num'){
+    h+=`<div class="numrow">${s.pre?`<span>${fmt(s.pre)}</span>`:''}<input type="text" inputmode="decimal" class="numin" id="nin-${s.id}" ${done?`value="${esc(s.ans)}" disabled`:''} autocomplete="off"><span class="nunit">${fmt(s.unit||'')}</span>
+      <button class="btn" data-num="${s.id}" ${done?'disabled':''}>答え合わせ</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${fmt(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='num'?esc(s.ans)+' '+fmt(s.unit||''):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={};
+function numval(x){x=String(x).trim().replace(/[０-９．－ー−，]/g,c=>({'．':'.','－':'-','ー':'-','−':'-','，':''}[c]||String.fromCharCode(c.charCodeAt(0)-0xFEE0))).replace(/,/g,'').replace(/\s/g,'');
+  const m=x.match(/^(-?\d*\.?\d+)(?:[x×*]10\^?(-?\d+)|e(-?\d+))?$/i);if(!m)return null;return parseFloat(m[1])*Math.pow(10,+(m[2]||m[3]||0))}
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='num'){const el=document.getElementById('nin-'+s.id);if(el){el.value=s.ans;el.disabled=true}document.querySelectorAll(`[data-num="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.num){const s=byId(t.dataset.num),el=document.getElementById('nin-'+s.id),v=numval(el.value);
+    if(v===null){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">数を入れてね（例：12、-5.0、0.25）。</div>';return}
+    const a=+s.ans,tol=s.tol!=null?s.tol:0.02;judge(s,Math.abs(v-a)<=Math.max(Math.abs(a)*tol,1e-9));return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('numin')){const b=document.querySelector(`[data-num="${e.target.id.slice(4)}"]`);if(b)b.click()}});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,2020 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく物理</title>
+<meta name="claude:search" content="高校物理の自学アプリ。概念の分野のカードから選び、各回を選択・数値の入力・並べかえで解く。物理基礎だけを表示する切りかえつき。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kmk{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;border:1.5px solid}
+.kmk.kb{color:#0f766e;border-color:#0f766e;background:#f0fdfa}.kmk.kh{color:#9333ea;border-color:#9333ea;background:#faf5ff}
+.kmode{margin-top:10px;font-size:14px}.kmb{border:1.5px solid #94a3b8;background:#fff;border-radius:999px;padding:4px 12px;margin-left:6px;font-size:14px}.kmb.on{background:#1d2733;color:#fff;border-color:#1d2733}
+.mathbox{margin-top:8px;font-size:13px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px}.mathbox a{display:inline-block;margin:2px 6px 0 0;color:#1d4ed8;font-weight:700}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.numrow .numin{width:7.5em !important;flex:0 0 auto;margin:0;font-size:20px;padding:6px 10px;border:2px solid #94a3b8;border-radius:10px}.nunit{font-size:17px}
+.fml{font-family:"Times New Roman",serif;font-size:21px;text-align:center;background:#f8fafc;border-radius:10px;padding:8px;margin:8px 0}
+.cv{color:#2563eb;font-weight:700}.ca{color:#15803d;font-weight:700}.cf{color:#dc2626;font-weight:700}.ce{color:#e06500;font-weight:700}.cm{color:#7c3aed;font-weight:700}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく物理</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='rika_butsuri', APP_VER='v2';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuRika_butsuri.v1';
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{
+p11_2:'p.2 ふり返り「速さ＝距離÷時間」',p11_3:'p.3 見る「歩いた長さと位置の変化」',p11_4:'p.4 かたち「速度＝向きのある速さ」',p11_5:'p.5 かたち「x-t グラフの傾き」',p11_6:'p.6 例題1',p11_7:'p.7 例題2「時速を秒速に」',p11_8:'p.8 つまずき注意',p11_9:'p.9 練習',
+p12_3:'p.3 見る「動く歩道」',p12_4:'p.4 かたち「速度の合成」',p12_5:'p.5 かたち「相対速度」',p12_6:'p.6 かたち「直角の合成」',p12_7:'p.7 例題1',p12_8:'p.8 例題2「雨」',p12_9:'p.9 つまずき注意',p12_10:'p.10 練習',
+p13_3:'p.3 見る「動き出す自動車」',p13_4:'p.4 かたち「加速度」',p13_5:'p.5 かたち「傾きと面積」',p13_6:'p.6 例題1',p13_7:'p.7 例題2「v-t グラフ」',p13_8:'p.8 つまずき注意',p13_9:'p.9 練習',
+p14_2:'p.2 ふり返り「加速度と v-t グラフ」',p14_3:'p.3 見る「坂を転がるボール」',p14_4:'p.4 かたち「式①」',p14_5:'p.5 かたち「式②」',p14_6:'p.6 かたち「式③と使い分け」',p14_7:'p.7 例題1',p14_8:'p.8 例題2',p14_9:'p.9 つまずき注意',p14_10:'p.10 練習',
+p15_3:'p.3 見る「重い物ほど速く落ちる？」',p15_4:'p.4 かたち「自由落下」',p15_5:'p.5 かたち「鉛直投げ上げ」',p15_6:'p.6 例題1',p15_7:'p.7 例題2',p15_8:'p.8 つまずき注意',p15_9:'p.9 練習',
+p16_3:'p.3 見る「落とした球と横に投げた球」',p16_4:'p.4 かたち「水平投射」',p16_5:'p.5 かたち「斜方投射」',p16_6:'p.6 例題1',p16_7:'p.7 例題2',p16_8:'p.8 つまずき注意',p16_9:'p.9 練習'});
+
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '速度・相対速度・加速度', sub: '向きのある量を、符号で表す', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野1 第1章「速さと速度・変位」', len:'7分', src:'kiso_p1_01.mp4', yt:'5zkAnOtZhG8'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野1 第2章「速度の合成と相対速度」', len:'7分', src:'kiso_p1_02.mp4', yt:'O8T2z0AdvN4'},
+           '第3章': {ch:'第3章', title:'基礎講座 物理 分野1 第3章「加速度」', len:'6分', src:'kiso_p1_03.mp4', yt:'f2J-EPz92NA'}},
+  apvideo: {ch:'第3章付録', title:'基礎講座 物理 分野1 第3章付録「なぜ v-t グラフの面積が移動距離？」', len:'4分', src:'kiso_p1_03ap.mp4', yt:'OgpGybFDPLY'},
+  math: [{t:'数C ベクトル', u:'https://www.youtube.com/playlist?list=PLakhahMV7Gaw'}],
+  goal: '<b>今日のゴール</b><br>① 変位・速度は「向きのある量」。正の向きを決めて符号で表す<br>② 相対速度＝相手 − 自分<br>③ 加速度＝速度の変化 ÷ 時間。v-t グラフの傾きと面積',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野1 第1章〜第3章」と同じことを扱います。<b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 速さ・速度・変位</td><td>第1章 p.3〜p.9</td></tr>
+    <tr><td>2. 相対速度</td><td>第2章 p.3〜p.10</td></tr>
+    <tr><td>3. 加速度と v-t グラフ</td><td>第3章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（6分）</button>`},
+  {sec:'1. 速さ・速度・変位（10分）'},
+  {type:'info', tag:'see', q:'向きがあるか、ないか', html:`
+    <table class="vmap"><tr><th></th><th>向きなし</th><th>向きあり</th></tr><tr><td>どれだけ動いた</td><td>道のり</td><td><b>変位</b></td></tr><tr><td>どれだけ速い</td><td>速さ</td><td><b>速度</b></td></tr></table>
+    <div class="fml">平均の速度 ＝ 変位 ÷ 時間</div>
+    <div class="naru">直線上では、はじめに<b>正の向き</b>を決めて、反対向きはマイナスで表す。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p11_9', q:'200 m を 25 秒で走った。平均の速さは？', ans:8.0, unit:'m/s',
+    hint:'速さ ＝ 距離 ÷ 時間', naru:'200 ÷ 25 ＝ <b>8.0 m/s</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p11_7', q:'54 km/h は何 m/s？', ans:15, unit:'m/s',
+    hint:'km/h → m/s は 3.6 で割る（1000 m ÷ 3600 s）。', naru:'54 ÷ 3.6 ＝ <b>15 m/s</b>。物理の計算は m と s にそろえてから。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p11_6', q:'東へ 30 m 歩き、西へ 10 m もどった。東を正とする<b>変位</b>は？', opts:['＋20 m（東へ 20 m）','40 m','＋30 m（東へ 30 m）'], ans:0,
+    hint:'変位は「はじめの位置 → 最後の位置」の矢印。途中の道は関係ない。', naru:'＋30 − 10 ＝ <b>＋20 m</b>。40 m は道のり（向きなし）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p11_9', q:'池のまわり 1 周 300 m を 60 秒で回り、元の場所にもどった。平均の<b>速度</b>は？', opts:['0','5.0 m/s','300 m/s'], ans:0,
+    hint:'元の場所にもどった。変位は？', naru:'変位が 0 なので、平均の速度も <b>0</b>。平均の<b>速さ</b>なら 300 ÷ 60 ＝ 5.0 m/s。'},
+  {sec:'2. 相対速度（8分）'},
+  {type:'info', tag:'see', q:'相手 − 自分', html:`
+    <div class="fml"><i>v</i><sub>AB</sub> ＝ <i>v</i><sub>B</sub> − <i>v</i><sub>A</sub></div>
+    A から見た B の速度。<b>自分（A）が止まっているつもり</b>で、相手（B）がどう見えるか。<div class="naru">引き算の前に、向きを符号にする。</div>`},
+  {type:'num', id:'n3', tag:'solve', vid:'p12_7', vch:'第2章', q:'東を正とする。A が東へ 25 m/s、B が<b>西へ</b> 15 m/s。A から見た B の速度は？（符号も）', ans:-40, unit:'m/s',
+    hint:'v_B ＝ −15、v_A ＝ ＋25。相手 − 自分。', naru:'−15 − 25 ＝ <b>−40 m/s</b>（西へ 40 m/s）。すれちがう相手は速さの和で動いて見える。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p12_9', vch:'第2章', q:'A が東へ 10 m/s、B が東へ 30 m/s。<b>B から見た A</b> は？', opts:['西へ 20 m/s','東へ 20 m/s','東へ 40 m/s'], ans:0,
+    hint:'見る人（自分）は B。相手は A。', naru:'10 − 30 ＝ −20 → <b>西へ 20 m/s</b>。見る人を入れかえると向きが反対になる。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p12_6', vch:'第2章', q:'流れ 3.0 m/s の川を、船首を岸に直角に向けて静水で 4.0 m/s で進む。岸から見た速さは？', ans:5.0, unit:'m/s',
+    hint:'直角の2つの矢印をつなぐ → 三平方の定理。', naru:'√(3.0² ＋ 4.0²) ＝ <b>5.0 m/s</b>。'},
+  {sec:'3. 加速度と v-t グラフ（10分）'},
+  {type:'info', tag:'see', q:'加速度＝速度の変化 ÷ 時間', html:`
+    <div class="fml"><span class="ca"><i>a</i></span> ＝（<i>v</i> − <i>v</i>₀）÷ <i>t</i>　単位 m/s²</div>
+    <div class="naru">v-t グラフ：<b>傾き</b>＝加速度、<b>面積</b>＝変位。</div>`},
+  {type:'num', id:'n5', tag:'do', vid:'p13_9', vch:'第3章', q:'静止から 3.0 秒で 12 m/s になった。加速度は？', ans:4.0, unit:'m/s²',
+    hint:'(12 − 0) ÷ 3.0', naru:'<b>4.0 m/s²</b>。1秒ごとに 4.0 m/s ずつ速くなる。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p13_6', vch:'第3章', q:'正の向きに 18 m/s で進む物体が、6.0 秒で 6.0 m/s になった。加速度は？（符号も）', ans:-2.0, unit:'m/s²',
+    hint:'(あとの速度 − はじめの速度) ÷ 時間', naru:'(6.0 − 18) ÷ 6.0 ＝ <b>−2.0 m/s²</b>。速度は＋のまま、加速度は−。向きは別々。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p13_7', vch:'第3章', q:'エレベーターが 2 秒で 0 → 8 m/s、4 秒間 8 m/s、4 秒で 8 → 0 m/s。上がった高さは？（v-t グラフの面積）', ans:56, unit:'m',
+    hint:'グラフは台形。上の辺 4、下の辺 10、高さ 8。', naru:'(4 ＋ 10) × 8 ÷ 2 ＝ <b>56 m</b>。'},
+  {type:'why', q:'なんで？　v-t グラフの<b>面積</b>が、進んだ距離になるのは？',
+    a:'速度が一定なら、面積（たて × よこ）＝ 速度 × 時間 ＝ 距離。速度が変わるときも、<b>短い時間に区切れば</b>ほぼ一定とみなせるので、細い長方形をたし合わせれば距離になる。<button class="vbtn" data-vid="ap">▶ 付録「なぜ v-t グラフの面積が移動距離？」（4分）</button>'}
+  ]
+});
+
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '等加速度直線運動の3つの式', sub: 'グラフの傾きと面積から', kamoku: '物理基礎',
+  video: {ch:'第4章', title:'基礎講座 物理 分野1 第4章「等加速度直線運動」', len:'8分', src:'kiso_p1_04.mp4', yt:'0KzwxX-0dj8'},
+  math: [{t:'数Ⅰ 2次関数', u:'https://www.youtube.com/playlist?list=PLURfKvgGpu5Q'}],
+  goal: '<b>今日のゴール</b><br>① 加速度が一定 → v-t グラフは直線<br>② 3つの式を「傾き」と「面積」から作れる<br>③ 使わない量を見て、式を選べる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野1 第4章 等加速度直線運動」（8分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 加速度とグラフ</td><td>p.2 ふり返り・p.3 見る</td></tr>
+    <tr><td>2. 3つの式</td><td>p.4〜p.6 かたち</td></tr>
+    <tr><td>3. 式を選んで解く</td><td>p.7・p.8 例題・p.10 練習</td></tr>
+    <tr><td>4. 向きと符号</td><td>p.8 例題2・p.9 つまずき注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（8分）</button>`},
+  {sec:'1. 加速度とグラフ（7分）'},
+  {type:'info', tag:'see', q:'加速度＝1秒あたりの速度の変化', html:`
+    <div class="fml"><span class="ca"><i>a</i></span> ＝（速度の変化）÷（かかった時間）</div>
+    0.5秒ごとに 1.0 m/s ずつ速くなるボールなら、1秒で 2.0 m/s 速くなる。加速度は <b>2.0 m/s²</b>。
+    <div class="naru"><b>v-t グラフ</b>　<b>傾き</b>＝加速度、<b>面積</b>＝変位（進んだ量）。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p14_2', q:'静止していた台車が、4.0 秒後に 12 m/s になった。加速度は一定。加速度の大きさは？', ans:3.0, unit:'m/s²',
+    hint:'速度の変化 12 − 0 を、時間 4.0 でわる。', naru:'12 ÷ 4.0 ＝ <b>3.0 m/s²</b>。1秒ごとに 3.0 m/s ずつ速くなる。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p14_3', q:'加速度が一定の運動の v-t グラフは、どんな形？', opts:['右上がりの直線（または右下がりの直線）','放物線','横軸に平行な直線'], ans:0,
+    hint:'同じ時間で、同じだけ速度が変わる。グラフの傾きはどうなる？',
+    naru:'傾き＝加速度が<b>一定</b>なので<b>直線</b>。横軸に平行な直線は、加速度 0（等速直線運動）。放物線になるのは <i>x</i>-<i>t</i> グラフのほう。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p14_2', q:'v-t グラフで、グラフと横軸ではさまれた<b>面積</b>が表すものは？', opts:['変位（進んだ量）','加速度','速度'], ans:0,
+    hint:'たて（速度）× よこ（時間）＝？', naru:'速度 × 時間 ＝ 進んだ量。だから面積は<b>変位</b>。傾きが加速度。'},
+  {sec:'2. 3つの式（8分）'},
+  {type:'info', tag:'see', q:'3つの式', html:`
+    <div class="fml">① <span class="cv"><i>v</i></span> ＝ <span class="cv"><i>v</i>₀</span> ＋ <span class="ca"><i>a</i></span><i>t</i>　（傾きから）</div>
+    <div class="fml">② <i>x</i> ＝ <span class="cv"><i>v</i>₀</span><i>t</i> ＋ ½<span class="ca"><i>a</i></span><i>t</i>²　（面積：長方形＋三角形）</div>
+    <div class="fml">③ <span class="cv"><i>v</i></span>² − <span class="cv"><i>v</i>₀</span>² ＝ 2<span class="ca"><i>a</i></span><i>x</i>　（①と②から <i>t</i> を消す）</div>`},
+  {type:'order', id:'o1', tag:'do', vid:'p14_5', q:'式②の右辺を、面積の考え方で組み立てよう。<br>「長方形の面積 ＋ 三角形の面積」', words:['v₀t','＋','½','×','t','×','at'], sep:' ',
+    legend:'左から：長方形（たて <i>v</i>₀・よこ <i>t</i>）→ ＋ → 三角形（½ × 底辺 <i>t</i> × 高さ <i>at</i>）',
+    hint:'長方形はたて v₀、よこ t。三角形は ½ × 底辺 × 高さ。高さは「t 秒でふえた速度」。',
+    naru:'<i>v</i>₀<i>t</i> ＋ ½ × <i>t</i> × <i>at</i> ＝ <i>v</i>₀<i>t</i> ＋ ½<i>at</i>²。式を覚えなくても、<b>グラフをかけば作れる</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p14_6', q:'式③ <i>v</i>² − <i>v</i>₀² ＝ 2<i>ax</i> に<b>出てこない</b>量は？', opts:['時間 <i>t</i>','変位 <i>x</i>','加速度 <i>a</i>'], ans:0,
+    hint:'式の中の文字を、1つずつ見てみよう。', naru:'式③は<b>時間を使わない式</b>。問題に時間が出てこないときに使う。'},
+  {sec:'3. 式を選んで解く（10分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'p14_6', q:'「静止していた物体が 2.0 m/s² で加速した。5.0 秒間に進む距離は？」使う式は？', opts:['② <i>x</i> ＝ <i>v</i>₀<i>t</i> ＋ ½<i>at</i>²','① <i>v</i> ＝ <i>v</i>₀ ＋ <i>at</i>','③ <i>v</i>² − <i>v</i>₀² ＝ 2<i>ax</i>'], ans:0,
+    hint:'わかっている量：v₀、a、t。聞かれている量：x。出てこない量は？', naru:'出てこないのは <i>v</i>（後の速度）。<i>v</i> を使わない式は<b>②</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p14_10', q:'上の問題の答え。静止から 2.0 m/s² で 5.0 秒間に進む距離は？', ans:25, unit:'m',
+    hint:'x ＝ 0 × 5.0 ＋ ½ × 2.0 × 5.0²', naru:'½ × 2.0 × 25 ＝ <b>25 m</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p14_7', q:'右向きに 2.0 m/s で動く台車が、右向きに 3.0 m/s² で加速した。4.0 秒後の速度は？（右向きを正）', ans:14, unit:'m/s',
+    hint:'式① v ＝ v₀ ＋ at', naru:'2.0 ＋ 3.0 × 4.0 ＝ <b>14 m/s</b>（右向き）。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p14_7', q:'同じ台車の、その 4.0 秒間の変位は？', ans:32, unit:'m',
+    hint:'式② x ＝ v₀t ＋ ½at²', naru:'2.0 × 4.0 ＋ ½ × 3.0 × 16 ＝ 8.0 ＋ 24 ＝ <b>32 m</b>。平均の速さ 8.0 m/s × 4.0 s でも同じ。'},
+  {sec:'4. 向きと符号（5分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'p14_9', q:'進む向きを正とする。ブレーキで「大きさ 5.0 m/s² の加速度で減速」したとき、式に入れる <i>a</i> は？', opts:['−5.0','＋5.0','0'], ans:0,
+    hint:'減速＝加速度は進む向きと反対向き。', naru:'反対向きなので<b>マイナス</b>。はじめに正の向きを決めてから符号を付ける。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p14_8', q:'20 m/s で走る自動車が一定の加速度で減速し、40 m 進んで止まった。加速度は？（進む向きを正。符号も入れる）', ans:-5.0, unit:'m/s²',
+    hint:'時間が出てこない → 式③。止まったので v ＝ 0。0² − 20² ＝ 2 × a × 40', naru:'<i>a</i> ＝ −400 ÷ 80 ＝ <b>−5.0 m/s²</b>。マイナスは「進む向きと反対向き」。'},
+  {type:'why', q:'なんで？　0 から 2.0 m/s² で 5.0 秒加速したときと、10 m/s から 2.0 m/s² で減速して止まるとき、進む距離が同じ 25 m になるのは？',
+    a:'2つめは、1つめの動きを<b>逆再生</b>したもの。v-t グラフの三角形が左右反転するだけで、面積（＝進む距離）は変わらない。'}
+  ]
+});
+
+LESSONS.push({
+  no: 103, field: 1, label: '分野1 第3回', title: '自由落下と鉛直投げ上げ', sub: '重さによらず、加速度は g', kamoku: '物理基礎',
+  video: {ch:'第5章', title:'基礎講座 物理 分野1 第5章「自由落下と鉛直投げ上げ」', len:'8分', src:'kiso_p1_05.mp4', yt:'nbmLjWMU6Lw'},
+  math: [{t:'数Ⅰ 2次関数', u:'https://www.youtube.com/playlist?list=PLURfKvgGpu5Q'}],
+  goal: '<b>今日のゴール</b><br>① 落ちる物体の加速度は、重さによらず g（9.8 m/s²）<br>② 正の向きを決めて、3つの式に入れる<br>③ 最高点では速度が 0（加速度は −g のまま）',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野1 第5章 自由落下と鉛直投げ上げ」と同じことを扱います。前の回（等加速度直線運動の3つの式）を使います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. 重力加速度・自由落下</td><td>p.3 見る・p.4 かたち・p.6 例題1</td></tr>
+    <tr><td>2. 鉛直投げ上げ</td><td>p.5 かたち・p.7 例題2・p.8 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（8分）</button>`},
+  {sec:'1. 自由落下（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p15_3', q:'空気をぬいた筒の中で、鉄の球と鳥の羽を同時に落とすと？', opts:['同時に落ちる','鉄の球が先','羽が先'], ans:0,
+    hint:'空気の抵抗がないとき、加速度は重さによるか？', naru:'空気の抵抗がなければ、どんな物体も同じ加速度 <b><i>g</i> ≒ 9.8 m/s²</b> で落ちる。'},
+  {type:'info', tag:'see', q:'自由落下（下を正、v₀ ＝ 0、a ＝ g）', html:`
+    <div class="fml"><i>v</i> ＝ <i>gt</i>　<i>y</i> ＝ ½<i>gt</i>²　<i>v</i>² ＝ 2<i>gy</i></div>
+    <div class="naru">新しい式ではない。等加速度の3つの式に v₀ ＝ 0、a ＝ g を入れただけ。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p15_9', q:'小球を静かにはなした。3.0 秒後の速さは？（g ＝ 9.8 m/s²）', ans:29.4, unit:'m/s',
+    hint:'v ＝ gt', naru:'9.8 × 3.0 ＝ 29.4 ≒ <b>29 m/s</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p15_9', q:'その 3.0 秒間に落ちた距離は？', ans:44.1, unit:'m',
+    hint:'y ＝ ½gt² ＝ 4.9 × 3.0²', naru:'4.9 × 9.0 ＝ 44.1 ≒ <b>44 m</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p15_6', q:'静かにはなした小球が 19.6 m 落ちた。そのときの速さは？', ans:19.6, unit:'m/s', tol:0.03,
+    hint:'時間が出てこない → v² ＝ 2gy', naru:'v² ＝ 2 × 9.8 × 19.6 ＝ 384.16 → <b>v ＝ 19.6 ≒ 20 m/s</b>。'},
+  {sec:'2. 鉛直投げ上げ（12分）'},
+  {type:'info', tag:'see', q:'投げ上げ（上を正、a ＝ −g）', html:`
+    <div class="fml"><i>v</i> ＝ <i>v</i>₀ − <i>gt</i>　<i>y</i> ＝ <i>v</i>₀<i>t</i> − ½<i>gt</i>²</div>
+    <div class="naru"><b>最高点では v ＝ 0</b>。重力はずっとはたらくので、加速度はずっと −g。</div>`},
+  {type:'choice', id:'c2', tag:'think', vid:'p15_8', q:'真上に投げ上げた球が<b>最高点</b>にあるとき、加速度は？', opts:['下向きに 9.8 m/s²','0','上向きに 9.8 m/s²'], ans:0,
+    hint:'最高点でも重力ははたらいている？', naru:'0 になるのは<b>速度</b>だけ。加速度は<b>下向きに g</b> のまま。加速度が 0 なら、止まったまま浮いてしまう。'},
+  {type:'num', id:'n4', tag:'do', vid:'p15_9', q:'真上に 9.8 m/s で投げ上げた。最高点までの時間は？', ans:1.0, unit:'s',
+    hint:'最高点で v ＝ 0：0 ＝ 9.8 − 9.8t', naru:'<b>t ＝ 1.0 s</b>。'},
+  {type:'num', id:'n5', tag:'do', vid:'p15_9', q:'その最高点の高さは？', ans:4.9, unit:'m',
+    hint:'y ＝ v₀t − ½gt² ＝ 9.8 × 1.0 − 4.9 × 1.0²', naru:'<b>4.9 m</b>。自由落下を逆再生したのと同じ。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p15_7', q:'地面から真上に 19.6 m/s で投げ上げた。地面にもどるのは何秒後？', ans:4.0, unit:'s',
+    hint:'y ＝ 0 とおく：0 ＝ 19.6t − 4.9t² ＝ 4.9t(4.0 − t)', naru:'<b>4.0 s</b>（t ＝ 0 は投げた瞬間）。上り 2.0 s、下り 2.0 s で対称。'},
+  {type:'order', id:'o1', tag:'do', vid:'p15_5', q:'投げ上げの問題を解く順に並べよう。', words:['正の向きを決める','加速度を −g とする','最高点は v ＝ 0','式に入れる'], sep:' → ',
+    hint:'まず向き、次に符号、それから条件、最後に計算。', naru:'<b>向き → 符号 → 条件 → 式</b>。第4章と同じ流れ。'},
+  {type:'why', q:'なんで？　投げ上げで、上りの時間と下りの時間が同じになるのは？',
+    a:'上りも下りも、加速度は同じ g。上りは「9.8 m/s ずつ減って 0 になる」、下りは「0 から 9.8 m/s ずつ増える」。v-t グラフが<b>左右対称</b>だから。'}
+  ]
+});
+
+LESSONS.push({
+  no: 104, field: 1, label: '分野1 第4回', title: '放物運動', sub: '水平と鉛直に分ける', kamoku: '物理',
+  video: {ch:'第6章', title:'基礎講座 物理 分野1 第6章「平面の運動と放物運動」', len:'7分', src:'kiso_p1_06.mp4', yt:'sZkboKXNlVQ'},
+  math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 平面の運動は、水平と鉛直に分ける<br>② 水平投射：水平は等速、鉛直は自由落下<br>③ 斜方投射：v₀cosθ と v₀sinθ に分ける',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野1 第6章 平面の運動と放物運動」と同じことを扱います（科目は「物理」）。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第6章（PDF のページ）</th></tr>
+    <tr><td>1. 水平投射</td><td>p.3 見る・p.4 かたち・p.6 例題1</td></tr>
+    <tr><td>2. 斜方投射</td><td>p.5 かたち・p.7 例題2・p.8 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（7分）</button>`},
+  {sec:'1. 水平投射（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p16_3', q:'同じ高さから、1つは静かに落とし、もう1つは水平に投げる。先に地面に着くのは？', opts:['同時','静かに落とした方','水平に投げた方'], ans:0,
+    hint:'鉛直方向の動きは、どちらも同じ？', naru:'鉛直はどちらも自由落下なので<b>同時</b>。水平の動きと鉛直の動きは関係しない。'},
+  {type:'info', tag:'see', q:'水平投射', html:`<table class="vmap"><tr><th></th><th>水平</th><th>鉛直（下を正）</th></tr><tr><td>運動</td><td>等速</td><td>自由落下</td></tr><tr><td>速度</td><td>v₀</td><td>gt</td></tr><tr><td>位置</td><td>v₀t</td><td>½gt²</td></tr></table><div class="naru">2つをつなぐのは<b>時間 t</b>だけ。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p16_9', q:'高さ 4.9 m から水平に投げた。着地までの時間は？（g ＝ 9.8 m/s²）', ans:1.0, unit:'s',
+    hint:'鉛直だけ見る：4.9 ＝ ½ × 9.8 × t²', naru:'t² ＝ 1.0 → <b>t ＝ 1.0 s</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p16_9', q:'はじめの速さが 3.0 m/s なら、水平に何 m 飛ぶ？', ans:3.0, unit:'m',
+    hint:'水平だけ見る：x ＝ v₀t', naru:'3.0 × 1.0 ＝ <b>3.0 m</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p16_6', q:'はじめの速さを 2 倍にすると、着地までの時間は？', opts:['変わらない','2 倍','半分'], ans:0,
+    hint:'時間を決めているのは、水平？ 鉛直？', naru:'時間は<b>鉛直だけ</b>で決まるので<b>変わらない</b>。飛ぶ距離が 2 倍になる。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p16_6', q:'高さ 19.6 m のがけから水平に 5.0 m/s で投げた。がけの下から何 m 先に落ちる？', ans:10, unit:'m',
+    hint:'19.6 ＝ 4.9t² → t ＝ 2.0 s。水平は 5.0 × t。', naru:'5.0 × 2.0 ＝ <b>10 m</b>。'},
+  {sec:'2. 斜方投射（12分）'},
+  {type:'info', tag:'see', q:'斜方投射：はじめの速度を分ける', html:`<div class="fml">水平 <i>v</i>₀cosθ（等速）　鉛直 <i>v</i>₀sinθ（投げ上げ）</div><div class="naru">流れ：<b>分ける → 鉛直で時間 → その時間を水平に</b>。</div>`},
+  {type:'choice', id:'c3', tag:'think', vid:'p16_8', q:'斜方投射の<b>最高点</b>での速さは？', opts:['v₀cosθ（水平の速さが残る）','0','v₀'], ans:0,
+    hint:'0 になるのは鉛直の速度だけ。', naru:'最高点では鉛直の速度が 0。水平の <b>v₀cosθ</b> は残る。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p16_9', q:'水平と 30° の向きに 9.8 m/s で投げた。最高点までの時間は？', ans:0.50, unit:'s',
+    hint:'鉛直のはじめの速度 9.8 × sin30° ＝ 4.9。0 ＝ 4.9 − 9.8t', naru:'<b>0.50 s</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p16_7', q:'水平と 30° の向きに 19.6 m/s で投げた。地面に落ちる地点までの水平距離は？（√3 ≒ 1.73）', ans:33.9, unit:'m',
+    hint:'鉛直 9.8 m/s → 最高点 1.0 s、落ちるのは 2.0 s 後。水平 19.6 cos30° ＝ 9.8√3。', naru:'9.8√3 × 2.0 ＝ 19.6 × 1.73 ≒ <b>34 m</b>。'},
+  {type:'why', q:'なんで？　放物運動の道すじが「放物線」になるのは？',
+    a:'水平は x ＝ v₀t で t に比例、鉛直は y ＝ ½gt² で t の2乗。t ＝ x ÷ v₀ を入れると <b>y は x の2次式</b>。だから放物線（2次関数のグラフ）。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p21_3:'p.3 見る「力のはたらき」',p21_4:'p.4 かたち「力は矢印」',p21_5:'p.5 かたち「重力 W＝mg」',p21_6:'p.6 かたち「受ける力の見つけ方」',p21_7:'p.7 例題1',p21_8:'p.8 例題2「受ける力をかく」',p21_9:'p.9 つまずき注意',p21_10:'p.10 練習',
+p22_3:'p.3 見る「ばね」',p22_4:'p.4 かたち「垂直抗力と張力」',p22_5:'p.5 かたち「フックの法則」',p22_6:'p.6 例題1',p22_7:'p.7 例題2「垂直抗力」',p22_8:'p.8 つまずき注意',p22_9:'p.9 練習',
+p23_3:'p.3 見る「2本のひも」',p23_4:'p.4 かたち「合力」',p23_5:'p.5 かたち「力の分解」',p23_6:'p.6 かたち「つり合いの手順」',p23_7:'p.7 例題1「斜面」',p23_8:'p.8 例題2「2本のひも」',p23_9:'p.9 つまずき注意',p23_10:'p.10 練習',
+p24_3:'p.3 見る「押した人も動く」',p24_4:'p.4 かたち「作用・反作用の法則」',p24_5:'p.5 かたち「つり合いとのちがい」',p24_6:'p.6 例題1',p24_7:'p.7 例題2「重ねた箱」',p24_8:'p.8 つまずき注意',p24_9:'p.9 練習',
+p25_3:'p.3 見る「重い箱を押す」',p25_4:'p.4 かたち「静止摩擦力」',p25_5:'p.5 かたち「動摩擦力」',p25_6:'p.6 例題1',p25_7:'p.7 例題2「すべり出す角度」',p25_8:'p.8 つまずき注意',p25_9:'p.9 練習',
+p26_3:'p.3 見る「下の穴ほど」',p26_4:'p.4 かたち「圧力と水圧」',p26_5:'p.5 かたち「浮力」',p26_6:'p.6 例題1',p26_7:'p.7 例題2「水中の金属」',p26_8:'p.8 つまずき注意',p26_9:'p.9 練習',
+p27_3:'p.3 見る「ドアの取っ手」',p27_4:'p.4 かたち「力のモーメント」',p27_5:'p.5 かたち「剛体のつり合い」',p27_6:'p.6 例題1「シーソー」',p27_7:'p.7 例題2「棒」',p27_8:'p.8 つまずき注意',p27_9:'p.9 練習'});
+
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: '重力と、ふれている物からの力', sub: '受ける力を、もれなく見つける', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野2 第1章「力の表し方と重力」', len:'6分', src:'kiso_p2_01.mp4', yt:'haljlSQ3Uiw'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野2 第2章「いろいろな力」', len:'6分', src:'kiso_p2_02.mp4', yt:'bxBpglpz9d4'}},
+  goal: '<b>今日のゴール</b><br>① 重力 W ＝ mg。質量（kg）と重さ（N）はちがう<br>② 受ける力 ＝ 重力 ＋ ふれているものからの力<br>③ 弾性力 F ＝ kx。わからない力はつり合いで求める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野2 第1章・第2章」と同じことを扱います。<b>動画</b>は「見て、わかる」、<b>アプリ</b>は「自分で解いて、できるようになる」ためのもの。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 重力と受ける力</td><td>第1章 p.4〜p.10</td></tr>
+    <tr><td>2. 垂直抗力・張力・弾性力</td><td>第2章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（6分）</button>`},
+  {sec:'1. 重力と受ける力（10分）'},
+  {type:'info', tag:'see', q:'重力 W ＝ mg', html:`<div class="fml"><span class="cf"><i>W</i></span> ＝ <i>mg</i>　（<i>g</i> ≒ 9.8 m/s²）</div>1 kg の物体の重力 ≒ 9.8 N。<div class="naru">受ける力 ＝ <b>重力</b> ＋ <b>ふれているもの</b>から受ける力。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p21_10', q:'質量 0.50 kg の物体にはたらく重力の大きさは？', ans:4.9, unit:'N',
+    hint:'W ＝ mg ＝ 0.50 × 9.8', naru:'<b>4.9 N</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p21_10', q:'重力の大きさが 49 N の物体の質量は？', ans:5.0, unit:'kg',
+    hint:'m ＝ W ÷ g', naru:'49 ÷ 9.8 ＝ <b>5.0 kg</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p21_5', q:'質量 60 kg の人が月に行く。月で変わるのは？', opts:['重さ（重力）だけ','質量だけ','質量も重さも'], ans:0,
+    hint:'質量は「物そのものの量」。', naru:'質量は 60 kg のまま。<b>重さ（重力）</b>は約 ⅙ になる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p21_9', q:'机の上に置いた本が<b>受ける</b>力は？', opts:['重力と、机からの垂直抗力','重力と、本が机を押す力','重力だけ'], ans:0,
+    hint:'「本が △△ から受ける力」と言える力だけ。', naru:'<b>重力</b>と、机から受ける<b>垂直抗力</b>の2つ。「本が机を押す力」は机が受ける力。'},
+  {sec:'2. 垂直抗力・張力・弾性力（12分）'},
+  {type:'info', tag:'see', q:'フックの法則', html:`<div class="fml"><span class="cf"><i>F</i></span> ＝ <i>kx</i></div><i>x</i>：<b>自然の長さからの</b>のび・縮み（m）　<i>k</i>：ばね定数（N/m）<div class="naru">止まっていれば、上向きの力 ＝ 下向きの力（つり合い）。</div>`},
+  {type:'num', id:'n3', tag:'do', vid:'p22_6', vch:'第2章', q:'ばね定数 50 N/m のばねを 0.20 m のばした。弾性力は？', ans:10, unit:'N',
+    hint:'F ＝ kx', naru:'50 × 0.20 ＝ <b>10 N</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p22_8', vch:'第2章', q:'自然の長さ 10 cm、ばね定数 40 N/m のばねが、引っぱられて 15 cm になった。弾性力は？', ans:2.0, unit:'N',
+    hint:'x は長さではなく「のび」。5 cm ＝ 0.05 m。', naru:'40 × 0.050 ＝ <b>2.0 N</b>。15 cm をそのまま入れないこと。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p22_6', vch:'第2章', q:'ばね定数 49 N/m のばねに 0.50 kg のおもりをつるして静止。ばねののびは？', ans:0.10, unit:'m',
+    hint:'つり合い：kx ＝ mg → 49x ＝ 4.9', naru:'<b>x ＝ 0.10 m</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p22_7', vch:'第2章', q:'床の上の 2.0 kg の箱を、上から手で 5.0 N 押す。垂直抗力は？', ans:24.6, unit:'N',
+    hint:'上向き N ＝ 下向き（重力 19.6 ＋ 手 5.0）', naru:'19.6 ＋ 5.0 ＝ 24.6 ≒ <b>25 N</b>。垂直抗力はいつも mg ではない。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p22_9', vch:'第2章', q:'床の上の 1.0 kg の物体を、糸で真上に 3.8 N で引く（床の上のまま）。垂直抗力は？', ans:6.0, unit:'N',
+    hint:'上向き：N と 3.8。下向き：9.8。', naru:'N ＋ 3.8 ＝ 9.8 → <b>N ＝ 6.0 N</b>。'},
+  {type:'why', q:'なんで？　糸の張力は「引く向き」だけで、「押す向き」にはならないのは？',
+    a:'糸はやわらかいので、押すとたるんで力を伝えられない。だから張力は<b>糸に沿って、物体から糸の方へ</b>（引く向き）だけ。'}
+  ]
+});
+
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: 'つり合い・分解・作用反作用', sub: 'ななめの力は分けて考える', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野2 第3章「力のつり合いと分解」', len:'7分', src:'kiso_p2_03.mp4', yt:'e4-VNB7hJH8'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 物理 分野2 第4章「作用・反作用」', len:'6分', src:'kiso_p2_04.mp4', yt:'nBguKAdyj64'}},
+  math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 力の分解：横 F cosθ、たて F sinθ<br>② つり合い：2つの向きそれぞれで和 ＝ 0<br>③ つり合い（同じ物体）と作用・反作用（別々の物体）を区別',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野2 第3章・第4章」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 合成と分解</td><td>第3章 p.4〜p.5・p.10</td></tr>
+    <tr><td>2. つり合いの式</td><td>第3章 p.6〜p.8</td></tr>
+    <tr><td>3. 作用・反作用</td><td>第4章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（6分）</button>`},
+  {sec:'1. 合成と分解（8分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p23_10', q:'直角にはたらく 3.0 N と 4.0 N の合力の大きさは？', ans:5.0, unit:'N',
+    hint:'平行四辺形（長方形）の対角線 → 三平方の定理', naru:'<b>5.0 N</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p23_5', q:'水平と θ の角をなす力 F。<b>水平な成分</b>は？', opts:['F cosθ','F sinθ','F tanθ'], ans:0,
+    hint:'θ をはさむ辺が cos。', naru:'水平な成分は θ をはさむ辺なので <b>F cosθ</b>。鉛直な成分が F sinθ。'},
+  {type:'num', id:'n2', tag:'do', vid:'p23_10', q:'水平と 30° をなす 20 N の力。水平な成分は？（√3 ≒ 1.73）', ans:17.3, unit:'N',
+    hint:'20 × cos30° ＝ 20 × √3/2', naru:'10√3 ≒ <b>17 N</b>。'},
+  {sec:'2. つり合いの式（12分）'},
+  {type:'num', id:'n3', tag:'solve', vid:'p23_7', q:'なめらかな 30° の斜面上の 2.0 kg の物体を、斜面に平行な力 F で支える。F は？', ans:9.8, unit:'N',
+    hint:'斜面に平行：F ＝ mg sin30°', naru:'19.6 × ½ ＝ <b>9.8 N</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p23_7', q:'同じ物体の垂直抗力 N は？（√3 ≒ 1.73）', ans:16.97, unit:'N',
+    hint:'斜面に垂直：N ＝ mg cos30°', naru:'19.6 × √3/2 ≒ <b>17 N</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p23_8', q:'重さ 10 N の荷物を、鉛直と 60° をなす2本のひもで左右対称につるした。ひも1本の張力は？', ans:10, unit:'N',
+    hint:'たて：T cos60° × 2 ＝ 10', naru:'T × ½ × 2 ＝ 10 → <b>T ＝ 10 N</b>。1本で荷物全部の重さと同じ。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p23_3', q:'2本のひもの角度を<b>広げる</b>と、張力は？', opts:['大きくなる','小さくなる','変わらない'], ans:0,
+    hint:'上向きの分 T cosθ で荷物を支える。θ が大きいと cosθ は？', naru:'cosθ が小さくなるので、同じ重さを支えるには <b>T が大きく</b>なる。'},
+  {sec:'3. 作用・反作用（8分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'p24_6', vch:'第4章', q:'「本が机から受ける垂直抗力」の<b>反作用</b>は？', opts:['机が本から受ける力（本が机を押す力）','本が受ける重力','机が床から受ける力'], ans:0,
+    hint:'「A が B から受ける力」の反作用は「B が A から受ける力」。', naru:'主語を入れかえて<b>机が本から受ける力</b>。重力と垂直抗力は、どちらも本が受ける力なので「つり合い」。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p24_8', vch:'第4章', q:'トラックと自転車がぶつかった。受ける力の大きさは？', opts:['同じ','トラックの方が大きい','自転車の方が大きい'], ans:0,
+    hint:'作用・反作用は、大きさが同じ。', naru:'<b>同じ</b>。動きの変わり方がちがうのは質量がちがうから（分野3）。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p24_7', vch:'第4章', q:'床の上に B（4.0 kg）、その上に A（1.0 kg）。床が B を押す力は？', ans:49, unit:'N',
+    hint:'B のつり合い：N ＝ B の重力 ＋ A が B を押す力（＝ A の重力）', naru:'39.2 ＋ 9.8 ＝ <b>49 N</b>。'},
+  {type:'why', q:'なんで？　作用と反作用は同じ大きさで反対向きなのに、打ち消し合わないのは？',
+    a:'2つの力は<b>別々の物体</b>にはたらくから。打ち消し合う（つり合う）のは、<b>同じ物体</b>にはたらく力どうしだけ。'}
+  ]
+});
+
+LESSONS.push({
+  no: 203, field: 2, label: '分野2 第3回', title: '摩擦力・圧力・浮力', sub: '面と液体から受ける力', kamoku: '物理基礎',
+  video: {ch:'第5章', title:'基礎講座 物理 分野2 第5章「摩擦力」', len:'6分', src:'kiso_p2_05.mp4', yt:'TR4AbWCjqMI'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 物理 分野2 第6章「圧力と浮力」', len:'7分', src:'kiso_p2_06.mp4', yt:'OcOEEmCVpZQ'}},
+  goal: '<b>今日のゴール</b><br>① 静止摩擦力はつり合いで決まる。最大 μN、すべると μ′N<br>② 水圧は深いほど大きい（p₀ ＋ ρhg）<br>③ 浮力 ＝ 押しのけた液体の重さ ρVg',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野2 第5章・第6章」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 摩擦力</td><td>第5章 p.3〜p.9</td></tr>
+    <tr><td>2. 圧力と浮力</td><td>第6章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（7分）</button>`},
+  {sec:'1. 摩擦力（12分）'},
+  {type:'info', tag:'see', q:'3つの場面', html:`<table class="vmap"><tr><th>止まっている</th><td>つり合いで決まる（押す力と同じ）</td></tr><tr><th>すべり出す直前</th><td>最大摩擦力 <i>F</i>₀ ＝ μ<i>N</i></td></tr><tr><th>すべっている</th><td>動摩擦力 <i>F</i>′ ＝ μ′<i>N</i>（一定）</td></tr></table>`},
+  {type:'num', id:'n1', tag:'do', vid:'p25_6', q:'水平な床の 5.0 kg の箱。静止摩擦係数 0.40。最大摩擦力は？', ans:19.6, unit:'N',
+    hint:'N ＝ 5.0 × 9.8 ＝ 49。F₀ ＝ μN', naru:'0.40 × 49 ＝ 19.6 ≒ <b>20 N</b>。'},
+  {type:'num', id:'n2', tag:'think', vid:'p25_8', q:'その箱を 10 N で押したが動かない。摩擦力の大きさは？', ans:10, unit:'N',
+    hint:'止まっている → つり合い。', naru:'<b>10 N</b>。μN（20 N）ではない。μN は最大値だけ。'},
+  {type:'num', id:'n3', tag:'do', vid:'p25_6', q:'その箱がすべっている。動摩擦係数 0.30。動摩擦力は？', ans:14.7, unit:'N',
+    hint:'F′ ＝ μ′N ＝ 0.30 × 49', naru:'14.7 ≒ <b>15 N</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p25_7', q:'板をかたむけていくと、45° で物体がすべり出した。静止摩擦係数は？', ans:1.0, unit:'',
+    hint:'すべり出す直前：mg sinθ ＝ μ mg cosθ → μ ＝ tanθ', naru:'tan45° ＝ <b>1.0</b>。重さによらない。'},
+  {sec:'2. 圧力と浮力（12分）'},
+  {type:'info', tag:'see', q:'圧力・水圧・浮力', html:`<div class="fml"><i>p</i> ＝ <i>F</i> ÷ <i>S</i>　<i>p</i> ＝ <i>p</i>₀ ＋ ρ<i>hg</i>　<i>F</i> ＝ ρ<i>Vg</i></div>水の密度 ρ ＝ 1.0 × 10³ kg/m³。<div class="naru">浮力は<b>押しのけた液体</b>の重さ。</div>`},
+  {type:'num', id:'n5', tag:'do', vid:'p26_9', vch:'第6章', q:'面積 0.020 m² の面を、垂直に 60 N で押す。圧力は？', ans:3000, unit:'Pa',
+    hint:'p ＝ F ÷ S', naru:'60 ÷ 0.020 ＝ <b>3.0 × 10³ Pa</b>（3000 Pa）。'},
+  {type:'num', id:'n6', tag:'do', vid:'p26_6', vch:'第6章', q:'水深 5.0 m で、水圧は大気圧よりいくら大きい？　□ × 10⁴ Pa の □ を答えよう。', ans:4.9, unit:'× 10⁴ Pa',
+    hint:'ρhg ＝ 1.0 × 10³ × 5.0 × 9.8', naru:'<b>4.9 × 10⁴ Pa</b>。水深 10 m で大気圧1つ分（約 1 × 10⁵ Pa）ふえる。'},
+  {type:'num', id:'n7', tag:'solve', vid:'p26_9', vch:'第6章', q:'体積 1.0 × 10⁻³ m³ の物体を全部水に沈めた。浮力は？', ans:9.8, unit:'N',
+    hint:'F ＝ ρVg ＝ 1.0 × 10³ × 1.0 × 10⁻³ × 9.8', naru:'<b>9.8 N</b>。'},
+  {type:'num', id:'n8', tag:'boss', vid:'p26_7', vch:'第6章', q:'体積 2.0 × 10⁻⁴ m³、質量 0.54 kg の金属を糸でつるし、全部を水に沈めて静止。糸の張力は？', ans:3.33, unit:'N',
+    hint:'T ＋ 浮力 ＝ 重力。浮力 1.96 N、重力 5.29 N。', naru:'5.29 − 1.96 ≒ <b>3.3 N</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p26_8', vch:'第6章', q:'同じ体積の鉄球と木球を、どちらも全部水に沈めた。浮力が大きいのは？', opts:['同じ','鉄球','木球'], ans:0,
+    hint:'浮力は「押しのけた液体の重さ」。', naru:'押しのけた水の体積が同じなので浮力も<b>同じ</b>。沈むかどうかは、重力とくらべて決まる。'},
+  {type:'why', q:'なんで？　水中の物体に、上向きの浮力がはたらくのは？',
+    a:'水圧は深いほど大きい。物体の<b>下の面</b>は上の面より深いので、下から押す力の方が大きい。その差が浮力（横からの力は打ち消し合う）。'}
+  ]
+});
+
+LESSONS.push({
+  no: 204, field: 2, label: '分野2 第4回', title: '力のモーメントと剛体のつり合い', sub: '回そうとするはたらき', kamoku: '物理',
+  video: {ch:'第7章', title:'基礎講座 物理 分野2 第7章「剛体のつり合い・力のモーメント」', len:'6分', src:'kiso_p2_07.mp4', yt:'7r-tCw4_3To'},
+  goal: '<b>今日のゴール</b><br>① 力のモーメント M ＝ F × L（L は作用線まで）<br>② 剛体のつり合い ＝ 力のつり合い ＋ モーメントのつり合い<br>③ わからない力の点のまわりで式を立てる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野2 第7章 剛体のつり合い・力のモーメント」と同じことを扱います（科目は「物理」）。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第7章（PDF のページ）</th></tr>
+    <tr><td>1. 力のモーメント</td><td>p.3 見る・p.4 かたち・p.8 注意</td></tr>
+    <tr><td>2. 剛体のつり合い</td><td>p.5 かたち・p.6〜p.7 例題・p.9 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第7章を見る（6分）</button>`},
+  {sec:'1. 力のモーメント（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p27_3', q:'ドアを同じ力で押す。いちばん回しやすいのは？', opts:['ちょうつがいから遠い所','ちょうつがいの近く','どこでも同じ'], ans:0,
+    hint:'回すはたらきは、力の大きさと何で決まる？', naru:'回すはたらき（モーメント）＝ 力 × <b>回転の中心からの距離</b>。遠いほど回しやすい。'},
+  {type:'info', tag:'see', q:'力のモーメント', html:`<div class="fml"><i>M</i> ＝ <span class="cf"><i>F</i></span> × <i>L</i>　（N·m）</div><i>L</i>：回転の中心から<b>作用線まで</b>の距離（うでの長さ）。反時計回りを正とすることが多い。`},
+  {type:'num', id:'n1', tag:'do', vid:'p27_9', q:'回転の中心から 0.40 m の所に、棒に垂直に 30 N。モーメントの大きさは？', ans:12, unit:'N·m',
+    hint:'M ＝ F × L', naru:'30 × 0.40 ＝ <b>12 N·m</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p27_8', q:'うでの長さ L は、回転の中心から何までの距離？', opts:['力の作用線まで（垂直な距離）','力の作用点まで','物体の重心まで'], ans:0,
+    hint:'ななめの力だと、作用点までの距離とちがう。', naru:'<b>作用線まで</b>の垂直な距離。棒に平行な力は、うでの長さ 0 で回すはたらきがない。'},
+  {sec:'2. 剛体のつり合い（15分）'},
+  {type:'info', tag:'see', q:'剛体のつり合い', html:`① <b>力のつり合い</b>：合力 ＝ 0<br>② <b>モーメントのつり合い</b>：どの点のまわりでも和 ＝ 0<div class="naru">一様な棒の重心は<b>まん中</b>。わからない力の点のまわりで式を立てると、その力が消える。</div>`},
+  {type:'num', id:'n2', tag:'do', vid:'p27_6', q:'シーソーの支点から左 2.0 m に 30 kg の A。40 kg の B は支点から右へ何 m にすわればつり合う？', ans:1.5, unit:'m',
+    hint:'30 × 2.0 ＝ 40 × x', naru:'<b>x ＝ 1.5 m</b>。重い人ほど支点の近く。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p27_7', q:'長さ 2.0 m、重さ 20 N の一様な棒を両端 A・B で支え、A から 0.50 m に 40 N のおもり。A が支える力は？', ans:40, unit:'N',
+    hint:'B のまわり：N_A × 2.0 ＝ 20 × 1.0 ＋ 40 × 1.5', naru:'N_A × 2.0 ＝ 80 → <b>40 N</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p27_7', q:'同じ棒で、B が支える力は？', ans:20, unit:'N',
+    hint:'力のつり合い：N_A ＋ N_B ＝ 20 ＋ 40', naru:'60 − 40 ＝ <b>20 N</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p27_9', q:'長さ 1.0 m の軽い棒の左端に 20 N、右端に 30 N のおもり。水平につり合う支点は左端から何 m？', ans:0.60, unit:'m',
+    hint:'20 × x ＝ 30 × (1.0 − x)', naru:'50x ＝ 30 → <b>x ＝ 0.60 m</b>。重い方に近い。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p27_5', q:'わからない力が2つ（A と B の支える力）。モーメントの式は、どの点のまわりで立てると楽？', opts:['A か B（わからない力がはたらく点）','棒の重心','どこでも楽さは同じ'], ans:0,
+    hint:'その点のまわりでは、その力のうでの長さは？', naru:'うでの長さが 0 になり、その力が<b>式から消える</b>。未知数が1つになる。'},
+  {type:'why', q:'なんで？　力がつり合っていても（合力 0）、物体が回り出すことがあるのは？',
+    a:'同じ大きさで反対向きの2力でも、<b>作用線がずれている</b>とモーメントが打ち消し合わない（偶力）。だから大きさのある物体では、モーメントのつり合いも必要。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p31_3:'p.3 見る「急ブレーキ・だるま落とし」',p31_4:'p.4 かたち「慣性の法則」',p31_6:'p.6 例題2「一定の速さのエレベーター」',p31_7:'p.7 つまずき注意',p31_8:'p.8 練習',
+p32_3:'p.3 見る「台車を引く」',p32_4:'p.4 かたち「ma ＝ F」',p32_5:'p.5 かたち「質量と重さ」',p32_6:'p.6 例題1',p32_7:'p.7 例題2',p32_8:'p.8 つまずき注意',p32_9:'p.9 練習',
+p33_4:'p.4 かたち「4つの手順」',p33_5:'p.5 例題1「糸で引き上げる」',p33_6:'p.6 例題2「エレベーター」',p33_7:'p.7 つまずき注意',p33_8:'p.8 練習',
+p34_4:'p.4 かたち「物体ごとに式を立てる」',p34_5:'p.5 例題1「机とつるした物体」',p34_6:'p.6 例題2「並べた物体を押す」',p34_7:'p.7 つまずき注意',p34_8:'p.8 練習',
+p35_4:'p.4 かたち「摩擦の運動方程式」',p35_5:'p.5 かたち「空気抵抗と終端速度」',p35_6:'p.6 例題1',p35_7:'p.7 例題2',p35_8:'p.8 つまずき注意',p35_9:'p.9 練習'});
+
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: '慣性の法則と運動方程式', sub: '力は「速度を変える」もの', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野3 第1章「慣性の法則」', len:'6分', src:'kiso_p3_01.mp4', yt:'THdQYsSVPcY'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野3 第2章「運動方程式」', len:'7分', src:'kiso_p3_02.mp4', yt:'gCP38XMLSgA'}},
+  goal: '<b>今日のゴール</b><br>① 力が 0 なら、速度は変わらない（慣性の法則）<br>② <i>ma</i> ＝ <i>F</i> で、加速度・力・質量を求められる<br>③ 質量 [kg] と重さ [N] を区別できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野3 第1章 慣性の法則」と「第2章 運動方程式」（各 約6分）と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 慣性の法則</td><td>第1章 p.3〜p.8</td></tr>
+    <tr><td>2. 運動方程式</td><td>第2章 p.3〜p.4・p.6〜p.7</td></tr>
+    <tr><td>3. 質量と重さ</td><td>第2章 p.5・p.8〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 慣性の法則（8分）'},
+  {type:'info', tag:'see', q:'慣性＝今の動きを続けようとする性質', html:`
+    物体に力がはたらかないとき、または力が<b>つり合っている</b>とき、<br>静止している物体は静止し続け、動いている物体は<b>等速直線運動</b>を続ける。
+    <div class="naru">力は「動かし続ける」ものではなく、<b>速度を変える</b>もの。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'p31_3', q:'走るバスが急ブレーキをかけると、乗客の体が前にたおれそうになる。いちばん正しい説明は？', opts:['体が、それまでの動き（前向きの速度）を続けようとするから','前向きの力が、体を押すから','バスが後ろへ引っぱるから'], ans:0,
+    hint:'だれも乗客を前へ押していない。体はブレーキの前、どう動いていた？', naru:'体は<b>慣性</b>で前へ進み続けようとする。バスだけが急に遅くなるので、前へたおれそうになる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p31_6', q:'エレベーターのかごが、一定の速さでまっすぐ上がっている。ワイヤーの張力と重力の大きさの関係は？', opts:['張力 ＝ 重力','張力 ＞ 重力','張力 ＜ 重力'], ans:0,
+    hint:'一定の速さでまっすぐ ＝ 等速直線運動。慣性の法則によると、力はどうなっている？', naru:'等速直線運動なので、力は<b>つり合っている</b>。上がっているからといって、上向きの力が大きいわけではない。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p31_7', q:'投げ上げたボールが上へ進んでいるとき、ボールにはたらいている力は？（空気抵抗は考えない）', opts:['重力だけ','重力と、上向きの「投げた力」','上向きの「投げた力」だけ'], ans:0,
+    hint:'手からはなれたあと、ボールにふれている物はある？', naru:'手の力は、手からはなれた瞬間になくなる。はたらくのは<b>重力だけ</b>。上へ進むのは慣性のため。'},
+  {sec:'2. 運動方程式（12分）'},
+  {type:'info', tag:'see', q:'運動方程式　ma ＝ F', html:`
+    <div class="fml"><i>m</i><span class="ca"><i>a</i></span> ＝ <span class="cf"><i>F</i></span></div>
+    加速度は力に<b>比例</b>し、質量に<b>反比例</b>する。<i>F</i> は物体にはたらく<b>力の合計</b>。単位：<i>m</i> [kg]、<i>a</i> [m/s²]、<i>F</i> [N]。`},
+  {type:'num', id:'n1', tag:'do', vid:'p32_6', vch:'第2章', q:'なめらかな水平面で、質量 2.0 kg の物体を水平に 6.0 N で引く。加速度の大きさは？', ans:3.0, unit:'m/s²',
+    hint:'2.0 × a ＝ 6.0', naru:'<i>a</i> ＝ 6.0 ÷ 2.0 ＝ <b>3.0 m/s²</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p32_9', vch:'第2章', q:'質量 5.0 kg の物体に、2.0 m/s² の加速度を生じさせる力（の合計）は？', ans:10, unit:'N',
+    hint:'F ＝ ma', naru:'5.0 × 2.0 ＝ <b>10 N</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p32_9', vch:'第2章', q:'10 N の力（合計）で、加速度が 2.5 m/s² になった。質量は？', ans:4.0, unit:'kg',
+    hint:'m × 2.5 ＝ 10', naru:'<i>m</i> ＝ 10 ÷ 2.5 ＝ <b>4.0 kg</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p32_3', vch:'第2章', q:'同じ力で引くとき、台車の質量を2倍にすると、加速度は？', opts:['半分になる','2倍になる','変わらない'], ans:0,
+    hint:'a ＝ F ÷ m', naru:'加速度は質量に<b>反比例</b>。2倍の質量なら、加速度は<b>半分</b>。'},
+  {type:'num', id:'n4', tag:'boss', vid:'p32_7', vch:'第2章', q:'質量 4.0 kg の台車が、一定の力で引かれ、静止から 4.0 秒で 6.0 m/s になった。台車にはたらく力（の合計）は？', ans:6.0, unit:'N',
+    hint:'まず加速度：(6.0 − 0) ÷ 4.0。次に F ＝ ma。', naru:'<i>a</i> ＝ 1.5 m/s²、<i>F</i> ＝ 4.0 × 1.5 ＝ <b>6.0 N</b>。運動のようす → 加速度 → 力。'},
+  {sec:'3. 質量と重さ（6分）'},
+  {type:'num', id:'n5', tag:'do', vid:'p32_5', vch:'第2章', q:'質量 0.50 kg の物体の重さ（重力の大きさ）は？（<i>g</i> ＝ 9.8 m/s²）', ans:4.9, unit:'N',
+    hint:'重さ W ＝ mg', naru:'0.50 × 9.8 ＝ <b>4.9 N</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'p32_5', vch:'第2章', q:'月の上（重力が地球の約1/6）で、質量 6.0 kg の物体について正しいのは？', opts:['質量は 6.0 kg のまま、重さは約 1/6','質量も重さも約 1/6','質量は約 1/6、重さはそのまま'], ans:0,
+    hint:'質量は「動かしにくさ」。場所で変わる？', naru:'<b>質量</b>（動かしにくさ）はどこでも同じ。<b>重さ</b>（重力の大きさ <i>mg</i>）は場所で変わる。'},
+  {type:'why', q:'なんで？　重い物も軽い物も、同時に落とすと（空気抵抗がなければ）同じ加速度 <i>g</i> で落ちるのは？',
+    a:'重力 <i>mg</i> は質量に比例して大きくなるが、動かしにくさ（質量 <i>m</i>）も同じ割合で大きくなる。<i>ma</i> ＝ <i>mg</i> の両辺の <i>m</i> が消えて、<i>a</i> ＝ <i>g</i>。'}
+  ]
+});
+
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: '運動方程式の立て方', sub: '力を全部書いて、ma ＝ 力の合計', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野3 第3章「運動方程式の立て方」', len:'7分', src:'kiso_p3_03.mp4', yt:'_FEEZz3l54I'},
+  math: [{t:'数Ⅰ 数と式（1次方程式）', u:'https://www.youtube.com/playlist?list=PLLgGfVGzv7wY'}],
+  goal: '<b>今日のゴール</b><br>① 4つの手順で運動方程式を立てられる<br>② 力を「相手」で確かめて、もれなく書ける<br>③ 糸・エレベーターの問題で、加速度や力を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野3 第3章 運動方程式の立て方」（約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 4つの手順</td><td>p.4 かたち・p.7 つまずき注意</td></tr>
+    <tr><td>2. 糸で引き上げる・つるす</td><td>p.5 例題1・p.8 練習</td></tr>
+    <tr><td>3. エレベーター</td><td>p.3 見る・p.6 例題2・p.8 練習</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>`},
+  {sec:'1. 4つの手順（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'p33_4', q:'運動方程式を立てる手順を、正しい順にならべよう。', words:['物体を1つ決める','力をすべて書く','加速度の向きを正とする','ma ＝ 力の合計'],
+    legend:'左から順に、①→④', hint:'まず「だれ」の式か。次に、その物体が受ける力。', naru:'① 物体を決める → ② 力をすべて書く（重力 → ふれている物から）→ ③ 加速度の向きを正 → ④ <i>ma</i> ＝ 力の合計。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p33_7', q:'糸でつるして上へ引き上げている物体。この物体にはたらく力として、書いてはいけないものは？', opts:['「ma」という上向きの力','重力','糸が引く力（張力）'], ans:0,
+    hint:'力には必ず相手がいる。「ma」の相手はだれ？', naru:'<i>ma</i> は力ではない。相手（糸・地球など）を言えない矢印は書かない。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p33_4', q:'机の上の本にはたらく力を「もれなく」書くとき、正しい組み合わせは？', opts:['重力と、机からの垂直抗力','重力だけ','重力と、本が机を押す力'], ans:0,
+    hint:'本が「受ける」力だけ。ふれている物は机。', naru:'本が受けるのは、地球からの<b>重力</b>と、机からの<b>垂直抗力</b>。「本が机を押す力」は机が受ける力。'},
+  {sec:'2. 糸で引き上げる・つるす（10分）'},
+  {type:'num', id:'n1', tag:'solve', vid:'p33_5', q:'質量 2.0 kg の物体を、糸で真上に 29.6 N で引き上げる。加速度の大きさは？（<i>g</i> ＝ 9.8 m/s²）', ans:5.0, unit:'m/s²',
+    hint:'上向きを正：2.0 a ＝ 29.6 − 2.0 × 9.8', naru:'2.0 <i>a</i> ＝ 29.6 − 19.6 ＝ 10 → <b>5.0 m/s²</b>（上向き）。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p33_8', q:'1.0 kg の物体を糸で真上に 14.8 N で引く。加速度の大きさは？（<i>g</i> ＝ 9.8 m/s²）', ans:5.0, unit:'m/s²',
+    hint:'1.0 a ＝ 14.8 − 9.8', naru:'<b>5.0 m/s²</b>（上向き）。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p33_8', q:'0.50 kg の物体を糸でつるし、下向きに 2.0 m/s² の加速度で下ろす。糸の張力は？（<i>g</i> ＝ 9.8 m/s²）', ans:3.9, unit:'N',
+    hint:'下向きを正：0.50 × 2.0 ＝ 0.50 × 9.8 − T', naru:'1.0 ＝ 4.9 − <i>T</i> → <i>T</i> ＝ <b>3.9 N</b>。重さ 4.9 N より小さい。'},
+  {type:'num', id:'n4', tag:'do', vid:'p33_8', q:'糸でつるした 2.0 kg の物体が<b>静止</b>している。糸の張力は？（<i>g</i> ＝ 9.8 m/s²）', ans:19.6, unit:'N',
+    hint:'静止 → a ＝ 0。T − mg ＝ 0', naru:'<i>T</i> ＝ 2.0 × 9.8 ＝ <b>19.6 N</b>。張力が <i>mg</i> と等しいのは、加速度が 0 のときだけ。'},
+  {sec:'3. エレベーター（10分）'},
+  {type:'num', id:'n5', tag:'solve', vid:'p33_6', q:'50 kg の人が体重計に乗っている。エレベーターが上向きに 1.0 m/s² で加速するとき、体重計が人を押す力は？（<i>g</i> ＝ 9.8 m/s²）', ans:540, unit:'N',
+    hint:'人に注目。上向きを正：50 × 1.0 ＝ N − 50 × 9.8', naru:'<i>N</i> ＝ 50 ＋ 490 ＝ <b>540 N</b>。重く感じる。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p33_8', q:'60 kg の人。エレベーターが<b>下向き</b>に 0.80 m/s² で加速するとき、床が人を押す力は？（<i>g</i> ＝ 9.8 m/s²）', ans:540, unit:'N',
+    hint:'下向きを正：60 × 0.80 ＝ 60 × 9.8 − N', naru:'48 ＝ 588 − <i>N</i> → <i>N</i> ＝ <b>540 N</b>。体重 588 N より小さく、軽く感じる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p33_6', q:'エレベーターが一定の速さで下がっているとき、体重計の目盛りは？', opts:['止まっているときと同じ','止まっているときより小さい','止まっているときより大きい'], ans:0,
+    hint:'一定の速さ → 加速度は？', naru:'加速度 0 なので <i>N</i> ＝ <i>mg</i>。目盛りが変わるのは<b>加速しているときだけ</b>。'},
+  {type:'why', q:'なんで？　エレベーターが上へ動き出すとき「重く」感じるのは、重力が大きくなったから？',
+    a:'重力 <i>mg</i> は変わらない。人を上向きに加速させるには、床が <i>mg</i> より<b>大きな力</b>で押し上げる必要がある。その押す力を、体は「重さ」として感じている。'}
+  ]
+});
+
+LESSONS.push({
+  no: 303, field: 3, label: '分野3 第3回', title: '2つの物体と、摩擦・空気抵抗', sub: '物体ごとに式を立てて連立', kamoku: '物理基礎',
+  video: {ch:'第4章', title:'基礎講座 物理 分野3 第4章「2つの物体の運動」', len:'7分', src:'kiso_p3_04.mp4', yt:'0TaPpuW33VM'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 物理 分野3 第5章「摩擦や空気抵抗のある運動」', len:'7分', src:'kiso_p3_05.mp4', yt:'Hq0lLlDBzOs'}},
+  apvideo: {ch:'第5章付録', title:'基礎講座 物理 分野3 第5章付録「運動方程式で、なぜ全部わかる？」', len:'5分', src:'kiso_p3_05ap.mp4', yt:'MG4gr8C02So'},
+  math: [{t:'数Ⅰ 数と式（連立方程式）', u:'https://www.youtube.com/playlist?list=PLLgGfVGzv7wY'}],
+  goal: '<b>今日のゴール</b><br>① つながった2物体を、物体ごとの式＋連立で解ける<br>② 摩擦があるときの加速度・止まるまでの距離を求められる<br>③ 終端速度のわけを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野3 第4章 2つの物体の運動」「第5章 摩擦や空気抵抗のある運動」（各 約7分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 2つの物体</td><td>第4章 p.3〜p.8</td></tr>
+    <tr><td>2. 摩擦のある運動</td><td>第5章 p.3〜p.4・p.6〜p.9</td></tr>
+    <tr><td>3. 空気抵抗と終端速度</td><td>第5章 p.5・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ もう一歩：運動方程式で、なぜ全部わかる？（約6分）</button>`},
+  {sec:'1. 2つの物体（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p34_4', q:'なめらかな床で、糸でつないだ A・B を、A を引いて動かす。正しいのは？', opts:['A と B の加速度は同じで、糸は A を後ろへ、B を前へ、同じ大きさで引く','A のほうが加速度が大きい','糸は B だけを引く'], ans:0,
+    hint:'糸がぴんと張っている間、2つはいっしょに動く。', naru:'加速度は<b>同じ</b>。糸の張力 <i>T</i> は、A には後ろ向き、B には前向きに、同じ大きさではたらく。'},
+  {type:'num', id:'n1', tag:'solve', vid:'p34_4', q:'なめらかな床で、糸でつないだ A（3.0 kg）・B（2.0 kg）を、A を 10 N で引く。加速度は？', ans:2.0, unit:'m/s²',
+    hint:'A：3.0a ＝ 10 − T、B：2.0a ＝ T。足すと？', naru:'5.0 <i>a</i> ＝ 10 → <b>2.0 m/s²</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p34_4', q:'上の問題で、糸の張力 <i>T</i> は？', ans:4.0, unit:'N',
+    hint:'B の式：2.0 × a ＝ T', naru:'<i>T</i> ＝ 2.0 × 2.0 ＝ <b>4.0 N</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p34_6', q:'なめらかな床に接して置いた A（4.0 kg）・B（1.0 kg）を、A 側から 10 N で押す。A が B を押す力は？', ans:2.0, unit:'N',
+    hint:'まとめて：5.0a ＝ 10。B だけ：1.0 × a ＝ F', naru:'<i>a</i> ＝ 2.0 m/s²、<i>F</i> ＝ 1.0 × 2.0 ＝ <b>2.0 N</b>。押す力 10 N がそのまま伝わるわけではない。'},
+  {type:'num', id:'n4', tag:'boss', vid:'p34_8', q:'軽い滑車の両側に 3.0 kg と 1.0 kg をつるして静かにはなす。加速度の大きさは？（<i>g</i> ＝ 9.8 m/s²）', ans:4.9, unit:'m/s²',
+    hint:'3.0a ＝ 29.4 − T、1.0a ＝ T − 9.8。足すと 4.0a ＝ ？', naru:'4.0 <i>a</i> ＝ 19.6 → <b>4.9 m/s²</b>。張力は 1.0 × (9.8 ＋ 4.9) ≒ 15 N。'},
+  {sec:'2. 摩擦のある運動（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'p35_8', vch:'第5章', q:'床の上を右へすべっている物体を、左向きの力で引いている（まだ右へすべっている）。動摩擦力の向きは？', opts:['左向き（すべる向きと反対）','右向き（引く力と反対）','はたらかない'], ans:0,
+    hint:'動摩擦力は、何の向きと反対？', naru:'動摩擦力は<b>すべる向き（速度）の反対</b>。引く力の向きではない。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p35_6', vch:'第5章', q:'水平な床を 4.0 m/s ですべり始めた物体（動摩擦係数 0.20）。止まるまでにすべる距離は？（<i>g</i> ＝ 9.8 m/s²）', ans:4.1, unit:'m',
+    hint:'a ＝ −μ′g ＝ −1.96。時間が出てこない → 0² − 4.0² ＝ 2ax', naru:'<i>x</i> ＝ 16 ÷ 3.92 ≒ <b>4.1 m</b>。質量によらない。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p35_9', vch:'第5章', q:'4.0 kg の物体を水平に 25 N で引いてすべらせる。動摩擦係数 0.25。加速度は？（<i>g</i> ＝ 9.8 m/s²）', ans:3.8, unit:'m/s²',
+    hint:'動摩擦力 ＝ 0.25 × 4.0 × 9.8。4.0a ＝ 25 − 摩擦力', naru:'摩擦力 9.8 N、4.0 <i>a</i> ＝ 15.2 → <b>3.8 m/s²</b>。'},
+  {sec:'3. 空気抵抗と終端速度（6分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'p35_5', vch:'第5章', q:'空気中を落ちる雨粒が、やがて一定の速さになるのはなぜ？', opts:['速くなると空気抵抗が大きくなり、重力とつり合うから','重力が途中でなくなるから','空気抵抗が重力より大きくなるから'], ans:0,
+    hint:'空気抵抗は速さにほぼ比例。つり合うと加速度は？', naru:'<i>mg</i> ＝ <i>kv</i> になると加速度 0。それからは一定の速さ（<b>終端速度</b>）。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p35_9', vch:'第5章', q:'質量 0.020 kg、空気抵抗 <i>kv</i>（<i>k</i> ＝ 0.049 kg/s）。終端速度は？（<i>g</i> ＝ 9.8 m/s²）', ans:4.0, unit:'m/s',
+    hint:'mg ＝ kv', naru:'<i>v</i> ＝ 0.196 ÷ 0.049 ＝ <b>4.0 m/s</b>。'},
+  {type:'why', q:'なんで？　分野3の問題は、場面がちがっても全部 <i>ma</i> ＝ <i>F</i> で解けた。この式は何を教えてくれている？',
+    a:'「いまの力」から「次の瞬間の加速度（速度の変わり方）」を決めるルール。少しずつくり返せば、はじめの位置・速度から未来の運動が全部わかる。くわしくは付録「もう一歩」の動画で。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p41_3:'p.3 見る「物理の仕事」',p41_4:'p.4 かたち「W ＝ Fx cosθ」',p41_5:'p.5 例題1',p41_6:'p.6 かたち「仕事率」',p41_7:'p.7 例題2',p41_8:'p.8 つまずき注意',p41_9:'p.9 練習',
+p42_3:'p.3 見る「くぎを打ちこむ」',p42_4:'p.4 かたち「½mv²」',p42_5:'p.5 例題1',p42_6:'p.6 例題2',p42_7:'p.7 つまずき注意',p42_8:'p.8 練習',
+p43_4:'p.4 かたち「mgh」',p43_5:'p.5 かたち「½kx²」',p43_6:'p.6 例題1「基準面」',p43_7:'p.7 例題2「ばね」',p43_8:'p.8 つまずき注意',p43_9:'p.9 練習',
+p44_3:'p.3 見る「エネルギーの家計簿」',p44_4:'p.4 かたち「保存の法則と条件」',p44_5:'p.5 例題1「曲面」',p44_6:'p.6 例題2「ばねで押し出す」',p44_7:'p.7 つまずき注意',p44_8:'p.8 練習',
+p45_3:'p.3 見る「ふとんと卵」',p45_4:'p.4 かたち「運動量と力積」',p45_5:'p.5 例題1「打ち返す」',p45_6:'p.6 例題2',p45_7:'p.7 つまずき注意',p45_8:'p.8 練習',
+p46_3:'p.3 見る「押し合う」',p46_4:'p.4 かたち「運動量保存」',p46_5:'p.5 例題1「一体になる」',p46_6:'p.6 例題2「分裂」',p46_7:'p.7 つまずき注意',p46_8:'p.8 練習',
+p47_4:'p.4 かたち「はねかえり係数」',p47_5:'p.5 例題1「床」',p47_6:'p.6 例題2「弾性衝突」',p47_7:'p.7 つまずき注意',p47_8:'p.8 練習'});
+
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '仕事と運動エネルギー', sub: 'された仕事の分だけ、運動エネルギーが変わる', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野4 第1章「仕事と仕事率」', len:'6分', src:'kiso_p4_01.mp4', yt:'TV6TtYplpR8'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野4 第2章「運動エネルギー」', len:'6分', src:'kiso_p4_02.mp4', yt:'YAa2yIPS_i0'}},
+  math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 仕事 <i>W</i> ＝ <i>Fx</i> cos<i>θ</i>（正・0・負）を求められる<br>② 仕事率を求められる<br>③ 運動エネルギー ½<i>mv</i>² と「仕事の分だけ変わる」を使える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野4 第1章 仕事と仕事率」「第2章 運動エネルギー」（各 約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 仕事</td><td>第1章 p.3〜p.5・p.8〜p.9</td></tr>
+    <tr><td>2. 仕事率</td><td>第1章 p.6〜p.7</td></tr>
+    <tr><td>3. 運動エネルギー</td><td>第2章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 仕事（10分）'},
+  {type:'info', tag:'see', q:'仕事　W ＝ Fx cosθ', html:`
+    <div class="fml"><span class="ce"><i>W</i></span> ＝ <span class="cf"><i>F</i></span> <i>x</i> cos<i>θ</i>　[J]</div>
+    力の向きに動いた分だけ。<b>同じ向き → 正、垂直 → 0、反対向き → 負</b>。`},
+  {type:'choice', id:'c1', tag:'think', vid:'p41_3', q:'重い荷物を持って、水平な廊下を一定の速さで歩いた。荷物を支える力がした仕事は？', opts:['0','正','負'], ans:0,
+    hint:'支える力は上向き。荷物が動いた向きは？', naru:'力（上向き）と動き（水平）が<b>垂直</b>なので、仕事は <b>0</b>。'},
+  {type:'num', id:'n1', tag:'do', vid:'p41_9', q:'15 N の力で、力の向きに 4.0 m 動かした。仕事は？', ans:60, unit:'J',
+    hint:'W ＝ Fx', naru:'15 × 4.0 ＝ <b>60 J</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p41_5', q:'水平と 60° の向きに 20 N の力で引き、水平に 5.0 m 動かした。この力がした仕事は？（cos 60° ＝ 0.5）', ans:50, unit:'J',
+    hint:'動いた向きの成分 20 × cos 60°', naru:'10 N × 5.0 m ＝ <b>50 J</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p41_9', q:'大きさ 10 N の動摩擦力を受けながら 3.0 m すべった。動摩擦力がした仕事は？（符号も）', ans:-30, unit:'J',
+    hint:'動摩擦力は、すべる向きと反対。', naru:'反対向きなので <b>−30 J</b>（負の仕事）。'},
+  {sec:'2. 仕事率（5分）'},
+  {type:'num', id:'n4', tag:'solve', vid:'p41_7', q:'2.0 kg の荷物を一定の速さで 5.0 m 持ち上げるのに 4.0 秒かかった。仕事率は？（<i>g</i> ＝ 9.8 m/s²）', ans:25, unit:'W', tol:0.03,
+    hint:'仕事 ＝ mg × 5.0。仕事率 ＝ 仕事 ÷ 時間', naru:'仕事 98 J ÷ 4.0 s ＝ 24.5 ≒ <b>25 W</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p41_6', q:'同じ階段を、走ってのぼったときと歩いてのぼったとき。重力にさからう仕事と仕事率は？', opts:['仕事は同じ、走ったほうが仕事率は大きい','走ったほうが仕事も仕事率も大きい','仕事も仕事率も同じ'], ans:0,
+    hint:'仕事は「力 × 距離」、仕事率は「仕事 ÷ 時間」。', naru:'のぼる高さが同じなので<b>仕事は同じ</b>。時間が短い走りのほうが<b>仕事率は大きい</b>。'},
+  {sec:'3. 運動エネルギー（12分）'},
+  {type:'num', id:'n5', tag:'do', vid:'p42_5', vch:'第2章', q:'2.0 kg の物体が 3.0 m/s で動いている。運動エネルギーは？', ans:9.0, unit:'J',
+    hint:'K ＝ ½mv²', naru:'½ × 2.0 × 9.0 ＝ <b>9.0 J</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p42_7', vch:'第2章', q:'速さが3倍になると、運動エネルギーは何倍？', opts:['9倍','3倍','6倍'], ans:0,
+    hint:'速さの何乗に比例？', naru:'½<i>mv</i>² は速さの<b>2乗</b>に比例。3² ＝ <b>9倍</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p42_6', vch:'第2章', q:'なめらかな床を 2.0 m/s で進む 1.0 kg の物体を、進む向きに 6.0 N で 2.0 m 押した。その後の速さは？', ans:5.3, unit:'m/s',
+    hint:'前の K ＝ 2.0 J、された仕事 ＝ 12 J。後の K ＝ ½ × 1.0 × v²', naru:'後の <i>K</i> ＝ 14 J → <i>v</i>² ＝ 28 → <b>約 5.3 m/s</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p42_8', vch:'第2章', q:'10 m/s ですべる 2.0 kg の物体が、大きさ 20 N の動摩擦力を受けて止まった。止まるまでにすべった距離は？', ans:5.0, unit:'m',
+    hint:'運動エネルギー 100 J が 0 に。−20 × x ＝ 0 − 100', naru:'<i>x</i> ＝ <b>5.0 m</b>。加速度を出さずに解ける。'},
+  {type:'why', q:'なんで？　車の速さが2倍になると、ブレーキで止まるまでの距離はおよそ4倍になる。',
+    a:'止まるまでにブレーキがする仕事（力 × 距離）は、運動エネルギー ½<i>mv</i>² と同じ。速さ2倍で運動エネルギーは4倍、ブレーキの力が同じなら距離も4倍。'}
+  ]
+});
+
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '位置エネルギーと力学的エネルギー保存', sub: 'はじめ ＝ 終わり', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野4 第3章「位置エネルギー」', len:'7分', src:'kiso_p4_03.mp4', yt:'shLbknA54k0'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 物理 分野4 第4章「力学的エネルギー保存」', len:'6分', src:'kiso_p4_04.mp4', yt:'cI6Mjww5K1Y'}},
+  goal: '<b>今日のゴール</b><br>① <i>mgh</i>（基準面から）・½<i>kx</i>²（自然の長さから）を求められる<br>② 力学的エネルギー保存で、速さ・高さを求められる<br>③ 摩擦があると、力学的エネルギーがへるとわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野4 第3章 位置エネルギー」「第4章 力学的エネルギー保存」（各 約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 位置エネルギー</td><td>第3章 p.3〜p.9</td></tr>
+    <tr><td>2. 力学的エネルギー保存</td><td>第4章 p.3〜p.6・p.8</td></tr>
+    <tr><td>3. 摩擦があるとき</td><td>第4章 p.7〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. 位置エネルギー（10分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p43_9', q:'0.50 kg の物体が、基準面から 10 m の高さにある。重力による位置エネルギーは？（<i>g</i> ＝ 9.8 m/s²）', ans:49, unit:'J',
+    hint:'U ＝ mgh', naru:'0.50 × 9.8 × 10 ＝ <b>49 J</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p43_6', q:'床の上の 1.0 kg の物体。高さ 0.80 m の机の面を基準にすると、位置エネルギーは？（符号も、<i>g</i> ＝ 9.8 m/s²）', ans:-7.8, unit:'J',
+    hint:'基準より下 → h はマイナス', naru:'1.0 × 9.8 × (−0.80) ≒ <b>−7.8 J</b>。値は基準で変わるが、差は変わらない。'},
+  {type:'num', id:'n3', tag:'do', vid:'p43_7', q:'ばね定数 50 N/m のばねを、自然の長さから 0.20 m 伸ばした。弾性力による位置エネルギーは？', ans:1.0, unit:'J',
+    hint:'U ＝ ½kx²', naru:'½ × 50 × 0.040 ＝ <b>1.0 J</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p43_8', q:'自然の長さ 0.30 m、ばね定数 100 N/m のばねを、全体の長さ 0.40 m まで伸ばした。弾性力による位置エネルギーは？', ans:0.50, unit:'J',
+    hint:'x は「自然の長さからの伸び」。0.40 − 0.30 ＝ ？', naru:'<i>x</i> ＝ 0.10 m、½ × 100 × 0.010 ＝ <b>0.50 J</b>。'},
+  {sec:'2. 力学的エネルギー保存（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p44_4', vch:'第4章', q:'力学的エネルギー保存が使える場面は？', opts:['なめらかな曲面をすべり下りる','粗い床をすべって止まる','空気抵抗を受けて落ちる雨粒'], ans:0,
+    hint:'仕事をする力が「重力・弾性力だけ」か？', naru:'なめらかな面の垂直抗力は仕事 0。仕事をするのは重力だけなので<b>保存する</b>。摩擦・空気抵抗があると保存しない。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p44_5', vch:'第4章', q:'なめらかな曲面の、高さ 5.0 m の所から小球を静かにはなす。最下点での速さは？（<i>g</i> ＝ 9.8 m/s²）', ans:9.9, unit:'m/s',
+    hint:'mgh ＝ ½mv²。v² ＝ 2gh', naru:'<i>v</i>² ＝ 98 → <b>約 9.9 m/s</b>。質量も曲面の形も使わない。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p44_8', vch:'第4章', q:'10 m/s で真上に投げ上げた。最高点の高さは？（<i>g</i> ＝ 9.8 m/s²）', ans:5.1, unit:'m',
+    hint:'½mv² ＝ mgh。h ＝ v² ÷ 2g', naru:'100 ÷ 19.6 ≒ <b>5.1 m</b>。'},
+  {type:'num', id:'n7', tag:'solve', vid:'p44_6', vch:'第4章', q:'ばね定数 200 N/m のばねを 0.10 m 縮め、0.50 kg の物体を押し出す（床はなめらか）。ばねから離れたときの速さは？', ans:2.0, unit:'m/s',
+    hint:'½ × 200 × 0.10² ＝ ½ × 0.50 × v²', naru:'1.0 J ＝ 0.25 <i>v</i>² → <i>v</i> ＝ <b>2.0 m/s</b>。'},
+  {type:'num', id:'n8', tag:'solve', vid:'p44_8', vch:'第4章', q:'振り子のおもりを、最下点より 0.20 m 高い所で静かにはなす。最下点の速さは？（<i>g</i> ＝ 9.8 m/s²）', ans:2.0, unit:'m/s', tol:0.03,
+    hint:'v² ＝ 2 × 9.8 × 0.20', naru:'<i>v</i>² ＝ 3.92 → <b>約 2.0 m/s</b>。糸の張力は動きと垂直で、仕事をしない。'},
+  {sec:'3. 摩擦があるとき（5分）'},
+  {type:'num', id:'n9', tag:'boss', vid:'p44_8', vch:'第4章', q:'2.0 kg の物体が、高さ 5.0 m の粗い坂を静かにすべり下り、下で 8.0 m/s になった。へった力学的エネルギーは？（<i>g</i> ＝ 9.8 m/s²）', ans:34, unit:'J',
+    hint:'はじめ mgh ＝ 98 J、終わり ½mv² ＝ 64 J', naru:'98 − 64 ＝ <b>34 J</b>。摩擦で熱になった分。'},
+  {type:'why', q:'なんで？　なめらかな斜面と、なめらかな曲面。同じ高さからすべり下りると、下での速さが同じになるのは？',
+    a:'どちらも仕事をするのは重力だけで、重力の仕事は<b>道すじによらず高さの差だけ</b>で決まる。だから、はじめの <i>mgh</i> がそのまま ½<i>mv</i>² になり、速さは同じ。'}
+  ]
+});
+
+LESSONS.push({
+  no: 403, field: 4, label: '分野4 第3回', title: '運動量と力積・運動量保存', sub: '向きに気をつけて、前の合計 ＝ 後の合計', kamoku: '物理',
+  video: {ch:'第5章', title:'基礎講座 物理 分野4 第5章「運動量と力積」', len:'6分', src:'kiso_p4_05.mp4', yt:'dDyA_0iQIfU'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 物理 分野4 第6章「運動量保存」', len:'6分', src:'kiso_p4_06.mp4', yt:'8kCAJIFGuPE'}},
+  math: [{t:'数C ベクトル', u:'https://www.youtube.com/playlist?list=PLakhahMV7Gaw'}],
+  goal: '<b>今日のゴール</b><br>① 運動量 <i>mv</i> と力積 <i>F</i>Δ<i>t</i> を、向きをつけて扱える<br>② 運動量保存で、衝突・合体・分裂の速度を求められる<br>③ くっつくと運動エネルギーがへるとわかる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野4 第5章 運動量と力積」「第6章 運動量保存」（各 約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 運動量と力積</td><td>第5章 p.3〜p.8</td></tr>
+    <tr><td>2. 運動量保存</td><td>第6章 p.3〜p.6・p.8</td></tr>
+    <tr><td>3. エネルギーはへる</td><td>第6章 p.5・p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約6分）</button>`},
+  {sec:'1. 運動量と力積（12分）'},
+  {type:'info', tag:'see', q:'運動量と力積', html:`
+    <div class="fml"><span class="cv"><i>p</i></span> ＝ <i>mv</i>　[kg·m/s]　（向きあり）</div>
+    （後の運動量）−（前の運動量）＝ 力積 <span class="cf"><i>F</i></span>Δ<i>t</i>　[N·s]`},
+  {type:'num', id:'n1', tag:'do', vid:'p45_8', q:'0.50 kg の物体が 6.0 m/s で動いている。運動量の大きさは？', ans:3.0, unit:'kg·m/s',
+    hint:'p ＝ mv', naru:'0.50 × 6.0 ＝ <b>3.0 kg·m/s</b>。'},
+  {type:'num', id:'n1b', tag:'do', vid:'p45_8', q:'5.0 N の力が 0.40 s はたらいた。力積の大きさは？', ans:2.0, unit:'N·s',
+    hint:'力積 ＝ FΔt', naru:'5.0 × 0.40 ＝ <b>2.0 N·s</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p45_6', q:'3.0 m/s で進む 2.0 kg の物体に、進む向きに 4.0 N の力を 2.0 秒間加えた。その後の速さは？', ans:7.0, unit:'m/s',
+    hint:'前 6.0、力積 8.0。後の運動量 ＝ 2.0 × v', naru:'6.0 ＋ 8.0 ＝ 14 → <i>v</i> ＝ <b>7.0 m/s</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p45_5', q:'0.15 kg のボールが 40 m/s で飛んできて、バットで反対向きに 40 m/s で打ち返された。受けた力積の大きさは？', ans:12, unit:'N·s',
+    hint:'打ち返す向きを正：後 0.15 × 40、前 0.15 × (−40)', naru:'6.0 − (−6.0) ＝ <b>12 N·s</b>。0 ではない！'},
+  {type:'num', id:'n4', tag:'solve', vid:'p45_5', q:'上の問題で、バットとふれていた時間が 0.010 s なら、平均の力の大きさは？', ans:1200, unit:'N',
+    hint:'F ＝ 力積 ÷ 時間', naru:'12 ÷ 0.010 ＝ <b>1.2 × 10³ N</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p45_3', q:'車のエアバッグが、衝突のときに乗る人を守るしくみは？', opts:['止まるまでの時間を長くして、受ける力を小さくする','運動量の変化を小さくする','力積を大きくする'], ans:0,
+    hint:'運動量の変化（＝力積）は同じ。F × Δt が同じなら…', naru:'力積は同じでも、<b>時間 Δ<i>t</i> を長く</b>すると、力 <i>F</i> は小さくなる。'},
+  {sec:'2. 運動量保存（12分）'},
+  {type:'num', id:'n5', tag:'solve', vid:'p46_5', vch:'第6章', q:'なめらかな面で、3.0 m/s の A（2.0 kg）が静止した B（1.0 kg）にぶつかり、一体になった。衝突後の速さは？', ans:2.0, unit:'m/s',
+    hint:'2.0 × 3.0 ＝ (2.0 ＋ 1.0) v', naru:'6.0 ÷ 3.0 ＝ <b>2.0 m/s</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p46_8', vch:'第6章', q:'右へ 5.0 m/s の 1.0 kg と、左へ 1.0 m/s の 2.0 kg が正面衝突してくっついた。右向きを正として、後の速度は？', ans:1.0, unit:'m/s',
+    hint:'1.0 × 5.0 ＋ 2.0 × (−1.0) ＝ 3.0 v', naru:'3.0 ÷ 3.0 ＝ <b>＋1.0 m/s</b>（右向き）。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p46_6', vch:'第6章', q:'静止した 120 kg のボートから、60 kg の人が水平に右へ 3.0 m/s で飛び出した。右向きを正として、ボートの速度は？（符号も）', ans:-1.5, unit:'m/s',
+    hint:'前の合計 0。60 × 3.0 ＋ 120 × V ＝ 0', naru:'<i>V</i> ＝ <b>−1.5 m/s</b>（左向き）。'},
+  {sec:'3. エネルギーはへる（5分）'},
+  {type:'num', id:'n8', tag:'solve', vid:'p46_8', vch:'第6章', q:'右へ 4.0 m/s の 3.0 kg が、静止した 1.0 kg とくっついた（後は 3.0 m/s）。へった運動エネルギーは？', ans:6.0, unit:'J',
+    hint:'前 ½ × 3.0 × 16、後 ½ × 4.0 × 9', naru:'24 − 18 ＝ <b>6.0 J</b>。音や熱、変形に使われた。'},
+  {type:'why', q:'なんで？　運動エネルギーはへるのに、運動量の合計は変わらないのは？',
+    a:'ぶつかっている間、2つは作用・反作用で<b>同じ大きさ・反対向きの力積</b>を受け合う。一方の運動量がふえた分、もう一方がへるので、合計は変わらない。エネルギーには「反対向き」がないので、熱や音になった分はただへる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 404, field: 4, label: '分野4 第4回', title: 'はねかえり係数と衝突', sub: '運動量保存＋e の式の2本セット', kamoku: '物理',
+  video: {ch:'第7章', title:'基礎講座 物理 分野4 第7章「はねかえり係数」', len:'6分', src:'kiso_p4_07.mp4', yt:'UQomEejvHXQ'},
+  goal: '<b>今日のゴール</b><br>① はねかえり係数 <i>e</i> を速さの比として求められる<br>② 床ではね返る高さを <i>e</i>² で求められる<br>③ 運動量保存＋<i>e</i> の式で、衝突後の2つの速度を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野4 第7章 はねかえり係数」（約6分）と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第7章（PDF のページ）</th></tr>
+    <tr><td>1. はねかえり係数</td><td>p.3〜p.5</td></tr>
+    <tr><td>2. 2物体の衝突</td><td>p.4・p.6〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第7章を見る（約6分）</button>`},
+  {sec:'1. はねかえり係数（10分）'},
+  {type:'info', tag:'see', q:'はねかえり係数 e', html:`
+    床：<i>e</i> ＝（はね返った直後の速さ）÷（当たる直前の速さ）<br>
+    2物体：<i>e</i> ＝ −(<i>v</i>₁′ − <i>v</i>₂′) ÷ (<i>v</i>₁ − <i>v</i>₂)　＝ 遠ざかる速さ ÷ 近づく速さ
+    <div class="naru"><i>e</i> ＝ 1 弾性衝突（運動エネルギー保存）、0 ＜ <i>e</i> ＜ 1 非弾性、<i>e</i> ＝ 0 くっつく</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p47_5', q:'ボールが 10 m/s で床に垂直に当たり、6.0 m/s ではね返った。はねかえり係数は？', ans:0.60, unit:'',
+    hint:'e ＝ 6.0 ÷ 10', naru:'<b>0.60</b>。'},
+  {type:'num', id:'n1b', tag:'do', vid:'p47_8', q:'床に 8.0 m/s で当たり、4.0 m/s ではね返った。はねかえり係数は？', ans:0.50, unit:'',
+    hint:'e ＝ 4.0 ÷ 8.0', naru:'<b>0.50</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p47_8', q:'<i>e</i> ＝ 0.50 の床に、高さ 2.0 m からボールを静かに落とす。はね返る高さは？', ans:0.50, unit:'m',
+    hint:'高さは速さの2乗に比例 → e² 倍', naru:'2.0 × 0.25 ＝ <b>0.50 m</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p47_4', q:'2つの台車がぶつかって、くっついて一体になった。はねかえり係数は？', opts:['0','1','0.5'], ans:0,
+    hint:'くっつく → 遠ざかる速さは？', naru:'一体になると遠ざかる速さが 0。<b><i>e</i> ＝ 0</b>（完全非弾性衝突）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p47_4', q:'運動エネルギーが保存する衝突は？', opts:['e ＝ 1 の衝突','e ＝ 0 の衝突','どの衝突でも保存する'], ans:0,
+    hint:'第6章：くっつくと運動エネルギーは？', naru:'運動エネルギーが保存するのは <b><i>e</i> ＝ 1（弾性衝突）</b>だけ。'},
+  {sec:'2. 2物体の衝突（15分）'},
+  {type:'num', id:'n3', tag:'solve', vid:'p47_6', q:'4.0 m/s の A（1.0 kg）が、静止した B（1.0 kg）に弾性衝突（<i>e</i> ＝ 1）した。衝突後の B の速さは？', ans:4.0, unit:'m/s',
+    hint:'4.0 ＝ v₁′ ＋ v₂′、v₂′ − v₁′ ＝ 4.0', naru:'<i>v</i>₁′ ＝ 0、<i>v</i>₂′ ＝ <b>4.0 m/s</b>。同じ質量なら速度が入れかわる。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p47_8', q:'右へ 3.0 m/s の 2.0 kg が、静止した 1.0 kg に衝突した（<i>e</i> ＝ 0.50）。2.0 kg の衝突後の速度は？（右向き正）', ans:1.5, unit:'m/s',
+    hint:'6.0 ＝ 2.0v₁′ ＋ v₂′、v₂′ − v₁′ ＝ 0.50 × 3.0', naru:'足して 3.0 <i>v</i>₁′ ＝ 4.5 → <i>v</i>₁′ ＝ <b>1.5 m/s</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p47_8', q:'上の問題で、1.0 kg の衝突後の速度は？', ans:3.0, unit:'m/s',
+    hint:'v₂′ ＝ v₁′ ＋ 1.5', naru:'<i>v</i>₂′ ＝ <b>3.0 m/s</b>。たしかめ：2.0 × 1.5 ＋ 1.0 × 3.0 ＝ 6.0。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p47_8', q:'右へ 4.0 m/s の 1.0 kg と、左へ 2.0 m/s の 1.0 kg が正面衝突（<i>e</i> ＝ 1）。右向き正として、はじめ右へ進んでいた物体の衝突後の速度は？（符号も）', ans:-2.0, unit:'m/s',
+    hint:'運動量：4.0 − 2.0 ＝ v₁′ ＋ v₂′。e の式：v₂′ − v₁′ ＝ 1 × {4.0 − (−2.0)}', naru:'<i>v</i>₁′ ＋ <i>v</i>₂′ ＝ 2.0、<i>v</i>₂′ − <i>v</i>₁′ ＝ 6.0 → <i>v</i>₁′ ＝ <b>−2.0 m/s</b>（左へ）。同じ質量の弾性衝突は速度が入れかわる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p47_7', q:'<i>e</i> ＝ 0.50 の衝突で、2本目の式として使うのは？', opts:['はねかえり係数の式','運動エネルギー保存の式','力学的エネルギー保存の式'], ans:0,
+    hint:'運動エネルギーが保存するのは e ＝ 1 のときだけ。', naru:'衝突は <b>① 運動量保存 ＋ ② はねかえり係数の式</b> の2本セット。'},
+  {type:'why', q:'なんで？　ビリヤードで、止まっている玉に正面からまっすぐ当てると、当てた玉がぴたっと止まることがあるのは？',
+    a:'玉どうしの質量が同じで、衝突がほぼ弾性（<i>e</i> ≒ 1）だから。運動量保存と <i>e</i> ＝ 1 の式を解くと、速度がそっくり<b>入れかわる</b>。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p51_2:'第1章 p.2 ふり返り「速度の向きと弧度法」',p51_3:'第1章 p.3 見る「回るおもりの速度」',p51_4:'第1章 p.4 かたち「角速度と周期」',p51_5:'第1章 p.5 かたち「速さ v＝rω」',p51_6:'第1章 p.6 例題1',p51_8:'第1章 p.8 つまずき注意',
+p52_3:'第2章 p.3 見る「速度の変化の向き」',p52_4:'第2章 p.4 かたち「加速度は中心向き」',p52_5:'第2章 p.5 かたち「向心力」',p52_6:'第2章 p.6 例題1',p52_7:'第2章 p.7 例題2',p52_8:'第2章 p.8 つまずき注意',
+p53_3:'第3章 p.3 見る「電車とつり革」',p53_4:'第3章 p.4 かたち「慣性力」',p53_5:'第3章 p.5 かたち「遠心力」',p53_7:'第3章 p.7 例題2',p53_8:'第3章 p.8 つまずき注意',p53_9:'第3章 p.9 練習',
+p54_3:'第4章 p.3 見る「円運動の影」',p54_4:'第4章 p.4 かたち「x＝A sin ωt」',p54_5:'第4章 p.5 かたち「加速度と復元力」',p54_6:'第4章 p.6 例題1',p54_8:'第4章 p.8 つまずき注意',p54_9:'第4章 p.9 練習',
+p55_4:'第5章 p.4 かたち「ばね振り子」',p55_5:'第5章 p.5 かたち「単振り子」',p55_6:'第5章 p.6 例題1',p55_7:'第5章 p.7 例題2',p55_8:'第5章 p.8 つまずき注意',p55_9:'第5章 p.9 練習',
+p56_3:'第6章 p.3 見る「惑星の道」',p56_4:'第6章 p.4 かたち「ケプラーの3つの法則」',p56_5:'第6章 p.5 かたち「万有引力の法則」',p56_7:'第6章 p.7 例題2「人工衛星の速さ」',p56_8:'第6章 p.8 つまずき注意',p56_9:'第6章 p.9 練習',
+p57_4:'第7章 p.4 かたち「U＝−GMm/r」',p57_5:'第7章 p.5 かたち「宇宙でのエネルギー保存」',p57_6:'第7章 p.6 例題1「第二宇宙速度」',p57_7:'第7章 p.7 例題2',p57_8:'第7章 p.8 つまずき注意',p57_9:'第7章 p.9 練習'
+});
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: '円運動と向心力', sub: '回り続けるには、中心向きの力', kamoku: '物理',
+  video: {ch:'第1章', title:'基礎講座 物理 分野5 第1章「等速円運動」', len:'7分', src:'kiso_p5_01.mp4', yt:'CSTtAgXK4Ww'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野5 第2章「向心力」', len:'7分', src:'kiso_p5_02.mp4', yt:'UG0hxs4OILU'},
+           '第3章': {ch:'第3章', title:'基礎講座 物理 分野5 第3章「慣性力と遠心力」', len:'7分', src:'kiso_p5_03.mp4', yt:'wM13Pt3oZSA'}},
+  math: [{t:'数Ⅱ 三角関数（弧度法）', u:'https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA'}],
+  goal: '<b>今日のゴール</b><br>① 角速度・周期・<i>v</i> ＝ <i>r</i>ω が使える<br>② 円運動の加速度は中心向き。向心力 <i>m</i><i>v</i>²／<i>r</i> を計算できる<br>③ 中から見ると慣性力・遠心力。「だれから見るか」を決める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野5」の第1章〜第3章と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 等速円運動</td><td>第1章 p.3〜p.6</td></tr>
+    <tr><td>2. 向心力</td><td>第2章 p.3〜p.8</td></tr>
+    <tr><td>3. 慣性力と遠心力</td><td>第3章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 等速円運動（8分）'},
+  {type:'info', tag:'see', q:'角速度・周期・速さ', html:`
+    <div class="fml">ω ＝ θ／<i>t</i>〔rad/s〕　<i>T</i> ＝ 2π／ω　<span class="cv"><i>v</i></span> ＝ <i>r</i>ω</div>
+    角度は<b>ラジアン</b>（1周 ＝ 2π rad）。速度の向きは、いつも円の<b>接線</b>の向き。`},
+  {type:'choice', id:'c1', tag:'think', vid:'p51_3', q:'糸で回していたおもりの糸が切れた。おもりはどちらへ飛ぶ？', opts:['その瞬間の速度の向き（接線の向き）にまっすぐ','円の外側（中心と反対向き）にまっすぐ','円の中心に向かって'], ans:0,
+    hint:'糸が切れると、おもりに横向きの力ははたらかない。慣性で、今の動きを続ける。', naru:'力がなくなれば、その瞬間の速度のまま<b>接線の向き</b>へまっすぐ進む（慣性）。'},
+  {type:'num', id:'n1', tag:'do', vid:'p51_6', q:'周期 2.0 s の等速円運動の角速度は？（π ＝ 3.14）', ans:3.14, unit:'rad/s',
+    hint:'ω ＝ 2π ÷ T', naru:'2π ÷ 2.0 ＝ π ≒ <b>3.1 rad/s</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p51_5', q:'その円の半径が 0.50 m のとき、速さは？', ans:1.57, unit:'m/s', tol:0.03,
+    hint:'v ＝ rω ＝ 0.50 × 3.14', naru:'0.50 × 3.14 ≒ <b>1.6 m/s</b>。1周 3.14 m を 2.0 s で回る、でも同じ。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p51_8', q:'1秒に 90° 回る等速円運動。角速度 ω は？', opts:['π/2 rad/s（約 1.6 rad/s）','90 rad/s','1/4 rad/s'], ans:0,
+    hint:'ω はラジアンで表す。90° は 2π の何分の1？', naru:'90° ＝ <b>π/2 rad</b>。<i>v</i> ＝ <i>r</i>ω はラジアンのときだけ成り立つ。'},
+  {sec:'2. 向心力（10分）'},
+  {type:'info', tag:'see', q:'加速度は中心向き', html:`
+    <div class="fml"><span class="ca"><i>a</i></span> ＝ <i>r</i>ω² ＝ <i>v</i>²／<i>r</i>　　<span class="cf"><i>F</i></span> ＝ <i>m</i><i>r</i>ω² ＝ <i>m</i><i>v</i>²／<i>r</i></div>
+    向心力は、張力・摩擦力・万有引力など<b>知っている力</b>の、中心向きの合計につけた呼び名。`},
+  {type:'choice', id:'c3', tag:'think', vid:'p52_3', vch:'第2章', q:'等速円運動をしている物体の加速度の向きは？', opts:['円の中心向き','接線の向き（速度と同じ向き）','加速度は 0（速さが一定だから）'], ans:0,
+    hint:'速さは一定でも、速度の向きは変わり続けている。速度の変化はどちらを向く？', naru:'速度の変化は<b>中心向き</b>。だから加速度も中心向き。'},
+  {type:'num', id:'n3', tag:'do', vid:'p52_6', vch:'第2章', q:'半径 0.50 m、速さ 2.0 m/s の等速円運動。加速度の大きさは？', ans:8.0, unit:'m/s²',
+    hint:'a ＝ v² ÷ r', naru:'2.0² ÷ 0.50 ＝ <b>8.0 m/s²</b>（中心向き）。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p52_6', vch:'第2章', q:'その物体の質量が 0.20 kg で、なめらかな水平面の上を糸で回されているとき、糸の張力は？', ans:1.6, unit:'N',
+    hint:'張力が向心力。F ＝ ma', naru:'0.20 × 8.0 ＝ <b>1.6 N</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p52_7', vch:'第2章', q:'水平なカーブを曲がる自動車。向心力の役をしている力は？', opts:['タイヤが路面から受ける静止摩擦力','遠心力','エンジンが車を前へ押す力'], ans:0,
+    hint:'中心向きにはたらいている力はどれ？', naru:'路面からの<b>静止摩擦力</b>が中心向きにはたらく。凍った道では足りず、外へすべる。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p52_7', vch:'第2章', q:'同じカーブを、2倍の速さで曲がる。必要な向心力は何倍？', ans:4, unit:'倍',
+    hint:'F ＝ mv²／r。v が2倍なら？', naru:'<i>v</i>² に比例するので <b>4倍</b>。'},
+  {sec:'3. 慣性力と遠心力（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'p53_3', vch:'第3章', q:'前へ加速している電車の中。つり革はどうなる？', opts:['後ろへ傾いたまま','前へ傾いたまま','まっすぐ下を向いたまま'], ans:0,
+    hint:'中の人から見ると、加速度と反対向きに慣性力 ma が見える。', naru:'慣性力（加速度と<b>反対向き</b>）で、<b>後ろへ</b>傾く。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p53_7', vch:'第3章', q:'上向きに 2.0 m/s² で加速するエレベーターの中で、50 kg の人が体重計に乗る。体重計が人を押す力は？（g ＝ 9.8 m/s²）', ans:590, unit:'N',
+    hint:'中から見る：下向きに重力 mg と慣性力 ma。N ＝ m(g ＋ a)', naru:'50 × (9.8 ＋ 2.0) ＝ <b>590 N（5.9×10² N）</b>。体重計の目もりはふえる。'},
+  {type:'choice', id:'c6', tag:'think', vid:'p53_8', vch:'第3章', q:'回転台の上の物体を、<b>外で止まっている人</b>が見て式を立てる。遠心力は？', opts:['かかない（外から見ると遠心力はない）','中心向きにかく','外向きにかく'], ans:0,
+    hint:'遠心力は、いっしょに回る人から見たときだけの見かけの力。', naru:'外から見るなら<b>かかない</b>。中心向きの力の合計 ＝ <i>m</i><i>v</i>²／<i>r</i>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p53_9', vch:'第3章', q:'角速度 4.0 rad/s で回る回転台の上、中心から 0.25 m の所に 0.10 kg の物体がのって止まっている。静止摩擦力の大きさは？', ans:0.40, unit:'N',
+    hint:'回る人から見ると：静止摩擦力 ＝ 遠心力 mrω²', naru:'0.10 × 0.25 × 4.0² ＝ <b>0.40 N</b>（中心向き）。外から見れば、これが向心力。'},
+  {type:'why', q:'なんで？　「遠心力で外へ飛ぶ」という言い方は、外から見ている人にとって正しい？',
+    a:'外から見ると外向きの力はない。糸が切れた瞬間に、その時の速度のまま<b>接線の向き</b>へまっすぐ進むだけ。「外へ引っぱられる」と感じるのは、いっしょに回っている人（中の人）。'}
+  ]
+});
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: '単振動とふりこ', sub: '円運動の影は、往復運動', kamoku: '物理',
+  video: {ch:'第4章', title:'基礎講座 物理 分野5 第4章「単振動」', len:'7分', src:'kiso_p5_04.mp4', yt:'s0OmDHofJAQ'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 物理 分野5 第5章「ばね振り子と単振り子」', len:'7分', src:'kiso_p5_05.mp4', yt:'GzhoBUoO5zQ'}},
+  math: [{t:'数Ⅱ 三角関数（sin のグラフ）', u:'https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA'}],
+  goal: '<b>今日のゴール</b><br>① 単振動は等速円運動の影。最大の速さ <i>A</i>ω、加速度 −ω²<i>x</i><br>② ばね振り子 <i>T</i> ＝ 2π√(<i>m</i>／<i>k</i>)、単振り子 <i>T</i> ＝ 2π√(<i>L</i>／<i>g</i>)<br>③ 周期が何で決まるか、説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野5」の第4章・第5章と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 単振動</td><td>第4章 p.3〜p.9</td></tr>
+    <tr><td>2. ばね振り子と単振り子</td><td>第5章 p.4〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 単振動（12分）'},
+  {type:'info', tag:'see', q:'単振動は、等速円運動の影', html:`
+    <div class="fml"><i>x</i> ＝ <i>A</i> sin ω<i>t</i>　　<span class="cv">最大の速さ <i>A</i>ω</span>　　<span class="ca"><i>a</i> ＝ −ω²<i>x</i></span></div>
+    <i>A</i>：振幅（中心からはしまで）、ω：角振動数、<i>T</i> ＝ 2π／ω。<br>復元力 <span class="cf"><i>F</i> ＝ −<i>K</i><i>x</i></span> なら単振動。<i>T</i> ＝ 2π√(<i>m</i>／<i>K</i>)。`},
+  {type:'choice', id:'c1', tag:'think', vid:'p54_3', q:'等速円運動する玉に真上から光を当てる。下のスクリーンにうつる影の動きは？', opts:['中心で速く、はしでゆっくりの往復（単振動）','どこでも同じ速さの往復','はしで速く、中心でゆっくりの往復'], ans:0,
+    hint:'玉の速度が横向きになるのは、どの位置のとき？', naru:'影は<b>中心で速く、はしでゆっくり</b>。これが単振動。'},
+  {type:'num', id:'n1', tag:'do', vid:'p54_9', q:'振幅 0.20 m、角振動数 5.0 rad/s の単振動。速さの最大値は？', ans:1.0, unit:'m/s',
+    hint:'最大の速さ ＝ Aω', naru:'0.20 × 5.0 ＝ <b>1.0 m/s</b>（振動の中心で）。'},
+  {type:'num', id:'n2', tag:'do', vid:'p54_9', q:'同じ単振動の、加速度の大きさの最大値は？', ans:5.0, unit:'m/s²',
+    hint:'最大の加速度 ＝ Aω²', naru:'0.20 × 25 ＝ <b>5.0 m/s²</b>（はしで）。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p54_5', q:'同じ単振動で、位置 x ＝ 0.10 m のときの加速度は？（符号も）', ans:-2.5, unit:'m/s²',
+    hint:'a ＝ −ω²x', naru:'−25 × 0.10 ＝ <b>−2.5 m/s²</b>。マイナスは「中心向き」。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p54_8', q:'単振動で、加速度（力）の大きさが最大になるのはどこ？', opts:['はし（x ＝ ±A）','振動の中心（x ＝ 0）','どこでも同じ'], ans:0,
+    hint:'a ＝ −ω²x。x が大きいほど？', naru:'<b>はし</b>で最大。中心では速さが最大で、力は 0。'},
+  {sec:'2. ばね振り子と単振り子（12分）'},
+  {type:'info', tag:'see', q:'2つの振り子', html:`
+    <div class="fml">ばね振り子 <i>T</i> ＝ 2π√(<i>m</i>／<i>k</i>)　　単振り子 <i>T</i> ＝ 2π√(<i>L</i>／<i>g</i>)</div>
+    鉛直につるしたばねでも周期は同じ。単振り子は振れが小さいとき。質量・振幅によらない。`},
+  {type:'num', id:'n4', tag:'do', vid:'p55_6', vch:'第5章', q:'ばね定数 10 N/m のばねに 0.40 kg のおもり。周期は？（π ＝ 3.14）', ans:1.26, unit:'s', tol:0.04,
+    hint:'T ＝ 2π√(m／k) ＝ 2π√(0.40 ÷ 10)', naru:'√0.04 ＝ 0.20。2π × 0.20 ≒ <b>1.3 s</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p55_8', vch:'第5章', q:'このばねを天井から鉛直につるして振動させる。周期は？', opts:['水平のときと同じ','重力の分だけ短くなる','重力の分だけ長くなる'], ans:0,
+    hint:'重力は、振動の中心（つり合いの位置）を下げるだけ。', naru:'<b>同じ</b>。つり合いの位置からのずれに −<i>kx</i> がはたらく。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p55_7', vch:'第5章', q:'長さ 1.0 m の単振り子の周期は？（π ＝ 3.14、g ＝ 9.8 m/s²）', ans:2.0, unit:'s', tol:0.03,
+    hint:'T ＝ 2π√(L／g) ＝ 6.28 × √(1.0 ÷ 9.8)', naru:'√(1.0 ÷ 9.8) ≒ 0.319。6.28 × 0.319 ≒ <b>2.0 s</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p55_8', vch:'第5章', q:'単振り子のおもりを、同じ大きさで2倍の質量のものにかえた。周期は？', opts:['変わらない','√2 倍','2倍'], ans:0,
+    hint:'単振り子の周期の式に m は入っている？', naru:'<b>変わらない</b>。質量で周期が変わるのは<b>ばね振り子</b>のほう。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p55_9', vch:'第5章', q:'単振り子の糸の長さを4倍にすると、周期は何倍？', ans:2, unit:'倍',
+    hint:'T は √L に比例。', naru:'√4 ＝ <b>2倍</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p55_9', vch:'第5章', q:'同じ単振り子を、重力加速度が地球の 1/6 の月で振らせた。周期は約何倍？', ans:2.45, unit:'倍', tol:0.03,
+    hint:'T は 1／√g に比例。g が 1/6 なら？', naru:'√6 ≒ <b>2.4倍</b>。月では、ふりこがゆっくり振れる。'},
+  {type:'why', q:'なんで？　単振り子の周期は、おもりが重くても軽くても同じになるのは？',
+    a:'重いおもりは、もどす力（重力の成分 <i>mg</i> sinθ）も<b>重さに比例して大きい</b>。でも、動かしにくさ（質量）も同じだけ大きい。力と動かしにくさが同じ割合でふえるので、加速度は変わらず、周期も変わらない。'}
+  ]
+});
+LESSONS.push({
+  no: 503, field: 5, label: '分野5 第3回', title: '万有引力と宇宙の運動', sub: 'リンゴも月も、同じ力', kamoku: '物理',
+  video: {ch:'第6章', title:'基礎講座 物理 分野5 第6章「ケプラーの法則と万有引力」', len:'7分', src:'kiso_p5_06.mp4', yt:'GBSaKg4EQk4'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 物理 分野5 第7章「万有引力による位置エネルギー」', len:'7分', src:'kiso_p5_07.mp4', yt:'W2CbPOls-qw'}},
+  apvideo: {ch:'第6章付録', title:'基礎講座 物理 分野5 第6章付録「月はなぜ落ちてこない？」', len:'3分', src:'kiso_p5_06ap.mp4', yt:'iqMON8Z9Zeg'},
+  goal: '<b>今日のゴール</b><br>① ケプラーの3つの法則と、万有引力 <i>F</i> ＝ <i>G</i><i>Mm</i>／<i>r</i>²<br>② 人工衛星の速さ √(<i>gR</i>)<br>③ <i>U</i> ＝ −<i>G</i><i>Mm</i>／<i>r</i> で、地球から飛び出す速さ',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野5」の第6章・第7章と同じことを扱います。付録「月はなぜ落ちてこない？」は、もう一歩知りたい人へ。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ケプラーの法則</td><td>第6章 p.3・p.4</td></tr>
+    <tr><td>2. 万有引力と人工衛星</td><td>第6章 p.5〜p.9</td></tr>
+    <tr><td>3. 万有引力の位置エネルギー</td><td>第7章 p.4〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第7章">▶ 動画 第7章を見る（約7分）</button>
+    <button class="vbtn" data-vid="ap">▶ 付録「月はなぜ落ちてこない？」（約3分）</button>`},
+  {sec:'1. ケプラーの法則（5分）'},
+  {type:'info', tag:'see', q:'ケプラーの3つの法則', html:`
+    ① 惑星は太陽を焦点とする<b>だ円</b>の上を回る<br>② 太陽と惑星を結ぶ線が同じ時間にえがく<b>面積は一定</b><br>③ <i>T</i>²／<i>a</i>³ ＝ 一定（<i>a</i>：半長軸）`},
+  {type:'choice', id:'c1', tag:'think', vid:'p56_4', q:'第2法則（面積速度一定）から言えることは？', opts:['太陽に近いときほど、惑星は速く動く','太陽に近いときほど、惑星はゆっくり動く','惑星の速さはいつも同じ'], ans:0,
+    hint:'近いと、太陽と惑星を結ぶ線は短い。同じ面積をえがくには？', naru:'線が短いぶん、速く動かないと同じ面積にならない。<b>近いと速い</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'p56_9', q:'半長軸が地球の4倍の惑星。公転周期は地球の何倍？', ans:8, unit:'倍',
+    hint:'T² は a³ に比例。a³ ＝ 64 倍。', naru:'<i>T</i>² が 64 倍 → <i>T</i> は <b>8倍</b>。'},
+  {sec:'2. 万有引力と人工衛星（10分）'},
+  {type:'info', tag:'see', q:'万有引力', html:`
+    <div class="fml"><span class="cf"><i>F</i></span> ＝ <i>G</i><i>Mm</i>／<i>r</i>²　　<i>G</i> ＝ 6.67×10⁻¹¹ N·m²/kg²</div>
+    <i>r</i> は<b>中心どうしの距離</b>。地表では <i>mg</i> ＝ <i>G</i><i>Mm</i>／<i>R</i>² → <b><i>GM</i> ＝ <i>gR</i>²</b>。`},
+  {type:'choice', id:'c2', tag:'think', vid:'p56_8', q:'2つの物体の距離を2倍にすると、万有引力は？', opts:['1/4 倍','1/2 倍','2倍'], ans:0,
+    hint:'距離の2乗に反比例。', naru:'2² ＝ 4 で割る → <b>1/4 倍</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p56_8', q:'地球がリンゴを引く力と、リンゴが地球を引く力。大きさはどちらが大きい？', opts:['同じ','地球がリンゴを引く力','リンゴが地球を引く力'], ans:0,
+    hint:'作用・反作用の関係。', naru:'作用・反作用で<b>同じ大きさ</b>。地球は重いので、ほとんど動かないだけ。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p56_9', q:'地表から、地球の半径と同じ高さの所の重力加速度は？（地表で g ＝ 9.8 m/s²）', ans:2.45, unit:'m/s²', tol:0.03,
+    hint:'中心からの距離は 2R。力は距離の2乗に反比例。', naru:'9.8 ÷ 4 ≒ <b>2.5 m/s²</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p56_7', q:'地表すれすれの円軌道を回る人工衛星の速さは？（g ＝ 9.8 m/s²、地球の半径 6.4×10⁶ m）<br><small>入力の例：7900 または 7.9×10^3</small>', ans:7920, unit:'m/s',
+    hint:'向心力 ＝ 重力：mv²／R ＝ mg → v ＝ √(gR)', naru:'√(9.8 × 6.4×10⁶) ≒ <b>7.9×10³ m/s</b>（第一宇宙速度）。'},
+  {sec:'3. 万有引力の位置エネルギー（10分）'},
+  {type:'info', tag:'see', q:'宇宙でのエネルギー保存', html:`
+    <div class="fml"><span class="ce"><i>U</i></span> ＝ −<i>G</i><i>Mm</i>／<i>r</i>　　½<i>m</i><i>v</i>² − <i>G</i><i>Mm</i>／<i>r</i> ＝ 一定</div>
+    基準（<i>U</i> ＝ 0）は無限に遠い所。全体のエネルギーが 0 以上なら、もどってこない。`},
+  {type:'choice', id:'c4', tag:'think', vid:'p57_4', vch:'第7章', q:'<i>U</i> ＝ −<i>G</i><i>Mm</i>／<i>r</i> について正しいのは？', opts:['いつも負で、地球から遠いほど大きい（0 に近い）','いつも正で、地球から遠いほど小さい','地表で 0 になる'], ans:0,
+    hint:'基準は無限遠。地球に近い所は、遠くより低い。', naru:'<b>いつも負</b>で、遠いほど<b>大きい</b>（0 に近づく）。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p57_6', vch:'第7章', q:'地球から飛び出す最小の速さ（第二宇宙速度）は？（g ＝ 9.8、R ＝ 6.4×10⁶ m）<br><small>入力の例：11000 または 1.1×10^4</small>', ans:11200, unit:'m/s',
+    hint:'½mv² − GMm／R ＝ 0 → v ＝ √(2gR)', naru:'√(2 × 9.8 × 6.4×10⁶) ≒ <b>1.1×10⁴ m/s</b>。第一宇宙速度の √2 倍。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p57_9', vch:'第7章', q:'月（重力加速度 1.6 m/s²、半径 1.7×10⁶ m）から飛び出す最小の速さは？', ans:2330, unit:'m/s',
+    hint:'v ＝ √(2gR)', naru:'√(2 × 1.6 × 1.7×10⁶) ≒ <b>2.3×10³ m/s</b>。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p57_7', vch:'第7章', q:'地表から真上に、第一宇宙速度 √(gR) で打ち上げた。最高点の地表からの高さは、地球の半径の何倍？', ans:1, unit:'倍',
+    hint:'½m(gR) − mgR²／R ＝ 0 − mgR²／r を解いて r を出す。高さは r − R。', naru:'<i>r</i> ＝ 2<i>R</i> → 高さは <b>R（1倍）</b>。<i>mgh</i> で計算すると半分になってしまう。'},
+  {type:'why', q:'なんで？　月も地球に引かれているのに、落ちてこないのは？',
+    a:'月は<b>落ち続けている</b>。引力がなければ接線の向きにまっすぐ進むはずが、地球のほうへ落ちながら横に進むので、円をえがく。<button class="vbtn" data-vid="ap">▶ 付録「月はなぜ落ちてこない？」</button>'}
+  ]
+});
+
+Object.assign(VMAP,{
+p61_3:'第1章 p.3 見る「かき混ぜないのに広がる」',p61_4:'第1章 p.4 かたち「温度と絶対温度」',p61_5:'第1章 p.5 かたち「熱と熱平衡」',p61_6:'第1章 p.6 例題1',p61_7:'第1章 p.7 例題2',p61_8:'第1章 p.8 つまずき注意',
+p62_3:'第2章 p.3 見る「同じ熱で何度上がる」',p62_4:'第2章 p.4 かたち「比熱と Q＝mcΔT」',p62_5:'第2章 p.5 かたち「熱量の保存」',p62_6:'第2章 p.6 例題1',p62_7:'第2章 p.7 例題2',p62_8:'第2章 p.8 つまずき注意',p62_9:'第2章 p.9 練習',
+p63_3:'第3章 p.3 見る「ジュールの実験」',p63_4:'第3章 p.4 かたち「第一法則」',p63_5:'第3章 p.5 かたち「熱機関と熱効率」',p63_6:'第3章 p.6 例題1',p63_7:'第3章 p.7 例題2',p63_8:'第3章 p.8 つまずき注意',p63_9:'第3章 p.9 練習',
+p64_4:'第4章 p.4 かたち「ボイル・シャルルの法則」',p64_5:'第4章 p.5 かたち「状態方程式」',p64_6:'第4章 p.6 例題1',p64_7:'第4章 p.7 例題2',p64_8:'第4章 p.8 つまずき注意',p64_9:'第4章 p.9 練習',
+p65_3:'第5章 p.3 見る「気体はなぜ壁を押す」',p65_4:'第5章 p.4 かたち「分子の運動から圧力」',p65_5:'第5章 p.5 かたち「温度の正体」',p65_6:'第5章 p.6 例題1',p65_7:'第5章 p.7 例題2',p65_8:'第5章 p.8 つまずき注意',
+p66_4:'第6章 p.4 かたち「気体がする仕事」',p66_5:'第6章 p.5 かたち「4つの変化」',p66_6:'第6章 p.6 例題1',p66_7:'第6章 p.7 例題2',p66_8:'第6章 p.8 つまずき注意',
+p67_3:'第7章 p.3 見る「エンジン」',p67_4:'第7章 p.4 かたち「囲まれた面積」',p67_5:'第7章 p.5 かたち「熱効率と第二法則」',p67_6:'第7章 p.6 例題1',p67_7:'第7章 p.7 例題2',p67_8:'第7章 p.8 つまずき注意',p67_9:'第7章 p.9 練習'
+});
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '温度と熱量', sub: '温度は「熱運動のはげしさ」', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野6 第1章「熱と温度」', len:'6分', src:'kiso_p6_01.mp4', yt:'nq6KieTRPOE'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野6 第2章「熱量と比熱」', len:'6分', src:'kiso_p6_02.mp4', yt:'j1FE6nxwYGs'}},
+  goal: '<b>今日のゴール</b><br>① 絶対温度 <i>T</i> ＝ <i>t</i> ＋ 273。温度の差は ℃ と K で同じ<br>② <i>Q</i> ＝ <i>mc</i>Δ<i>T</i> で熱量を計算できる<br>③ 「失った熱 ＝ 得た熱」で混ぜたあとの温度を出せる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野6」の第1章・第2章と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 熱運動と温度</td><td>第1章 p.3〜p.8</td></tr>
+    <tr><td>2. 比熱と熱量</td><td>第2章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約6分）</button>`},
+  {sec:'1. 熱運動と温度（10分）'},
+  {type:'info', tag:'see', q:'温度 ＝ 熱運動のはげしさ', html:`
+    物質をつくる粒子は、たえず不規則に動いている（<b>熱運動</b>）。温度が高いほどはげしい。
+    <div class="fml"><i>T</i>〔K〕＝ <i>t</i>〔℃〕＋ 273</div>
+    <b>熱</b>は、温度差で高温から低温へ移るエネルギー〔J〕。同じ温度で<b>熱平衡</b>。`},
+  {type:'choice', id:'c1', tag:'think', vid:'p61_3', q:'水と湯にインクを1滴ずつ落とす（かき混ぜない）。速く広がるのは？', opts:['湯','水','同じ'], ans:0,
+    hint:'温度が高いほど、分子の熱運動は？', naru:'湯のほうが分子の熱運動が<b>はげしい</b>ので、速く広がる。'},
+  {type:'num', id:'n1', tag:'do', vid:'p61_6', q:'27℃ は、絶対温度で何 K？', ans:300, unit:'K',
+    hint:'T ＝ t ＋ 273', naru:'27 ＋ 273 ＝ <b>300 K</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p61_6', q:'液体窒素の温度は 77 K。セルシウス温度で何℃？（符号も）', ans:-196, unit:'℃',
+    hint:'t ＝ T − 273', naru:'77 − 273 ＝ <b>−196℃</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p61_7', q:'20℃ の水を 50℃ まで温めた。温度の上がりは何 K？', ans:30, unit:'K',
+    hint:'差は ℃ でも K でも同じ数。273 は足さない。', naru:'50 − 20 ＝ <b>30 K</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p61_8', q:'物理での「熱」の正しい使い方は？', opts:['温度差によって、高温の物体から低温の物体へ移るエネルギー','物体がもっているエネルギーの量','物体の温度の高さ'], ans:0,
+    hint:'熱は「移るとき」の呼び名。', naru:'熱は<b>移るエネルギー</b>。物体がもっているのは内部エネルギー。温度は熱運動のはげしさ。'},
+  {sec:'2. 比熱と熱量（15分）'},
+  {type:'info', tag:'see', q:'Q ＝ mcΔT', html:`
+    <div class="fml"><span class="ce"><i>Q</i></span> ＝ <i>m</i><i>c</i>Δ<i>T</i>　（<i>m</i>〔g〕、<i>c</i>〔J/(g·K)〕）</div>
+    比熱：水 4.2、アルミニウム 0.90、鉄 0.45、銅 0.38。熱容量 <i>C</i> ＝ <i>mc</i>。<br>混ぜるとき：<b>失った熱量 ＝ 得た熱量</b>。`},
+  {type:'choice', id:'c3', tag:'think', vid:'p62_8', q:'比熱が大きい物質の性質は？', opts:['温まりにくく、冷めにくい','温まりやすく、冷めやすい','温まりやすく、冷めにくい'], ans:0,
+    hint:'1 K 上げるのに必要な熱が多い、ということ。', naru:'比熱が大きい ＝ たくさん熱が要る ＝ <b>温まりにくく冷めにくい</b>。水がその代表。'},
+  {type:'num', id:'n4', tag:'do', vid:'p62_6', q:'20℃ の水 200 g を 70℃ にする熱量は？（水 4.2 J/(g·K)）<br><small>入力の例：42000 または 4.2×10^4</small>', ans:42000, unit:'J',
+    hint:'Q ＝ 200 × 4.2 × 50', naru:'<b>4.2×10⁴ J</b>。'},
+  {type:'num', id:'n5', tag:'do', vid:'p62_9', q:'鉄 100 g の温度を 20 K 上げる熱量は？（鉄 0.45 J/(g·K)）', ans:900, unit:'J',
+    hint:'Q ＝ mcΔT', naru:'100 × 0.45 × 20 ＝ <b>900 J</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p62_9', q:'銅 50 g に 380 J の熱を加えた。温度は何 K 上がる？（銅 0.38 J/(g·K)）', ans:20, unit:'K',
+    hint:'ΔT ＝ Q ÷ (mc)', naru:'380 ÷ (50 × 0.38) ＝ 380 ÷ 19 ＝ <b>20 K</b>。'},
+  {type:'num', id:'n7', tag:'solve', vid:'p62_7', q:'80℃ の水 100 g と 20℃ の水 200 g を混ぜた。全体の温度は？（熱はにげない）', ans:40, unit:'℃',
+    hint:'100 × 4.2 × (80 − t) ＝ 200 × 4.2 × (t − 20)', naru:'80 − <i>t</i> ＝ 2<i>t</i> − 40 → <b>40℃</b>。'},
+  {type:'num', id:'n8', tag:'boss', vid:'p62_9', q:'100℃ の鉄 100 g を、20℃ の水 100 g に入れた。全体の温度は？（鉄 0.45、水 4.2）', ans:27.7, unit:'℃', tol:0.03,
+    hint:'鉄が失った熱 100 × 0.45 × (100 − t) ＝ 水が得た熱 100 × 4.2 × (t − 20)', naru:'45(100 − <i>t</i>) ＝ 420(<i>t</i> − 20) → <i>t</i> ≒ <b>28℃</b>。比熱の大きい水は、あまり温まらない。'},
+  {type:'why', q:'なんで？　海の近くは、夏すずしく冬あたたかいのは？',
+    a:'水は<b>比熱が大きい</b>（温まりにくく冷めにくい）。夏は海があまり温まらず、冬は海があまり冷えないので、近くの気温の変化がおだやかになる。'}
+  ]
+});
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: '熱と仕事', sub: '熱も仕事も、同じエネルギー', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野6 第3章「熱と仕事・エネルギーの保存」', len:'7分', src:'kiso_p6_03.mp4', yt:'Ce5ZJ0EHhtc'},
+  goal: '<b>今日のゴール</b><br>① 仕事でも温度が上がる（ジュールの実験）<br>② Δ<i>U</i> ＝ <i>Q</i> ＋ <i>W</i>（<i>W</i>：された仕事）を使える<br>③ 熱効率 <i>e</i> ＝ <i>W\'</i>／<i>Q</i>₁ を計算できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野6 第3章」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 仕事と熱</td><td>p.3・p.6</td></tr>
+    <tr><td>2. 熱力学第一法則</td><td>p.4・p.8・p.9</td></tr>
+    <tr><td>3. 熱機関と熱効率</td><td>p.5・p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約7分）</button>`},
+  {sec:'1. 仕事と熱（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p63_3', q:'ジュールの実験（おもりが落ちて羽根車が水をかき混ぜる）でわかったことは？', opts:['仕事と熱は、同じエネルギーの別の形','水は、かき混ぜると冷える','熱はエネルギーではない'], ans:0,
+    hint:'火を使わないのに、水温が上がった。', naru:'おもりの<b>仕事</b>の分だけ水が温まった。仕事と熱は<b>同じエネルギー</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'p63_6', q:'100 g の鉛の球を 5.0 m の高さから落とした。位置エネルギーがすべて球の温度上昇に使われると、何 K 上がる？（鉛 0.13 J/(g·K)、g ＝ 9.8）', ans:0.377, unit:'K', tol:0.03,
+    hint:'mgh（m は kg）＝ 4.9 J。これが mcΔT（m は g）。', naru:'4.9 ＝ 100 × 0.13 × Δ<i>T</i> → Δ<i>T</i> ≒ <b>0.38 K</b>。'},
+  {sec:'2. 熱力学第一法則（8分）'},
+  {type:'info', tag:'see', q:'Δ<i>U</i> ＝ <i>Q</i> ＋ <i>W</i>', html:`
+    <div class="fml">Δ<i>U</i> ＝ <span class="ce"><i>Q</i></span> ＋ <span class="cf"><i>W</i></span></div>
+    <i>U</i>：内部エネルギー（粒子の熱運動などのエネルギーの合計）。<i>Q</i>：加えた熱。<i>W</i>：外から<b>された</b>仕事。<br>
+    <small>教科書によっては、した仕事 <i>W\'</i> を使って <i>Q</i> ＝ Δ<i>U</i> ＋ <i>W\'</i> と書く。中身は同じ。</small>`},
+  {type:'num', id:'n2', tag:'do', vid:'p63_9', q:'気体に 300 J の熱を加え、外から 100 J の仕事をした。内部エネルギーの増加は？', ans:400, unit:'J',
+    hint:'ΔU ＝ Q ＋ W', naru:'300 ＋ 100 ＝ <b>400 J</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p63_8', q:'気体が外へ 200 J の仕事を<b>した</b>。Δ<i>U</i> ＝ <i>Q</i> ＋ <i>W</i> の <i>W</i> は？', opts:['−200 J','＋200 J','0 J'], ans:0,
+    hint:'W は「された」仕事。', naru:'外へ<b>した</b>ので、された仕事は <b>−200 J</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p63_9', q:'気体に 500 J の熱を加えたら、気体が外へ 200 J の仕事をした。内部エネルギーの増加は？', ans:300, unit:'J',
+    hint:'ΔU ＝ 500 ＋ (−200)', naru:'<b>300 J</b>。'},
+  {sec:'3. 熱機関と熱効率（8分）'},
+  {type:'info', tag:'see', q:'熱効率', html:`
+    <div class="fml"><i>e</i> ＝ <i>W\'</i>／<i>Q</i>₁ ＝ (<i>Q</i>₁ − <i>Q</i>₂)／<i>Q</i>₁</div>
+    <i>Q</i>₁：高温から受け取った熱、<i>Q</i>₂：低温へ捨てた熱。必ず <i>e</i> ＜ 1。`},
+  {type:'num', id:'n4', tag:'do', vid:'p63_7', q:'熱機関が 1.0×10³ J の熱を受け取り、6.0×10² J を捨てた。した仕事は？', ans:400, unit:'J',
+    hint:'W\' ＝ Q₁ − Q₂', naru:'1000 − 600 ＝ <b>400 J</b>。'},
+  {type:'num', id:'n5', tag:'do', vid:'p63_7', q:'その熱効率は？（小数で）', ans:0.40, unit:'',
+    hint:'e ＝ W\' ÷ Q₁', naru:'400 ÷ 1000 ＝ <b>0.40</b>（40％）。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p63_9', q:'熱効率 0.25 の熱機関が 400 J の仕事をした。受け取った熱は？', ans:1600, unit:'J',
+    hint:'Q₁ ＝ W\' ÷ e', naru:'400 ÷ 0.25 ＝ <b>1.6×10³ J</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p63_9', q:'その熱機関が低温へ捨てた熱は？', ans:1200, unit:'J',
+    hint:'Q₂ ＝ Q₁ − W\'', naru:'1600 − 400 ＝ <b>1.2×10³ J</b>。受け取った熱の4分の3を捨てている。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p63_5', q:'工夫すれば、熱効率 1（100％）の熱機関はつくれる？', opts:['つくれない（熱の一部は必ず低温へ捨てる）','つくれる（摩擦をなくせばよい）','つくれる（高温にすればよい）'], ans:0,
+    hint:'熱は自然には低温から高温へ移らない。', naru:'<b>つくれない</b>。<i>e</i> ＜ 1 は自然のきまり。'},
+  {type:'why', q:'なんで？　冷たい手をこすり合わせると温かくなるのは？',
+    a:'こすり合わせる<b>仕事</b>が、手の内部エネルギー（粒子の熱運動）をふやすから。熱を加えなくても、仕事で温度は上がる（Δ<i>U</i> ＝ <i>Q</i> ＋ <i>W</i> の <i>W</i>）。'}
+  ]
+});
+LESSONS.push({
+  no: 603, field: 6, label: '分野6 第3回', title: '気体の法則と分子の運動', sub: '圧力と温度の正体', kamoku: '物理',
+  video: {ch:'第4章', title:'基礎講座 物理 分野6 第4章「気体の法則」', len:'7分', src:'kiso_p6_04.mp4', yt:'jBiWdQLDxu4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 物理 分野6 第5章「気体分子の運動」', len:'7分', src:'kiso_p6_05.mp4', yt:'0Ietqw2WgA4'}},
+  goal: '<b>今日のゴール</b><br>① <i>pV</i>／<i>T</i> ＝ 一定、<i>pV</i> ＝ <i>nRT</i> を使える<br>② 圧力の正体は分子の衝突<br>③ 温度 ∝ 分子の平均の運動エネルギー、<i>U</i> ＝ (3/2)<i>nRT</i>',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野6」の第4章・第5章と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 気体の法則</td><td>第4章 p.4〜p.9</td></tr>
+    <tr><td>2. 気体分子の運動</td><td>第5章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る（約7分）</button>`},
+  {sec:'1. 気体の法則（12分）'},
+  {type:'info', tag:'see', q:'ボイル・シャルルの法則と状態方程式', html:`
+    <div class="fml"><i>pV</i>／<i>T</i> ＝ 一定　　<i>pV</i> ＝ <span class="cm"><i>n</i></span><i>RT</i></div>
+    温度は<b>K</b>。<i>R</i> ＝ 8.31 J/(mol·K) を使うときは <i>V</i>〔m³〕、<i>p</i>〔Pa〕。`},
+  {type:'num', id:'n1', tag:'do', vid:'p64_6', q:'1.0×10⁵ Pa、6.0 L の気体を、温度を変えずに 3.0 L にした。圧力は？<br><small>入力の例：200000 または 2.0×10^5</small>', ans:200000, unit:'Pa',
+    hint:'p₁V₁ ＝ p₂V₂', naru:'体積が半分 → 圧力は2倍。<b>2.0×10⁵ Pa</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p64_9', q:'圧力一定で、27℃、3.0 L の気体を 127℃ にした。体積は？', ans:4.0, unit:'L',
+    hint:'V／T ＝ 一定。温度は K で：300 K → 400 K', naru:'3.0 × 400／300 ＝ <b>4.0 L</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p64_8', q:'27℃ → 127℃ にすると、体積（圧力一定）は約何倍？', opts:['4/3 倍','約5倍','100 倍'], ans:0,
+    hint:'気体の法則は絶対温度で成り立つ。', naru:'300 K → 400 K なので <b>4/3 倍</b>。℃ のまま割ってはいけない。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p64_7', q:'27℃、1.0×10⁵ Pa、2.0 L の気体を、127℃、2.0×10⁵ Pa にした。体積は？', ans:1.33, unit:'L', tol:0.03,
+    hint:'V₂ ＝ 2.0 × (1.0／2.0) × (400／300)', naru:'≒ <b>1.3 L</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p64_9', q:'2.0 mol、300 K、0.050 m³ の気体の圧力は？（R ＝ 8.31）', ans:99720, unit:'Pa',
+    hint:'p ＝ nRT ÷ V', naru:'2.0 × 8.31 × 300 ÷ 0.050 ≒ <b>1.0×10⁵ Pa</b>。'},
+  {sec:'2. 気体分子の運動（12分）'},
+  {type:'info', tag:'see', q:'圧力と温度の正体', html:`
+    <div class="fml"><i>pV</i> ＝ ⅓<i>Nm</i>&lt;<i>v</i>²&gt;　　<span class="ce">½<i>m</i>&lt;<i>v</i>²&gt;</span> ＝ (3/2)<i>kT</i></div>
+    圧力 ＝ たくさんの分子の衝突。温度 ∝ 分子1個の<b>平均の運動エネルギー</b>。<br>単原子分子の理想気体：<i>U</i> ＝ (3/2)<i>nRT</i>。`},
+  {type:'order', id:'o1', tag:'do', vid:'p65_4', vch:'第5章', q:'分子の運動から圧力を出す手順を、順に並べよう。', words:['1回の衝突で壁が受ける力積 2mvₓ','1秒に vₓ／2L 回ぶつかる','1個の分子の平均の力 mvₓ²／L','N 個分を合計（3方向に等分）','面積 L² で割って圧力'],
+    legend:'上から順に、1つの分子 → たくさんの分子 → 圧力',
+    hint:'まず1回の衝突、次に1秒間の回数、それから全部の分子。', naru:'1回の力積 → 回数 → 平均の力 → N 個 → 圧力。<i>pV</i> ＝ ⅓<i>Nm</i>&lt;<i>v</i>²&gt;。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p65_5', vch:'第5章', q:'絶対温度に比例するものは？', opts:['分子1個の平均の運動エネルギー','分子の平均の速さ','分子の数'], ans:0,
+    hint:'½m<v²> ＝ (3/2)kT', naru:'<b>平均の運動エネルギー</b>が温度に比例。速さは √<i>T</i> に比例。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p65_6', vch:'第5章', q:'絶対温度を4倍にすると、分子の2乗平均速度は何倍？', ans:2, unit:'倍',
+    hint:'運動エネルギーが4倍。速さは？', naru:'√4 ＝ <b>2倍</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p65_7', vch:'第5章', q:'単原子分子の理想気体 2.0 mol、400 K の内部エネルギーは？（R ＝ 8.31）', ans:9972, unit:'J',
+    hint:'U ＝ (3/2)nRT', naru:'1.5 × 2.0 × 8.31 × 400 ≒ <b>1.0×10⁴ J</b>。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'p65_8', vch:'第5章', q:'同じ温度のヘリウム（軽い）とアルゴン（重い）。正しいのは？', opts:['平均の運動エネルギーは同じ。ヘリウムのほうが速い','平均の運動エネルギーは同じ。速さも同じ','アルゴンのほうが運動エネルギーが大きい'], ans:0,
+    hint:'平均の運動エネルギーは温度だけで決まる。½mv² が同じなら、m が小さいほど？', naru:'同じ温度なら<b>平均の運動エネルギーは同じ</b>。軽いヘリウムのほうが<b>速い</b>。'},
+  {type:'why', q:'なんで？　気体を温めると（体積一定で）圧力が上がるのは？',
+    a:'温度が上がると分子が<b>速く</b>なる。1回の衝突の力積が大きくなり、ぶつかる回数もふえるので、壁を押す力（圧力）が大きくなる。'}
+  ]
+});
+LESSONS.push({
+  no: 604, field: 6, label: '分野6 第4回', title: '気体の変化と熱機関', sub: '熱をくり返し仕事に変える', kamoku: '物理',
+  video: {ch:'第6章', title:'基礎講座 物理 分野6 第6章「熱力学第一法則」', len:'7分', src:'kiso_p6_06.mp4', yt:'6arwKjQVhRw'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 物理 分野6 第7章「熱機関と効率」', len:'7分', src:'kiso_p6_07.mp4', yt:'IWbUCGWikjI'}},
+  goal: '<b>今日のゴール</b><br>① 気体がした仕事 <i>p</i>Δ<i>V</i>、4つの変化（定積・定圧・等温・断熱）<br>② 1サイクルの仕事 ＝ 囲まれた面積<br>③ 熱効率 <i>e</i> ＝ <i>W\'</i>／<i>Q</i><sub>in</sub> ＜ 1',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野6」の第6章・第7章と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 気体の変化</td><td>第6章 p.4〜p.9</td></tr>
+    <tr><td>2. サイクルと熱効率</td><td>第7章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第6章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第7章">▶ 動画 第7章を見る（約7分）</button>`},
+  {sec:'1. 気体の変化（14分）'},
+  {type:'info', tag:'see', q:'気体がする仕事と4つの変化', html:`
+    <div class="fml"><i>W\'</i> ＝ <i>p</i>Δ<i>V</i>　　Δ<i>U</i> ＝ <i>Q</i> ＋ <i>W</i>（<i>W</i> ＝ −<i>W\'</i>）</div>
+    定積 <i>W</i> ＝ 0 ／ 定圧 <i>Q</i> ＝ Δ<i>U</i> ＋ <i>p</i>Δ<i>V</i> ／ 等温 Δ<i>U</i> ＝ 0 ／ 断熱 <i>Q</i> ＝ 0`},
+  {type:'num', id:'n1', tag:'do', vid:'p66_6', q:'圧力 1.0×10⁵ Pa のまま、体積が 2.0×10⁻³ m³ ふえた。気体がした仕事は？', ans:200, unit:'J',
+    hint:'W\' ＝ pΔV', naru:'1.0×10⁵ × 2.0×10⁻³ ＝ <b>200 J</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p66_6', q:'このとき気体に 500 J の熱を加えていた。内部エネルギーの増加は？', ans:300, unit:'J',
+    hint:'ΔU ＝ Q − W\'', naru:'500 − 200 ＝ <b>300 J</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p66_5', q:'自転車の空気入れを勢いよく押すと筒が熱くなる。この変化に近いのは？', opts:['断熱圧縮（Q ＝ 0、W ＞ 0 で温度上昇）','等温圧縮（温度は変わらない）','定積変化（仕事は 0）'], ans:0,
+    hint:'すばやい変化 → 熱の出入りがほとんどない。', naru:'<b>断熱圧縮</b>。Δ<i>U</i> ＝ <i>W</i> ＞ 0 で温度が上がる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p66_8', q:'等温変化で、気体が外へ 150 J の仕事をした。気体が吸収した熱は？', opts:['150 J','0 J（等温だから熱の出入りはない）','−150 J'], ans:0,
+    hint:'等温 → ΔU ＝ 0。Q ＝ W\'。', naru:'<b>150 J</b>。等温でも熱は出入りする。熱が 0 なのは断熱。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p66_7', q:'単原子分子の理想気体 1.0 mol の温度を、<b>体積一定</b>で 10 K 上げる熱量は？（R ＝ 8.31）', ans:125, unit:'J', tol:0.05,
+    hint:'定積：Q ＝ ΔU ＝ (3/2)nRΔT', naru:'1.5 × 8.31 × 10 ≒ <b>1.2×10² J</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p66_7', q:'同じ気体を<b>圧力一定</b>で 10 K 上げる熱量は？', ans:208, unit:'J', tol:0.03,
+    hint:'定圧：Q ＝ ΔU ＋ nRΔT ＝ (5/2)nRΔT', naru:'2.5 × 8.31 × 10 ≒ <b>2.1×10² J</b>。ふくらむ仕事の分だけ多い。'},
+  {sec:'2. サイクルと熱効率（12分）'},
+  {type:'order', id:'o1', tag:'do', vid:'p67_3', vch:'第7章', q:'ガソリンエンジンの1サイクルを、順に並べよう。', words:['吸気','圧縮','燃焼・膨張','排気'], sep:' → ',
+    hint:'吸いこむ → 押し縮める → 燃やして押す → 出す', naru:'吸気 → 圧縮 → 燃焼・膨張 → 排気。そしてまた吸気へ（<b>サイクル</b>）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p67_4', vch:'第7章', q:'1サイクルで、内部エネルギーの変化 Δ<i>U</i> は？', opts:['0','吸収した熱と同じ','した仕事と同じ'], ans:0,
+    hint:'1周して、もとの状態にもどる。', naru:'もとにもどるので Δ<i>U</i> ＝ <b>0</b>。だから正味の仕事 ＝ <i>Q</i><sub>in</sub> − <i>Q</i><sub>out</sub>。'},
+  {type:'num', id:'n5', tag:'do', vid:'p67_6', vch:'第7章', q:'<i>p</i>-<i>V</i> グラフで、たて 1.0×10⁵ Pa、よこ 2.0×10⁻³ m³ の長方形のサイクル。1サイクルの正味の仕事は？', ans:200, unit:'J',
+    hint:'囲まれた面積', naru:'1.0×10⁵ × 2.0×10⁻³ ＝ <b>200 J</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p67_7', vch:'第7章', q:'このサイクルで吸収した熱の合計が 1150 J のとき、熱効率は？', ans:0.174, unit:'', tol:0.03,
+    hint:'e ＝ W\' ÷ Q_in', naru:'200 ÷ 1150 ≒ <b>0.17</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p67_9', vch:'第7章', q:'ある熱機関が1サイクルで 800 J 吸収し、500 J 放出した。熱効率は？', ans:0.375, unit:'', tol:0.03,
+    hint:'W\' ＝ 800 − 500。e ＝ W\' ÷ 800', naru:'300 ÷ 800 ＝ <b>0.375（約0.38）</b>。'},
+  {type:'why', q:'なんで？　熱効率が 1（100％）の熱機関がつくれないのは？',
+    a:'熱を受け取ってすべてを仕事に変え、ほかに何の変化も残さないことはできない（<b>熱力学第二法則</b>）。サイクルでもとにもどるには、熱の一部を必ず低温へ<b>捨てる</b>必要がある。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p71_2:'p.2 見る「波で、物は運ばれる？」',p71_3:'p.3 かたち「y-x グラフ」',p71_4:'p.4 かたち「周期と振動数」',p71_5:'p.5 かたち「v ＝ fλ」',p71_6:'p.6 例題1',p71_7:'p.7 例題2',p71_8:'p.8 つまずき注意',p71_9:'p.9 練習',
+p72_3:'p.3 見る「ばねを前後にゆする」',p72_4:'p.4 かたち「横波と縦波」',p72_5:'p.5 かたち「縦波を横波のようにかく」',p72_6:'p.6 かたち「媒質の動く向き」',p72_7:'p.7 例題1',p72_8:'p.8 例題2',p72_9:'p.9 つまずき注意',p72_10:'p.10 練習',
+p73_3:'p.3 かたち「重ね合わせの原理」',p73_4:'p.4 かたち「自由端と固定端」',p73_5:'p.5 かたち「定常波」',p73_6:'p.6 例題1',p73_7:'p.7 例題2',p73_8:'p.8 つまずき注意',p73_9:'p.9 練習',
+p74_3:'p.3 見る「音の三要素」',p74_4:'p.4 かたち「うなり」',p74_5:'p.5 かたち「弦の振動」',p74_6:'p.6 かたち「閉管と開管」',p74_7:'p.7 例題1',p74_8:'p.8 例題2',p74_9:'p.9 つまずき注意',p74_10:'p.10 練習',
+p75_3:'p.3 見る「波面と回折」',p75_4:'p.4 かたち「ホイヘンスの原理と反射」',p75_5:'p.5 かたち「屈折の法則」',p75_6:'p.6 かたち「2つの波源の干渉」',p75_7:'p.7 例題1',p75_8:'p.8 例題2',p75_9:'p.9 つまずき注意',p75_10:'p.10 練習',
+p76_3:'p.3 見る「救急車のサイレン」',p76_4:'p.4 かたち「音源が動くとき」',p76_5:'p.5 かたち「観測者が動くとき」',p76_6:'p.6 かたち「1つの式」',p76_7:'p.7 例題1',p76_8:'p.8 例題2',p76_9:'p.9 つまずき注意',p76_10:'p.10 練習',
+p77_3:'p.3 見る「折れて見えるストロー」',p77_4:'p.4 かたち「屈折率と全反射」',p77_5:'p.5 かたち「凸レンズの作図」',p77_6:'p.6 かたち「虚像とレンズの式」',p77_7:'p.7 例題1',p77_8:'p.8 例題2',p77_9:'p.9 つまずき注意',p77_10:'p.10 練習',
+p78_3:'p.3 見る「ヤングの実験」',p78_4:'p.4 かたち「経路差」',p78_5:'p.5 かたち「明線の間かく」',p78_6:'p.6 かたち「回折格子」',p78_7:'p.7 例題1',p78_8:'p.8 例題2',p78_9:'p.9 つまずき注意',p78_10:'p.10 練習'});
+
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: '波の表し方と、横波・縦波', sub: 'グラフを読んで v ＝ fλ', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野7 第1章「波の表し方」', len:'7分', src:'kiso_p7_01.mp4', yt:'Rgio0xaq82I'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野7 第2章「横波と縦波」', len:'7分', src:'kiso_p7_02.mp4', yt:'yjxWa6HxEUE'}},
+  math: [{t:'数Ⅱ 三角関数', u:'https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA'}],
+  goal: '<b>今日のゴール</b><br>① 振幅・波長・周期・振動数をグラフから読む<br>② <i>v</i> ＝ <i>fλ</i> で速さを出す<br>③ 横波・縦波と、媒質の動く向きを読む',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野7 第1章 波の表し方」「第2章 横波と縦波」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 波のグラフを読む</td><td>第1章 p.2〜p.4</td></tr>
+    <tr><td>2. v ＝ fλ</td><td>第1章 p.5〜p.9</td></tr>
+    <tr><td>3. 横波と縦波</td><td>第2章 p.3〜p.5、p.7</td></tr>
+    <tr><td>4. 媒質の動く向き</td><td>第2章 p.6、p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button><button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 波のグラフを読む（8分）'},
+  {type:'info', tag:'see', q:'波＝振動が伝わる現象', html:`
+    媒質（ロープ・水・空気）は<b>その場で振動するだけ</b>。運ばれるのは「振動」。
+    <div class="naru"><b>y-x グラフ</b>（よこじく＝位置）：山の高さ＝<b>振幅 <i>A</i></b>、山から山＝<b>波長 <i>λ</i></b><br><b>y-t グラフ</b>（よこじく＝時間）：山から山＝<b>周期 <i>T</i></b></div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'p71_2', q:'水面の波に浮かんだボールは、波が通るとどうなる？', opts:['その場で上下に動く','波といっしょに進んでいく','まったく動かない'], ans:0,
+    hint:'波で運ばれるのは「物」？「振動」？', naru:'媒質は<b>その場で振動</b>するだけ。伝わるのは振動。'},
+  {type:'num', id:'n1', tag:'do', vid:'p71_8', q:'山から谷までの高さが 0.40 m の波。振幅は？', ans:0.20, unit:'m',
+    hint:'振幅は、つり合いの位置から山までの高さ。', naru:'0.40 ÷ 2 ＝ <b>0.20 m</b>。山から谷までは振幅の2倍。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p71_8', q:'よこじくが<b>時間 <i>t</i>〔s〕</b>のグラフで、山から次の山までの長さが表すものは？', opts:['周期','波長','振幅'], ans:0,
+    hint:'よこじくが位置なら波長。時間なら？', naru:'よこじくが時間なら、山から山は1回振動する時間＝<b>周期</b>。'},
+  {sec:'2. v ＝ fλ（8分）'},
+  {type:'info', tag:'see', q:'波の基本式', html:`<div class="fml"><i>f</i> ＝ 1／<i>T</i>　　<span class="cv"><i>v</i></span> ＝ <i>fλ</i></div>1周期 <i>T</i> の間に、波は1波長 <i>λ</i> 進む。`},
+  {type:'num', id:'n2', tag:'do', vid:'p71_9', q:'周期 0.50 s の波。振動数は？', ans:2.0, unit:'Hz', hint:'f ＝ 1 ÷ T', naru:'1 ÷ 0.50 ＝ <b>2.0 Hz</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p71_6', q:'振動数 5.0 Hz、波長 2.0 m の波の速さは？', ans:10, unit:'m/s', hint:'v ＝ f × λ', naru:'5.0 × 2.0 ＝ <b>10 m/s</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p71_7', q:'音の速さ 340 m/s。振動数 680 Hz の音の波長は？', ans:0.50, unit:'m', hint:'λ ＝ v ÷ f', naru:'340 ÷ 680 ＝ <b>0.50 m</b>。高い音ほど波長は短い。'},
+  {sec:'3. 横波と縦波（6分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'p72_4', vch:'第2章', q:'振動の向きが、波の進む向きと<b>平行</b>な波は？', opts:['縦波（疎密波）','横波','どちらでもない'], ans:0,
+    hint:'ばねを前後にゆすったときの波。', naru:'進む向きと平行に振動するのが<b>縦波</b>。音は縦波。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p72_5', vch:'第2章', q:'縦波を「右へのずれを上」として横波のようにかいた。グラフを<b>上から下へ横切る点</b>は？', opts:['密','疎','いちばん右にずれた点'], ans:0,
+    hint:'その点の左どなりは右へ、右どなりは左へずれている。', naru:'両側から点が集まってくるので<b>密</b>。下から上へ横切る点が疎。'},
+  {sec:'4. 媒質の動く向き（5分）'},
+  {type:'choice', id:'c5', tag:'boss', vid:'p72_8', vch:'第2章', q:'右へ進む横波。<b>山のすぐ右どなり</b>の点は、この瞬間どちらへ動く？', opts:['上','下','止まっている'], ans:0,
+    hint:'波を進む向き（右）に少しずらした波形をかいてみよう。', naru:'少しずらすと、山がその点に近づいてくる → <b>上</b>へ。山・谷のてっぺんの点は一瞬止まる。'},
+  {type:'why', q:'なんで？　同じ空気の中では、高い音ほど波長が短いのは？',
+    a:'空気中の音の速さ <i>v</i> はほぼ一定。<i>v</i> ＝ <i>fλ</i> なので、振動数 <i>f</i>（高さ）が大きいほど、波長 <i>λ</i> は<b>短く</b>なる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '重ね合わせ・定常波と、音', sub: '弦と気柱の音の高さ', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野7 第3章「重ね合わせと定常波」', len:'6分', src:'kiso_p7_03.mp4', yt:'Ko80DpkVflU'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 物理 分野7 第4章「音と弦・気柱の振動」', len:'8分', src:'kiso_p7_04.mp4', yt:'8XTvLtFD_Gw'}},
+  goal: '<b>今日のゴール</b><br>① 重なった所は変位の足し算<br>② 定常波：節と節の間は <i>λ</i>／2<br>③ 弦・閉管・開管の振動数を求める',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野7 第3章 重ね合わせと定常波」「第4章 音と弦・気柱の振動」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 重ね合わせと反射</td><td>第3章 p.2〜p.4、p.6</td></tr>
+    <tr><td>2. 定常波</td><td>第3章 p.5、p.7〜p.8</td></tr>
+    <tr><td>3. 音・うなり</td><td>第4章 p.3〜p.4</td></tr>
+    <tr><td>4. 弦と気柱</td><td>第4章 p.5〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button><button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 重ね合わせと反射（6分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p73_6', q:'高さ 2.0 cm の山と、深さ 0.50 cm の谷がちょうど重なった。重なった所の変位は？（上向きを正）', ans:1.5, unit:'cm',
+    hint:'谷はマイナスとして足す。2.0 ＋ (−0.50)', naru:'2.0 − 0.50 ＝ <b>1.5 cm</b>。重ね合わせの原理。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p73_4', q:'固定端で反射した「山」は、何になって返ってくる？', opts:['谷','山','消える'], ans:0,
+    hint:'固定端は動けない。上下はどうなる？', naru:'固定端では上下が逆になり<b>谷</b>で返る。自由端なら山のまま。'},
+  {sec:'2. 定常波（6分）'},
+  {type:'info', tag:'see', q:'定常波', html:`反対向きに進む同じ波が重なると、<b>進まない波</b>ができる。<div class="naru"><b>節</b>（動かない）と<b>腹</b>（大きく振動）。<b>節と節の間 ＝ <i>λ</i>／2</b>、腹と節の間 ＝ <i>λ</i>／4。腹の振幅は2倍。</div>`},
+  {type:'num', id:'n2', tag:'solve', vid:'p73_7', q:'波長 0.80 m の波でできた定常波。となり合う節と節の間かくは？', ans:0.40, unit:'m', hint:'λ ÷ 2', naru:'0.80 ÷ 2 ＝ <b>0.40 m</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p73_9', q:'となり合う節の間かくが 0.30 m の定常波。もとの波の波長は？', ans:0.60, unit:'m', hint:'節と節の間 ＝ λ／2 を逆に使う。', naru:'0.30 × 2 ＝ <b>0.60 m</b>。'},
+  {sec:'3. 音・うなり（5分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'p74_3', vch:'第4章', q:'音の<b>高さ</b>を決めるのは？', opts:['振動数','振幅','波形'], ans:0, hint:'大きさ＝振幅、音色＝波形。', naru:'高さは<b>振動数</b>。'},
+  {type:'num', id:'n4', tag:'do', vid:'p74_4', vch:'第4章', q:'438 Hz と 442 Hz のおんさを同時に鳴らした。1秒間のうなりの回数は？', ans:4, unit:'回', hint:'振動数の差。', naru:'442 − 438 ＝ <b>4 回</b>。'},
+  {sec:'4. 弦と気柱（10分）'},
+  {type:'info', tag:'see', q:'固有振動の式', html:`<div class="fml">弦・開管 <i>f</i> ＝ <i>nv</i>／2<i>L</i>　閉管 <i>f</i> ＝ <i>mV</i>／4<i>L</i>（<i>m</i> 奇数）</div>まず図をかいて<b>ループ（腹1つぶん）を数え</b>、波長を出す。`},
+  {type:'num', id:'n5', tag:'solve', vid:'p74_7', vch:'第4章', q:'長さ 0.50 m の弦。波の速さ 200 m/s。基本振動の振動数は？', ans:200, unit:'Hz', hint:'基本振動は λ ＝ 2L ＝ 1.0 m。f ＝ v ÷ λ', naru:'200 ÷ 1.0 ＝ <b>200 Hz</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p74_8', vch:'第4章', q:'長さ 0.85 m の閉管。音の速さ 340 m/s。基本振動の振動数は？（開口端補正なし）', ans:100, unit:'Hz', hint:'閉管の基本振動は L ＝ λ／4。', naru:'λ ＝ 3.4 m、340 ÷ 3.4 ＝ <b>100 Hz</b>。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'p74_8', vch:'第4章', q:'その閉管から出る、基本振動の次に高い音は？', opts:['300 Hz','200 Hz','150 Hz'], ans:0,
+    hint:'閉管は、基本振動の何倍の音だけが出る？', naru:'閉管は<b>奇数倍</b>だけ。3倍振動の <b>300 Hz</b>。200 Hz は出ない。'},
+  {type:'why', q:'なんで？　閉管では、基本振動の2倍の音が出ないのは？',
+    a:'閉じた端は節、開いた端は腹。節と腹の組み合わせなので、管の長さには <i>λ</i>／4 の<b>奇数倍</b>しか入らない。'}
+  ]
+});
+
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '屈折・干渉と、ドップラー効果', sub: '波の進み方と、聞こえる高さ', kamoku: '物理',
+  video: {ch:'第5章', title:'基礎講座 物理 分野7 第5章「反射・屈折・干渉」', len:'7分', src:'kiso_p7_05.mp4', yt:'E_-V23aya2Q'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 物理 分野7 第6章「ドップラー効果」', len:'8分', src:'kiso_p7_06.mp4', yt:'3ydfIxCyerY'}},
+  apvideo: {ch:'第6章付録', title:'基礎講座 物理 分野7 第6章付録「ドップラー効果で宇宙を見る」', len:'5分', src:'kiso_p7_06ap.mp4', yt:'iQkk77Bl3no'},
+  math: [{t:'数Ⅰ 図形と計量', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
+  goal: '<b>今日のゴール</b><br>① 屈折の法則：sin の比 ＝ 速さの比<br>② 経路差で、強め合い・弱め合いを決める<br>③ ドップラー効果の式を、符号に気をつけて使う',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野7 第5章 反射・屈折・干渉」「第6章 ドップラー効果」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 反射と屈折</td><td>第5章 p.4〜p.5、p.7</td></tr>
+    <tr><td>2. 干渉</td><td>第5章 p.6、p.8</td></tr>
+    <tr><td>3. ドップラー効果</td><td>第6章 p.4〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る</button><button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る</button><button class="vbtn" data-vid="ap">▶ 付録「ドップラー効果で宇宙を見る」</button>`},
+  {sec:'1. 反射と屈折（8分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p75_4', q:'入射角 35° で、かべに当たって反射した。反射角は？', ans:35, unit:'°', hint:'反射の法則。', naru:'入射角 ＝ 反射角 ＝ <b>35°</b>。角は法線からはかる。'},
+  {type:'info', tag:'see', q:'屈折の法則', html:`<div class="fml">sin <i>i</i>／sin <i>r</i> ＝ <i>v</i>₁／<i>v</i>₂ ＝ <i>λ</i>₁／<i>λ</i>₂ ＝ <i>n</i>₁₂</div><b>振動数は変わらない</b>。`},
+  {type:'num', id:'n2', tag:'solve', vid:'p75_10', q:'屈折率 <i>n</i>₁₂ ＝ 2.0。媒質1での速さ 6.0 m/s。媒質2での速さは？', ans:3.0, unit:'m/s', hint:'v₁ ÷ v₂ ＝ n₁₂', naru:'6.0 ÷ 2.0 ＝ <b>3.0 m/s</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p75_9', q:'波が別の媒質に入って屈折した。<b>変わらない</b>ものは？', opts:['振動数','速さ','波長'], ans:0, hint:'振動数は何で決まる？', naru:'振動数は<b>波源</b>で決まるので変わらない。'},
+  {sec:'2. 干渉（6分）'},
+  {type:'num', id:'n3', tag:'do', vid:'p75_8', q:'同じ位相の2波源。波長 2.0 cm、ある点までの経路差 5.0 cm。経路差は波長の何倍？', ans:2.5, unit:'倍', hint:'5.0 ÷ 2.0', naru:'<b>2.5 倍</b>。整数＋0.5 なので<b>弱め合う</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p75_6', q:'同じ位相の2波源で、経路差が <b>3λ</b> の点は？', opts:['強め合う','弱め合う','どちらでもない'], ans:0, hint:'整数倍か、整数＋½ か。', naru:'整数倍なので<b>強め合う</b>（山と山が重なる）。'},
+  {sec:'3. ドップラー効果（12分）'},
+  {type:'info', tag:'see', q:'ドップラー効果の式', html:`<div class="fml"><i>f</i>′ ＝ (<i>V</i> − <i>u</i>)／(<i>V</i> − <i>v</i>) × <i>f</i></div><i>v</i>：音源、<i>u</i>：観測者。<b>音源 → 観測者の向きを正</b>。<div class="naru">近づく → 高い、遠ざかる → 低い。先に予想してから計算。</div>`},
+  {type:'num', id:'n4', tag:'solve', vid:'p76_7', vch:'第6章', q:'600 Hz の音源が、止まった観測者に 40 m/s で近づく。音の速さ 340 m/s。聞こえる振動数は？', ans:680, unit:'Hz', hint:'v ＝ ＋40。340 ÷ 300 × 600', naru:'340／300 × 600 ＝ <b>680 Hz</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p76_8', vch:'第6章', q:'止まった音源に、観測者が 34 m/s で<b>近づく</b>。式に入れる <i>u</i> は？（音源 → 観測者を正）', opts:['−34','＋34','0'], ans:0,
+    hint:'観測者は、音源のほうへ動く。正の向きと同じ？反対？', naru:'正の向きと反対なので <b><i>u</i> ＝ −34</b>。分子が大きくなり、高く聞こえる。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p76_8', vch:'第6章', q:'その観測者が聞く振動数は？（音源 500 Hz、音の速さ 340 m/s）', ans:550, unit:'Hz', hint:'(340 + 34) ÷ 340 × 500', naru:'374／340 × 500 ＝ <b>550 Hz</b>。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p76_10', vch:'第6章', q:'720 Hz の音源が 20 m/s で<b>遠ざかる</b>。音の速さ 340 m/s。聞こえる振動数は？', ans:680, unit:'Hz', hint:'v ＝ −20。分母は 340 ＋ 20。', naru:'340／360 × 720 ＝ <b>680 Hz</b>。遠ざかるので低くなった。'},
+  {type:'why', q:'なんで？　音源が動くと波長が変わるのに、観測者が動いても波長は変わらないのは？',
+    a:'波長は、音源が空気中に波を出すときに決まる。音源が進みながら出すと、前で波がつまる。観測者が動くときは、空気中の波はそのままで、<b>受けとる速さ（<i>V</i> ± <i>u</i>）</b>が変わる。'}
+  ]
+});
+
+LESSONS.push({
+  no: 704, field: 7, label: '分野7 第4回', title: '光とレンズ、光の干渉', sub: '像の位置と、しま模様の間かく', kamoku: '物理',
+  video: {ch:'第7章', title:'基礎講座 物理 分野7 第7章「光とレンズ」', len:'7分', src:'kiso_p7_07.mp4', yt:'Cb2gYXA7IRQ'},
+  videos: {'第8章': {ch:'第8章', title:'基礎講座 物理 分野7 第8章「光の干渉」', len:'7分', src:'kiso_p7_08.mp4', yt:'i2SqfkSL8SQ'}},
+  goal: '<b>今日のゴール</b><br>① 屈折率 <i>n</i> ＝ <i>c</i>／<i>v</i>、全反射<br>② レンズの式で像の位置・倍率を出す<br>③ Δ<i>x</i> ＝ <i>Lλ</i>／<i>d</i>、<i>d</i> sin <i>θ</i> ＝ <i>mλ</i>',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野7 第7章 光とレンズ」「第8章 光の干渉」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 屈折率と全反射</td><td>第7章 p.3〜p.4</td></tr>
+    <tr><td>2. レンズ</td><td>第7章 p.5〜p.10</td></tr>
+    <tr><td>3. 光の干渉</td><td>第8章 p.3〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第7章を見る</button><button class="vbtn" data-vid="all" data-vch="第8章">▶ 動画 第8章を見る</button>`},
+  {sec:'1. 屈折率と全反射（5分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p77_10', q:'屈折率 1.5 のガラスの中の光の速さは、何 × 10⁸ m/s？（真空中 3.0 × 10⁸ m/s）', ans:2.0, unit:'× 10⁸ m/s', hint:'v ＝ c ÷ n', naru:'3.0 ÷ 1.5 ＝ <b>2.0 × 10⁸ m/s</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p77_4', q:'全反射が起こりうるのは、光がどちらへ進むとき？', opts:['水 → 空気','空気 → 水','どちらでも'], ans:0, hint:'屈折率の大きい所から、小さい所へ。', naru:'屈折率の<b>大きい所 → 小さい所</b>（水 → 空気）で、入射角が臨界角をこえたとき。'},
+  {sec:'2. レンズ（10分）'},
+  {type:'info', tag:'see', q:'レンズの式', html:`<div class="fml">1／<i>a</i> ＋ 1／<i>b</i> ＝ 1／<i>f</i>　倍率 ｜<i>b</i>／<i>a</i>｜</div><b><i>b</i> ＜ 0 なら虚像</b>（物体と同じ側、正立）。`},
+  {type:'num', id:'n2', tag:'solve', vid:'p77_7', q:'焦点距離 20 cm の凸レンズの前方 30 cm に物体。像までの距離 <i>b</i> は？', ans:60, unit:'cm', hint:'1／b ＝ 1／20 − 1／30', naru:'1／<i>b</i> ＝ 1／60 → <b>60 cm</b>（後方に倒立の実像）。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p77_7', q:'その像の倍率は？', ans:2, unit:'倍', hint:'b ÷ a', naru:'60 ÷ 30 ＝ <b>2 倍</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p77_8', q:'焦点距離 20 cm の凸レンズの前方 10 cm に物体。<i>b</i> は？（符号も）', ans:-20, unit:'cm', hint:'1／b ＝ 1／20 − 1／10', naru:'1／<i>b</i> ＝ −1／20 → <b>−20 cm</b>。マイナスなので<b>虚像</b>（虫めがね）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p77_6', q:'凸レンズで<b>虚像</b>ができるのは、物体をどこに置いたとき？', opts:['焦点の内側','焦点の外側','焦点の上'], ans:0, hint:'虫めがねで見るとき。', naru:'<b>焦点の内側</b>。光が集まらず、のばした線が交わる所に正立の虚像。'},
+  {sec:'3. 光の干渉（10分）'},
+  {type:'info', tag:'see', q:'ヤングの実験と回折格子', html:`<div class="fml">Δ<i>x</i> ＝ <i>Lλ</i>／<i>d</i>　　<i>d</i> sin <i>θ</i> ＝ <i>mλ</i></div>単位は <b>m にそろえる</b>（1 mm ＝ 10⁻³ m、1 nm ＝ 10⁻⁹ m）。`},
+  {type:'num', id:'n5', tag:'solve', vid:'p78_7', vch:'第8章', q:'<i>d</i> ＝ 0.50 mm、<i>L</i> ＝ 1.0 m、<i>λ</i> ＝ 6.0 × 10⁻⁷ m。明線の間かくは何 mm？', ans:1.2, unit:'mm', hint:'1.0 × 6.0 × 10⁻⁷ ÷ (5.0 × 10⁻⁴) を m で出してから mm に。', naru:'1.2 × 10⁻³ m ＝ <b>1.2 mm</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p78_9', vch:'第8章', q:'ヤングの実験で、すき間の間かく <i>d</i> を2倍にすると、明線の間かくは？', opts:['½ 倍','2 倍','変わらない'], ans:0, hint:'Δx ＝ Lλ／d。d は分母。', naru:'<i>d</i> は分母なので <b>½ 倍</b>（せまくなる）。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p78_8', vch:'第8章', q:'格子間かく 2.0 × 10⁻⁶ m の回折格子に、波長 5.0 × 10⁻⁷ m の光。2番目（<i>m</i> ＝ 2）の明線の角度 <i>θ</i> は？', ans:30, unit:'°', hint:'sin θ ＝ 2 × 5.0 × 10⁻⁷ ÷ (2.0 × 10⁻⁶)', naru:'sin <i>θ</i> ＝ 0.50 → <b>30°</b>。'},
+  {type:'why', q:'なんで？　ヤングの実験のしま模様は、光が波である証拠になるの？',
+    a:'光がただの粒なら、明るい所はすき間の後ろの2か所だけ。<b>回折して広がった2つの光が干渉</b>し、経路差が波長の整数倍の所で強め合うから、しま模様ができる。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p81_3:'p.3 見る「下じきで髪の毛が立つ」',p81_4:'p.4 かたち「電気量」',p81_5:'p.5 かたち「電流」',p81_6:'p.6 例題1',p81_7:'p.7 例題2',p81_8:'p.8 つまずき注意',p81_9:'p.9 練習',
+p82_3:'p.3 見る「電圧と電流」',p82_4:'p.4 かたち「オームの法則」',p82_5:'p.5 かたち「抵抗率」',p82_6:'p.6 かたち「合成抵抗」',p82_7:'p.7 例題1',p82_8:'p.8 例題2',p82_9:'p.9 つまずき注意',p82_10:'p.10 練習',
+p83_4:'p.4 かたち「ジュール熱」',p83_5:'p.5 かたち「電力と電力量」',p83_6:'p.6 例題1',p83_7:'p.7 例題2',p83_8:'p.8 つまずき注意',p83_9:'p.9 練習',
+p84_3:'p.3 見る「電流のまわりの磁場」',p84_4:'p.4 かたち「電磁誘導と交流」',p84_5:'p.5 かたち「変圧器と電磁波」',p84_6:'p.6 例題1',p84_7:'p.7 例題2',p84_8:'p.8 つまずき注意',p84_9:'p.9 練習',
+p85_4:'p.4 かたち「クーロンの法則と電場」',p85_5:'p.5 かたち「電位と電位差」',p85_6:'p.6 例題1',p85_7:'p.7 例題2',p85_8:'p.8 つまずき注意',p85_9:'p.9 練習',
+p86_4:'p.4 かたち「電気容量」',p86_5:'p.5 かたち「エネルギーと合成容量」',p86_6:'p.6 例題1',p86_7:'p.7 例題2',p86_8:'p.8 つまずき注意',p86_9:'p.9 練習',
+p87_4:'p.4 かたち「起電力と内部抵抗」',p87_5:'p.5 かたち「キルヒホッフの法則」',p87_6:'p.6 例題1',p87_7:'p.7 例題2',p87_8:'p.8 つまずき注意',p87_9:'p.9 練習',
+p88_3:'p.3 かたち「磁場の強さ」',p88_4:'p.4 見る「力を受ける電流」',p88_5:'p.5 かたち「ローレンツ力」',p88_6:'p.6 例題1',p88_7:'p.7 例題2',p88_8:'p.8 つまずき注意',p88_9:'p.9 練習',
+p89_4:'p.4 かたち「ファラデーとレンツ」',p89_5:'p.5 かたち「動く導体棒」',p89_6:'p.6 例題1',p89_7:'p.7 例題2',p89_8:'p.8 つまずき注意',p89_9:'p.9 練習',
+p810_4:'p.4 かたち「実効値」',p810_5:'p.5 かたち「リアクタンスと位相」',p810_6:'p.6 例題1',p810_7:'p.7 例題2',p810_8:'p.8 つまずき注意',p810_9:'p.9 練習'
+});
+
+// ===== 分野8 第1回（物理基礎）：静電気・電流・オームの法則 =====
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '電気の正体と、オームの法則', sub: '電子の移動・電流・抵抗', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野8 第1章「静電気と電流」', len:'7分', src:'kiso_p8_01.mp4', yt:'bz6wKyOI_fY'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 物理 分野8 第2章「オームの法則と抵抗」', len:'7分', src:'kiso_p8_02.mp4', yt:'m1Mcc7rBMmM'}},
+  apvideo: {ch:'第2章付録', title:'基礎講座 物理 分野8 第2章付録「電子はゆっくり、でも電灯はすぐつく」', len:'4分', src:'kiso_p8_02ap.mp4', yt:'IQ5ylTbQj6Y'},
+  goal: '<b>今日のゴール</b><br>① 帯電は「電子の移動」で説明できる<br>② 電流 <i>I</i> ＝ <i>Q</i>／<i>t</i> を計算できる<br>③ オームの法則と合成抵抗を使える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野8 第1章 静電気と電流」「第2章 オームの法則と抵抗」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 帯電と電気量</td><td>第1章 p.3〜p.4・p.7</td></tr>
+    <tr><td>2. 電流</td><td>第1章 p.5〜p.6・p.9</td></tr>
+    <tr><td>3. オームの法則と抵抗</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>4. 合成抵抗</td><td>第2章 p.6〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約7分）</button>`},
+  {sec:'1. 帯電と電気量（6分）'},
+  {type:'info', tag:'see', q:'動くのは、いつも電子', html:`
+    原子は、原子核（＋）と電子（−）でできている。こすり合わせると<b>電子</b>が一方から他方へ移る。
+    <div class="naru">電子が<b>ふえた</b>物 → −に帯電　／　電子が<b>へった</b>物 → ＋に帯電。<br>電子1個の電気量 <i>e</i> ＝ 1.6 × 10<sup>−19</sup> C（電気素量）。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'p81_7', q:'ガラス棒を絹の布でこすったら、ガラス棒が＋に帯電した。起きたことは？', opts:['電子がガラス棒から絹へ移った','＋の電気が絹からガラス棒へ移った','電子が絹からガラス棒へ移った'], ans:0,
+    hint:'動くのは＋と−のどちら？　＋になった＝電子がふえた？へった？', naru:'動くのは電子だけ。＋に帯電したガラス棒は、電子が<b>へった</b>。だから電子はガラス棒から絹へ。'},
+  {type:'num', id:'n1', tag:'do', vid:'p81_7', q:'上のガラス棒の電気量が ＋3.2 × 10<sup>−9</sup> C のとき、絹の布の電気量は？（×10<sup>−9</sup> C の単位で、符号も入れる）', ans:-3.2, unit:'× 10⁻⁹ C',
+    hint:'こする前はどちらも 0。電気量の合計は変わらない。', naru:'合計 0 のまま（電気量保存）なので、布は <b>−3.2 × 10<sup>−9</sup> C</b>。'},
+  {sec:'2. 電流（7分）'},
+  {type:'info', tag:'see', q:'電流＝1秒あたりに通る電気量', html:`
+    <div class="fml"><i>I</i> ＝ <i>Q</i>／<i>t</i>　（A ＝ C/s）</div>
+    <div class="naru">電流の向きは「＋の電気が動く向き」。電子は<b>反対向き</b>に動いている。</div>`},
+  {type:'num', id:'n2', tag:'solve', vid:'p81_6', q:'導線に 2.0 A の電流が 5.0 秒間流れた。断面を通った電気量は？', ans:10, unit:'C',
+    hint:'Q ＝ It', naru:'2.0 × 5.0 ＝ <b>10 C</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p81_9', q:'1.6 C は、電子何個分？（×10<sup>19</sup> 個の単位で）', ans:1.0, unit:'× 10¹⁹ 個',
+    hint:'1.6 ÷ (1.6 × 10⁻¹⁹)', naru:'1.6 ÷ 1.6 × 10<sup>19</sup> ＝ <b>1.0 × 10<sup>19</sup> 個</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p81_8', q:'導線の中で、電子が<b>右向き</b>に動いている。電流の向きは？', opts:['左向き','右向き','電流は流れていない'], ans:0,
+    hint:'電流の向きは「＋の電気が動く向き」と決めてある。', naru:'電子（−）の動きと<b>反対</b>が電流の向き。だから<b>左向き</b>。'},
+  {sec:'3. オームの法則と抵抗（7分）'},
+  {type:'info', tag:'see', q:'オームの法則', html:`
+    <div class="fml"><i>V</i> ＝ <i>RI</i></div>
+    電流は電圧に比例する。<i>R</i>（Ω）は電流の流れにくさ。
+    <div class="naru">抵抗は<b>長さに比例</b>し、<b>断面積に反比例</b>する：<i>R</i> ＝ ρ<i>L</i>／<i>S</i></div>`},
+  {type:'num', id:'n4', tag:'do', vid:'p82_4', vch:'第2章', q:'5.0 Ω の抵抗に 0.40 A の電流が流れている。かかる電圧は？', ans:2.0, unit:'V',
+    hint:'V ＝ RI', naru:'5.0 × 0.40 ＝ <b>2.0 V</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p82_5', vch:'第2章', q:'同じ物質の導線で、長さを 2 倍、断面積を 2 倍にした。抵抗は？', opts:['変わらない','4 倍','½ 倍'], ans:0,
+    hint:'長さ 2 倍 → 抵抗は？　断面積 2 倍 → 抵抗は？', naru:'長さで 2 倍、断面積で ½ 倍。合わせて <b>1 倍（変わらない）</b>。'},
+  {sec:'4. 合成抵抗（10分）'},
+  {type:'info', tag:'see', q:'直列と並列', html:`
+    <div class="fml">直列 <i>R</i> ＝ <i>R</i>₁ ＋ <i>R</i>₂</div>
+    <div class="fml">並列 1／<i>R</i> ＝ 1／<i>R</i>₁ ＋ 1／<i>R</i>₂</div>
+    <div class="naru">並列の合成抵抗は、どの抵抗よりも<b>小さい</b>。最後に<b>逆数</b>にするのを忘れない。</div>`},
+  {type:'num', id:'n5', tag:'solve', vid:'p82_7', vch:'第2章', q:'6.0 V の電池に 4.0 Ω と 2.0 Ω を直列につないだ。流れる電流は？', ans:1.0, unit:'A',
+    hint:'合成抵抗 4.0 ＋ 2.0。I ＝ V／R', naru:'6.0 ÷ 6.0 ＝ <b>1.0 A</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p82_7', vch:'第2章', q:'上の回路で、4.0 Ω の抵抗にかかる電圧は？', ans:4.0, unit:'V',
+    hint:'V ＝ RI。電流は直列なのでどこも同じ。', naru:'4.0 × 1.0 ＝ <b>4.0 V</b>。2.0 Ω には 2.0 V。合わせて 6.0 V。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p82_8', vch:'第2章', q:'10 Ω と 15 Ω を並列につないだ。合成抵抗は？', ans:6.0, unit:'Ω',
+    hint:'1/R ＝ 1/10 ＋ 1/15 ＝ 3/30 ＋ 2/30', naru:'1/<i>R</i> ＝ 5/30 ＝ 1/6 → <i>R</i> ＝ <b>6.0 Ω</b>。10 Ω より小さい。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p82_9', vch:'第2章', q:'4.0 Ω と 12 Ω の並列の合成抵抗として、<b>ありえない</b>値は？', opts:['16 Ω','3.0 Ω','どれもありえる'], ans:0,
+    hint:'並列の合成抵抗は、いちばん小さい抵抗と比べてどうなる？', naru:'並列は<b>いちばん小さい抵抗（4.0 Ω）より小さい</b>。16 Ω は直列のときの値。正しくは 3.0 Ω。'},
+  {type:'why', q:'なんで？　導線の中の電子は 1 秒に 0.07 mm ほどしか進まないのに、スイッチを入れると電灯がすぐつくのは？',
+    a:'導線の中ははじめから電子でいっぱい。スイッチを入れると、電子を押すはたらき（電場）が光に近い速さで伝わり、<b>全部の電子がいっせいに動き出す</b>から。<button class="vbtn" data-vid="ap">▶ 付録「電子はゆっくり、でも電灯はすぐつく」を見る</button>'}
+  ]
+});
+
+// ===== 分野8 第2回（物理基礎）：電力・ジュール熱・磁場・交流・電磁波 =====
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: '電気のエネルギーと、電気と磁気', sub: '電力・ジュール熱・電磁誘導・電磁波', kamoku: '物理基礎',
+  video: {ch:'第3章', title:'基礎講座 物理 分野8 第3章「電力とジュール熱」', len:'6分', src:'kiso_p8_03.mp4', yt:'0yZ20KgBfu8'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 物理 分野8 第4章「電流と磁場・交流・電磁波」', len:'6分', src:'kiso_p8_04.mp4', yt:'ny9GL_SBWtc'}},
+  math: [{t:'数Ⅱ 三角関数', u:'https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA'}],
+  goal: '<b>今日のゴール</b><br>① ジュール熱・電力・電力量を計算できる<br>② 右ねじの法則と電磁誘導がわかる<br>③ 変圧器と電磁波の式を使える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野8 第3章 電力とジュール熱」「第4章 電流と磁場・交流・電磁波」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. ジュール熱と電力</td><td>第3章 p.3〜p.6・p.8</td></tr>
+    <tr><td>2. 電力量（kWh）</td><td>第3章 p.5・p.7・p.9</td></tr>
+    <tr><td>3. 電流と磁場・電磁誘導</td><td>第4章 p.3・p.4・p.8</td></tr>
+    <tr><td>4. 変圧器と電磁波</td><td>第4章 p.5〜p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約6分）</button>`},
+  {sec:'1. ジュール熱と電力（8分）'},
+  {type:'info', tag:'see', q:'電気のエネルギー', html:`
+    <div class="fml">ジュール熱 <i>Q</i> ＝ <i>VIt</i> ＝ <i>RI</i>²<i>t</i></div>
+    <div class="fml">電力 <i>P</i> ＝ <i>VI</i>（W ＝ J/s）</div>
+    <div class="naru">W（ワット）は「1秒あたり」。J（ジュール）はエネルギーの量。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p83_6', q:'100 V の電源につないだ電熱器に 5.0 A の電流が流れた。電力は？', ans:500, unit:'W',
+    hint:'P ＝ VI', naru:'100 × 5.0 ＝ <b>500 W</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p83_6', q:'その電熱器で 2.0 分間に発生する熱は？（×10<sup>4</sup> J の単位で）', ans:6.0, unit:'× 10⁴ J',
+    hint:'分を秒になおす。Q ＝ Pt', naru:'2.0 分 ＝ 120 s。500 × 120 ＝ <b>6.0 × 10<sup>4</sup> J</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p83_9', q:'「100 V－1000 W」の電熱器の抵抗は？', ans:10, unit:'Ω',
+    hint:'P ＝ V²／R を R について解く。', naru:'<i>R</i> ＝ <i>V</i>²／<i>P</i> ＝ 10000 ÷ 1000 ＝ <b>10 Ω</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p83_8', q:'同じ 100 V のコンセントに、10 Ω と 20 Ω の電熱線を別々につないだ。熱をたくさん出すのは？', opts:['10 Ω','20 Ω','同じ'], ans:0,
+    hint:'電圧が同じなら P ＝ V²／R。', naru:'電圧が同じなら <i>P</i> ＝ <i>V</i>²／<i>R</i>。抵抗が<b>小さい</b>ほうが、電流が多く流れて発熱が大きい。'},
+  {sec:'2. 電力量（5分）'},
+  {type:'num', id:'n4', tag:'do', vid:'p83_9', q:'40 W の電球を 5.0 時間つけた。電力量は何 kWh？', ans:0.20, unit:'kWh',
+    hint:'40 W ＝ 0.040 kW。電力量 ＝ 電力 × 時間', naru:'0.040 × 5.0 ＝ <b>0.20 kWh</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p83_7', q:'1200 W のドライヤーを毎日 15 分、30 日間使った。1 kWh が 30 円なら、電気代は？', ans:270, unit:'円',
+    hint:'1.2 kW × 0.25 h × 30 日 → kWh。それに 30 円をかける。', naru:'1.2 × 0.25 × 30 ＝ 9.0 kWh。9.0 × 30 ＝ <b>270 円</b>。'},
+  {sec:'3. 電流と磁場・電磁誘導（7分）'},
+  {type:'info', tag:'see', q:'電気と磁気はつながっている', html:`
+    電流のまわりには<b>円形の磁場</b>ができる。向きは<b>右ねじの法則</b>。<br>
+    コイルの中の磁場が<b>変化</b>すると、電流が流れる（電磁誘導）。
+    <div class="naru">変化がないと電流は流れない。だから変圧器は交流でしか使えない。</div>`},
+  {type:'choice', id:'c2', tag:'think', vid:'p84_3', vch:'第4章', q:'紙面の表から裏へ向かって電流が流れている。まわりの磁場の向きは？', opts:['時計回り','反時計回り','電流と同じ向き'], ans:0,
+    hint:'電流の向きに右ねじを進めると、ねじはどちらに回る？', naru:'表から裏へねじを進めると、ねじは<b>時計回り</b>に回る。それが磁場の向き。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p84_8', vch:'第4章', q:'コイルに棒磁石を入れたまま、止めておいた。電流は？', opts:['流れない','流れ続ける','だんだん大きくなる'], ans:0,
+    hint:'電磁誘導が起きるのは、磁場がどうなっているとき？', naru:'磁場が<b>変化</b>しているときだけ。止めると電流は 0。'},
+  {sec:'4. 変圧器と電磁波（7分）'},
+  {type:'info', tag:'see', q:'2つの式', html:`
+    <div class="fml">変圧器 <i>V</i>₁／<i>V</i>₂ ＝ <i>N</i>₁／<i>N</i>₂</div>
+    <div class="fml">電磁波 <i>c</i> ＝ <i>f</i>λ　（<i>c</i> ＝ 3.0 × 10<sup>8</sup> m/s）</div>`},
+  {type:'num', id:'n6', tag:'solve', vid:'p84_6', vch:'第4章', q:'一次 200 回巻き・二次 20 回巻きの変圧器。一次に 100 V の交流をかけた。二次の電圧は？', ans:10, unit:'V',
+    hint:'電圧は巻き数に比例。', naru:'巻き数 1/10 → 電圧も 1/10。<b>10 V</b>。'},
+  {type:'num', id:'n7', tag:'solve', vid:'p84_7', vch:'第4章', q:'周波数 8.0 × 10<sup>7</sup> Hz の FM 放送の電波。波長は？', ans:3.75, unit:'m', tol:0.03,
+    hint:'λ ＝ c／f', naru:'3.0 × 10<sup>8</sup> ÷ 8.0 × 10<sup>7</sup> ≒ <b>3.8 m</b>。'},
+  {type:'order', id:'o1', tag:'do', vid:'p84_5', vch:'第4章', q:'電磁波を、波長が<b>長い</b>ものから順に並べよう。', words:['電波','赤外線','可視光線','紫外線','X線'], sep:'　',
+    legend:'左が波長が長い（周波数が小さい）', hint:'目に見える光をまん中に。赤の外側が赤外線、紫の外側が紫外線。', naru:'電波 → 赤外線 → 可視光線 → 紫外線 → X線（→ γ線）。光も電磁波のなかま。'},
+  {type:'why', q:'なんで？　発電所から送電するとき、電圧をとても高くする（数十万 V）のは？',
+    a:'同じ電力 <i>P</i> ＝ <i>VI</i> を送るなら、電圧を高くすると<b>電流が小さく</b>なる。導線で失われるジュール熱は <i>RI</i>² なので、電流が小さいほど損が少ない。'}
+  ]
+});
+
+// ===== 分野8 第3回（物理）：電場・電位・コンデンサー・直流回路 =====
+LESSONS.push({
+  no: 803, field: 8, label: '分野8 第3回', title: '電場・電位・コンデンサー・直流回路', sub: '電気を「高さ」で考える', kamoku: '物理',
+  video: {ch:'第5章', title:'基礎講座 物理 分野8 第5章「電場と電位」', len:'7分', src:'kiso_p8_05.mp4', yt:'myQm0gbVktU'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 物理 分野8 第6章「コンデンサー」', len:'6分', src:'kiso_p8_06.mp4', yt:'ycfl2OdXM8Y'},
+           '第7章': {ch:'第7章', title:'基礎講座 物理 分野8 第7章「直流回路」', len:'7分', src:'kiso_p8_07.mp4', yt:'xITnJmPQIiY'}},
+  math: [{t:'数Ⅰ 数と式（連立方程式）', u:'https://www.youtube.com/playlist?list=PLLgGfVGzv7wY'}],
+  goal: '<b>今日のゴール</b><br>① クーロンの法則・電場・電位を使える<br>② コンデンサーの <i>Q</i> ＝ <i>CV</i> と合成容量を使える<br>③ 内部抵抗とキルヒホッフの法則で電流を求められる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野8 第5章 電場と電位」「第6章 コンデンサー」「第7章 直流回路」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. クーロンの法則と電場</td><td>第5章 p.3・p.4・p.6・p.8</td></tr>
+    <tr><td>2. 電位</td><td>第5章 p.5・p.7・p.9</td></tr>
+    <tr><td>3. コンデンサー</td><td>第6章 p.4〜p.9</td></tr>
+    <tr><td>4. 直流回路</td><td>第7章 p.4〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第7章">▶ 動画 第7章を見る（約7分）</button>`},
+  {sec:'1. クーロンの法則と電場（7分）'},
+  {type:'info', tag:'see', q:'電気の力と、電場', html:`
+    <div class="fml"><i>F</i> ＝ <i>k</i> <i>q</i>₁<i>q</i>₂／<i>r</i>²　（<i>k</i> ＝ 9.0 × 10<sup>9</sup>）</div>
+    <div class="fml"><i>F</i> ＝ <i>qE</i></div>
+    <div class="naru">電場の向き＝<b>＋の電荷</b>が受ける力の向き。電子（−）は反対向きに力を受ける。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'p85_8', q:'2つの点電荷の距離を 3 倍にした。クーロン力は？', opts:['1/9 倍','1/3 倍','3 倍'], ans:0,
+    hint:'距離の何乗に反比例？', naru:'距離の<b>2乗</b>に反比例。3² ＝ 9 なので <b>1/9 倍</b>。'},
+  {type:'num', id:'n1', tag:'solve', vid:'p85_6', q:'2.0 × 10<sup>−6</sup> C と 3.0 × 10<sup>−6</sup> C の点電荷が 3.0 m はなれている。力の大きさは？（×10<sup>−3</sup> N の単位で）', ans:6.0, unit:'× 10⁻³ N',
+    hint:'9.0 × 10⁹ × 2.0 × 10⁻⁶ × 3.0 × 10⁻⁶ ÷ 3.0²', naru:'54 × 10<sup>−3</sup> ÷ 9 ＝ <b>6.0 × 10<sup>−3</sup> N</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p85_8', q:'右向きの電場の中に、電子を置いた。電子が受ける力の向きは？', opts:['左向き','右向き','力は受けない'], ans:0,
+    hint:'電場の向きは、＋と−どちらの電荷が受ける力の向き？', naru:'電場の向きは＋の電荷が受ける力の向き。電子は−なので<b>左向き</b>。'},
+  {sec:'2. 電位（6分）'},
+  {type:'info', tag:'see', q:'電位＝1 C あたりの位置エネルギー', html:`
+    <div class="fml"><i>V</i> ＝ <i>Ed</i>　　<i>W</i> ＝ <i>qV</i></div>
+    <div class="naru">電場の向きに進むと、電位は下がる（坂を下るイメージ）。</div>`},
+  {type:'num', id:'n2', tag:'do', vid:'p85_7', q:'間隔 0.020 m の平行な金属板に 100 V をかけた。間の電場の強さは？', ans:5000, unit:'V/m',
+    hint:'E ＝ V／d', naru:'100 ÷ 0.020 ＝ <b>5.0 × 10<sup>3</sup> V/m</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p85_9', q:'電位差 50 V の2点の間を、3.0 C の電荷が動いた。電場がした仕事は？', ans:150, unit:'J',
+    hint:'W ＝ qV', naru:'3.0 × 50 ＝ <b>150 J</b>。'},
+  {sec:'3. コンデンサー（8分）'},
+  {type:'info', tag:'see', q:'コンデンサーの式', html:`
+    <div class="fml"><i>Q</i> ＝ <i>CV</i>　　<i>C</i> ＝ ε<i>S</i>／<i>d</i>　　<i>U</i> ＝ ½<i>CV</i>²</div>
+    <div class="naru">合成は<b>並列が足し算</b>、直列が逆数の足し算（抵抗と<b>逆</b>）。</div>`},
+  {type:'num', id:'n4', tag:'do', vid:'p86_6', vch:'第6章', q:'2.0 μF のコンデンサーに 50 V をかけた。たくわえられるエネルギーは？（×10<sup>−3</sup> J の単位で）', ans:2.5, unit:'× 10⁻³ J',
+    hint:'U ＝ ½CV²。μF ＝ 10⁻⁶ F', naru:'½ × 2.0 × 10<sup>−6</sup> × 2500 ＝ <b>2.5 × 10<sup>−3</sup> J</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p86_9', vch:'第6章', q:'6.0 μF と 3.0 μF を<b>直列</b>につないだ。合成容量は？', ans:2.0, unit:'μF',
+    hint:'直列は逆数の足し算（抵抗の並列と同じ形）。', naru:'1/6 ＋ 1/3 ＝ 1/2 → <b>2.0 μF</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p86_7', vch:'第6章', q:'電池につないだまま、極板の間隔を 2 倍にした。たまっている電気量 <i>Q</i> は？', opts:['½ 倍','2 倍','変わらない'], ans:0,
+    hint:'電池につないだまま → 変わらないのは V。C はどうなる？', naru:'<i>V</i> 一定、<i>C</i> は ½ 倍 → <i>Q</i> ＝ <i>CV</i> も <b>½ 倍</b>。'},
+  {sec:'4. 直流回路（9分）'},
+  {type:'info', tag:'see', q:'内部抵抗とキルヒホッフの法則', html:`
+    <div class="fml"><i>V</i> ＝ <i>E</i> − <i>rI</i>　　<i>I</i> ＝ <i>E</i>／(<i>R</i> ＋ <i>r</i>)</div>
+    第1法則：分かれ道で、入る電流の和 ＝ 出る電流の和<br>第2法則：一周で、起電力の和 ＝ <i>RI</i> の和
+    <div class="naru">電流の向きは<b>仮に</b>決めてよい。答えがマイナスなら逆向き。</div>`},
+  {type:'num', id:'n6', tag:'solve', vid:'p87_6', vch:'第7章', q:'起電力 6.0 V、内部抵抗 1.0 Ω の電池に 11 Ω をつないだ。端子電圧は？', ans:5.5, unit:'V',
+    hint:'まず I ＝ E／(R ＋ r) を求め、V ＝ E − rI。', naru:'<i>I</i> ＝ 6.0 ÷ 12 ＝ 0.50 A。<i>V</i> ＝ 6.0 − 0.50 ＝ <b>5.5 V</b>。'},
+  {type:'num', id:'n7', tag:'boss', vid:'p87_7', vch:'第7章', q:'起電力 6.0 V と 2.0 V の電池を<b>逆向き</b>に直列にし、4.0 Ω をつないだ（内部抵抗は無視）。電流は？', ans:1.0, unit:'A',
+    hint:'一周：押す電池は＋、逆らう電池は−。6.0 − 2.0 ＝ 4.0 × I', naru:'<i>I</i> ＝ 4.0 ÷ 4.0 ＝ <b>1.0 A</b>（6.0 V の電池が押す向き）。'},
+  {type:'why', q:'なんで？　キルヒホッフの第2法則で「一周すると、起電力の和 ＝ 電圧降下の和」になるのは？',
+    a:'電位は「高さ」。回路を一周して元の点にもどると、高さも元にもどる。だから電池で<b>上った分</b>と、抵抗で<b>下った分</b>は等しい。'}
+  ]
+});
+
+// ===== 分野8 第4回（物理）：磁場から受ける力・電磁誘導・交流回路 =====
+LESSONS.push({
+  no: 804, field: 8, label: '分野8 第4回', title: '磁場の力・電磁誘導・交流回路', sub: '左手・レンツ・リアクタンス', kamoku: '物理',
+  video: {ch:'第8章', title:'基礎講座 物理 分野8 第8章「電流が磁場から受ける力」', len:'6分', src:'kiso_p8_08.mp4', yt:'unHPzfPUQ9Y'},
+  videos: {'第9章': {ch:'第9章', title:'基礎講座 物理 分野8 第9章「電磁誘導」', len:'7分', src:'kiso_p8_09.mp4', yt:'nqvp5_YG89c'},
+           '第10章': {ch:'第10章', title:'基礎講座 物理 分野8 第10章「交流回路」', len:'7分', src:'kiso_p8_10.mp4', yt:'z0i7OIF2JUg'}},
+  math: [{t:'数Ⅱ 三角関数', u:'https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA'}],
+  goal: '<b>今日のゴール</b><br>① <i>F</i> ＝ <i>IBl</i>・<i>f</i> ＝ <i>qvB</i> の大きさと向き<br>② ファラデーの法則とレンツの法則<br>③ 実効値とリアクタンス',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野8 第8章 電流が磁場から受ける力」「第9章 電磁誘導」「第10章 交流回路」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 磁場から受ける力</td><td>第8章 p.3〜p.9</td></tr>
+    <tr><td>2. 電磁誘導</td><td>第9章 p.3〜p.9</td></tr>
+    <tr><td>3. 交流回路</td><td>第10章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第8章を見る（約6分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第9章">▶ 動画 第9章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第10章">▶ 動画 第10章を見る（約7分）</button>`},
+  {sec:'1. 磁場から受ける力（9分）'},
+  {type:'info', tag:'see', q:'力の大きさと向き', html:`
+    <div class="fml"><i>F</i> ＝ <i>IBl</i>　　<i>f</i> ＝ <i>qvB</i></div>
+    向きは<b>フレミングの左手</b>：中指＝電流、人差し指＝磁場、親指＝力（電・磁・力）。
+    <div class="naru">磁場の<b>向き</b>を決めるのは右ねじ、磁場から受ける<b>力</b>は左手。</div>`},
+  {type:'num', id:'n1', tag:'do', vid:'p88_6', q:'0.50 T の磁場に垂直に、長さ 0.20 m の導線を置き 2.0 A を流した。力の大きさは？', ans:0.20, unit:'N',
+    hint:'F ＝ IBl', naru:'2.0 × 0.50 × 0.20 ＝ <b>0.20 N</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'p88_4', q:'磁場が紙面の表から裏向き。導線に右向きの電流を流した。導線が受ける力の向きは？', opts:['上向き','下向き','左向き'], ans:0,
+    hint:'左手：中指を右（電流）、人差し指を紙面の奥（磁場）に向けると、親指は？', naru:'親指は<b>上向き</b>。これがモーターの力。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p88_7', q:'平行な2本の導線に、<b>同じ向き</b>に電流を流した。2本は？', opts:['引き合う','しりぞけ合う','力ははたらかない'], ans:0,
+    hint:'一方がつくる磁場の中で、もう一方が受ける力を左手で。', naru:'同じ向きなら<b>引き合う</b>。逆向きなら、しりぞけ合う。'},
+  {sec:'2. 電磁誘導（10分）'},
+  {type:'info', tag:'see', q:'ファラデーの法則とレンツの法則', html:`
+    <div class="fml"><i>V</i> ＝ −<i>N</i> ΔΦ／Δ<i>t</i>　　動く棒 <i>V</i> ＝ <i>vBl</i></div>
+    <div class="naru">誘導電流は、磁束の<b>変化をさまたげる</b>向きに流れる（レンツの法則）。</div>`},
+  {type:'num', id:'n2', tag:'solve', vid:'p89_6', vch:'第9章', q:'巻き数 100 のコイルを貫く磁束が、0.10 秒間に 0.020 Wb ふえた。誘導起電力の大きさは？', ans:20, unit:'V',
+    hint:'N × ΔΦ／Δt', naru:'100 × 0.020 ÷ 0.10 ＝ <b>20 V</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p89_8', vch:'第9章', q:'コイルに N極を<b>遠ざけた</b>。コイルの、磁石に近い側は何極になる？', opts:['S極（引きとめる）','N極（しりぞける）','磁極はできない'], ans:0,
+    hint:'遠ざかるのを、さまたげるには？', naru:'遠ざかる変化をさまたげる → N極を<b>引きとめる</b> → 近い側は <b>S極</b>。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p89_7', vch:'第9章', q:'0.50 T の磁場の中で、長さ 0.40 m の導体棒が 2.0 m/s で動く。レールの端に 2.0 Ω。流れる電流は？', ans:0.20, unit:'A',
+    hint:'V ＝ vBl を求めてから I ＝ V／R', naru:'<i>V</i> ＝ 2.0 × 0.50 × 0.40 ＝ 0.40 V。<i>I</i> ＝ 0.40 ÷ 2.0 ＝ <b>0.20 A</b>。'},
+  {type:'num', id:'n4', tag:'do', vid:'p89_9', vch:'第9章', q:'自己インダクタンス 0.20 H のコイルで、電流が 0.10 秒間に 2.0 A 変化した。起電力の大きさは？', ans:4.0, unit:'V',
+    hint:'L × ΔI／Δt', naru:'0.20 × 2.0 ÷ 0.10 ＝ <b>4.0 V</b>。'},
+  {sec:'3. 交流回路（9分）'},
+  {type:'info', tag:'see', q:'実効値とリアクタンス', html:`
+    <div class="fml"><i>V</i> ＝ <i>V</i>₀ sin ω<i>t</i>　　<i>V</i><sub>e</sub> ＝ <i>V</i>₀／√2</div>
+    <div class="fml">コイル ω<i>L</i>　　コンデンサー 1／(ω<i>C</i>)</div>
+    <div class="naru">家庭の 100 V は<b>実効値</b>。電流はコイルで π/2 遅れ、コンデンサーで π/2 進む。</div>`},
+  {type:'num', id:'n5', tag:'do', vid:'p810_6', vch:'第10章', q:'家庭の 100 V（実効値）の交流電圧の最大値は？', ans:141, unit:'V',
+    hint:'最大値 ＝ 実効値 × √2', naru:'100 × 1.41 ≒ <b>141 V</b>。'},
+  {type:'num', id:'n6', tag:'boss', vid:'p810_7', vch:'第10章', q:'0.20 H のコイルに、実効値 100 V・50 Hz の交流をかけた。電流の実効値は？', ans:1.6, unit:'A',
+    hint:'まず ωL ＝ 2π × 50 × 0.20 を求める。', naru:'ω<i>L</i> ≒ 62.8 Ω。100 ÷ 62.8 ≒ <b>1.6 A</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p810_8', vch:'第10章', q:'交流の周波数を上げた。電流が<b>流れやすくなる</b>のは？', opts:['コンデンサー','コイル','どちらも流れにくくなる'], ans:0,
+    hint:'コンデンサーのリアクタンス 1／(ωC) は、ω が大きいと？', naru:'1／(ω<i>C</i>) は<b>小さく</b>なる → コンデンサーは流れやすい。コイルの ω<i>L</i> は大きくなる → 流れにくい。'},
+  {type:'why', q:'なんで？　導体棒を一定の速さで動かし続けるには、外から力を加え続けないといけない。そのエネルギーはどこへ行く？',
+    a:'誘導電流が磁場から受ける力（<i>IBl</i>）は、動きを<b>さまたげる向き</b>（レンツ）。それに逆らって引く仕事が、抵抗で<b>ジュール熱</b>になる。エネルギーは保存されている。'}
+  ]
+});
+
+Object.assign(VMAP,{
+p91_3:'p.3 見る「電気は、何から作る？」',p91_4:'p.4 かたち「エネルギー保存と効率」',p91_5:'p.5 かたち「放射線の種類」',p91_6:'p.6 かたち「半減期と単位」',p91_7:'p.7 例題1',p91_8:'p.8 例題2',p91_9:'p.9 つまずき注意',p91_10:'p.10 練習',
+p92_3:'p.3 見る「光電効果」',p92_4:'p.4 かたち「電子と電子ボルト」',p92_5:'p.5 かたち「光電効果の性質と光子」',p92_6:'p.6 かたち「飛び出す電子のエネルギー」',p92_7:'p.7 例題1',p92_8:'p.8 例題2',p92_9:'p.9 つまずき注意',p92_10:'p.10 練習',
+p93_3:'p.3 かたち「X 線」',p93_4:'p.4 かたち「光子の運動量」',p93_5:'p.5 見る「電子線の回折」',p93_6:'p.6 かたち「ド・ブロイ波」',p93_7:'p.7 例題1',p93_8:'p.8 例題2',p93_9:'p.9 つまずき注意',p93_10:'p.10 練習',
+p94_3:'p.3 見る「線スペクトル」',p94_4:'p.4 かたち「原子核の発見」',p94_5:'p.5 かたち「量子条件」',p94_6:'p.6 かたち「エネルギー準位」',p94_7:'p.7 例題1',p94_8:'p.8 例題2',p94_9:'p.9 つまずき注意',p94_10:'p.10 練習',
+p95_3:'p.3 かたち「原子核の表し方」',p95_4:'p.4 かたち「α崩壊とβ崩壊」',p95_5:'p.5 かたち「質量欠損と E ＝ mc²」',p95_6:'p.6 見る「核分裂と核融合」',p95_7:'p.7 例題1',p95_8:'p.8 例題2',p95_9:'p.9 つまずき注意',p95_10:'p.10 練習',
+p96_3:'p.3 見る「物質の階層」',p96_4:'p.4 かたち「クォークとレプトン」',p96_5:'p.5 かたち「陽子と中性子の中身」',p96_6:'p.6 かたち「4つの力と反粒子」',p96_7:'p.7 例題1',p96_8:'p.8 例題2',p96_9:'p.9 つまずき注意',p96_10:'p.10 練習'});
+
+LESSONS.push({
+  no: 901, field: 9, label: '分野9 第1回', title: 'エネルギーの変換と放射線', sub: '効率と半減期', kamoku: '物理基礎',
+  video: {ch:'第1章', title:'基礎講座 物理 分野9 第1章「エネルギーの変換と利用・放射線」', len:'7分', src:'kiso_p9_01.mp4', yt:'e5lYFykJLco'},
+  math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① エネルギー保存と効率<br>② α線・β線・γ線のちがい<br>③ 半減期で、残る割合を出す',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野9 第1章 エネルギーの変換と利用・放射線」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で解いて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. エネルギーの変換と効率</td><td>p.3〜p.4、p.7</td></tr>
+    <tr><td>2. 放射線</td><td>p.5、p.9</td></tr>
+    <tr><td>3. 半減期</td><td>p.6、p.8、p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>`},
+  {sec:'1. エネルギーの変換と効率（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p91_3', q:'水力発電で、電気に変わるもとのエネルギーは？', opts:['高い所にある水の位置エネルギー','水の化学エネルギー','太陽の光エネルギーを直接'], ans:0,
+    hint:'ダムに水をためるのはなぜ？', naru:'高い所の水の<b>位置エネルギー</b> → 運動エネルギー → 電気。'},
+  {type:'num', id:'n1', tag:'do', vid:'p91_7', q:'モーターに 500 J の電気エネルギーを入れると、400 J の仕事をした。効率は何 %？', ans:80, unit:'%', hint:'役に立った分 ÷ もとの量', naru:'400 ÷ 500 ＝ 0.80 → <b>80 %</b>。'},
+  {type:'num', id:'n2', tag:'do', vid:'p91_4', q:'そのモーターで、仕事にならなかったエネルギーは何 J？', ans:100, unit:'J', hint:'エネルギーの合計は変わらない。', naru:'500 − 400 ＝ <b>100 J</b>。おもに熱になって出ていった（消えたのではない）。'},
+  {sec:'2. 放射線（6分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'p91_5', q:'紙1枚で止まる放射線は？', opts:['α線','β線','γ線'], ans:0, hint:'電離作用は強いが、透過力がいちばん弱い。', naru:'<b>α線</b>（ヘリウムの原子核）。β線はうすいアルミ板、γ線は厚い鉛で止める。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p91_5', q:'β線の正体は？', opts:['電子','ヘリウムの原子核','電磁波'], ans:0, hint:'−の電気をもつ、軽い粒子。', naru:'β線は<b>電子</b>の流れ。'},
+  {type:'choice', id:'c4', tag:'think', vid:'p91_9', q:'「放射線を出す<b>能力</b>」を表すことばと、その強さの単位は？', opts:['放射能・Bq（ベクレル）','放射線・Sv（シーベルト）','放射能・Gy（グレイ）'], ans:0,
+    hint:'Sv は人体への影響、Gy は受けたエネルギー。', naru:'<b>放射能</b>。強さは1秒間に崩壊する原子核の数で、<b>Bq</b>。'},
+  {sec:'3. 半減期（8分）'},
+  {type:'info', tag:'see', q:'半減期', html:`<div class="fml"><i>N</i> ＝ <i>N</i>₀ (½)<sup><i>t</i>／<i>T</i></sup></div>まず「半減期が何回くり返されたか」を数える。`},
+  {type:'num', id:'n3', tag:'solve', vid:'p91_8', q:'半減期 8.0 日の放射性ヨウ素。はじめ 1600 個なら、16 日後は何個？', ans:400, unit:'個', hint:'16 ÷ 8.0 ＝ 2 回。1600 × ¼', naru:'1600 × (½)² ＝ <b>400 個</b>。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p91_8', q:'その放射性ヨウ素で、24 日後に残っているのは、はじめの何 %？', ans:12.5, unit:'%', hint:'24 ÷ 8.0 ＝ 3 回。(½)³', naru:'(½)³ ＝ ⅛ ＝ <b>12.5 %</b>。'},
+  {type:'num', id:'n5', tag:'boss', vid:'p91_10', q:'ある放射性物質が、30 年で はじめの ¼ になった。半減期は何年？', ans:15, unit:'年', hint:'¼ ＝ (½)²。30 年で半減期 2 回。', naru:'30 ÷ 2 ＝ <b>15 年</b>。'},
+  {type:'why', q:'なんで？　半減期の2倍の時間がたっても、全部はなくならないのは？',
+    a:'半減期ごとに「そのときある数の半分」になるから。½ の ½ で ¼、さらに ⅛…と、<b>少しずつ残り続ける</b>。'}
+  ]
+});
+
+LESSONS.push({
+  no: 902, field: 9, label: '分野9 第2回', title: '光子と、粒子の波', sub: '光電効果とド・ブロイ波', kamoku: '物理',
+  video: {ch:'第2章', title:'基礎講座 物理 分野9 第2章「電子と光電効果」', len:'8分', src:'kiso_p9_02.mp4', yt:'o-nbTdawXxk'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 物理 分野9 第3章「粒子と波の二重性」', len:'7分', src:'kiso_p9_03.mp4', yt:'aOQqshc0Sjc'}},
+  math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
+  goal: '<b>今日のゴール</b><br>① eV と J の換算<br>② <i>K</i>₀ ＝ <i>hν</i> − <i>W</i><br>③ <i>p</i> ＝ <i>h</i>／<i>λ</i>、<i>λ</i> ＝ <i>h</i>／<i>mv</i>',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野9 第2章 電子と光電効果」「第3章 粒子と波の二重性」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 電子と eV</td><td>第2章 p.4</td></tr>
+    <tr><td>2. 光電効果</td><td>第2章 p.3、p.5〜p.10</td></tr>
+    <tr><td>3. 粒子と波</td><td>第3章 p.3〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る</button><button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 電子と eV（4分）'},
+  {type:'num', id:'n1', tag:'do', vid:'p92_4', q:'2.0 eV は何 × 10⁻¹⁹ J？（1 eV ＝ 1.6 × 10⁻¹⁹ J）', ans:3.2, unit:'× 10⁻¹⁹ J', hint:'2.0 × 1.6', naru:'2.0 × 1.6 ＝ <b>3.2 × 10⁻¹⁹ J</b>。'},
+  {sec:'2. 光電効果（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p92_5', q:'限界振動数より振動数の小さい光を、とても強くして金属に当てた。電子は？', opts:['飛び出さない','たくさん飛び出す','ゆっくり飛び出す'], ans:0,
+    hint:'電子は光子を1個まるごと受けとる。光子1個のエネルギーは？', naru:'光子1個のエネルギー <i>hν</i> が足りないので、<b>何個来ても飛び出さない</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p92_7', q:'振動数 1.0 × 10¹⁵ Hz の光子のエネルギーは何 × 10⁻¹⁹ J？（<i>h</i> ＝ 6.6 × 10⁻³⁴ J·s）', ans:6.6, unit:'× 10⁻¹⁹ J', hint:'E ＝ hν。10⁻³⁴ × 10¹⁵ ＝ 10⁻¹⁹', naru:'6.6 × 10⁻³⁴ × 1.0 × 10¹⁵ ＝ <b>6.6 × 10⁻¹⁹ J</b>（約 4.1 eV）。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p92_8', q:'仕事関数 2.0 eV の金属に 3.0 eV の光子を当てた。飛び出す電子の運動エネルギーの最大値は？', ans:1.0, unit:'eV', hint:'K₀ ＝ hν − W', naru:'3.0 − 2.0 ＝ <b>1.0 eV</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'p92_9', q:'光の振動数はそのまま、強さを2倍にした。<i>K</i>₀ と、飛び出す電子の数は？', opts:['K₀ は同じ、数がふえる','K₀ が2倍、数は同じ','どちらも2倍'], ans:0,
+    hint:'光子1個のエネルギーは振動数で決まる。強さは光子の数。', naru:'<b><i>K</i>₀ は同じ、電子の数がふえる</b>。'},
+  {sec:'3. 粒子と波（10分）'},
+  {type:'info', tag:'see', q:'粒子と波の二重性', html:`<div class="fml">光子の運動量 <i>p</i> ＝ <i>h</i>／<i>λ</i>　ド・ブロイ波長 <i>λ</i> ＝ <i>h</i>／<i>mv</i></div>光も電子も、粒子と波の両方の性質をもつ。`},
+  {type:'num', id:'n4', tag:'solve', vid:'p93_10', vch:'第3章', q:'波長 6.6 × 10⁻¹⁰ m の光子の運動量は何 × 10⁻²⁴ kg·m/s？', ans:1.0, unit:'× 10⁻²⁴ kg·m/s', hint:'p ＝ h ÷ λ', naru:'6.6 × 10⁻³⁴ ÷ 6.6 × 10⁻¹⁰ ＝ <b>1.0 × 10⁻²⁴</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p93_7', vch:'第3章', q:'速さ 1.0 × 10⁶ m/s の電子のド・ブロイ波長は何 × 10⁻¹⁰ m？（電子の質量 9.1 × 10⁻³¹ kg）', ans:7.3, unit:'× 10⁻¹⁰ m', hint:'λ ＝ 6.6 × 10⁻³⁴ ÷ (9.1 × 10⁻³¹ × 1.0 × 10⁶)', naru:'6.6 ÷ 9.1 ≒ 0.725 → <b>7.3 × 10⁻¹⁰ m</b>。原子くらいの大きさ。'},
+  {type:'choice', id:'c3', tag:'think', vid:'p93_9', vch:'第3章', q:'電子の速さを2倍にすると、ド・ブロイ波長は？', opts:['½ 倍','2 倍','4 倍'], ans:0, hint:'λ ＝ h／mv。v は分母。', naru:'速さに反比例して <b>½ 倍</b>。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'p93_3', vch:'第3章', q:'X 線管の電圧を大きくすると、出てくる X 線の最短波長は？', opts:['短くなる','長くなる','変わらない'], ans:0,
+    hint:'eV ＝ hc／λmin。V が大きいと？', naru:'電子のエネルギー <i>eV</i> が大きいほど、光子1個のエネルギーも大きくなれるので、最短波長は<b>短く</b>なる。'},
+  {type:'why', q:'なんで？　野球のボールでは、波の性質が見えないのは？',
+    a:'<i>λ</i> ＝ <i>h</i>／<i>mv</i> で、<i>h</i> はとても小さく、ボールの <i>mv</i> は大きい。波長は 10⁻³⁴ m くらいで、<b>小さすぎて回折も干渉も見えない</b>。'}
+  ]
+});
+
+LESSONS.push({
+  no: 903, field: 9, label: '分野9 第3回', title: '原子・原子核・素粒子', sub: 'エネルギー準位から、核反応、クォークまで', kamoku: '物理',
+  video: {ch:'第4章', title:'基礎講座 物理 分野9 第4章「原子の構造とスペクトル」', len:'7分', src:'kiso_p9_04.mp4', yt:'m44YP9HvnlY'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 物理 分野9 第5章「原子核と核反応」', len:'8分', src:'kiso_p9_05.mp4', yt:'uXvq_1WcxCA'},
+           '第6章': {ch:'第6章', title:'基礎講座 物理 分野9 第6章「素粒子」', len:'7分', src:'kiso_p9_06.mp4', yt:'ny9Rdca1qM0'}},
+  goal: '<b>今日のゴール</b><br>① 準位の差 ＝ 光子のエネルギー<br>② α崩壊・β崩壊の回数、<i>E</i> ＝ Δ<i>mc</i>²<br>③ クォークから電気量を出す',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「物理 分野9 第4章 原子の構造とスペクトル」「第5章 原子核と核反応」「第6章 素粒子」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. エネルギー準位</td><td>第4章 p.3〜p.10</td></tr>
+    <tr><td>2. 原子核と核反応</td><td>第5章 p.3〜p.10</td></tr>
+    <tr><td>3. 素粒子</td><td>第6章 p.3〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る</button><button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る</button><button class="vbtn" data-vid="all" data-vch="第6章">▶ 動画 第6章を見る</button>`},
+  {sec:'1. エネルギー準位（8分）'},
+  {type:'info', tag:'see', q:'水素原子', html:`<div class="fml"><i>E<sub>n</sub></i> ＝ −13.6／<i>n</i>² eV　　<i>hν</i> ＝ <i>E</i> − <i>E</i>′</div>準位がとびとび → 出る光もとびとび（線スペクトル）。`},
+  {type:'num', id:'n1', tag:'do', vid:'p94_10', q:'水素原子の <i>n</i> ＝ 2 の準位は何 eV？（符号も）', ans:-3.4, unit:'eV', hint:'−13.6 ÷ 2²', naru:'−13.6 ÷ 4 ＝ <b>−3.4 eV</b>。'},
+  {type:'num', id:'n2', tag:'solve', vid:'p94_7', q:'<i>n</i> ＝ 3（−1.51 eV）から <i>n</i> ＝ 2（−3.40 eV）に移るとき、出る光子のエネルギーは？', ans:1.89, unit:'eV', hint:'準位の差。', naru:'−1.51 − (−3.40) ＝ <b>1.89 eV</b>。赤い光（約 656 nm）。'},
+  {type:'num', id:'n3', tag:'solve', vid:'p94_8', q:'<i>n</i> ＝ 1 の水素原子から電子を取り去るのに必要なエネルギーは？', ans:13.6, unit:'eV', hint:'エネルギー 0（電子が自由）まで持ち上げる。', naru:'0 − (−13.6) ＝ <b>13.6 eV</b>。'},
+  {sec:'2. 原子核と核反応（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'p95_4', vch:'第5章', q:'β崩壊で、質量数と原子番号はどう変わる？', opts:['質量数そのまま、原子番号＋1','質量数−4、原子番号−2','質量数＋1、原子番号そのまま'], ans:0,
+    hint:'中性子が陽子に変わる。', naru:'<b>質量数そのまま、原子番号＋1</b>。α崩壊は −4、−2。'},
+  {type:'num', id:'n4', tag:'solve', vid:'p95_7', vch:'第5章', q:'²³⁸₉₂U が α崩壊・β崩壊をくり返して ²⁰⁶₈₂Pb になった。α崩壊は何回？', ans:8, unit:'回', hint:'質量数は α だけで 4 ずつ減る。', naru:'(238 − 206) ÷ 4 ＝ <b>8 回</b>。'},
+  {type:'num', id:'n5', tag:'solve', vid:'p95_7', vch:'第5章', q:'同じ反応で、β崩壊は何回？', ans:6, unit:'回', hint:'α 8 回で原子番号は 92 − 16 ＝ 76。Pb は 82。', naru:'82 − 76 ＝ <b>6 回</b>。'},
+  {type:'num', id:'n6', tag:'solve', vid:'p95_8', vch:'第5章', q:'核反応で質量が 5.0 × 10⁻²⁹ kg へった。出るエネルギーは何 × 10⁻¹² J？（<i>c</i> ＝ 3.0 × 10⁸ m/s）', ans:4.5, unit:'× 10⁻¹² J', hint:'E ＝ Δm × c² ＝ 5.0 × 10⁻²⁹ × 9.0 × 10¹⁶', naru:'<b>4.5 × 10⁻¹² J</b>。'},
+  {sec:'3. 素粒子（6分）'},
+  {type:'order', id:'o1', tag:'do', vid:'p96_3', vch:'第6章', q:'大きいものから小さいものへ、並べよう。', words:['原子','原子核','陽子','クォーク'], sep:' → ',
+    hint:'原子の中心に原子核。原子核は陽子と中性子。', naru:'原子 → 原子核 → 陽子・中性子 → <b>クォーク</b>。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'p96_5', vch:'第6章', q:'u クォーク ＋⅔<i>e</i>、d クォーク −⅓<i>e</i>。中性子（udd）の電気量は？', opts:['0','＋<i>e</i>','−<i>e</i>'], ans:0,
+    hint:'⅔ − ⅓ − ⅓', naru:'⅔ − ⅓ − ⅓ ＝ <b>0</b>。陽子 uud は ＋<i>e</i>。'},
+  {type:'why', q:'なんで？　原子が出す光は、決まった色（線スペクトル）になるの？',
+    a:'電子のエネルギー準位が<b>とびとび</b>だから。光子のエネルギーは準位の差 <i>hν</i> ＝ <i>E</i> − <i>E</i>′ なので、決まった振動数（色）の光だけが出る。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='num');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+  {n:1,layer:'力学',t:'運動の表し方',s:'速度・加速度・等加速度直線運動・落体・放物運動'},
+  {n:2,layer:'力学',t:'力とつり合い',s:'いろいろな力・つり合い・作用反作用・摩擦・浮力・モーメント'},
+  {n:3,layer:'力学',t:'運動の法則',s:'慣性・運動方程式・2物体の運動'},
+  {n:4,layer:'力学',t:'エネルギーと運動量',s:'仕事・力学的エネルギー保存・運動量・衝突'},
+  {n:5,layer:'力学',t:'円運動・単振動・万有引力',s:'向心力・慣性力・単振動・ケプラー'},
+  {n:6,layer:'熱',t:'熱と気体',s:'比熱・熱と仕事・気体の法則・熱力学'},
+  {n:7,layer:'波',t:'波',s:'波の表し方・定常波・音・ドップラー・光'},
+  {n:8,layer:'電磁気',t:'電気と磁気',s:'電流・電場と電位・コンデンサー・電磁誘導・交流'},
+  {n:9,layer:'原子',t:'原子とエネルギー',s:'エネルギーの利用・光電効果・原子核'}];
+const KISO="物理基礎";
+let FIELD=null;
+let KMODE=(()=>{try{return localStorage.getItem(KEY+'.kmode')||'all'}catch(e){return 'all'}})();
+const isKiso=l=>String(l.kamoku||'').includes('基礎');
+const visible=l=>KMODE==='all'||isKiso(l);
+function kmk(l){return String(l.kamoku||'').split('・').filter(Boolean).map(k=>`<span class="kmk ${k.includes('基礎')?'kb':'kh'}">${esc(k)}</span>`).join('')}
+function mathHTML(l){if(!l||!l.math||!l.math.length)return '';return `<div class="mathbox"><b>数学のたすけ</b>　この回で使う数学は、数学の基礎講座にあります：`+l.math.map(m=>`<a href="${m.u}" target="_blank" rel="noopener">▶ ${esc(m.t)}</a>`).join(' ')+`</div>`}
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく物理';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)} ${kmk(l)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD&&visible(l));
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく物理</div>
+    <div class="small">高校の物理を、1回30分で「なっとく」する。<br>科目（物理基礎／物理）ではなく、考え方のまとまり（分野）で並べています。各回には科目のラベルが付いています。</div><div class="kmode">表示：<button class="kmb ${KMODE==='all'?'on':''}" data-kmode="all">すべて</button><button class="kmb ${KMODE==='kiso'?'on':''}" data-kmode="kiso">${KISO}だけ</button></div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n&&visible(l)),all=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回${ls.length<all.length?`（${KISO}以外 ${all.length-ls.length}回はかくしています）`:''}</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
+  const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div> ${kmk(L)}<div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。数値は半角でも全角でも入れられます。</p>${mathHTML(L)}</div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='num'){
+    h+=`<div class="numrow">${s.pre?`<span>${fmt(s.pre)}</span>`:''}<input type="text" inputmode="decimal" class="numin" id="nin-${s.id}" ${done?`value="${esc(s.ans)}" disabled`:''} autocomplete="off"><span class="nunit">${fmt(s.unit||'')}</span>
+      <button class="btn" data-num="${s.id}" ${done?'disabled':''}>答え合わせ</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${fmt(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='num'?esc(s.ans)+' '+fmt(s.unit||''):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={};
+function numval(x){x=String(x).trim().replace(/[０-９．－ー−，]/g,c=>({'．':'.','－':'-','ー':'-','−':'-','，':''}[c]||String.fromCharCode(c.charCodeAt(0)-0xFEE0))).replace(/,/g,'').replace(/\s/g,'');
+  const m=x.match(/^(-?\d*\.?\d+)(?:[x×*]10\^?(-?\d+)|e(-?\d+))?$/i);if(!m)return null;return parseFloat(m[1])*Math.pow(10,+(m[2]||m[3]||0))}
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='num'){const el=document.getElementById('nin-'+s.id);if(el){el.value=s.ans;el.disabled=true}document.querySelectorAll(`[data-num="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.num){const s=byId(t.dataset.num),el=document.getElementById('nin-'+s.id),v=numval(el.value);
+    if(v===null){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">数を入れてね（例：12、-5.0、0.25）。</div>';return}
+    const a=+s.ans,tol=s.tol!=null?s.tol:0.02;judge(s,Math.abs(v-a)<=Math.max(Math.abs(a)*tol,1e-9));return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('numin')){const b=document.querySelector(`[data-num="${e.target.id.slice(4)}"]`);if(b)b.click()}});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
