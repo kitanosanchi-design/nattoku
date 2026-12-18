@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく日本語</title>
+<meta name="claude:search" content="中国語を話す留学生が、高校の授業についていくための日本語を練習するアプリ。分野のカードから回を選び、選ぶ・分ける・並べる問題に答える。中国語のヒントと解説動画つきの、スマホ向けカード型の画面。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#0f766e;--main2:#e6f6f3;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--gold:#e9a700;--n:#dc2626;--g:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}
+.q{font-weight:700;margin:2px 0 8px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink);font-size:19px}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:1px 10px;font-size:14px;margin-left:6px}
+.zhb{background:#fff;border:1px solid #c9a227;color:#7a5600;border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
+.vb{background:#fff;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
+.zh{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+.zhh{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5b4300;font-size:15px}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.kj{font-size:44px;font-weight:700;line-height:1.2}
+.py{font-family:"Helvetica Neue",Arial,sans-serif;font-size:22px}
+.n{color:var(--n);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.g{color:var(--g);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+table.t{border-collapse:collapse;width:100%;margin:6px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
+table.t td.k{font-size:28px;font-weight:700}
+.sort{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sort .kj{font-size:34px;width:1.3em;text-align:center}.sort .py{width:4.2em}
+.sort .bt{display:flex;gap:8px;margin-left:auto}
+.sort .bt button{min-width:64px;white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font-size:18px}
+.sort .bt button.sel-ok{border-color:var(--ok);background:var(--ok2)}.sort .bt button.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.sort.wide .kj{font-size:18px;font-weight:400;width:auto;flex:1 1 100%;line-height:1.5;text-align:left}.sort.wide .py:empty{display:none}.sort.wide .res{width:auto}.sort.wide{flex-wrap:wrap}.sort.wide .bt{margin-left:auto}
+.sort .res{width:3.6em;text-align:right;font-weight:700}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.vid{position:fixed;inset:auto 0 0 0;background:#111;z-index:8;padding:6px;display:none}
+.vid.on{display:block}.vid video{width:100%;max-height:45vh;display:block}
+.vid .x{position:absolute;right:8px;top:-34px;background:#111;color:#fff;border:0;border-radius:8px 8px 0 0;padding:4px 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 64px;font-size:13px;font-weight:700;color:var(--main)}.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}.lesson .st{color:var(--gold);white-space:nowrap}
+header .menu{display:none}header .menu.on{display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}.pool{background:#f1f4f8}.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 0 0 1px #c8d2de inset;font-size:19px;color:var(--ink)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block;max-height:45vh}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0;font-weight:700}
+.b1{background:#dceafc;color:#174f96}.b2{background:#fde3dc;color:#9c3216}.b3{background:#dcf3e5;color:#1b6a3c}.b4{background:#fff0c2;color:#7a5600}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく日本語</h1><button class="menu" id="tomenu" onclick="location.hash=''">≡ もくじ</button></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta" id="cnt"></div>
+</header>
+<main id="app"></main>
+<div class="vid" id="vid"><button class="x" onclick="closeVid()">× とじる</button><div id="vbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='nattokuNihongo.v1';
+const FIELDS=[
+ {"no":1,"layer":"A 音と文字","name":"音のしくみ","sub":"拍・のばす音・小さい「っ」・「ん」・にごる音"},
+ {"no":2,"layer":"A 音と文字","name":"漢字の読み（音読み）","sub":"中国語の音から、音読みを当てる"},
+ {"no":3,"layer":"A 音と文字","name":"同じ漢字、ちがう意味","sub":"日中同形語・和製漢語・カタカナ語"},
+ {"no":4,"layer":"B 文のしくみ","name":"文の骨組み","sub":"述語は最後・は と が・助詞"},
+ {"no":5,"layer":"B 文のしくみ","name":"文の最後で意味が決まる","sub":"否定・二重否定・推量・受け身"},
+ {"no":6,"layer":"B 文のしくみ","name":"長い名詞のかたまり","sub":"名詞の前に文がつく・「こと」「の」"},
+ {"no":7,"layer":"B 文のしくみ","name":"つなぐことば","sub":"理由・逆接・条件・目的・論理"},
+ {"no":8,"layer":"C 授業の日本語","name":"先生の指示を聞く","sub":"〜てください・〜ておく・決まり文句"},
+ {"no":9,"layer":"C 授業の日本語","name":"問題文を読む","sub":"求めよ・選べ・すべて・ただし"},
+ {"no":10,"layer":"C 授業の日本語","name":"教科のことば","sub":"数学・理科・社会・図とグラフ"},
+ {"no":11,"layer":"C 授業の日本語","name":"答えを書く","sub":"書き言葉・理由の書き方・ノート"},
+ {"no":12,"layer":"C 授業の日本語","name":"先生と話す","sub":"ていねいな話し方・欠席や相談の連絡"}
+]
+;          // [{no,name,sub,layer}]
+const VIDEO={"1-1": {"yt": "xCt2sRh4AlU", "t": [0, 43.0, 64.3, 92.4, 142.3, 173.8, 208.9, 246.8, 291.0]}, "1-2": {"yt": "SLaWxdgM848", "t": [0, 34.3, 79.1, 102.3, 155.2, 184.7, 218.5, 250.6, 286.5]}, "1-3": {"yt": "ihDrYr1OTzg", "t": [0, 39.7, 76.6, 105.6, 135.7, 162.8, 203.3, 244.0, 275.3]}, "1-4": {"yt": "B1o76XNKDMU", "t": [0, 47.2, 75.2, 117.4, 160.1, 216.2, 259.9, 298.2, 339.5]}, "1-5": {"yt": "dFFutM0gVjI", "t": [0, 40.0, 69.8, 98.4, 143.7, 173.3, 196.4, 232.9, 262.0, 295.0]}, "10-1": {"yt": "MAeI-tdAGxY", "t": [0, 39.2, 73.5, 99.2, 139.4, 183.7, 228.2, 267.2, 307.9, 347.3]}, "10-2": {"yt": "uKWlLjwvffY", "t": [0, 31.5, 58.1, 87.9, 113.5, 145.2, 180.8, 209.4, 242.7, 282.8, 320.0]}, "10-3": {"yt": "_0xQlPtucUQ", "t": [0, 37.0, 65.3, 99.4, 129.3, 161.1, 193.8, 239.8, 278.5, 319.6]}, "10-4": {"yt": "BBoe-qHcmMk", "t": [0, 38.9, 60.4, 95.2, 122.6, 148.7, 182.1, 206.5, 244.6, 274.5]}, "10-5": {"yt": "DJMmxlHydxs", "t": [0, 36.1, 64.4, 94.8, 126.9, 156.1, 199.2, 231.7, 273.5, 318.6]}, "10-6": {"yt": "ti3qvSh3sgg", "t": [0, 38.1, 63.4, 100.7, 135.2, 182.6, 223.3, 254.3, 298.0, 334.0]}, "11-1": {"yt": "FZkbCQtAwEg", "t": [0, 34.5, 52.7, 82.8, 111.3, 139.5, 170.8, 202.0, 233.9, 268.4, 300.7]}, "11-2": {"yt": "YBu2S36SwkQ", "t": [0, 41.9, 58.3, 88.8, 122.0, 151.4, 176.5, 220.7, 259.3, 290.3]}, "11-3": {"yt": "Ttu8m3bn16M", "t": [0, 34.5, 56.9, 90.1, 127.1, 157.9, 194.8, 223.5, 275.1, 311.2, 349.7]}, "12-1": {"yt": "n9xcqYMdFn8", "t": [0, 39.0, 65.8, 99.1, 130.2, 157.5, 203.3, 228.9, 267.9, 295.5]}, "12-2": {"yt": "2FoQMVB1FK4", "t": [0, 33.3, 58.9, 109.0, 141.0, 169.4, 201.2, 235.8, 267.4, 303.4, 339.8]}, "2-1": {"yt": "igYLXreWAqI", "t": [0, 36.0, 61.0, 103.2, 135.4, 175.6, 205.2, 241.9, 272.8]}, "2-2": {"yt": "NvA3mI92Tdc", "t": [0, 41.3, 69.2, 108.5, 129.2, 151.2, 186.9, 219.6, 253.5, 299.3]}, "2-3": {"yt": "D9ruL_Or69k", "t": [0, 42.9, 66.5, 94.0, 128.2, 160.6, 189.2, 227.1, 264.2]}, "2-4": {"yt": "y0XQ4Frc6_4", "t": [0, 35.4, 64.1, 104.6, 131.9, 162.5, 196.6, 226.7, 264.3, 290.7]}, "2-5": {"yt": "pk8xPYccnVU", "t": [0, 43.3, 67.7, 94.7, 128.0, 167.3, 207.3, 244.0, 278.8, 307.3]}, "2-6": {"yt": "P1Ox-i71mCQ", "t": [0, 36.4, 63.4, 87.0, 103.9, 130.9, 160.8, 198.1, 223.1]}, "3-1": {"yt": "IENUn6HjI-4", "t": [0, 39.5, 66.2, 100.8, 138.4, 185.3, 232.1, 270.5, 306.6, 347.1]}, "3-2": {"yt": "ZfE9DiN38gA", "t": [0, 37.0, 62.6, 96.4, 134.0, 176.7, 213.2, 254.5, 289.1, 325.3, 355.3]}, "3-3": {"yt": "zS2SPqEWRiU", "t": [0, 38.5, 59.8, 93.8, 139.0, 174.8, 202.0, 235.6, 272.5, 308.1, 345.1]}, "3-4": {"yt": "ZAjWFlgmo74", "t": [0, 34.8, 58.2, 89.6, 118.7, 146.7, 177.3, 210.8, 248.5, 278.0]}, "4-1": {"yt": "UOYR-6GPgjI", "t": [0, 40.8, 60.4, 86.2, 110.3, 138.4, 179.1, 212.5, 245.9, 280.7]}, "4-2": {"yt": "UMsKAazbd7U", "t": [0, 35.0, 65.0, 97.4, 133.5, 164.4, 199.8, 239.0, 279.7, 327.5]}, "4-3": {"yt": "wNooLOVUn2M", "t": [0, 44.2, 65.8, 102.1, 142.2, 185.5, 209.9, 242.1, 277.3, 318.3]}, "4-4": {"yt": "rQnHZoR-o-8", "t": [0, 35.9, 55.9, 86.4, 123.3, 154.1, 186.7, 222.9, 260.9, 303.7]}, "4-5": {"yt": "Jfc7o9R5Jko", "t": [0, 41.5, 61.6, 94.3, 133.4, 175.4, 211.4, 246.3, 293.1]}, "4-6": {"yt": "34TVAPstkg4", "t": [0, 37.3, 52.9, 83.5, 115.2, 144.6, 177.1, 208.0, 242.4, 286.5]}, "5-1": {"yt": "XFAG_KOv38w", "t": [0, 29.1, 54.0, 80.3, 101.2, 138.4, 173.9, 209.7, 243.7, 274.5]}, "5-2": {"yt": "Yr6QuAb9BrY", "t": [0, 40.3, 57.5, 84.9, 113.0, 144.4, 166.1, 197.1, 230.2, 269.6, 302.8]}, "5-3": {"yt": "VADdwIJ5PyI", "t": [0, 34.1, 52.2, 78.4, 97.5, 126.5, 148.4, 180.6, 213.4, 242.2, 283.8]}, "5-4": {"yt": "rwPAune_7fo", "t": [0, 33.5, 55.4, 84.0, 113.8, 144.6, 174.9, 209.4, 235.7, 277.5]}, "5-5": {"yt": "GDb04WcBAzI", "t": [0, 34.9, 51.0, 77.7, 94.9, 121.4, 165.4, 198.3, 234.2, 260.2, 303.8]}, "5-6": {"yt": "qwikj2GynJU", "t": [0, 35.0, 54.0, 80.0, 113.3, 136.3, 170.5, 197.5, 234.6, 271.4, 314.2]}, "6-1": {"yt": "3AoGKKJWCwA", "t": [0, 31.6, 60.9, 84.5, 113.9, 143.9, 177.4, 213.7, 243.9, 282.0]}, "6-2": {"yt": "i0NgUP-zRS8", "t": [0, 35.2, 56.4, 87.6, 111.6, 139.1, 165.2, 198.7, 237.2, 263.7, 309.5]}, "6-3": {"yt": "dt2M3gOZVu8", "t": [0, 35.3, 55.0, 88.6, 120.3, 157.1, 185.7, 213.3, 249.0, 283.6, 330.1]}, "6-4": {"yt": "sU6U6ZKlCNg", "t": [0, 40.1, 67.1, 101.5, 122.8, 154.7, 183.9, 231.5, 261.2, 307.3]}, "7-1": {"yt": "BoMo0kmAEr4", "t": [0, 38.1, 65.5, 104.8, 133.1, 169.4, 202.4, 246.6, 283.7, 319.7]}, "7-3": {"yt": "B7sqpIFG7BQ", "t": [0, 39.5, 66.8, 96.5, 133.5, 169.4, 213.5, 247.1, 289.4, 318.5, 359.9]}, "7-4": {"yt": "aMQYUHCNv8c", "t": [0, 37.1, 68.9, 95.5, 128.6, 169.2, 208.8, 249.5, 283.4, 316.8]}, "7-2": {"yt": "lS5tPc-ycv4", "t": [0, 40.6, 69.9, 109.5, 146.0, 178.9, 215.9, 259.6, 287.5, 325.9]}, "7-5": {"yt": "7QJm5f9Rlo0", "t": [0, 40.3, 66.8, 97.2, 135.3, 170.8, 204.4, 241.1, 279.8, 317.9]}, "8-1": {"yt": "Hyk5Og2051k", "t": [0, 35.9, 68.1, 101.0, 131.0, 165.1, 189.5, 217.6, 252.6, 284.4, 318.2]}, "8-2": {"yt": "bz8Sk-KTXjw", "t": [0, 37.3, 62.3, 95.1, 123.5, 156.2, 183.0, 220.3, 263.3, 295.8, 334.2]}, "8-3": {"yt": "KBfNZB5tW9Q", "t": [0, 39.5, 64.7, 100.3, 132.0, 169.6, 200.0, 244.6, 279.1, 309.7]}, "8-4": {"yt": "SEeHpybNyTk", "t": [0, 39.7, 64.3, 90.2, 132.4, 169.0, 197.3, 238.5, 279.1, 310.5]}, "8-5": {"yt": "33Ql5x3F-Fo", "t": [0, 34.7, 66.2, 98.2, 138.8, 166.5, 211.8, 255.9, 288.4, 320.7]}, "9-1": {"yt": "d8mLImDWigI", "t": [0, 36.7, 59.9, 82.9, 116.3, 150.4, 181.2, 219.4, 251.5, 286.7]}, "9-2": {"yt": "7rupr6xqnsw", "t": [0, 38.1, 62.7, 107.0, 141.4, 175.4, 208.6, 236.0, 274.6, 311.9]}, "9-3": {"yt": "TU2mIYeclsE", "t": [0, 39.3, 58.2, 79.7, 112.1, 141.4, 172.5, 205.5, 239.0, 275.1, 310.2]}, "9-4": {"yt": "EUDSD6s8nx8", "t": [0, 41.6, 62.2, 88.2, 121.4, 153.5, 182.1, 217.5, 250.2, 284.6, 320.0]}, "9-5": {"yt": "loR7-QDaXvg", "t": [0, 43.1, 63.1, 89.2, 118.7, 158.3, 177.5, 211.6, 245.7, 291.5]}};            // {'2-2': {yt:'...', file:'...', t:[各スライドの開始秒]}}
+const LESSONS=[];
+</script>
+<script>
+// 分野1 音のしくみ　回 101〜103
+const _L1 = w => `<button class="say" data-say="${w}">🔊 聞く</button>`;
+LESSONS.push({
+ no:101, field:1, label:'第1回', title:'拍で数える・のばす音', sub:'手をたたいて数える。のばす音も1拍',
+ goal:'<b>今日のゴール</b><br>① 日本語の音は「拍」で数える<br>② 小さい「ゃゅょ」は前の字といっしょに1拍<br>③ のばす音も1拍。のばすと別のことばになる',
+ next:'「きて」と「きって」。ちがいは小さい「っ」1拍。どう聞き分ける？ → 第2回',
+ steps:[
+ {sec:'1. 見る：拍とは'},
+ {type:'info',tag:'see',q:'日本語は「拍」で数える',html:`<div style="text-align:center"><span class="kj">とうきょう</span><button class="say" data-say="とうきょう">🔊</button><br>と・う・きょ・う　＝　<b>4拍</b></div><div class="naru">中国語：東京 dōng jīng ＝ 2つの音（音节）<br>日本語：手を1回たたく長さが1拍。のばす音・小さい「っ」・「ん」も1拍。</div><div class="small">拍＝节拍　数える＝数</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'<span class="kj">とうきょう</span>　は何拍？',opts:['2拍','3拍','4拍'],ans:2,zh:'日语按「拍」数，长音「う」也算一拍。',naru:'4拍。と・う・きょ・う。のばす音「う」も1拍。',v:['1-1',2]},
+ {type:'choice',id:'c2',tag:'think',q:'<span class="kj">きょうしつ</span>（教室）は何拍？',opts:['3拍','4拍','5拍'],ans:1,zh:'「きょ」是一拍。',naru:'4拍。きょ・う・し・つ。',v:['1-1',3]},
+ {type:'choice',id:'c3',tag:'think',q:'<b>つまずき注意</b>　「きょ」は何拍？',opts:['1拍','2拍'],ans:0,zh:'小的「ゃゅょ」和前面的字合成一拍。',naru:'1拍。小さい「ょ」は前の「き」といっしょに1拍。',hint:'小さい字は、前の字とくっつく。',v:['1-1',6]},
+ {sec:'2. 手を動かす：分けてみよう'},
+ {type:'sort',id:'s1',tag:'do',q:'3拍？ 4拍？　ボタンを押して分けよう。',labels:['3拍','4拍'],
+  items:[['さくら','',0,'さ・く・ら'],['がっこう','',1,'が・っ・こ・う'],['りょこう','',0,'りょ・こ・う'],['せんせい','',1,'せ・ん・せ・い'],['しゃしん','',0,'しゃ・し・ん'],['びょういん','',1,'びょ・う・い・ん']],
+  hint:'手をたたいて数えよう。小さい「ゃゅょ」は前の字といっしょ。',zh:'小「ゃゅょ」不单独算；「っ」「ん」、长音各算一拍。',naru:'「っ」「ん」・のばす音は1拍。小さい「ゃゅょ」は前の字といっしょ。',v:['1-1',4]},
+ {sec:'3. 聞く：のばす音'},
+ {type:'choice',id:'c4',tag:'think',q:`聞こえたのは？ ${_L1('おばあさん')}`,opts:['おばさん','おばあさん'],ans:1,zh:'おばさん＝阿姨；おばあさん＝奶奶。',naru:'おばあさん（5拍）。おばさん（4拍）とは別の人。',v:['1-2',1]},
+ {type:'choice',id:'c5',tag:'think',q:`聞こえたのは？ ${_L1('ゆうき')}`,opts:['ゆき（雪）','ゆうき（勇気）'],ans:1,zh:'有没有长音，意思不同。',naru:'ゆうき（勇気）。のばす音がある。',v:['1-2',2]},
+ {sec:'4. 書く：のばす音の字'},
+ {type:'choice',id:'c6',tag:'think',q:'<b>つまずき注意</b>　先生を、ひらがなで正しく書くと？',opts:['せんせえ','せんせい','せんせー'],ans:1,zh:'え段后面的长音写「い」。',naru:'せんせい。聞こえるのは「せんせー」でも、え段のあとは「い」と書く。',v:['1-2',6]},
+ {type:'choice',id:'c7',tag:'think',q:'高校を、ひらがなで正しく書くと？',opts:['こおこお','ここう','こうこう'],ans:2,zh:'お段后面的长音写「う」。',naru:'こうこう。お段のあとは「う」。',v:['1-2',3]},
+ {type:'choice',id:'c8',tag:'think',q:'大きい を、ひらがなで正しく書くと？',opts:['おうきい','おおきい','おきい'],ans:1,zh:'少数词写「おお」。',naru:'おおきい。「おお」と書く少ないことばの1つ（とおい・おおい・とおり・こおり）。',v:['1-2',4]},
+ {type:'choice',id:'c9',tag:'think',q:'カタカナで正しく書くと？ '+_L1('コーヒー'),opts:['コオヒイ','コーヒー','コヒー'],ans:1,zh:'片假名的长音写「ー」。',naru:'コーヒー。カタカナののばす音は「ー」。',v:['1-2',3]},
+ {type:'order',id:'o1',tag:'do',q:`聞いて、ならべよう ${_L1('ひこうき')}`,words:['ひ','こ','う','き'],ans:[0,1,2,3],say:'ひこうき',zh:'飞机：ひ・こ・う・き，4拍。',naru:'ひこうき（飛行機）。お段の「こ」のあとに「う」。4拍。',hint:'もう一度聞いて、拍を数えよう。',v:['1-2',7]},
+ {sec:'5. 解く：まぎらわしいことば'},
+ {type:'choice',id:'b1',tag:'boss',q:`聞こえたのは？ ${_L1('びょういん')}`,opts:['びょういん（病院）','びよういん（美容院）'],ans:0,zh:'病院＝医院（4拍）；美容院＝美发店（5拍）。',naru:'びょういん（病院）。びょ・う・い・ん の4拍。「びよういん」は び・よ・う・い・ん の5拍で、美容院。',v:['1-1',7]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:102, field:1, label:'第2回', title:'小さい「っ」と「ん」', sub:'止まる時間も1拍。「ん」も1拍',
+ goal:'<b>今日のゴール</b><br>① 小さい「っ」は1拍分、止まる時間<br>② 「ん」も1拍。うしろの あ・い・う・え・お とつなげない<br>③ 聞いて、書き分けられる',
+ next:'「てんき」と「でんき」。中国語の人が聞きまちがえやすいのはなぜ？ → 第3回',
+ steps:[
+ {sec:'1. 見る：「っ」は止まる時間'},
+ {type:'info',tag:'see',q:'「っ」は、1拍分止まる',html:`<div style="text-align:center"><span class="kj">きて</span>${_L1('きて')}　　<span class="kj">きって</span>${_L1('きって')}</div><div class="naru">き・て（2拍）／ き・<b>っ</b>・て（3拍）<br>「っ」は声を出さないが、1拍分の時間がある。</div><div class="small">止まる＝停　切手（きって）＝邮票</div>`},
+ {type:'choice',id:'c1',tag:'think',q:`聞こえたのは？ ${_L1('きって')}`,opts:['きて','きって'],ans:1,zh:'中间有没有停顿？',naru:'きって（切手）。き のあとに1拍止まる。',v:['1-3',1]},
+ {type:'choice',id:'c2',tag:'think',q:`聞こえたのは？ ${_L1('さっか')}`,opts:['さか（坂）','さっか（作家）'],ans:1,zh:'有停顿＝有「っ」。',naru:'さっか（作家）。',v:['1-3',3]},
+ {type:'choice',id:'c3',tag:'think',q:`聞こえたのは？ ${_L1('かっこ')}`,opts:['かこ（過去）','かっこ（括弧）'],ans:1,zh:'括弧＝括号，考试里常出现。',naru:'かっこ（括弧）。テストの「（　）に入ることば」の「かっこ」。',v:['1-3',3]},
+ {sec:'2. 手を動かす：「っ」が入る？'},
+ {type:'sort',id:'s1',tag:'do',q:'□に小さい「っ」が入る？ 入らない？',labels:['入る','入らない'],
+  items:[['ざ□し','雑誌',0,'ざっし'],['じ□かん','時間',1,'じかん'],['き□ぷ','切符',0,'きっぷ'],['に□き','日記',0,'にっき'],['と□けい','時計',1,'とけい'],['は□ぴょう','発表',0,'はっぴょう']],
+  hint:'声に出して言ってみよう。止まる時間がある？',zh:'「っ」后面多是か・さ・た・ぱ行。',naru:'「っ」のあとは、か行・さ行・た行・ぱ行が多い。',v:['1-3',4]},
+ {type:'choice',id:'c4',tag:'think',q:'<b>つまずき注意</b>　学校を、ひらがなで正しく書くと？',opts:['がこう','がつこう','がっこう'],ans:2,zh:'「っ」要写小的，不能漏掉。',naru:'がっこう。小さい「っ」を落とさない。大きい「つ」は「つ」と読む音。',hint:'拍を数えよう。が・っ・こ・う。',v:['1-3',6]},
+ {type:'choice',id:'c5',tag:'think',q:'<span class="kj">きって</span>　は何拍？',opts:['2拍','3拍','4拍'],ans:1,zh:'「っ」也算一拍。',naru:'3拍。き・っ・て。',v:['1-1',7]},
+ {sec:'3. 聞く：「ん」のあと'},
+ {type:'choice',id:'c6',tag:'think',q:`聞こえたのは？ ${_L1('きんえん')}`,opts:['きねん（記念）','きんえん（禁煙）'],ans:1,zh:'「ん」和后面的「え」不连在一起。',naru:'きんえん（禁煙）。き・ん・え・ん の4拍。「ん」と「え」をつなげると「きねん」になる。',v:['1-4',4]},
+ {type:'choice',id:'c7',tag:'think',q:`聞こえたのは？ ${_L1('たんい')}`,opts:['たに（谷）','たんい（単位）'],ans:1,zh:'単位＝学分，高中很重要的词。',naru:'たんい（単位）。高校でとても大切なことば。',v:['1-4',4]},
+ {type:'choice',id:'c8',tag:'think',q:'<span class="kj">げんいん</span>（原因）は何拍？',opts:['3拍','4拍','5拍'],ans:1,zh:'「ん」算一拍。',naru:'4拍。げ・ん・い・ん。',v:['1-4',7]},
+ {type:'choice',id:'c9',tag:'think',q:'「さんぽ」「はんたい」「ぎんこう」の「ん」。日本語では？',opts:['口の形はちがうが、3つとも同じ「ん」','ちがう音なので、ちがう字で書く'],ans:0,zh:'日语里 n 和 ng 都写「ん」，不区分意思。',naru:'3つとも同じ「ん」。中国語の n と ng のちがいは、「ん」では気にしなくてよい。',v:['1-4',3]},
+ {sec:'4. 解く：拍を数える'},
+ {type:'choice',id:'b1',tag:'boss',q:'<span class="kj">ちゅうがっこう</span>　は何拍？',opts:['4拍','5拍','6拍'],ans:2,zh:'ちゅ・う・が・っ・こ・う。',naru:'6拍。ちゅ・う・が・っ・こ・う。',v:['1-1',5]},
+ {type:'choice',id:'b2',tag:'boss',q:`聞いて、正しく書いたのは？ ${_L1('しゅっぱつ')}`,opts:['しゅぱつ','しゅっぱつ','しゅうぱつ'],ans:1,zh:'出发：有「っ」。',naru:'しゅっぱつ（出発）。しゅ・っ・ぱ・つ の4拍。',v:['1-3',4]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:103, field:1, label:'第3回', title:'にごる音', sub:'のどが ふるえるか で分ける',
+ goal:'<b>今日のゴール</b><br>① 点「゛」でにごる音、丸「゜」は ぱ行だけ<br>② 日本語は「のどが ふるえるか」で分ける<br>③ てんき／でんき を聞き分け、書き分けられる',
+ next:'「山」は「やま」とも「サン」とも読む。2つの読み方は、どうちがう？ → 分野2',
+ steps:[
+ {sec:'1. 見る：分け方のちがい'},
+ {type:'info',tag:'see',q:'日本語は「のど」、中国語は「息」',html:`<table class="t"><tr><th></th><th>分け方</th><th>例</th></tr><tr><td>日本語</td><td>のどが ふるえるか</td><td>ば（ふるえる）／ぱ（ふるえない）</td></tr><tr><td>中国語</td><td>息が強いか</td><td>爸 bà（弱い）／怕 pà（強い）</td></tr></table><div class="naru">のどに手を当てて「ざーー」「さーー」と言ってみよう。ふるえるのが にごる音。</div><div class="small">のど＝喉咙　ふるえる＝振动</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'中国語を話す人が「てんき／でんき」をまちがえやすいのは、なぜ？',opts:['中国語は「息の強さ」で音を分けるから','日本語には「で」の音がないから','中国語には「て」の音がないから'],ans:0,zh:'汉语分送气/不送气，日语分清音/浊音（声带振动）。',naru:'中国語は息の強さで分け、日本語はのどのふるえで分ける。ものさしがちがう。',v:['1-5',3]},
+ {type:'choice',id:'c2',tag:'think',q:'のどに手を当てて言うと、ふるえるのは？',opts:['ざーー','さーー'],ans:0,zh:'浊音声带振动。',naru:'ざーー。にごる音は、のどがふるえる。',v:['1-5',4]},
+ {sec:'2. 聞く：にごる？　にごらない？'},
+ {type:'choice',id:'c3',tag:'think',q:`聞こえたのは？ ${_L1('でんき')}`,opts:['てんき（天気）','でんき（電気）'],ans:1,zh:'天气／电。',naru:'でんき（電気）。',v:['1-5',5]},
+ {type:'choice',id:'c4',tag:'think',q:`聞こえたのは？ ${_L1('だいがく')}`,opts:['たいがく（退学）','だいがく（大学）'],ans:1,zh:'说成「たいがく」就变成「退学」了！',naru:'だいがく（大学）。「たいがく」は学校をやめること。',v:['1-5',5]},
+ {type:'choice',id:'c5',tag:'think',q:`聞こえたのは？ ${_L1('かぎ')}`,opts:['かき（柿）','かぎ（鍵）'],ans:1,zh:'柿子／钥匙。',naru:'かぎ（鍵）。',v:['1-5',6]},
+ {type:'choice',id:'c6',tag:'think',q:`聞こえたのは？ ${_L1('ばん')}`,opts:['パン','ばん（晩）'],ans:1,zh:'面包／晚上。',naru:'ばん（晩）。のどがふるえる。',v:['1-5',5]},
+ {sec:'3. 手を動かす：はじめの音は？'},
+ {type:'sort',id:'s1',tag:'do',q:'はじめの音は、にごる？ にごらない？',labels:['にごらない','にごる'],
+  items:[['図書館','',0,'<b>と</b>しょかん'],['大学','',1,'<b>だ</b>いがく'],['天気','',0,'<b>て</b>んき'],['電気','',1,'<b>で</b>んき'],['先生','',0,'<b>せ</b>んせい'],['全部','',1,'<b>ぜ</b>んぶ']],
+  hint:'声に出して、のどに手を当ててみよう。',zh:'用手摸喉咙，看看振不振动。',naru:'にごるかどうかは、ことばごとに決まっている。読みといっしょに覚える。',v:['1-5',8]},
+ {type:'choice',id:'c7',tag:'think',q:'<b>つまずき注意</b>　図書館を、ひらがなで正しく書くと？',opts:['どしょかん','としょかん','としょがん'],ans:1,zh:'「と」不浊。',naru:'としょかん。息の強さで聞くと「ど」と取りちがえる。',v:['1-5',7]},
+ {type:'choice',id:'c8',tag:'think',q:'丸「゜」がつくのは、どの行？',opts:['か行','さ行','は行'],ans:2,zh:'只有は行有半浊音（ぱぴぷぺぽ）。',naru:'は行だけ（ぱ・ぴ・ぷ・ぺ・ぽ）。',v:['1-5',2]},
+ {sec:'4. 解く：ぜんぶ合わせて'},
+ {type:'choice',id:'b1',tag:'boss',q:`聞いて、正しく書いたのは？ ${_L1('がっこう')}`,opts:['かっこう','がこう','がっこう'],ans:2,zh:'注意浊音和「っ」。',naru:'がっこう。にごる「が」と、小さい「っ」と、のばす「う」。',v:['1-3',5]},
+ {type:'choice',id:'b2',tag:'boss',q:`聞いて、正しく書いたのは？ ${_L1('びょういん')}`,opts:['びよういん','ぴょういん','びょういん'],ans:2,zh:'病院：浊音「び」、小「ょ」、长音「う」。',naru:'びょういん（病院）。にごる「び」、小さい「ょ」、のばす「う」、そして「ん」。',v:['1-1',7]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野2 漢字の読み（音読み）　回 201〜
+LESSONS.push({
+ no:201, field:2, label:'第1回', title:'音の終わりで、音読みを当てる', sub:'中国語の -n は「ン」、-ng は「ウ・イ」',
+ goal:'<b>今日のゴール</b><br>① 中国語で <span class="n">-n</span> で終わる字 → 音読みは「ン」<br>② <span class="g">-ng</span> で終わる字 → 音読みは「ウ」か「イ」<br>③ 知らない字も、音読みを当てられる',
+ next:'学 xué は「ガク」。中国語には ク の音がないのに、この「ク」はどこから来た？ → 第3章へ',
+ steps:[
+ {sec:'0. ふり返り'},
+ {type:'info',tag:'see',q:'漢字には、読み方が2つある',html:`<div style="text-align:center"><span class="kj">山</span><br>やま（訓読み）　／　サン（音読み）<button class="say" data-say="やま、さん">🔊</button></div><div class="small">音読み＝音读（从中国传来的读音）　訓読み＝训读（日本固有的读法）</div>`},
+ {type:'choice',id:'c0',tag:'think',q:'<span class="kj">山</span>　この字の<b>音読み</b>は？',opts:['やま','サン','ザン（つながると、にごることもある）'],ans:1,
+  zh:'音读是从汉语传来的读音。山 shān → サン。',naru:'サン（音読み）。「やま」は訓読み。富士山（ふじさん）の「さん」も音読み。',v:['2-2',1]},
+ {sec:'1. なぞ：東は「トン」？'},
+ {type:'choice',id:'c1',tag:'think',q:`人 rén → ジン、山 shān → サン。<br>では <span class="kj">東</span> <span class="py">dōng</span> の音読みは？`,opts:['トン','トウ','ドン'],ans:1,
+  zh:'注意拼音的结尾：-n 和 -ng 不一样。',naru:'トウ。「トン」ではない。中国語の終わりが <span class="g">-ng</span> の字は、ンにならない。',v:['2-2',2]},
+ {sec:'2. 見る：n と ng をくらべる'},
+ {type:'info',tag:'see',q:'中国語の音の終わり → 音読みの終わり',html:`<table class="t">
+  <tr><th></th><th>中国語</th><th>音読み</th><th></th></tr>
+  <tr><td class="k">人</td><td class="py">ré<span class="n">n</span></td><td>ジ<span class="n">ン</span></td><td><button class="say" data-say="じん">🔊</button></td></tr>
+  <tr><td class="k">新</td><td class="py">xī<span class="n">n</span></td><td>シ<span class="n">ン</span></td><td><button class="say" data-say="しん">🔊</button></td></tr>
+  <tr><td class="k">東</td><td class="py">dō<span class="g">ng</span></td><td>ト<span class="g">ウ</span></td><td><button class="say" data-say="とう">🔊</button></td></tr>
+  <tr><td class="k">生</td><td class="py">shē<span class="g">ng</span></td><td>セ<span class="g">イ</span></td><td><button class="say" data-say="せい">🔊</button></td></tr></table>
+  <div class="naru"><b>決まり（规律）</b>　<span class="n">-n</span> → 「ン」　／　<span class="g">-ng</span> → 「ウ」か「イ」<br><span class="small">たいてい、そうなる。ちがう字も少しある。</span></div>`},
+ {sec:'3. 手を動かす：分けてみよう'},
+ {type:'sort',id:'s1',tag:'do',q:'音読みの終わりは「ン」？「ウ・イ」？　ボタンを押して分けよう。',labels:['ン','ウ・イ'],
+  items:[['心','xīn',0,'<span class="n">シン</span>'],['中','zhōng',1,'<span class="g">チュウ</span>'],['本','běn',0,'<span class="n">ホン</span>'],['明','míng',1,'<span class="g">メイ</span>'],['電','diàn',0,'<span class="n">デン</span>'],['方','fāng',1,'<span class="g">ホウ</span>']],
+  hint:'中国語の音の、さいごの文字を見よう。',zh:'只看拼音的最后：n → ン；ng → ウ・イ。',naru:'中国語の音の終わりを見るだけで、音読みの終わりがわかる。',v:['2-2',5]},
+ {sec:'4. 考える：知らない字も当てられる'},
+ {type:'choice',id:'c2',tag:'think',q:'<span class="kj">安</span> <span class="py">ān</span> の音読みは？',opts:['アン','アウ','アイ'],ans:0,zh:'ān 以 n 结尾。',naru:'アン。安心（あんしん）の「あん」。',v:['2-2',8]},
+ {type:'choice',id:'c3',tag:'think',q:'<span class="kj">空</span> <span class="py">kōng</span> の音読みは？',opts:['クン','クウ','コン'],ans:1,zh:'kōng 以 ng 结尾。',naru:'クウ。空気（くうき）の「くう」。',v:['2-2',8]},
+ {type:'choice',id:'c4',tag:'think',q:'<span class="kj">京</span> <span class="py">jīng</span> の音読みは？',opts:['キン','キョウ','キョン'],ans:1,zh:'jīng 以 ng 结尾，所以不是 ン。',naru:'キョウ。東京（とうきょう）の「きょう」。',v:['2-2',5]},
+ {sec:'5. つまずき：ウ・イをぬかさない'},
+ {type:'choice',id:'c5',tag:'think',q:'東京を、ひらがなで正しく書くと？',opts:['ときょう','とおきょう','とうきょう'],ans:2,zh:'东 dōng → トウ，要写「う」。',naru:'とうきょう。トウの「う」をぬかさない。',v:['2-2',7]},
+ {type:'choice',id:'c6',tag:'think',q:'先生を、ひらがなで正しく書くと？',opts:['せんせえ','せんせい','せんせ'],ans:1,zh:'生 shēng → セイ。听起来像「せんせー」，但要写「い」。',naru:'せんせい。言うときは「せんせー」と聞こえるが、書くときは「い」。',v:['2-2',7]},
+ {sec:'6. 解く：2字のことば'},
+ {type:'choice',id:'b1',tag:'boss',q:'<span class="kj">新聞</span> <span class="py">xīn wén</span>',opts:['しうぶん','しんぶん','しんぶう'],ans:1,zh:'xīn 和 wén 都以 n 结尾。',naru:'しんぶん。どちらも -n → ン。',v:['2-2',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'<span class="kj">公平</span> <span class="py">gōng píng</span>',opts:['こうへい','こんぺん','こうへん'],ans:0,zh:'gōng 和 píng 都以 ng 结尾。',naru:'こうへい。どちらも -ng → ウ・イ。',v:['2-2',6]},
+ {type:'choice',id:'b3',tag:'boss',q:'<span class="kj">運動</span> <span class="py">yùn dòng</span>',opts:['うんどう','ううどう','うんどん'],ans:0,zh:'yùn 以 n 结尾，dòng 以 ng 结尾。',naru:'うんどう。運 -n → ウン、動 -ng → ドウ。',v:['2-2',6]},
+ {type:'choice',id:'b4',tag:'boss',q:'<span class="kj">文明</span> <span class="py">wén míng</span>',opts:['ぶんめん','ぶうめい','ぶんめい'],ans:2,zh:'wén 以 n 结尾，míng 以 ng 结尾。',naru:'ぶんめい。文 -n → ブン、明 -ng → メイ。',v:['2-2',6]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:202, field:2, label:'第2回', title:'音読みと訓読み・のこった音', sub:'音読みは中国語に近い。消えた k・t・p も音読みにのこる',
+ goal:'<b>今日のゴール</b><br>① 音読み（中国から来た音）と訓読み（日本のことば）を見分ける<br>② 目安：1字・送りがな → 訓読み、2字以上 → 音読み<br>③ 音読みの最後の ク・キ・ツ・チ・ウ を落とさない',
+ next:'行 は、銀行では「コウ」、行事では「ギョウ」。なぜ2つある？ → 第3回',
+ steps:[
+ {sec:'1. 見る：2つの読み方'},
+ {type:'info',tag:'see',q:'音読みと訓読み',html:`<table class="t"><tr><th></th><th>中国語</th><th>音読み</th><th>訓読み</th></tr>
+  <tr><td class="k">山</td><td class="py">shān</td><td><b>サン</b></td><td>やま</td></tr>
+  <tr><td class="k">水</td><td class="py">shuǐ</td><td><b>スイ</b></td><td>みず</td></tr>
+  <tr><td class="k">学</td><td class="py">xué</td><td><b>ガク</b></td><td>まな(ぶ)</td></tr></table>
+  <div class="naru">音読み＝中国から来た音（中国語に近い）。訓読み＝同じ意味の日本のことば。<br>目安：1字だけ・送りがながつく → 訓読み。2字以上のことば → 音読み。</div><div class="small">音読み＝音读　訓読み＝训读　目安＝大致标准</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'<span class="kj">水</span> <span class="py">shuǐ</span>　この字の<b>音読み</b>は？',opts:['みず','スイ','シュイ'],ans:1,zh:'音读接近汉语的发音。',naru:'スイ。水道（すいどう）の「すい」。「みず」は訓読み。',v:['2-1',2]},
+ {type:'sort',id:'s1',tag:'do',q:'この読みは、音読み？ 訓読み？',labels:['音読み','訓読み'],
+  items:[['山に登る','やま',1,'<b>やま</b>：訓読み'],['火山','かざん',0,'か<b>ざん</b>：音読み'],['水を飲む','みず',1,'<b>みず</b>：訓読み'],['水道','すいどう',0,'<b>すい</b>どう：音読み'],['学ぶ','まなぶ',1,'<b>まな</b>ぶ：訓読み'],['学生','がくせい',0,'<b>がく</b>せい：音読み']],
+  hint:'1字だけ・送りがながある → 訓読みが多い。',zh:'单字或带送假名的多为训读；两个字以上的词多为音读。',naru:'目安どおり。1字・送りがな → 訓読み、2字以上 → 音読み。',v:['2-1',4]},
+ {type:'choice',id:'c2',tag:'think',q:'<b>つまずき注意</b>　<span class="kj">生きる</span>　の読みは？',opts:['せいきる','いきる','しょうきる'],ans:1,zh:'有送假名的字，多为训读。',naru:'いきる。送りがながつくと、たいてい訓読み。中国語の音から読まない。',v:['2-1',6]},
+ {type:'choice',id:'c3',tag:'think',q:'<b>つまずき注意</b>　問題文によく出る <span class="kj">場合</span> の読みは？',opts:['じょうごう','ばあい','ばごう'],ans:1,zh:'場合＝情况、时候。两个字但是训读。',naru:'ばあい。2字でも訓読みのことば。ことばごと覚える。',v:['2-1',6]},
+ {sec:'2. 見る：消えた音が、のこる'},
+ {type:'info',tag:'see',q:'むかしの中国語の k・t・p',html:`<table class="t"><tr><th>むかし</th><th>今の中国語</th><th>音読み</th></tr>
+  <tr><td>-k</td><td class="py">学 xué</td><td>ガ<b class="n">ク</b></td></tr>
+  <tr><td>-t</td><td class="py">日 rì</td><td>ニ<b class="n">チ</b></td></tr>
+  <tr><td>-p</td><td class="py">十 shí</td><td>ジュ<b class="n">ウ</b>（むかしは フ）</td></tr></table>
+  <div class="naru">今の中国語では消えた終わりの音が、日本語の音読みにのこった。<br>-k → ク・キ　-t → ツ・チ　-p → ウ</div><div class="small">消える＝消失　のこる＝留下</div>`},
+ {type:'choice',id:'c4',tag:'think',q:'<span class="kj">学</span> <span class="py">xué</span>　の音読みは？',opts:['ガ','ガク','シュエ'],ans:1,zh:'古汉语以 -k 结尾，日语留下「ク」。',naru:'ガク（2拍）。むかしの -k が「ク」でのこった。',v:['2-3',3]},
+ {type:'choice',id:'c5',tag:'think',q:'<span class="kj">日</span> <span class="py">rì</span>　日曜日の「日」の音読みは？',opts:['ニ','ニチ','リ'],ans:1,zh:'古汉语以 -t 结尾 → 「チ」。',naru:'ニチ。むかしの -t が「チ」でのこった。',v:['2-3',4]},
+ {type:'choice',id:'c6',tag:'think',q:'<b>つまずき注意</b>　<span class="kj">十</span> を、ひらがなで正しく書くと？',opts:['じゅ','じゅう','じゅっ'],ans:1,zh:'-p 的字变成「ウ」，是长音。',naru:'じゅう。-p の字は「ウ」になる。のばす音を落とさない。',v:['2-3',6]},
+ {type:'sort',id:'s2',tag:'do',q:'知っていることばから考えよう。音読みの最後は「ク・キ」？「ツ・チ」？',labels:['ク・キ','ツ・チ'],
+  items:[['国','外国',0,'コ<b>ク</b>'],['白','白紙',0,'ハ<b>ク</b>'],['石','石油',0,'セ<b>キ</b>'],['一','一月',1,'イ<b>チ</b>'],['出','出発',1,'シュ<b>ツ</b>'],['八','八月',1,'ハ<b>チ</b>']],
+  hint:'がいこく、はくし、せきゆ、いちがつ、しゅっぱつ、はちがつ。',zh:'用学过的词回想读音。',naru:'-k の字は ク・キ、-t の字は ツ・チ。',v:['2-3',4]},
+ {type:'choice',id:'c7',tag:'think',q:'十・石・実・時 は、今の中国語ではみんな <span class="py">shí</span>。音読みの終わりに、のこった音が<b>ない</b>のは？',opts:['十 ジュウ','石 セキ','実 ジツ','時 ジ'],ans:3,zh:'「时」古汉语没有 -p -t -k。',naru:'時（ジ）。十は -p、石は -k、実は -t がのこっている。音読みのほうが、むかしのちがいをよくのこしている。',v:['2-3',5]},
+ {sec:'3. 解く'},
+ {type:'choice',id:'b1',tag:'boss',q:'<span class="kj">学力</span>',opts:['がりょく','がくりき','がくりょく'],ans:2,zh:'学 ガク，力 リョク。',naru:'がくりょく。学も力も、むかしの -k がのこる。',v:['2-3',7]},
+ {type:'choice',id:'b2',tag:'boss',q:'<span class="kj">入学</span>',opts:['にゅがく','にゅうがく','にゅっがく'],ans:1,zh:'入 是 -p 的字 → ニュウ。',naru:'にゅうがく。入は -p の字なので「ニュウ」。',v:['2-3',7]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:203, field:2, label:'第3回', title:'いくつもの読み・つまる音・送りがな', sub:'ことばごと覚える。つながると変わる。送りがなまで見る',
+ goal:'<b>今日のゴール</b><br>① 1つの字の読みは、ことばで決まる（行 コウ・ギョウ）<br>② ク・ツ・チ のあとは、つまることがある（がっこう）<br>③ 送りがなまで見て読む（行う おこなう）',
+ next:'「手紙」は日本語では「てがみ（信）」。中国語の「手纸」とは意味がちがう。 → 分野3',
+ steps:[
+ {sec:'1. 考える：読みはことばで決まる'},
+ {type:'choice',id:'c1',tag:'think',q:'<span class="kj">銀行</span>　の「行」の読みは？',opts:['こう','ぎょう','いく'],ans:0,zh:'银行：ぎんこう。',naru:'ぎんこう。あとから来た音（漢音）コウ。',v:['2-4',1]},
+ {type:'choice',id:'c2',tag:'think',q:'<span class="kj">行事</span>　の読みは？',opts:['こうじ','ぎょうじ','いくじ'],ans:1,zh:'行事＝（学校的）活动。',naru:'ぎょうじ。先に来た音（呉音）ギョウ。どちらで読むかは、ことばで決まる。',v:['2-4',3]},
+ {type:'choice',id:'c3',tag:'think',q:'<span class="kj">三人</span>（人の数）の読みは？',opts:['さんじん','さんにん','みにん'],ans:1,zh:'数字后面读ニン。',naru:'さんにん。数のあとは ニン。国のあとは ジン（日本人）。',v:['2-4',5]},
+ {type:'choice',id:'c4',tag:'think',q:'<b>つまずき注意</b>　「クラスは何人ですか」。何人 の読みは？',opts:['なにじん','なんにん'],ans:1,zh:'问人数读なんにん；问国籍读なにじん。',naru:'なんにん。「なにじん」は、どこの国の人かを聞くことば。',v:['2-4',7]},
+ {type:'choice',id:'c5',tag:'think',q:'<span class="kj">一生</span>',opts:['いっせい','いっしょう','いちせい'],ans:1,zh:'生 有セイ和ショウ两个音读。',naru:'いっしょう。「先生 せんせい」と同じにしない。',v:['2-4',3]},
+ {sec:'2. 手を動かす：つまる？'},
+ {type:'choice',id:'c6',tag:'think',q:'<span class="kj">学校</span>　学（ガク）＋校（コウ）＝？',opts:['がくこう','がっこう','がこう'],ans:1,zh:'ク + か行 → 「っ」。',naru:'がっこう。「ク」のあとが か行 なので、小さい「っ」になる。',v:['2-5',1]},
+ {type:'sort',id:'s1',tag:'do',q:'つまる（小さい「っ」になる）？ つまらない？',labels:['つまる','つまらない'],
+  items:[['学期','',0,'がっき'],['学生','',1,'がくせい'],['結果','',0,'けっか'],['学習','',1,'がくしゅう'],['出席','',0,'しゅっせき'],['国語','',1,'こくご']],
+  hint:'前の字の終わり（ク・ツ・チ）と、うしろの字のはじめ（か行？さ行？）を見よう。',zh:'ク 只在か行前变「っ」；ツ・チ 在か・さ・た・は行前变「っ」。',naru:'ク は か行 の前だけ。ツ・チ は か・さ・た・は行 の前で「っ」。国語の「ご」は が行なので、つまらない。',v:['2-5',4]},
+ {type:'choice',id:'c7',tag:'think',q:'<span class="kj">発表</span>　発（ハツ）＋表（ヒョウ）＝？',opts:['はつひょう','はっぴょう','はっひょう'],ans:1,zh:'ツ + は行 → 「っ」+ ぱ行。',naru:'はっぴょう。は行のときは、「っ」のあとが ぱ行 になる。',v:['2-5',3]},
+ {type:'choice',id:'c8',tag:'think',q:'<span class="kj">三本</span>',opts:['さんほん','さんぼん','さんぽん'],ans:1,zh:'「ん」后面变浊音。',naru:'さんぼん。「ん」のあとは にごる。一本 いっぽん、六本 ろっぽん、何本 なんぼん。',v:['2-5',5]},
+ {sec:'3. 考える：送りがな'},
+ {type:'choice',id:'c9',tag:'think',q:'<span class="kj">行う</span>',opts:['いう','いく','おこなう'],ans:2,zh:'看送假名「う」。行う＝进行、举行。',naru:'おこなう。漢字だけ見て「いく」と読まない。送りがなまで見る。',v:['2-6',3]},
+ {type:'choice',id:'c10',tag:'think',q:'<span class="kj">上る</span>',opts:['あがる','のぼる','うえる'],ans:1,zh:'上がる＝あがる；上る＝のぼる。',naru:'のぼる。上がる（あがる）とは送りがながちがう。',v:['2-6',3]},
+ {type:'choice',id:'c11',tag:'think',q:'<b>つまずき注意</b>　「あたらしい」を正しく書くと？',opts:['新らしい','新しい','新い'],ans:1,zh:'「〜しい」的形容词，从「し」开始写送假名。',naru:'新しい。「〜しい」で終わることばは「し」から送る（正しい、美しい）。',v:['2-6',6]},
+ {sec:'4. 解く：問題文の中で'},
+ {type:'choice',id:'b1',tag:'boss',q:'「<span class="kj">実験を行う</span>」の読みは？',opts:['じっけんを おこなう','じつけんを いく','じっけんを いう'],ans:0,zh:'実 ジツ + 験 ケン → じっけん；行う → おこなう。',naru:'じっけんを おこなう。ツ＋か行でつまる。送りがな「う」で「おこなう」。',v:['2-6',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'「先生に<span class="kj">教わる</span>」の読みは？',opts:['おしわる','おそわる','きょうわる'],ans:1,zh:'教える＝おしえる；教わる＝おそわる（向老师学）。',naru:'おそわる。教える（おしえる）と送りがながちがう。',v:['2-6',7]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野3 同じ漢字、ちがう意味　回 301〜
+LESSONS.push({
+ no:301, field:3, label:'第1回', title:'同じ字なのに、意味がちがう', sub:'日中同形語と、中国語にない漢字のことば',
+ goal:'<b>今日のゴール</b><br>① 中国語と<span class="n">意味がちがう</span>漢字のことばに気づく<br>② 学校でよく出る「ちがう」ことばの、日本語の意味がわかる<br>③ 中国語の音で読めない<span class="g">訓読み</span>のことばが読める',
+ next:'「テスト」「プリント」「ノート」。カタカナのことばは、英語と同じ意味？ → 第2回へ',
+ steps:[
+ {sec:'0. なぞ：「手紙」は、どっち？'},
+ {type:'choice',id:'c1',tag:'think',q:'わたしは、母に<span class="kj">手紙</span>を書きました。<br>この「手紙」は？',opts:['トイレの紙','人に送る文（信）','ハンカチ'],ans:1,
+  zh:'日语的「手紙」是「信」，不是「卫生纸」。',naru:'人に送る文。日本語の「手紙（てがみ）」は、中国語の「卫生纸」ではない。',v:['3-1',2]},
+ {sec:'1. 見る：意味がちがうことば'},
+ {type:'info',tag:'see',q:'同じ字、ちがう意味',html:`<table class="t">
+  <tr><th>ことば</th><th>日本語の意味</th><th>中国語</th></tr>
+  <tr><td class="k">勉強</td><td>学ぶこと（学习）<button class="say" data-say="べんきょう">🔊</button></td><td>勉强</td></tr>
+  <tr><td class="k">大丈夫</td><td>問題ない（没关系）<button class="say" data-say="だいじょうぶ">🔊</button></td><td>男子汉</td></tr>
+  <tr><td class="k">高校</td><td>高等学校（高中）<button class="say" data-say="こうこう">🔊</button></td><td>大学</td></tr>
+  <tr><td class="k">合同</td><td>形も大きさも同じ（全等）<button class="say" data-say="ごうどう">🔊</button></td><td>合同（契约）</td></tr></table>
+  <div class="small">「知っている字だ」と思っても、文の中で、日本語の意味を確かめる。</div>`},
+ {type:'choice',id:'c2',tag:'think',q:'あしたはテストなので、家で<span class="kj">勉強</span>します。<br>「勉強」の意味は？',opts:['むりに、いやいやする','学ぶ','安く売る'],ans:1,
+  zh:'日语「勉強」＝学习。',naru:'学ぶこと。中国語の「勉强（むりに）」とはちがう。',v:['3-1',3]},
+ {type:'choice',id:'c3',tag:'think',q:'△ABCと△DEFは<span class="kj">合同</span>である。<br>数学の「合同」は？',opts:['けいやく','形も大きさも同じ','いっしょに練習する'],ans:1,
+  zh:'数学里的「合同」＝全等。',naru:'形も大きさも同じ（全等）。数学でよく出る。',v:['3-1',6]},
+ {type:'choice',id:'c4',tag:'think',q:'わたしは、開志の<span class="kj">高校</span>1年生です。<br>「高校」は？',opts:['大学','高等学校（高中）','専門学校'],ans:1,
+  zh:'日语「高校」＝高中，不是大学。',naru:'高等学校。中国語の「高校（大学）」とはちがう。',v:['3-1',4]},
+ {type:'choice',id:'c5',tag:'think',q:'「<span class="kj">大丈夫</span>？」と聞かれた。意味は？',opts:['あなたは強い男？','問題ない？　だいじょうぶ？','おなかがすいた？'],ans:1,
+  zh:'「大丈夫？」＝「没事吧？」。',naru:'問題ない？（没事吧？）。「はい、大丈夫です」と答えればよい。',v:['3-1',7]},
+ {sec:'2. つまずき：読みとばさない'},
+ {type:'choice',id:'c6',tag:'boss',q:'クラスの決まり：「人に<span class="kj">迷惑</span>をかけない」<br>どういう意味？',opts:['人をまよわせない','人をこまらせない','人に手紙を書かない'],ans:1,
+  zh:'日语「迷惑」＝麻烦，不是「困惑」。',naru:'人をこまらせない。日本語の「迷惑（めいわく）」は、中国語の「麻烦」。',hint:'中国語の「迷惑」と考えると、わからなくなる。',v:['3-1',7]},
+ {sec:'3. 見る：中国語の音で読めないことば'},
+ {type:'info',tag:'see',q:'訓読みでできた漢字のことば',html:`<table class="t">
+  <tr><td class="k">場合</td><td>ばあい<button class="say" data-say="ばあい">🔊</button></td><td>情况</td></tr>
+  <tr><td class="k">割合</td><td>わりあい<button class="say" data-say="わりあい">🔊</button></td><td>比例</td></tr>
+  <tr><td class="k">立場</td><td>たちば<button class="say" data-say="たちば">🔊</button></td><td>立场</td></tr></table>
+  <div class="small">中国語の音読みで当てても読めない。「ば」「あい」は訓読み。</div>`},
+ {type:'choice',id:'c7',tag:'think',q:'この<span class="kj">場合</span>、答えは2つある。',opts:['じょうごう','ばあい','ばごう'],ans:1,
+  zh:'「場合」用训读：ば＋あい。',naru:'ばあい。場（ば）＋合（あい）。どちらも訓読み。',v:['3-2',2]},
+ {type:'choice',id:'c8',tag:'think',q:'クラスの男子の<span class="kj">割合</span>を求めよ。',opts:['かつごう','わりあい','かつあい'],ans:1,
+  zh:'「割合」＝比例，读作わりあい。',naru:'わりあい。数学でよく出る。',v:['3-2',7]},
+ {type:'sort',id:'s1',tag:'do',q:'中国語で言える？ 日本でできたことば？　分けよう。',labels:['中国語と同じ','日本でできた'],
+  items:[['問題','',0,'もんだい'],['心配','',1,'しんぱい（担心）'],['注意','',0,'ちゅうい'],['大切','',1,'たいせつ（重要）'],['学生','',0,'がくせい'],['出張','',1,'しゅっちょう（出差）']],
+  hint:'中国語で、そのまま使うことばかな？',zh:'「心配」「大切」「出張」中文里不用。',naru:'心配・大切・出張は、日本でできたことば。ことばごと覚える。',v:['3-2',4]},
+ {type:'choice',id:'b1',tag:'boss',q:'母が、わたしのことを<span class="kj">心配</span>している。<br>「心配」の意味は？',opts:['心をくばって、ものを分ける','うまくいくか、気になる（担心）','心が強い'],ans:1,
+  zh:'「心配」＝担心。',naru:'しんぱい＝担心。字を分けずに、ことばごと覚える。',v:['3-2',8]},
+ {type:'choice',id:'b2',tag:'boss',q:'<span class="kj">働</span>　日本でできた漢字（国字）。読みは？',opts:['はたらく','うごく','たたかう'],ans:0,
+  zh:'「働」是日本造的汉字：人＋動。',naru:'はたらく。人が動く → はたらく。',v:['3-2',5]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:302, field:3, label:'第2回', title:'カタカナのことばと、和語・漢語', sub:'ノートは笔记本／たす＝加法',
+ goal:'<b>今日のゴール</b><br>① カタカナのことばを声に出して、もとの英語を当てる<br>② 学校のカタカナのことばの意味がわかる<br>③ 漢語（加法）と和語（たす）をペアでつなぐ',
+ next:'「わたしは りんごを 食べます」と「我吃苹果」。ならび方はどうちがう？ → 分野4へ',
+ steps:[
+ {sec:'0. なぞ：「ノート」を出して'},
+ {type:'choice',id:'c1',tag:'think',q:'先生「では、<b>ノート</b>を出してください。」<br>何を出す？',opts:['短いメモ（便条）','授業で字を書く本（笔记本）','パソコン'],ans:1,
+  zh:'日语「ノート」＝笔记本。',naru:'授業で字を書く本。英語の note（メモ）とは少しちがう。',v:['3-3',2]},
+ {sec:'1. 見る：英語の音は、こう変わる'},
+ {type:'info',tag:'see',q:'日本語の音は「ア・イ・ウ・エ・オ」で終わる',html:`<table class="t">
+  <tr><td>test</td><td>テス<span class="n">ト</span><button class="say" data-say="テスト">🔊</button></td><td class="small">t・d → ト・ド</td></tr>
+  <tr><td>milk</td><td>ミル<span class="n">ク</span><button class="say" data-say="ミルク">🔊</button></td><td class="small">ほか → ウの段</td></tr>
+  <tr><td>team</td><td>チ<span class="g">ー</span>ム<button class="say" data-say="チーム">🔊</button></td><td class="small">長い音 → ー</td></tr>
+  <tr><td>cup</td><td>カ<span class="g">ッ</span>プ<button class="say" data-say="カップ">🔊</button></td><td class="small">強く切る → ッ</td></tr></table>`},
+ {type:'choice',id:'c2',tag:'think',q:'<b>グラフ</b>　もとの英語は？',opts:['graph','growth','grass'],ans:0,zh:'グラフ＝graph（图表）。',naru:'graph。数学・理科で使う図。',v:['3-3',7]},
+ {type:'choice',id:'c3',tag:'think',q:'<b>レポート</b>　もとの英語は？',opts:['repeat','report','reply'],ans:1,zh:'レポート＝report（报告）。',naru:'report。「ト」を足している。',v:['3-3',9]},
+ {type:'choice',id:'c4',tag:'think',q:'先生が配る紙は？',opts:['プリント','ノート','チャイム'],ans:0,zh:'プリント＝讲义、资料。',naru:'プリント。英語の print とは意味が少しちがう。',v:['3-3',4]},
+ {type:'choice',id:'c5',tag:'think',q:'<b>エネルギー</b>（理科）。どこのことばから来た？',opts:['英語','ドイツ語','中国語'],ans:1,zh:'エネルギー来自德语 Energie。',naru:'ドイツ語。英語で考えてわからないときは、ほかの国のことばかも。',v:['3-3',5]},
+ {sec:'2. つまずき：のばす音'},
+ {type:'choice',id:'c6',tag:'boss',q:'「ビル」と「ビール」。飲み物は？',opts:['ビル','ビール','どちらも同じ'],ans:1,zh:'ビル＝大楼；ビール＝啤酒。',naru:'ビール。のばす「ー」があるかで意味が変わる。',hint:'「ー」を読みとばさない。',v:['3-3',8]},
+ {sec:'3. 見る：和語と漢語'},
+ {type:'info',tag:'see',q:'先生は和語、教科書は漢語',html:`<table class="t">
+  <tr><th>和語（話す）</th><th>漢語（書く）</th></tr>
+  <tr><td>たす・加える</td><td>加法<button class="say" data-say="かほう">🔊</button></td></tr>
+  <tr><td>ひく・減らす</td><td>減法<button class="say" data-say="げんぽう">🔊</button></td></tr>
+  <tr><td>比べる</td><td>比較<button class="say" data-say="ひかく">🔊</button></td></tr>
+  <tr><td>確かめる</td><td>確認<button class="say" data-say="かくにん">🔊</button></td></tr></table>
+  <div class="small">漢語は中国語でわかる。わかりにくいのは和語のほう。ペアで覚える。</div>`},
+ {type:'sort',id:'s1',tag:'do',q:'和語と漢語、どちらのペア？　漢語に合う和語を選ぼう。',labels:['調べる','比べる','確かめる'],
+  items:[['比較','',1,'くらべる'],['調査','',0,'しらべる'],['確認','',2,'たしかめる']],
+  hint:'漢語の1字めを見よう。',zh:'比较＝比べる；调查＝調べる；确认＝確かめる。',naru:'漢語の字が、和語にも入っている：<b>比</b>較＝<b>比</b>べる。',v:['3-4',4]},
+ {type:'choice',id:'b1',tag:'boss',q:'先生「2つのグラフを<b>くらべて</b>ください。」<br>教科書のことばでは？',opts:['確認する','比較する','開始する'],ans:1,zh:'くらべる＝比较。',naru:'比較する。くらべる＝比べる＝比較。',v:['3-4',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'「比べる」の送りがな、正しいのは？',opts:['比る','比べる','比らべる'],ans:1,zh:'送假名：比べる。',naru:'比べる。和語は送りがなまで覚える。',v:['3-4',7]},
+ {type:'choice',id:'b3',tag:'boss',q:'「減法」を、先生はふつう何と言う？',opts:['たす','ひく','かける'],ans:1,zh:'減法＝ひく（减法）。',naru:'ひく。たす＝加法、ひく＝減法、かける＝乗法、わる＝除法。',v:['3-4',3]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野4 文の骨組み　回 401〜
+LESSONS.push({
+ no:401, field:4, label:'第1回', title:'述語は最後／「は」と「が」', sub:'ならべかえて、日本語の文の形を体でおぼえる',
+ goal:'<b>今日のゴール</b><br>① 日本語の文は「どうする（述語）」が<span class="n">最後</span><br>② ことばをならべて、正しい文が作れる<br>③ 「だれ・なに・どれ」と「好き・わかる」には<span class="g">が</span>',
+ next:'「教室で勉強する」と「教室にいる」。中国語ではどちらも「在」。→ 第2回へ',
+ steps:[
+ {sec:'0. くらべる：中国語と日本語'},
+ {type:'info',tag:'see',q:'ならび方がちがう',html:`<table class="t">
+  <tr><td>中国語</td><td>我　<span class="n">吃</span>　苹果</td><td class="small">だれが→どうする→なにを</td></tr>
+  <tr><td>日本語</td><td>わたしは　りんごを　<span class="n">食べます</span><button class="say" data-say="わたしは、りんごを、たべます">🔊</button></td><td class="small">だれが→なにを→どうする</td></tr></table>
+  <div class="naru">日本語の「どうする（述語）」は、いつも<b>最後</b>。</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'わたしは　毎日　学校で　日本語を　勉強します。<br>「どうする」のことばは、どこ？',opts:['いちばん前','まん中','いちばん最後'],ans:2,zh:'日语谓语在句尾。',naru:'いちばん最後。「勉強します」が述語。',v:['4-1',2]},
+ {sec:'1. 手を動かす：ならべかえ'},
+ {type:'order',id:'o1',tag:'do',q:'ならべて、正しい文に。',words:['わたしは','本を','読みます'],ans:[0,1,2],alts:[[1,0,2]],zh:'我读书。',naru:'わたしは 本を 読みます。述語「読みます」が最後。',hint:'「どうする」を最後に。',v:['4-1',4]},
+ {type:'order',id:'o2',tag:'do',q:'ならべて、正しい文に。',words:['先生に','わたしは','質問しました'],ans:[1,0,2],alts:[[0,1,2]],zh:'我问了老师。',naru:'わたしは 先生に 質問しました。',hint:'述語は最後。',v:['4-1',6]},
+ {type:'order',id:'o3',tag:'do',q:'テストの問題文を作ろう。',words:['答えを','ノートに','書きなさい'],ans:[1,0,2],alts:[[0,1,2]],zh:'把答案写在本子上。',naru:'ノートに 答えを 書きなさい。',hint:'「書きなさい」が述語。',v:['4-1',6]},
+ {type:'order',id:'o4',tag:'do',q:'ならべて、正しい文に。',words:['わたしは','バスで','学校へ','行きます'],ans:[0,1,2,3],alts:[[0,2,1,3],[1,0,2,3],[2,0,1,3]],zh:'我坐公共汽车去学校。',naru:'わたしは バスで 学校へ 行きます。述語の前は少し入れかえてもよい。',v:['4-1',8]},
+ {sec:'2. つまずき：最後まで聞く'},
+ {type:'choice',id:'c2',tag:'think',q:'先生「この答えは、正しい……とは言えません。」<br>答えは？',opts:['正しい','正しくない（とは言えない）','わからない'],ans:1,zh:'听到句尾才知道意思。',naru:'正しいとは言えない。最後で意味が反対になった。最後まで聞く。',v:['4-1',7]},
+ {sec:'3. 見る：「は」と「が」'},
+ {type:'info',tag:'see',q:'「は」と「が」の決まり',html:`<table class="t">
+  <tr><td><span class="n">は</span></td><td>話題（〜について言うと）</td><td>わたし<b>は</b>留学生です。</td></tr>
+  <tr><td><span class="g">が</span></td><td>だれ・なに・どれ と、その答え</td><td>だれ<b>が</b>来た？ 田中さん<b>が</b>来た。</td></tr>
+  <tr><td><span class="g">が</span></td><td>好き・わかる・できる・ほしい の前</td><td>数学<b>が</b>好き。</td></tr></table>`},
+ {type:'choice',id:'c3',tag:'think',q:'だれ（　）来ましたか。',opts:['は','が','を'],ans:1,zh:'疑问词后面用「が」。',naru:'が。「だれ・なに・どれ」には「は」をつけない。',v:['4-2',3]},
+ {type:'choice',id:'c4',tag:'think',q:'わたしは、数学（　）好きです。',opts:['を','が','に'],ans:1,zh:'「好き」前面用「が」，不是「を」。',naru:'が。「好き・わかる・できる・ほしい」の前は「が」。',hint:'中国語の「喜欢数学」につられない。',v:['4-2',7]},
+ {type:'choice',id:'c5',tag:'think',q:'リンさんは、日本語（　）わかります。',opts:['が','を','で'],ans:0,zh:'「わかる」前面用「が」。',naru:'が。日本語がわかる。',v:['4-2',4]},
+ {type:'choice',id:'b1',tag:'boss',q:'「次のうち、正しいものはどれか。」と同じ意味は？',opts:['次のうち、どれは正しいか。','次のうち、どれが正しいか。','次のうち、どれを正しいか。'],ans:1,zh:'「哪个正确」＝どれが正しいか。',naru:'どれが正しいか。「どれ」には「が」。',v:['4-2',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'わたし（　）高校1年生です。',opts:['は','が','を'],ans:0,zh:'介绍自己时用「は」（话题）。',naru:'は。自分について話す（話題）ので「は」。',v:['4-2',8]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:402, field:4, label:'第2回', title:'助詞をえらぶ：に・で・を', sub:'「在」は「に」と「で」に分かれる／動詞とセット',
+ goal:'<b>今日のゴール</b><br>① いる・ある は<span class="n">に</span>、動作の場所は<span class="g">で</span><br>② 「に乗る」「に会う」「を出る」を、セットで使える',
+ next:'「次の問題に答えなさい」。答えるのは、だれ？ → 第3回へ',
+ steps:[
+ {sec:'0. なぞ：「在」はどっち？'},
+ {type:'choice',id:'c1',tag:'think',q:'図書館（　）勉強します。',opts:['に','で','を'],ans:1,zh:'动作的地点用「で」。',naru:'で。勉強する＝動作 → 「で」。',v:['4-3',2]},
+ {type:'choice',id:'c2',tag:'think',q:'図書館（　）います。',opts:['に','で','を'],ans:0,zh:'「いる・ある」的地点用「に」。',naru:'に。いる・ある → 「に」。',v:['4-3',3]},
+ {sec:'1. 手を動かす：分ける'},
+ {type:'sort',id:'s1',tag:'do',q:'「に」？「で」？　あとの動詞を見て分けよう。',labels:['に','で'],
+  items:[['教室＿先生がいる','',0,'教室<b>に</b>いる'],['食堂＿食べる','',1,'食堂<b>で</b>食べる'],['机の上＿本がある','',0,'机の上<b>に</b>ある'],['体育館＿練習する','',1,'体育館<b>で</b>練習する'],['寮＿住んでいる','',0,'寮<b>に</b>住んでいる'],['ペン＿書く','',1,'ペン<b>で</b>書く（道具）']],
+  hint:'いる・ある・住む → に。それ以外の動作・道具 → で。',zh:'中文的「在」分成「に」和「で」。',naru:'あとの動詞で決まる。いる・ある・住む → に。動作・道具 → で。',v:['4-3',5]},
+ {type:'choice',id:'c3',tag:'think',q:'毎朝6時（　）起きます。',opts:['に','で','を'],ans:0,zh:'时间用「に」。',naru:'に。時間の「に」。',v:['4-3',4]},
+ {type:'choice',id:'c4',tag:'think',q:'寮から学校（　）歩いて10分です。',opts:['へ','まで','で'],ans:1,zh:'从…到…：から…まで。',naru:'まで。「から・まで」は始まりと終わり。',v:['4-3',8]},
+ {sec:'2. つまずき：動詞とセット'},
+ {type:'info',tag:'see',q:'中国語につられやすい動詞',html:`<table class="t">
+  <tr><td>○ バス<b>に</b>乗る</td><td class="small">× バスを乗る（坐公共汽车）</td></tr>
+  <tr><td>○ 先生<b>に</b>会う</td><td class="small">× 先生を会う（见老师）</td></tr>
+  <tr><td>○ 試験<b>に</b>合格する</td><td class="small">× 試験を合格する（通过考试）</td></tr>
+  <tr><td>○ 部屋<b>を</b>出る　橋<b>を</b>渡る</td><td class="small">出る所・通る所の「を」</td></tr></table>`},
+ {type:'choice',id:'c5',tag:'think',q:'毎朝、バス（　）乗って、学校へ行きます。',opts:['を','に','で'],ans:1,zh:'「乗る」前面用「に」。',naru:'に。バスに乗る。',hint:'「坐公共汽车」につられない。',v:['4-4',2]},
+ {type:'choice',id:'c6',tag:'think',q:'きのう、駅で友だち（　）会った。',opts:['を','に','が'],ans:1,zh:'「会う」前面用「に」。',naru:'に。友だちに会う。',v:['4-4',3]},
+ {type:'choice',id:'c7',tag:'think',q:'駅で電車（　）降りる。',opts:['に','を','で'],ans:1,zh:'「降りる」前面用「を」。',naru:'を。乗るは「に」、降りるは「を」。',v:['4-4',7]},
+ {type:'choice',id:'b1',tag:'boss',q:'次の質問（　）答えなさい。',opts:['を','に','で'],ans:1,zh:'「答える」前面用「に」。',naru:'に。テストでよく見る形。',v:['4-4',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'来年、日本の大学（　）入りたい。',opts:['を','に','で'],ans:1,zh:'「入る」前面用「に」。',naru:'に。大学に入る。',v:['4-4',8]},
+ {type:'choice',id:'b3',tag:'boss',q:'7時に家（　）出ました。',opts:['を','に','で'],ans:0,zh:'离开的地方用「を」。',naru:'を。出る所の「を」。',v:['4-4',4]},
+ {type:'order',id:'o21',tag:'do',q:'ならべて、正しい文に。',words:['リンさんは','試験に','合格した'],ans:[0,1,2],alts:[[1,0,2]],zh:'林同学考试通过了。',naru:'リンさんは 試験に 合格した。',v:['4-4',5]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:403, field:4, label:'第3回', title:'主語を見つける／文の終わり方', sub:'だれがする？　です・ます と だ・である',
+ goal:'<b>今日のゴール</b><br>① 「だれが」がない文でも、主語がわかる<br>② 「〜なさい・〜てください」は聞いている人がする<br>③ 「です・ます」と「だ・である」を書きかえられる',
+ next:'「あしたは、行かないことはない」。行く？ 行かない？ → 分野5へ',
+ steps:[
+ {sec:'0. なぞ：見たのは、だれ？'},
+ {type:'choice',id:'c1',tag:'think',q:'A「きのう、何をしましたか。」<br>B「映画を見ました。」<br>映画を見たのは？',opts:['A','B（話している人）','先生'],ans:1,zh:'日语常常省略主语。',naru:'B。わかっている主語（わたしは）は言わないのがふつう。',v:['4-5',2]},
+ {sec:'1. 見る：主語を見つける3つのヒント'},
+ {type:'info',tag:'see',q:'主語のヒント',html:`<table class="t">
+  <tr><td>①</td><td>前の文の「〜は」</td><td class="small">リンさんは中国から来た。毎日勉強している。</td></tr>
+  <tr><td>②</td><td>〜なさい・〜てください・〜せよ</td><td class="small">聞いている人がする</td></tr>
+  <tr><td>③</td><td>〜たい・自分の話</td><td class="small">わたし</td></tr></table>`},
+ {type:'choice',id:'c2',tag:'think',q:'田中さんは高校生だ。毎朝7時に家を<b>出る</b>。<br>出るのは？',opts:['わたし','田中さん','先生'],ans:1,zh:'看前一句的「〜は」。',naru:'田中さん。前の文の「〜は」を見る。',v:['4-5',4]},
+ {type:'choice',id:'c3',tag:'think',q:'おなかがすいた。何か<b>食べたい</b>。<br>食べたいのは？',opts:['わたし','あなた','友だち'],ans:0,zh:'「〜たい」的主语是说话人。',naru:'わたし。「〜たい」の自分の話。',v:['4-5',7]},
+ {type:'choice',id:'c4',tag:'think',q:'図を見て、問いに<b>答えよ</b>。<br>答えるのは？',opts:['先生','テストを受ける人（あなた）','図を作った人'],ans:1,zh:'「〜せよ」是对读者的命令。',naru:'テストを受ける人。「〜せよ・〜なさい」は聞いている人（読む人）がする。',v:['4-5',7]},
+ {type:'choice',id:'c7',tag:'think',q:'リンさんは中国から来た。毎日、日本語を<b>勉強している</b>。<br>勉強しているのは？',opts:['わたし','リンさん','先生'],ans:1,zh:'主语和前一句一样。',naru:'リンさん。前の文の「リンさんは」が、次の文にもつづく。',v:['4-5',4]},
+ {type:'choice',id:'b1',tag:'boss',q:'リン「先生、この漢字の読み方を<b>教えてください</b>。」<br>教えるのは？',opts:['リン','先生','友だち'],ans:1,zh:'「〜てください」是请对方做。',naru:'先生。「〜てください」は、聞いている人にたのむ言い方。',hint:'「わたしが教える」ではない。',v:['4-5',6]},
+ {sec:'2. 見る：です・ます と だ・である'},
+ {type:'info',tag:'see',q:'意味は同じ。ていねいさがちがう',html:`<table class="t">
+  <tr><th>です・ます</th><th>だ・である</th></tr>
+  <tr><td>学生です</td><td>学生だ／学生である</td></tr>
+  <tr><td>行きません</td><td>行かない</td></tr>
+  <tr><td>行きました</td><td>行った</td></tr>
+  <tr><td>むずかしいです</td><td>むずかしい</td></tr></table>
+  <div class="small">先生と話す → です・ます。教科書・レポート → だ・である。1つの文章では、そろえる。</div>`},
+ {type:'choice',id:'c5',tag:'think',q:'「この方法は、便利です。」を「だ・である」にすると？',opts:['便利だ','便利である','どちらも正しい'],ans:2,zh:'「です」→「だ」或「である」。',naru:'どちらも正しい。便利だ／便利である。',v:['4-6',6]},
+ {type:'choice',id:'c6',tag:'think',q:'「この実験は、成功しませんでした。」を「だ・である」にすると？',opts:['成功しないだ','成功しなかった','成功しませんだった'],ans:1,zh:'ません→ない，でした→た。',naru:'成功しなかった。',v:['4-6',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'先生に、休むことを言う。正しいのは？',opts:['あした、休む。','あした、休みます。','あした、休むである。'],ans:1,zh:'对老师用「です・ます」。',naru:'あした、休みます。先生には「です・ます」。',v:['4-6',7]},
+ {type:'choice',id:'b3',tag:'boss',q:'レポートの文。まちがっているのは？<br>「この実験は失敗した。原因は温度です。」',opts:['失敗した','原因は温度です（「である」にそろえる）','どこもまちがっていない'],ans:1,zh:'报告里不要混用两种文体。',naru:'「原因は温度である。」1つの文章では、どちらかにそろえる。',v:['4-6',7]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野5 文の最後で意味が決まる　回 501〜503
+LESSONS.push({
+ no:501, field:5, label:'第1回', title:'最後まで聞く：「ない」と、「ない」が2つ', sub:'否定・二重否定（なければならない・ないことはない）',
+ goal:'<b>今日のゴール</b><br>① 日本語は、文の<span class="n">最後</span>で「する／しない」が決まる<br>② 「ない」の形を作れる<br>③ 「ない」が2つ → 意味は「<span class="g">する</span>」',
+ next:'「みんなが好きなわけではない」── 好きな人は、いる？ いない？ → 第2回へ',
+ steps:[
+ {sec:'0. 最後まで聞く'},
+ {type:'info',tag:'see',q:'「しない」は、文の最後に来る',html:'<div>我 <span class="n">不</span> 去 学校。<br>わたしは 学校へ 行き<span class="n">ません</span>。<button class="say" data-say="わたしは、がっこうへ、いきません">🔊</button></div><div class="small">中文的「不」在动词前面；日语的「ません」在句子最后。</div>'},
+ {type:'choice',id:'a1',tag:'think',q:'先生「あしたは、テストを しません。」<br>あしたのテストは？',opts:['ある','ない','わからない'],ans:1,zh:'「しません」＝不做。要听到最后。',naru:'ない。最後の「ません」で決まる。',v:['5-1',2]},
+ {sec:'1. 「ない」の形を作る'},
+ {type:'choice',id:'a2',tag:'do',q:'<span class="kj">書く</span> → 「ない」の形は？',opts:['書きない','書かない','書くない'],ans:1,zh:'第一类动词：く → か ＋ない。',naru:'書かない。最後の音を「あ」の段にして「ない」。',v:['5-1',4]},
+ {type:'choice',id:'a3',tag:'do',q:'<span class="kj">買う</span> → 「ない」の形は？',opts:['買あない','買わない','買うない'],ans:1,zh:'う → わ（不是 あ）。',naru:'買わない。「う」は「あ」ではなく「わ」になる。',v:['5-1',4]},
+ {type:'choice',id:'a4',tag:'do',q:'<span class="kj">来る</span>（くる）→ 「ない」の形は？',opts:['くない','きない','こない'],ans:2,zh:'来る 是不规则动词：こない。',naru:'こない。「する→しない」「くる→こない」は形が変わる。',v:['5-1',5]},
+ {type:'choice',id:'a5',tag:'think',hint:'「ある」は、とくべつ。',q:'「お金が<b>ある</b>」の反対は？',opts:['お金があらない','お金がない','お金がありない'],ans:1,zh:'「ある」的否定是「ない」。',naru:'お金がない。「あらない」とは言わない。',v:['5-1',7]},
+ {type:'choice',id:'a6',tag:'think',q:'友だち「いっしょに、図書館へ 行き<b>ませんか</b>。」<br>友だちは、何を言っている？',opts:['わたしは、行かない','いっしょに行こう（さそう）','あなたは、行かないの？（おこっている）'],ans:1,zh:'「〜ませんか」是邀请：一起去吧？',naru:'さそうことば。「〜ませんか」は「いっしょに〜しよう」。',v:['5-1',7]},
+ {sec:'2. 「ない」が2つ'},
+ {type:'info',tag:'see',q:'「ない」が2つ → する',html:'<div>（−）×（−）＝（＋）</div><div>でき<span class="n">ない</span>こと<span class="n">はない</span> → <span class="g">できる</span>（少しむずかしいけど）</div><div>出さ<span class="n">なければ</span><span class="n">ならない</span> → <span class="g">かならず出す</span><button class="say" data-say="ださなければならない">🔊</button></div><div class="small">なければならない＝必须　ないことはない＝也不是不　ないわけにはいかない＝不能不</div>'},
+ {type:'choice',id:'b1',tag:'think',q:'「あしたまでに、レポートを出さ<b>なければならない</b>。」',opts:['レポートを出す','レポートを出さない','出しても、出さなくてもいい'],ans:0,zh:'なければならない＝必须。',naru:'出す。「出さないと、だめ」＝かならず出す。',v:['5-2',4]},
+ {type:'choice',id:'b2',tag:'think',hint:'「ならない」だけを見ないで、「ない」をかぞえよう。',q:'<b>つまずき注意</b><br>「宿題を出さなければならない」と同じ意味は？',opts:['宿題を出してはいけない','宿題を出さないといけない','宿題を出さなくてもいい'],ans:1,zh:'不是「不许交」，是「必须交」。',naru:'出さないといけない。「ならない」があっても「禁止」ではない。かならず出す。',v:['5-2',8]},
+ {type:'choice',id:'b3',tag:'think',q:'「納豆は、食べられ<b>ないことはない</b>。」',opts:['ぜったい食べられない','食べられる（でも、あまり好きではない）','いつも食べている'],ans:1,zh:'也不是不能吃（但不太喜欢）。',naru:'食べられる。でも「少し」の気もち。',v:['5-2',5]},
+ {type:'choice',id:'b4',tag:'boss',q:'「約束したので、行か<b>ないわけにはいかない</b>。」',opts:['行かない','行くかどうか、わからない','どうしても行く'],ans:2,zh:'因为约好了，不能不去。',naru:'どうしても行く。理由があって「しないとだめ」。',v:['5-2',5]},
+ {type:'choice',id:'b5',tag:'boss',q:'「きょうは、宿題を出さ<b>なくてもいい</b>。」',opts:['かならず出す','出さなくて、だいじょうぶ','出してはいけない'],ans:1,zh:'なくてもいい＝不用。',naru:'出さなくて、だいじょうぶ。「ない」は1つだけ。',v:['5-2',6]},
+ {type:'choice',id:'b6',tag:'boss',q:'「毎日、日本語を使わなければならない」の意味に近いのは？',opts:['毎日、日本語を使う必要がある','毎日、日本語を使ってはいけない','日本語は、使わなくてもいい'],ans:0,zh:'必须每天使用日语。',naru:'使う必要がある。「ない」が2つ → する。',v:['5-2',9]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:502, field:5, label:'第2回', title:'ぜんぶ？ 一部？　どのくらい、たしか？', sub:'部分否定（とは限らない・わけではない）・推量（はずだ・だろう・かもしれない）',
+ goal:'<b>今日のゴール</b><br>① 「だれも〜ない」は<span class="n">ぜんぶ</span>×、「〜わけではない」「〜とは限らない」は<span class="g">一部</span>×<br>② はずだ ＞ だろう ＞ かもしれない の順にたしか<br>③ 「はずがない」＝ぜったいちがう',
+ next:'「窓が開いている」と「窓が開けてある」── どうちがう？ → 第3回へ',
+ steps:[
+ {sec:'0. ぜんぶ？ 一部？'},
+ {type:'info',tag:'see',q:'ぜんぶ × と 一部 ×',html:'<div><b>だれも</b>好きでは<span class="n">ない</span> → 10人ぜんぶ ×</div><div><b>みんなが</b>好き<span class="n">なわけではない</span> → 好きな人も、好きではない人もいる</div><div class="small">〜とは限らない＝不一定　〜わけではない＝并不是</div>'},
+ {type:'choice',id:'c1',tag:'think',q:'「留学生が、みんな、からいものが好き<b>なわけではない</b>。」',opts:['からいものが好きな留学生は、ひとりもいない','好きな人もいるし、好きではない人もいる','留学生は、みんな、からいものが好き'],ans:1,zh:'并不是所有留学生都喜欢辣的。',naru:'好きな人も、好きではない人もいる。一部が ×。',v:['5-3',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「値段の高いものが、いつもいいもの<b>とは限らない</b>。」',opts:['高いものは、ぜんぶよくない','高くて、いいものも、よくないものもある','高いものは、いつもいい'],ans:1,zh:'贵的东西不一定都好。',naru:'いいものも、よくないものもある。「いつもそうとは言えない」。',v:['5-3',4]},
+ {type:'choice',id:'c3',tag:'think',hint:'「とは限らない」は、ぜんぶ「ない」ではない。',q:'<b>つまずき注意</b>（テストの文）<br>「金属は、必ずしも磁石につくとは限らない。」と合うのは？',opts:['金属は、ぜんぶ磁石につかない','磁石につく金属も、つかない金属もある','金属は、ぜんぶ磁石につく'],ans:1,zh:'金属不一定都能被磁铁吸住。铁可以，铝和铜不行。',naru:'つく金属も、つかない金属もある。鉄はつく。アルミニウムや銅はつかない。',v:['5-3',7]},
+ {type:'choice',id:'c4',tag:'think',q:'ぜんぶ × なのは、どれ？',opts:['クラスの全員が来たわけではない','きのうは、だれも来なかった','雨の日に、いつもバスがおくれるとは限らない'],ans:1,zh:'「だれも〜ない」＝谁都没〜（全部否定）。',naru:'「だれも来なかった」。だれも・何も・一つも〜ない は、ぜんぶ ×。',v:['5-3',6]},
+ {type:'choice',id:'c5',tag:'think',q:'「日本語がきらい<b>なわけではない</b>。むずかしいだけだ。」',opts:['日本語がきらいだ','日本語はきらいではない。でも、むずかしい','日本語が大好きで、かんたんだ'],ans:1,zh:'并不是讨厌日语，只是难而已。',naru:'きらいではない。「〜わけではない」＝そういうことではない。',v:['5-3',5]},
+ {sec:'1. どのくらい、たしか？'},
+ {type:'info',tag:'see',q:'たしかさのメーター',html:'<table class="t"><tr><td>降る</td><td>100%</td></tr><tr><td>降る<span class="g">はずだ</span></td><td>理由があって、ほぼたしか（应该）</td></tr><tr><td>降る<span class="g">だろう</span>（でしょう）</td><td>たぶん（大概）</td></tr><tr><td>降る<span class="g">かもしれない</span></td><td>そうでないかも（也许）</td></tr></table><button class="say" data-say="ふるはずだ。ふるだろう。ふるかもしれない。">🔊</button>'},
+ {type:'choice',id:'d1',tag:'think',q:'いちばん「たしか」だと思っているのは？',opts:['あしたは、雨が降るかもしれない','あしたは、雨が降るだろう','雲が黒いから、あしたは雨が降るはずだ'],ans:2,zh:'はずだ：有理由，几乎确定。',naru:'「はずだ」。「雲が黒いから」という理由がある。',v:['5-4',3]},
+ {type:'choice',id:'d2',tag:'think',q:'「7時の電車に乗ったから、8時には着く（　）。」',opts:['はずだ','かもしれない','はずがない'],ans:0,zh:'有理由（坐了7点的电车）→ はずだ。',naru:'はずだ。「乗ったから」という理由がある。',v:['5-4',8]},
+ {type:'choice',id:'d3',tag:'think',hint:'「はず」のあとまで聞こう。',q:'<b>つまずき注意</b><br>「あんなにまじめな人が、うそをつく<b>はずがない</b>。」',opts:['あの人は、たぶんうそをつく','あの人は、ぜったいにうそをつかない','あの人は、うそをつくかもしれない'],ans:1,zh:'はずがない＝不可能。',naru:'ぜったいにうそをつかない。「はずだ」とは反対の意味。',v:['5-4',7]},
+ {type:'choice',id:'d4',tag:'boss',q:'「この水よう液は、赤いリトマス紙を青くした。だから、アルカリ性の<b>はずだ</b>。」<br>話す人の気もちは？',opts:['ぜんぜんわからない','理由があるので、ほぼたしか','たぶんちがう'],ans:1,zh:'有理由（石蕊试纸变蓝），几乎确定。',naru:'ほぼたしか。リトマス紙が青くなった、という理由がある。',v:['5-4',6]},
+ {type:'choice',id:'d5',tag:'boss',q:'「試験は来週になるかもしれない。」に近いのは？',opts:['試験は、かならず来週だ','試験は、来週かどうか、まだわからない','試験は、来週ではない'],ans:1,zh:'也许下周考试，还不确定。',naru:'まだわからない。「かもしれない」は、そうでないこともある。',v:['5-4',3]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:503, field:5, label:'第3回', title:'「〜ている」「〜てある」と、だれがした？', sub:'ている・てある・受け身・使役',
+ goal:'<b>今日のゴール</b><br>① 「〜ている」＝今している／したあとがつづく<br>② 「〜てある」＝だれかがわざとして、そのまま<br>③ 受け身・使役は「<span class="n">に</span>」の人が、その動作をする',
+ next:'「先生が書いた本」── 中国語の「的」のように「の」を入れる？ → 分野6へ',
+ steps:[
+ {sec:'0. 「〜ている」の2つの意味'},
+ {type:'info',tag:'see',q:'「〜ている」と「〜てある」',html:'<div>ご飯を食べ<span class="n">ている</span> → 今している（正在）</div><div>窓が開い<span class="n">ている</span> → 開いたまま</div><div>窓が開け<span class="g">てある</span> → だれかがわざと開けて、そのまま<button class="say" data-say="まどがあいている。まどがあけてある。">🔊</button></div>'},
+ {type:'choice',id:'e1',tag:'think',q:'「田中さんは、結婚している。」',opts:['今、結婚式をしているところ','もう結婚して、今も夫婦','これから結婚する'],ans:1,zh:'结婚している＝已婚，不是“正在结婚”。',naru:'もう結婚して、今も夫婦。「したあとがつづく」の「ている」。',v:['5-5',4]},
+ {type:'choice',id:'e2',tag:'think',q:'「先生が、黒板に字を書いている。」',opts:['今、書いているところ','もう書いて、字が残っている','だれかが書いて、そのまま'],ans:0,zh:'老师正在黑板上写字。',naru:'今、書いているところ。',v:['5-5',3]},
+ {type:'choice',id:'e3',tag:'think',q:'「机の上に、テストの紙が配ってある。」',opts:['今、配っているところ','だれかがわざと配って、そのまま','紙が、ひとりで落ちた'],ans:1,zh:'有人特意分发好了，现在还放着。',naru:'だれかがわざと配って、そのまま。「〜が〜てある」。',v:['5-5',5]},
+ {type:'choice',id:'e4',tag:'think',hint:'「知る」は、とくべつ。',q:'<b>つまずき注意</b><br>「この漢字を、知っていますか。」── 知らないとき、何と答える？',opts:['いいえ、知っていません','いいえ、知りません','いいえ、知らないです'],ans:1,zh:'不知道时说「知りません」，不说「知っていません」。',naru:'いいえ、知りません。「知っていません」とは言わない。',v:['5-5',8]},
+ {sec:'1. だれがした？'},
+ {type:'info',tag:'see',q:'「に」の人が、その動作をする',html:'<div>わたしは <span class="n">先生に</span> ほめ<span class="n">られた</span>。→ ほめたのは <b>先生</b>（被）</div><div>先生は <span class="n">生徒に</span> 本を読ま<span class="g">せた</span>。→ 読んだのは <b>生徒</b>（让）</div><button class="say" data-say="わたしは、せんせいに、ほめられた。せんせいは、せいとに、ほんをよませた。">🔊</button>'},
+ {type:'choice',id:'f1',tag:'think',q:'「わたしは、母にしかられた。」しかったのは？',opts:['わたし','母','わからない'],ans:1,zh:'我被妈妈批评了 → 批评的人是妈妈。',naru:'母。「に」の人が、した人。',v:['5-6',6]},
+ {type:'choice',id:'f2',tag:'think',q:'「先生は、学生に作文を書かせた。」書いたのは？',opts:['先生','学生','先生と学生'],ans:1,zh:'老师让学生写作文 → 写的人是学生。',naru:'学生。使役でも「に」の人が、その動作をする。',v:['5-6',4]},
+ {type:'choice',id:'f3',tag:'do',q:'<span class="kj">読む</span> の受け身（される）の形は？',opts:['読まれる','読ませる','読める'],ans:0,zh:'被动：读まれる；使役：读ませる。',naru:'読まれる。「読ませる」は使役。',v:['5-6',5]},
+ {type:'choice',id:'f4',tag:'think',hint:'「わたしは」が前にあっても、わたしがしたとは限らない。',q:'<b>つまずき注意</b><br>「わたしは、弟にケーキを食べられた。」',opts:['わたしが、ケーキを食べた','弟が、わたしのケーキを食べた（わたしは、こまっている）','弟とわたしが、ケーキを食べた'],ans:1,zh:'我的蛋糕被弟弟吃了（我很为难）。',naru:'弟が食べた。日本語の受け身には「いやだった」気もちが入ることが多い。',v:['5-6',8]},
+ {type:'choice',id:'f5',tag:'boss',q:'「この寺は、八世紀に建てられた。」建てたのは？',opts:['この寺','書いていない（むかしの人）','わたし'],ans:1,zh:'这座寺庙建于八世纪。建造的人没有写出来。',naru:'書いていない。教科書では、した人を書かない受け身が多い。',v:['5-6',7]},
+ {type:'order',id:'f6',tag:'do',q:'ならべて「先生が生徒に本を読ませた」と同じ意味の文を作ろう：「生徒は、先生に言われて、本を読んだ。」',words:['生徒は','先生に','言われて','本を','読んだ'],ans:[0,1,2,3,4],alts:[[0,3,1,2,4]],say:'せいとは、せんせいに、いわれて、ほんを、よんだ',zh:'学生被老师要求，读了书。',naru:'生徒は、先生に言われて、本を読んだ。読んだのは生徒。',v:['5-6',4]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野6 長い名詞のかたまり　回 601〜602
+LESSONS.push({
+ no:601, field:6, label:'第1回', title:'名詞の前に文がつく・「こと」「の」', sub:'連体修飾（×買ったの本）・文を名詞にする',
+ goal:'<b>今日のゴール</b><br>① 説明のかたまりは、名詞の<span class="n">前</span>。「の」は名詞と名詞のあいだだけ<br>② かたまりの最後の名詞を見つける<br>③ 「こと」「の」で、文を名詞にする',
+ next:'「さくらという店」の「という」は「言う」と同じ？ → 第2回へ',
+ steps:[
+ {sec:'0. 名詞の前に、文がつく'},
+ {type:'info',tag:'see',q:'中国語の「的」は、日本語では入らない',html:'<div>我昨天买<span class="n">的</span>书</div><div>わたしがきのう買った<span class="g">本</span><button class="say" data-say="わたしが、きのう、かった、ほん">🔊</button></div><div class="small">动词、い形容词后面直接接名词，不加「の」。</div>'},
+ {type:'choice',id:'g1',tag:'think',hint:'中国語の「的」のつもりで「の」を入れていない？',q:'<b>つまずき注意</b><br>正しいのは？',opts:['きのう買ったの本','きのう買った本','きのう買うの本'],ans:1,zh:'动词后面直接接名词。',naru:'きのう買った本。動詞のあとに「の」は入らない。',v:['6-1',7]},
+ {type:'choice',id:'g2',tag:'think',q:'正しいのは？',opts:['静かの教室','静かな教室','静か教室'],ans:1,zh:'な形容词 ＋ な ＋ 名词。',naru:'静かな教室。な形容詞は「な」。',v:['6-1',5]},
+ {type:'choice',id:'g3',tag:'think',q:'正しいのは？',opts:['数学先生','数学な先生','数学の先生'],ans:2,zh:'名词 ＋ の ＋ 名词。',naru:'数学の先生。「の」は名詞と名詞のあいだ。',v:['6-1',5]},
+ {type:'choice',id:'g4',tag:'think',q:'「駅の前にある大きい本屋」── いちばん大事な名詞（最後の名詞）は？',opts:['駅','前','本屋'],ans:2,zh:'最后的名词是中心：书店。',naru:'本屋。前の「駅の前にある大きい」は、本屋の説明。',v:['6-1',6]},
+ {type:'choice',id:'g5',tag:'think',q:'名詞の前のかたまりとして、正しいのは？',opts:['わたしは作った料理','わたしが作った料理','わたしを作った料理'],ans:1,zh:'修饰名词的部分里用「が」，不用「は」。',naru:'わたしが作った料理。かたまりの中は「が」。',v:['6-1',4]},
+ {type:'order',id:'g6',tag:'do',q:'ならべて「日本語を勉強している学生」を作ろう',words:['学生','日本語を','勉強している'],ans:[1,2,0],say:'にほんごを、べんきょうしている、がくせい',zh:'说明在前，名词在最后。',naru:'日本語を勉強している学生。説明が前、名詞が最後。',v:['6-1',3]},
+ {sec:'1. 「こと」「の」で名詞にする'},
+ {type:'info',tag:'see',q:'動詞＋こと／の＝名詞',html:'<div>泳ぐ<span class="g">こと</span>が好きだ。／泳ぐ<span class="g">の</span>が好きだ。<button class="say" data-say="およぐことがすきだ">🔊</button></div><div>「こと」だけ：〜ことができる・趣味は〜ことです・〜たことがある</div><div>「の」だけ：見える・聞こえる・待つ の前</div>'},
+ {type:'choice',id:'h1',tag:'think',hint:'「AはBです」のBは名詞。',q:'<b>つまずき注意</b><br>正しいのは？',opts:['わたしの趣味は、泳ぐです','わたしの趣味は、泳ぐことです','わたしの趣味は、泳ぐのことです'],ans:1,zh:'动词要加「こと」变成名词。',naru:'泳ぐことです。動詞のままでは名詞にならない。',v:['6-2',8]},
+ {type:'choice',id:'h2',tag:'think',q:'「漢字を読む（　）ができる。」',opts:['こと','の','もの'],ans:0,zh:'〜ことができる＝能〜。',naru:'こと。「〜ことができる」は「の」が使えない。',v:['6-2',4]},
+ {type:'choice',id:'h3',tag:'think',q:'「となりの教室で、歌っている（　）が聞こえる。」',opts:['こと','の','ため'],ans:1,zh:'「聞こえる・見える」前面用「の」。',naru:'の。聞こえる・見える・待つの前は「の」。',v:['6-2',5]},
+ {type:'choice',id:'h4',tag:'boss',q:'「富士山に、のぼった（　）がありますか。」',opts:['の','こと','もの'],ans:1,zh:'〜たことがある＝曾经〜过。',naru:'こと。「〜たことがある」＝前にしたことがある。',v:['6-2',4]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:602, field:6, label:'第2回', title:'「という」と、長い文を区切って読む', sub:'AというB・文という名詞・3つの手順',
+ goal:'<b>今日のゴール</b><br>① 「AというB」＝Bの名前、「文という名詞」＝中身<br>② 長い文は ①最後 ②は・が・をの前の名詞 ③かたまりに［　］<br>③ かたまりの中の「が」は、文全体の主語ではない',
+ next:'「雨が降ったので」と「雨が降ったのに」── どうちがう？ → 分野7へ',
+ steps:[
+ {sec:'0. 「という」'},
+ {type:'info',tag:'see',q:'「という」の2つの使い方',html:'<div>「さくら」<span class="g">という</span>店 → 店の<b>名前</b>（叫做）</div><div>地球が回っている<span class="g">という</span>考え → 考えの<b>中身</b><button class="say" data-say="ちきゅうがまわっているという、かんがえ">🔊</button></div>'},
+ {type:'choice',id:'i1',tag:'think',hint:'「という」の後ろに名詞がある？',q:'<b>つまずき注意</b><br>「さくらという店に行った。」',opts:['さくらさんが言った店に行った','名前が「さくら」の店に行った','さくらさんと店に行った'],ans:1,zh:'「AというB」＝叫做A的B，不是“说”。',naru:'名前が「さくら」の店。だれも話していない。',v:['6-3',8]},
+ {type:'choice',id:'i2',tag:'think',q:'「試験が来週になるという連絡が来た。」連絡の中身は？',opts:['試験が来週になる','試験が今週ある','連絡が来週来る'],ans:0,zh:'通知的内容是：考试改到下周。',naru:'試験が来週になる。「文という名詞」＝名詞の中身。',v:['6-3',4]},
+ {type:'choice',id:'i3',tag:'think',q:'問題文「『多様性』とはどういうことか。説明せよ。」── 何を書く？',opts:['「多様性」の意味','「多様性」がどこにあるか','「多様性」を書いた人の名前'],ans:0,zh:'「〜とはどういうことか」＝请说明〜的意思。',naru:'意味を書く。「多様性とは、〜ということ。」と答える。',v:['6-3',7]},
+ {type:'choice',id:'i4',tag:'think',q:'「田中さんは、もう帰ると言った。」の「と言った」は？',opts:['名前','中身','話したこと'],ans:2,zh:'「と言った」后面没有名词 → 是说的话。',naru:'話したこと。後ろに名詞がなく「〜と言った」。',v:['6-3',8]},
+ {type:'choice',id:'i5',tag:'think',q:'「明治という時代」の「という」は？',opts:['名前','中身','話したこと'],ans:0,zh:'叫做“明治”的时代 → 名字。',naru:'名前。時代の名前が「明治」。',v:['6-3',3]},
+ {sec:'1. 長い文を区切る'},
+ {type:'info',tag:'see',q:'3つの手順',html:'<div>①文の最後を見る　②「は・が・を」の前の名詞　③その前のかたまりに［　］</div><div>［江戸幕府が大名を取りしまるためにつくった］<span class="g">法律</span>を、武家諸法度という。<button class="say" data-say="えどばくふが、だいみょうを、とりしまるために、つくった、ほうりつを、ぶけしょはっと、という">🔊</button></div>'},
+ {type:'choice',id:'j1',tag:'think',q:'「江戸幕府が大名を取りしまるためにつくった法律を、武家諸法度という。」<br>武家諸法度は、ひとことで言うと？',opts:['江戸幕府','大名','法律'],ans:2,zh:'武家诸法度是一部法律的名字。',naru:'法律。「Xを、Yという」のX＝法律。',v:['6-4',4]},
+ {type:'choice',id:'j2',tag:'think',hint:'文のはじめの「が」は、かたまりの中かも。',q:'<b>つまずき注意</b><br>上の文で「江戸幕府が」は、何の主語？',opts:['文全体（という）','つくった','取りしまる法律'],ans:1,zh:'「江户幕府が」在修饰部分里，是「つくった」的主语。',naru:'「つくった」の主語。かたまりの中の「が」は、文全体の主語ではない。',v:['6-4',7]},
+ {type:'choice',id:'j3',tag:'boss',q:'「水を温めると、水の中にとけていた空気が、小さなあわになって出てくる。」<br>何が出てくる？',opts:['水','空気','あわの中の水'],ans:1,zh:'出来的是（溶在水里的）空气。',naru:'空気。［水の中にとけていた］空気が、あわになって出てくる。',v:['6-4',6]},
+ {type:'choice',id:'j4',tag:'boss',q:'「植物が、光を使って、でんぷんなどの養分をつくるはたらきを、光合成という。」<br>光合成は、ひとことで言うと？',opts:['植物','養分','はたらき'],ans:2,zh:'光合作用是一种“作用”。',naru:'はたらき。［植物が光を使って養分をつくる］はたらき。',v:['6-4',8]},
+ {type:'order',id:'j5',tag:'do',q:'ならべて、文を作ろう：「わたしが毎朝乗るバスは、7時に来る。」',words:['わたしが','毎朝','乗る','バスは','7時に','来る'],ans:[0,1,2,3,4,5],alts:[[1,0,2,3,4,5]],say:'わたしが、まいあさ、のる、バスは、しちじに、くる',zh:'修饰部分（我每天早上坐的）放在「バス」前面。',naru:'わたしが毎朝乗るバスは、7時に来る。かたまり→名詞→最後。',v:['6-1',6]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野7 つなぐことば　回 701〜
+// 分け問題を、1問ずつの選択問題にする（文が長いので）
+var _sc7=s=>s.items.map((it,k)=>({type:'choice',id:s.id+'_'+k,tag:'think',q:s.q+'<br><b style="font-size:20px">'+it[0]+'</b>'+(it[1]?'<span class="small">（'+it[1]+'）</span>':''),opts:s.labels,ans:it[2],zh:s.zh,hint:s.hint,naru:'<b>'+s.labels[it[2]]+'</b>（'+it[3]+'）。'+s.naru,v:s.v}));
+LESSONS.push({
+ no:701, field:7, label:'第1回', title:'理由と「しかし」をつかむ', sub:'から・ので・ため／が・のに・ても',
+ goal:'<b>今日のゴール</b><br>① 「から・ので・ため」の<span class="n">前</span>が理由だとわかる<br>② 文のあとの「が」は「しかし」とわかる<br>③ 「のに」「ても」の意味がわかる',
+ next:'「雨が降ったら」「雨が降れば」「雨が降ると」。「もし」の言い方は、どうちがう？ → 第2回へ',
+ steps:[
+ {sec:'1. 理由は、どこ？'},
+ {type:'info',tag:'see',q:'理由 → から・ので・ため → 結果',html:`<div style="font-size:19px"><span class="box b1">雨が降った</span><span class="n">から</span>、<span class="box b3">試合は中止になった</span>。<button class="say" data-say="あめがふったから、しあいはちゅうしになった">🔊</button></div><div class="small">中国語は「因为」が文のはじめ。日本語の「から」は理由の<b>おわり</b>。（日语的「から」在原因的后面）</div>`},
+ {type:'choice',id:'a1',tag:'think',q:'<b>熱があるので</b>、きょうは休みます。<br>理由は、どれ？',opts:['熱がある','きょうは休みます','ので'],ans:0,zh:'「ので」前面的部分是原因。',naru:'「ので」の前が理由。熱がある → だから休む。',v:['7-1',3]},
+ {type:'choice',id:'a2',tag:'think',q:'銅は電気を通しやすいので、電線に使われる。<br><b>結果</b>は、どれ？',opts:['銅は電気を通しやすい','電線に使われる','銅'],ans:1,zh:'「ので」后面的部分是结果。',naru:'電線に使われる。「ので」のうしろが結果。',v:['7-1',6]},
+ {type:'choice',id:'a3',tag:'think',q:'教科書やお知らせによく出る、<b>書きことば</b>の理由は？',opts:['から','ので','ため'],ans:2,zh:'书面语多用「ため」。',naru:'ため。「工事のため、通れません」のように、お知らせに多い。',v:['7-1',4]},
+ {type:'choice',id:'a4',tag:'think',q:'台風（　）ため、休校になった。',opts:['の','な','だ'],ans:0,zh:'名词＋の＋ため。',naru:'台風<b>の</b>ため。名詞は「〜のため」「〜なので」「〜だから」。',v:['7-1',5]},
+ {sec:'2. つまずき：「から」は2つある'},
+ ..._sc7({type:'sort',id:'s1',tag:'do',q:'この「から」は、理由？はじまり？',labels:['理由','はじまり'],
+  items:[['疲れたから、帰る','',0,'理由（因为）'],['学校から帰る','',1,'はじまり（从）'],['8時から授業','',1,'はじまり'],['雨だから、行かない','',0,'理由']],
+  hint:'「から」の前が、時間・場所？それとも文？',zh:'时间・地点＋から＝从；句子＋から＝因为。',naru:'前が時間・場所なら「はじまり」、前が文（〜た・〜だ・〜い）なら「理由」。',v:['7-1',7]}),
+ {sec:'3. 「しかし」の「が」'},
+ {type:'choice',id:'b1',tag:'think',q:'問題は難しかった<b>が</b>、答えを書いた。<br>この「が」は？',opts:['だれが（主語）','しかし'],ans:1,zh:'句子＋が＝但是。',naru:'しかし。「難しかった」という文のあとの「が」。',v:['7-2',2]},
+ {type:'choice',id:'b2',tag:'think',q:'田中さん<b>が</b>、黒板に答えを書いた。<br>この「が」は？',opts:['だれが（主語）','しかし'],ans:0,zh:'名词＋が＝主语。',naru:'主語。「田中さん」という名詞のあとの「が」。',v:['7-2',7]},
+ {type:'choice',id:'b3',tag:'think',q:'たくさん勉強した（　）、点が低かった。<br><span class="small">（勉強したから、いい点のはずだったのに…）</span>',opts:['ので','のに','ため'],ans:1,zh:'和预想的不一样，带有遗憾的心情：「のに」（却）。',naru:'のに。思ったことと、ちがった。ざんねんの気持ち。',v:['7-2',4]},
+ {type:'choice',id:'b4',tag:'think',q:'雨が降っ（　）、試合はあります。',opts:['たら','ても','ので'],ans:1,zh:'即使下雨，比赛也照常：「ても」。',naru:'ても。雨が降る場合も、変わらない。',v:['7-2',5]},
+ {type:'choice',id:'b5',tag:'think',q:'何回読ん（　）、意味がわからない。',opts:['でも','ても','だから'],ans:0,zh:'読む → 読んで → 読んでも。',naru:'読ん<b>でも</b>。「読んで」の形に「も」。',v:['7-2',5]},
+ {sec:'4. 解く：文をつなぐ'},
+ {type:'order',id:'o71',tag:'do',q:'ならべて、文をつくろう。<br><span class="small">因为感冒了，所以没去学校。</span>',words:['かぜをひいた','ので','学校を','休んだ'],ans:[0,1,2,3],say:'かぜをひいたので、がっこうをやすんだ',zh:'原因 → ので → 结果。',naru:'かぜをひいた<b>ので</b>、学校を休んだ。理由が先。',hint:'理由が先。「ので」は理由のおわり。',v:['7-1',3]},
+ {type:'choice',id:'c1',tag:'boss',q:'英語は苦手だ<b>が</b>、数学は好きだ。<br>正しいのは？',opts:['英語が好き','数学が好き','どちらも苦手'],ans:1,zh:'「が」＝但是，前后意思相反。',naru:'数学が好き。「苦手だが」の「が」は「しかし」。前と反対。',v:['7-2',7]},
+ {type:'choice',id:'c2',tag:'boss',q:'大雨のため、電車が止まった。<br>電車が止まった<b>理由</b>は？',opts:['大雨','電車','止まった'],ans:0,zh:'「のため」前面是原因。',naru:'大雨。「〜のため」の前が理由。',v:['7-1',3]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:702, field:7, label:'第2回', title:'「もし」と「〜のために」', sub:'と・たら・ば・なら／ために・ように',
+ goal:'<b>今日のゴール</b><br>① 「〜たら」は「〜したあとで」とわかる<br>② 「と」はいつも・かならず、とわかる<br>③ 「ために」と「ように」を使い分けられる',
+ next:'教科書の「したがって」「つまり」「一方」。文のはじめのことばで、次の文がわかる？ → 第3回へ',
+ steps:[
+ {sec:'1. 「たら」は、いつ？'},
+ {type:'info',tag:'see',q:'「〜たら」＝〜したあとで',html:`<div style="font-size:19px">授業が終わっ<span class="n">たら</span>、プリントを出してください。<button class="say" data-say="じゅぎょうがおわったら、プリントをだしてください">🔊</button></div><div class="small">「た」の形でも、昔のことではない。（「〜たら」＝ 了以后／如果）</div>`},
+ {type:'choice',id:'a1',tag:'think',q:'先生「テストが終わったら、このプリントを出してください。」<br>いつ出す？',opts:['テストの前','テストのあと','きのう'],ans:1,zh:'「〜たら」＝做完以后。',naru:'テストのあと。「終わったら」は、これから終わって、そのあと。',v:['7-3',7]},
+ {type:'choice',id:'a2',tag:'think',q:'昼ごはんを食べたら、職員室に来てください。<br>正しいのは？',opts:['もう食べた。だから、すぐ行く','食べたあとで、職員室に行く','食べないで、行く'],ans:1,zh:'「〜たら」不是过去的事。',naru:'食べたあとで行く。「たら」を昔のことだと思わない。',v:['7-3',8]},
+ {type:'choice',id:'a3',tag:'think',q:'水を熱する（　）、100℃でふっとうする。<br><span class="small">いつも、かならず、そうなる</span>',opts:['と','なら','のに'],ans:0,zh:'「と」＝一…就（总是这样）。',naru:'と。理科の決まりのように、いつも、かならずそうなるとき。',v:['7-3',3]},
+ {type:'choice',id:'a4',tag:'think',q:'A：辞書がほしい。<br>B：辞書（　）、図書室にあるよ。',opts:['と','たら','なら'],ans:2,zh:'接对方的话题：「なら」（…的话）。',naru:'なら。「その話なら」と、相手の話を受ける。',v:['7-3',5]},
+ {type:'choice',id:'a5',tag:'think',q:'毎日練習すれ（　）、上手になる。',opts:['ば','と','たら'],ans:0,zh:'する → すれば。',naru:'すれ<b>ば</b>。「ば」は教科書や決まりによく出る。',v:['7-3',5]},
+ {sec:'2. ために？ように？'},
+ {type:'info',tag:'see',q:'目的のことば（为了）',html:`<table class="t"><tr><td><span class="n">ために</span></td><td>する・入る・覚える／名詞＋の</td></tr><tr><td><span class="g">ように</span></td><td>見える・聞こえる・できる・〜ない</td></tr></table><div class="small">大学に入る<b>ために</b>勉強する。　黒板が見える<b>ように</b>前に座る。</div>`},
+ ..._sc7({type:'sort',id:'s1',tag:'do',q:'（　）に入るのは「ために」？「ように」？',labels:['ために','ように'],
+  items:[['合格する（　）','',0,'自分ですること'],['忘れない（　）','',1,'〜ない の形'],['黒板が見える（　）','',1,'見える'],['健康の（　）','',0,'名詞＋の']],
+  hint:'前が「見える・できる・〜ない」なら「ように」。',zh:'可能形・无意志动词・ない形 → ように；自己决定做的事 → ために。',naru:'自分で決めてすること → ために。見える・できる・〜ない → ように。',v:['7-4',5]}),
+ {type:'choice',id:'b1',tag:'think',q:'正しい文は？',opts:['黒板が見えるために、前に座る。','黒板が見えるように、前に座る。'],ans:1,zh:'「見える」不是自己能决定的，所以用「ように」。',naru:'見える<b>ように</b>。「見える」は自分で決めてすることではない。',v:['7-4',7]},
+ {type:'choice',id:'b2',tag:'think',q:'電車が遅れた<b>ため</b>、遅刻した。<br>この「ため」は？',opts:['理由','目的'],ans:0,zh:'「〜たため」多表示原因。',naru:'理由。「遅れた」は、もう起きたこと。',v:['7-4',6]},
+ {type:'choice',id:'b3',tag:'think',q:'結果を調べる<b>ため</b>、グラフをかく。<br>この「ため」は？',opts:['理由','目的'],ans:1,zh:'「调查」是接下来要做的事 → 目的。',naru:'目的。「調べる」は、これからすること。',v:['7-4',6]},
+ {sec:'3. 解く'},
+ {type:'order',id:'o72',tag:'do',q:'ならべて、文をつくろう。<br><span class="small">为了不忘记，记下来。</span>',words:['忘れない','ように','メモ','する'],ans:[0,1,2,3],say:'わすれないように、メモする',zh:'ない形＋ように。',naru:'忘れない<b>ように</b>、メモする。',hint:'「〜ない」のあとは「ように」。',v:['7-4',4]},
+ {type:'choice',id:'c1',tag:'boss',q:'わからなかったら、聞いてください。<br>正しいのは？',opts:['わからないときは、聞く','わかったら、聞く','聞いてはいけない'],ans:0,zh:'「〜たら」＝如果。',naru:'わからないとき、聞く。この「たら」は「もし」の意味。',v:['7-3',4]},
+ {type:'choice',id:'c2',tag:'boss',q:'みんなに聞こえる（　）、大きい声で話してください。',opts:['ために','ように','から'],ans:1,zh:'聞こえる（听得见）→ ように。',naru:'聞こえる<b>ように</b>。先生がよく言う言い方。',v:['7-4',4]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:703, field:7, label:'第3回', title:'教科書の文を、つなぐことばで読む', sub:'したがって・つまり・一方・たとえば',
+ goal:'<b>今日のゴール</b><br>① 文のはじめのことばで、次の文がわかる<br>② 「一方」を見たら、くらべる2つをさがす<br>③ 長い文を、つなぐことばで2つに分けて読む',
+ next:'つなぐことばで、教科書が読める。では、先生の「〜ておいてください」は？ → 分野8へ',
+ steps:[
+ {sec:'1. 文のはじめの、道しるべ'},
+ {type:'info',tag:'see',q:'つなぐことば → 次に来るもの',html:`<table class="t"><tr><td class="n">したがって</td><td>結果（因此）</td></tr><tr><td class="n">つまり</td><td>同じことの言いかえ（也就是说）</td></tr><tr><td class="n">一方</td><td>くらべる相手（另一方面）</td></tr><tr><td class="n">しかし</td><td>前と反対（但是）</td></tr><tr><td class="n">たとえば</td><td>例（例如）</td></tr></table>`},
+ {type:'choice',id:'a1',tag:'think',q:'「<b>したがって</b>、」のあとに来るのは？',opts:['例','結果','反対のこと'],ans:1,zh:'「したがって」＝因此。',naru:'結果。「だから」の書きことば。',v:['7-5',3]},
+ {type:'choice',id:'a2',tag:'think',q:'植物は、光で養分をつくる。<b>つまり</b>、＿＿。',opts:['光合成をする','動物は光を使わない','たとえば、さくら'],ans:0,zh:'「つまり」后面是换一种说法，内容相同。',naru:'光合成をする。「つまり」のあとは、同じことの言いかえ。',v:['7-5',2]},
+ {type:'choice',id:'a3',tag:'think',q:'都市は人口が増えた。<b>一方</b>、村は人口が＿＿。',opts:['増えた','減った','都市だ'],ans:1,zh:'「一方」＝另一方面，用来比较。',naru:'減った。「一方」は、くらべる。前と反対のことが来ることが多い。',v:['7-5',8]},
+ {sec:'2. つまずき：「一方」は中国語とちがう'},
+ {type:'choice',id:'b1',tag:'think',q:'日本海側は、冬に雪が多い。<b>一方</b>、太平洋側は晴れの日が多い。<br>この「一方」の意味は？',opts:['一つの側だけ','それとくらべて、もう一つは','一人の人'],ans:1,zh:'日语句首的「一方」＝另一方面，不是汉语的「一方（一边）」。',naru:'それとくらべて、もう一つは。日本海側と太平洋側をくらべている。',v:['7-5',7]},
+ {type:'choice',id:'b2',tag:'think',q:'兄は背が高い<b>のに対して</b>、弟は低い。<br>何と何をくらべている？',opts:['兄と弟','背と高い','兄と背'],ans:0,zh:'「に対して」＝与…相对。',naru:'兄と弟。「〜に対して」は、文の中でくらべる。',v:['7-5',4]},
+ {sec:'3. 手を動かす：どれが入る？'},
+ ..._sc7({type:'sort',id:'s1',tag:'do',q:'（　）に入るのは？',labels:['したがって','つまり','一方'],
+  items:[['x＋3＝5。（　）、x＝2。','',0,'結果'],['鉄は磁石につく。（　）、アルミニウムはつかない。','',2,'くらべる'],['毎日5時に起きて走る。（　）、早起きの習慣がある。','',1,'言いかえ']],
+  hint:'うしろは、結果？言いかえ？くらべる相手？',zh:'结果 → したがって；换句话说 → つまり；比较 → 一方。',naru:'結果→したがって、言いかえ→つまり、くらべる→一方。',v:['7-5',6]}),
+ {sec:'4. 解く：長い文を読む'},
+ {type:'choice',id:'c1',tag:'boss',q:'人口が増えたため、新しい学校ができた。<br>新しい学校ができた<b>理由</b>は？',opts:['人口が増えた','学校が新しい','ため'],ans:0,zh:'「ため」前面是原因。',naru:'人口が増えた。つなぐことばで2つに分けると読みやすい。',v:['7-1',6]},
+ {type:'choice',id:'c2',tag:'boss',q:'この実験は時間がかかるが、結果はおもしろい。<br>筆者の言いたいことに近いのは？',opts:['時間がかかるから、やめたほうがいい','時間はかかるけれど、おもしろい','時間がかからない'],ans:1,zh:'「が」后面常是作者想说的重点。',naru:'「が（しかし）」のうしろに、言いたいことが来ることが多い。',v:['7-2',6]},
+ {type:'choice',id:'c3',tag:'boss',q:'三角形の角の和は180°である。<b>したがって</b>、2つの角が50°と70°なら、残りの角は＿＿。',opts:['60°','120°','180°'],ans:0,zh:'180−50−70＝60。',naru:'60°。「したがって」のあとに、計算の結果が来る。',v:['7-5',3]},
+ {type:'order',id:'o73',tag:'do',q:'ならべて、文をつくろう。<br><span class="small">另一方面，太平洋一侧晴天多。</span>',words:['一方、','太平洋側は','晴れの日が','多い'],ans:[0,1,2,3],say:'いっぽう、たいへいようがわは、はれのひがおおい',zh:'「一方」放在句子开头。',naru:'<b>一方</b>、太平洋側は晴れの日が多い。',hint:'つなぐことばは、文のはじめ。',v:['7-5',4]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野8 先生の指示を聞く　回 801〜
+// 分け問題を、1問ずつの選択問題にする（文が長いので）
+var _sc8=s=>s.items.map((it,k)=>({type:'choice',id:s.id+'_'+k,tag:'think',q:s.q+'<br><b style="font-size:20px">'+it[0]+'</b>'+(it[1]?'<span class="small">（'+it[1]+'）</span>':''),opts:s.labels,ans:it[2],zh:s.zh,hint:s.hint,naru:'<b>'+s.labels[it[2]]+'</b>（'+it[3]+'）。'+s.naru,v:s.v}));
+LESSONS.push({
+ no:801, field:8, label:'第1回', title:'先生の指示を聞きわける', sub:'〜てください・〜ないでください・〜ておいてください',
+ goal:'<b>今日のゴール</b><br>① 「て」の前の動詞で、<span class="n">すること</span>がわかる<br>② さいごの「ない」で、<span class="g">してはいけない</span>がわかる<br>③ 「〜といて」「〜どいて」を「〜ておいて」にもどせる',
+ next:'プリントに「携帯電話を使わないこと」。この「こと」は？ → 第2回へ',
+ steps:[
+ {sec:'1. ての形をもどす'},
+ {type:'info',tag:'see',q:'ての形 → 辞書の形',html:`<table class="t"><tr><td>書いて</td><td>→ 書く</td><td><button class="say" data-say="かいて">🔊</button></td></tr><tr><td>読んで</td><td>→ 読む</td><td><button class="say" data-say="よんで">🔊</button></td></tr><tr><td>出して</td><td>→ 出す</td><td><button class="say" data-say="だして">🔊</button></td></tr><tr><td>開いて</td><td>→ 開く</td><td><button class="say" data-say="ひらいて">🔊</button></td></tr></table><div class="small">「〜てください」＝ 请…</div>`},
+ {type:'choice',id:'a1',tag:'think',q:'「教科書を<b>開いて</b>ください。」<br>何をする？',opts:['教科書を開く','教科書を書く','教科書を閉じる'],ans:0,zh:'開いて ← 開く（打开）。',naru:'開く。「開いて」は「開く」のての形。',v:['8-1',3]},
+ {type:'choice',id:'a2',tag:'think',q:'「プリントを<b>出して</b>ね。」<br>何をする？',opts:['プリントを出す','プリントを読む','何もしない'],ans:0,zh:'先生常省略「ください」，意思一样。',naru:'出す。先生は「ください」を言わないこともある。',v:['8-1',3]},
+ {sec:'2. さいごの「ない」'},
+ ..._sc8({type:'sort',id:'s1',tag:'do',q:'すること？してはいけないこと？',labels:['する','してはいけない'],
+  items:[['立ってください','',0,'立つ'],['辞書を使わないでください','',1,'使わない'],['まだ見ないでください','',1,'見ない'],['となりの人とくらべてみましょう','',0,'くらべる'],['ペンで書かないで','',1,'書かない']],
+  hint:'さいごに「ないで」がある？',zh:'「〜ないでください」＝请不要…',naru:'「〜ないでください」「〜ないで」は、してはいけない。',v:['8-1',4]}),
+ {type:'choice',id:'a3',tag:'think',q:'先生「名前を書いてください。でも、まだ問題は見ないでください。」<br>いま、してはいけないことは？',opts:['名前を書く','問題を見る','先生の話を聞く'],ans:1,zh:'「見ないでください」＝请不要看。',naru:'問題を見る。「ないでください」がある方。',v:['8-1',7]},
+ {type:'choice',id:'a4',tag:'think',q:'「ここに書か……」まで聞こえた。どうする？',opts:['すぐ書く','さいごまで聞いてから動く'],ans:1,zh:'日语的意思在句末才决定。',naru:'さいごまで聞く。「書かないでください」かもしれない。',v:['8-1',8]},
+ {sec:'3. 「〜ておいて」'},
+ {type:'choice',id:'b1',tag:'think',q:'「あしたまでに、教科書を読ん<b>でおいて</b>ください。」<br>いつ読む？',opts:['いま、授業で','あしたの授業の前に'],ans:1,zh:'「〜ておく」＝预先做好。',naru:'授業の前に。「〜ておく」は、前もって準備としてする。',v:['8-2',3]},
+ {type:'choice',id:'b2',tag:'think',q:'「窓を開け<b>ておいて</b>ください。」<br>窓は？',opts:['開けたままにする','閉める'],ans:0,zh:'「〜ておく」也表示保持状态（开着）。',naru:'開けたまま。「〜ておく」は、そのままにする。',v:['8-2',4]},
+ {type:'choice',id:'b3',tag:'think',q:'「この問題、やっ<b>といて</b>ね。」<br>「やっといて」は？',opts:['やっておいて','やらないで','やってみて'],ans:0,zh:'口语：〜ておいて → 〜といて。',naru:'やっておいて。「とい・どい」が聞こえたら「ておい」にもどす。',v:['8-2',8]},
+ {type:'choice',id:'b4',tag:'think',q:'「金曜日<b>までに</b>出してください。」<br>正しいのは？',opts:['金曜日か、その前に出す','金曜日まで、ずっと出す','土曜日に出す'],ans:0,zh:'「までに」＝截止到。',naru:'金曜日か、その前。「までに」は、その日がしめきり。',v:['8-2',6]},
+ {sec:'4. 解く'},
+ {type:'order',id:'o81',tag:'do',q:'ならべて、先生の指示をつくろう。<br><span class="small">请在明天之前读好。</span>',words:['あしたまでに','読んで','おいて','ください'],ans:[0,1,2,3],say:'あしたまでに、よんでおいてください',zh:'までに → て形 → おいて → ください。',naru:'あしたまでに、読ん<b>でおいて</b>ください。',hint:'「いつまでに」が先。',v:['8-2',3]},
+ {type:'choice',id:'c1',tag:'boss',q:'先生「グループで話し合っ<b>てみましょう</b>。」<br>何をする？',opts:['グループで話し合う','話してはいけない','家で話す'],ans:0,zh:'「〜てみましょう」＝试试吧。',naru:'話し合う。「〜てみましょう」は、ためしに、やろう。',v:['8-1',5]},
+ {type:'choice',id:'c2',tag:'boss',q:'先生「あさってまでに、この問題をやっといてね。それから、電気はつけといていいよ。」<br>電気は？',opts:['消す','つけたままでいい'],ans:1,zh:'つけといて＝开着就行。',naru:'つけたままでいい。「つけといて」＝つけておいて。',v:['8-2',7]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:802, field:8, label:'第2回', title:'決まりの文を読む', sub:'〜てはいけない・〜なければならない・〜こと',
+ goal:'<b>今日のゴール</b><br>① 禁止（<span class="n">不可以</span>）と、ぜったいする（<span class="g">必须</span>）を分けられる<br>② 「〜こと」「〜ないこと」の決まりが読める<br>③ 「ない」が2つで「する」とわかる',
+ next:'「板書を写す」「範囲」「締切」。授業で毎日聞くことば → 第3回へ',
+ steps:[
+ {sec:'1. 3つに分ける'},
+ {type:'info',tag:'see',q:'言い方の表',html:`<table class="t"><tr><th></th><th>不可以</th><th>必须</th></tr><tr><td>ていねい</td><td>〜てはいけません</td><td>〜なければなりません</td></tr><tr><td>決まり</td><td>〜ないこと・〜禁止</td><td>〜こと・必ず〜</td></tr><tr><td>話す</td><td>〜ちゃだめ</td><td>〜なきゃ・〜ないと</td></tr></table><div class="small">〜なくてもいい ＝ 不必（しなくて大丈夫）</div>`},
+ ..._sc8({type:'sort',id:'s1',tag:'do',q:'しては、いけない？　ぜったい、する？　しなくていい？',labels:['不可以','必须','不必'],
+  items:[['廊下を走ってはいけない','',0,'禁止'],['レポートを出さなければならない','',1,'ぜったい出す'],['名前を必ず書くこと','',1,'ぜったい書く'],['携帯電話を使わないこと','',0,'禁止'],['教科書を持ってこなくてもいい','',2,'しなくていい'],['あした早く起きなきゃ','',1,'ぜったい起きる']],
+  hint:'「〜なければ」「〜なきゃ」「〜こと」は必须。「〜ないこと」は不可以。',zh:'〜ないこと＝不可以；〜こと＝必须；〜なくてもいい＝不必。',naru:'「〜こと」と「〜ないこと」で、意味が反対になる。',v:['8-3',5]}),
+ {sec:'2. つまずき：「ない」が2つ'},
+ {type:'choice',id:'a1',tag:'think',q:'レポートを出さ<b>なければならない</b>。<br>レポートは？',opts:['出す','出さない','どちらでもいい'],ans:0,zh:'「なければならない」有两个「ない」，意思是“必须”。',naru:'出す。「ない」が2つ（なければ＋ならない）で「する」。',v:['8-3',7]},
+ {type:'choice',id:'a2',tag:'think',q:'8時半までに来<b>なくてはいけない</b>。<br>正しいのは？',opts:['8時半までに、ぜったい来る','来なくてもいい','来てはいけない'],ans:0,zh:'「なくてはいけない」＝必须。',naru:'ぜったい来る。「なくては・なきゃ・ないと」も必须。',v:['8-3',4]},
+ {type:'choice',id:'a3',tag:'think',q:'答えは、えんぴつで書か<b>なくてもよい</b>。<br>正しいのは？',opts:['えんぴつで書かなければならない','ペンで書いても大丈夫','書いてはいけない'],ans:1,zh:'「なくてもよい」＝不必。',naru:'ペンでも大丈夫。「〜なくてもいい」は、しなくて大丈夫。',v:['8-3',6]},
+ {sec:'3. 試験の注意を読む'},
+ {type:'info',tag:'see',q:'試験の注意',html:`<div style="font-size:17px;line-height:1.8">1．解答用紙に名前を必ず書くこと。<br>2．携帯電話は使わないこと。<br>3．試験中は、席を立ってはいけない。<br>4．問題用紙は持ち帰ってもよい。</div><div class="small">解答用紙＝答题纸　問題用紙＝试题纸　持ち帰る＝带回家</div>`},
+ {type:'choice',id:'b1',tag:'think',q:'1〜4で、<b>ぜったいにすること</b>は？',opts:['名前を書く','携帯電話を使う','席を立つ'],ans:0,zh:'「必ず〜こと」＝必须。',naru:'名前を書く。「必ず書くこと」。',v:['8-3',2]},
+ {type:'choice',id:'b2',tag:'think',q:'携帯電話は？',opts:['使ってもいい','使ってはいけない','使わなければならない'],ans:1,zh:'「使わないこと」＝不可以用。',naru:'使ってはいけない。「〜ないこと」は禁止。',v:['8-3',3]},
+ {type:'choice',id:'b3',tag:'think',q:'問題用紙は？',opts:['持ち帰ってはいけない','持ち帰ってもいい','必ず持ち帰る'],ans:1,zh:'「〜てもよい」＝可以。',naru:'持ち帰ってもいい。「〜てもよい」＝してもいい。',v:['8-3',5]},
+ {sec:'4. 解く'},
+ {type:'order',id:'o82',tag:'do',q:'ならべて、決まりの文をつくろう。<br><span class="small">考试中不可以说话。</span>',words:['試験中は','話して','は','いけません'],ans:[0,1,2,3],say:'しけんちゅうは、はなしてはいけません',zh:'て形＋は＋いけません。',naru:'試験中は、話し<b>てはいけません</b>。',hint:'「て」のあとに「は」。',v:['8-3',3]},
+ {type:'choice',id:'c1',tag:'boss',q:'体育の時間は、体操服を着なければならない。<br>体操服は？',opts:['着なくてもいい','着てはいけない','ぜったい着る'],ans:2,zh:'必须穿运动服。',naru:'ぜったい着る。',v:['8-3',8]},
+ {type:'choice',id:'c2',tag:'boss',q:'プリント「宿題は、金曜日までに提出すること。」<br>正しいのは？',opts:['金曜日までに出さなければならない','金曜日に出してはいけない','出さなくてもいい'],ans:0,zh:'「〜こと」＝必须。',naru:'金曜日までに出さなければならない。',v:['8-3',6]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:803, field:8, label:'第3回', title:'授業のことばと、聞き返し', sub:'板書・提出・締切・範囲／もう一度お願いします',
+ goal:'<b>今日のゴール</b><br>① 先生の話から「何を・いつまでに・どこから」を聞きとる<br>② 「写す」の意味がわかる<br>③ わからないとき、聞き返せる',
+ next:'先生の話はわかる。では、テストの問題文「誤っているものをすべて選べ」は？ → 分野9へ',
+ steps:[
+ {sec:'1. 授業のことば'},
+ ..._sc8({type:'sort',id:'s1',tag:'do',q:'ことばと意味を合わせよう',labels:['すわる','テストに出る所','出す日のさいご','先生に出す'],
+  items:[['着席','ちゃくせき',0,'坐下'],['範囲','はんい',1,'范围'],['締切','しめきり',2,'截止'],['提出','ていしゅつ',3,'提交']],
+  hint:'第4章のスライドを見よう。',zh:'着席＝坐下　範囲＝范围　締切＝截止　提出＝提交',naru:'着席・範囲・締切・提出は、毎日の授業で聞くことば。',v:['8-4',4]}),
+ {type:'choice',id:'a1',tag:'think',q:'「プリントを配ります。後ろに<b>回して</b>ください。」<br>どうする？',opts:['1枚とって、後ろの人にわたす','ぜんぶ自分がもらう','先生に返す'],ans:0,zh:'往后传。',naru:'1枚とって、後ろの人にわたす。',v:['8-4',3]},
+ {sec:'2. つまずき：「写す」'},
+ {type:'choice',id:'a2',tag:'think',q:'「板書を<b>写して</b>ください。」<br>何をする？',opts:['自分の考えを書く','黒板の字を、そのままノートに書く','黒板の写真をとる'],ans:1,zh:'日语「写す」＝抄，不是汉语「写」的意思。',naru:'そのままノートに書く（抄）。自分で考えて書くのは「書く」。',v:['8-4',7]},
+ {sec:'3. 何を・いつまでに・どこから'},
+ {type:'info',tag:'see',q:'先生の話',html:`<div style="font-size:17px;line-height:1.8">「来週の水曜日に小テストをします。範囲は、教科書の52ページから60ページまで。それから、このプリントは、あさってまでに提出してください。」<button class="say" data-say="らいしゅうのすいようびに、しょうテストをします。はんいは、きょうかしょの、ごじゅうにページから、ろくじゅっページまで。それから、このプリントは、あさってまでに、ていしゅつしてください。">🔊</button></div>`},
+ {type:'choice',id:'b1',tag:'think',q:'小テストは、いつ？',opts:['あさって','来週の水曜日','きょう'],ans:1,zh:'下周三。',naru:'来週の水曜日。',v:['8-4',6]},
+ {type:'choice',id:'b2',tag:'think',q:'小テストの範囲は？',opts:['52〜60ページ','あさって','プリント'],ans:0,zh:'范围＝考试会出的部分。',naru:'52〜60ページ。「範囲は〜から〜まで」。',v:['8-4',6]},
+ {type:'choice',id:'b3',tag:'think',q:'プリントは、いつまでに出す？',opts:['来週の水曜日','あさって','出さなくていい'],ans:1,zh:'「あさってまでに」＝后天之前。',naru:'あさってまでに。',v:['8-4',6]},
+ {sec:'4. 聞き返す'},
+ {type:'choice',id:'c1',tag:'think',q:'先生の話がわからなかった。先生「わかりましたか。」<br>何と言う？',opts:['はい。','すみません、もう一度お願いします。','さようなら。'],ans:1,zh:'不懂的时候不要说「はい」。',naru:'「すみません、もう一度お願いします。」わからないのに「はい」と言わない。',v:['8-5',7]},
+ {type:'choice',id:'c2',tag:'think',q:'「字数」ということばがわからない。何と言う？',opts:['「字数」って、どういう意味ですか。','字数ですか、わかりました。','もう少しゆっくり話してください。'],ans:0,zh:'「〜って、どういう意味ですか」＝…是什么意思？',naru:'「〜って、どういう意味ですか」。どこがわからないかを言う。',v:['8-5',3]},
+ {type:'order',id:'o83',tag:'do',q:'ならべて、聞いてみよう。<br><span class="small">可以用词典吗？</span>',words:['辞書を','使っても','いいですか'],ans:[0,1,2],say:'じしょをつかってもいいですか',zh:'て形＋もいいですか＝可以…吗？',naru:'辞書を使っ<b>てもいいですか</b>。',hint:'「〜ても」＋「いいですか」。',v:['8-5',4]},
+ {type:'choice',id:'c3',tag:'boss',q:'先生の話が速くて、ページが聞きとれなかった。いちばんいいのは？',opts:['何も言わない','すみません、何ページですか。','となりの人のノートを写す'],ans:1,zh:'说出不懂的地方。',naru:'「すみません、何ページですか。」わからない所を言うと、先生はすぐ答えられる。',v:['8-5',6]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野9 問題文を読む　回 901〜903
+LESSONS.push({
+ no:901, field:9, label:'第1回', title:'何をする問題？', sub:'求めよ・選べ・説明せよ／正しいもの・誤っているもの・すべて',
+ goal:'<b>今日のゴール</b><br>① 問題文の<span class="n">最後の動詞</span>で、することがわかる<br>② 「〜よ・〜べ」は「〜なさい」と同じ<br>③ ○か×か、いくつ選ぶかを読み落とさない',
+ next:'「下線部①『彼は顔を曇らせた』とあるが、それはなぜか。」　この「とあるが」はどういう意味？ → 第2回へ',
+ steps:[
+ {sec:'1. 最後の動詞を見る'},
+ {type:'info',tag:'see',q:'問題文の「すること」は、最後にある',html:`<table class="t">
+  <tr><th>問題の最後</th><th>すること</th></tr>
+  <tr><td>求めよ・計算せよ</td><td>数や式を出す</td></tr>
+  <tr><td>選べ</td><td>ア・イ などの記号を書く</td></tr>
+  <tr><td>説明せよ・述べよ</td><td><b>文</b>で書く</td></tr>
+  <tr><td>書け・記せ</td><td>ことばや字を書く</td></tr></table>
+  <div class="naru">「〜よ」「〜べ」「〜け」は、テストのかたい命令。「〜なさい」と同じ意味。<button class="say" data-say="もとめよ、えらべ、かけ">🔊</button></div>
+  <div class="small">求めよ＝求出　選べ＝选择　説明せよ＝说明　述べよ＝论述</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'「<b>求めよ</b>」は、どの動詞の命令？',opts:['求める','求む','求まる'],ans:0,
+  zh:'求めよ 是 求める 的命令形（考试用语）。',naru:'求める → 求め<span class="n">よ</span>。「求めなさい」と同じ意味。',v:['9-1',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「<b>選べ</b>」は、どの動詞の命令？',opts:['選べる','選ぶ','選ばれる'],ans:1,
+  zh:'選べ 是 選ぶ 的命令形。',naru:'選ぶ → 選<span class="n">べ</span>。書く → 書け、示す → 示せ も同じ形。',v:['9-1',3]},
+ {type:'sort',id:'s1',tag:'do',q:'することは？　ボタンを押して分けよう。',labels:['数を出す','記号を書く','文で書く'],
+  items:[['求めよ','',0,'数を出す'],['選べ','',1,'記号を書く'],['述べよ','',2,'文で書く'],['計算せよ','',0,'数を出す'],['説明せよ','',2,'文で書く'],['記号で答えよ','',1,'記号を書く']],
+  hint:'最後の動詞を見よう。「説明」「述べる」は、ことばで伝えること。',zh:'看最后的动词：求/计算→算出数；选→写符号；说明/论述→写句子。',naru:'最後の動詞で、答え方が決まる。',v:['9-1',4]},
+ {type:'choice',id:'c3',tag:'think',q:'<span class="box b2">つまずき</span>「理由を<b>説明せよ</b>」。どう答える？',opts:['ア・イ などの記号だけ書く','ことばを一つだけ書く','文で書く（「〜から。」など）'],ans:2,
+  zh:'「説明せよ」要写完整的句子，不能只写一个词。',naru:'「説明せよ」「述べよ」は<b>文</b>で書く。ことば一つだけでは、点がもらえないことがある。',v:['9-1',7]},
+ {sec:'2. ○を選ぶ？×を選ぶ？　いくつ？'},
+ {type:'choice',id:'c4',tag:'think',q:'「<b>誤っているもの</b>」の意味は？',opts:['正しいもの','まちがっているもの','むずかしいもの'],ans:1,
+  zh:'誤っている＝错误的。',naru:'誤っている（あやまっている）＝まちがっている。×を選ぶ。<button class="say" data-say="あやまっている">🔊</button>',v:['9-2',3]},
+ {type:'choice',id:'c5',tag:'think',q:'<span class="box b2">つまずき</span>テストの「<b>適当なもの</b>を選べ」。「適当な」の意味は？',opts:['いいかげんな','合っている','かんたんな'],ans:1,
+  zh:'考试中的「適当な」＝恰当的、正确的，不是“马虎”。',naru:'会話の「適当」は「いいかげん」の意味もある。でもテストの「適当な」は「合っている」。',v:['9-2',3]},
+ {type:'choice',id:'c6',tag:'think',q:'「あてはまるものを<b>すべて</b>選べ」。いくつ選ぶ？',opts:['かならず 1つ','かならず 2つ','あてはまるもの全部（いくつかは書いていない）'],ans:2,
+  zh:'すべて＝全部。数量没有写，要一个一个确认。',naru:'「すべて」は、1つのことも、3つのこともある。選択肢を一つずつ全部たしかめる。',v:['9-2',4]},
+ {sec:'3. 解く：問題文を読んで答える'},
+ {type:'choice',id:'b1',tag:'boss',q:'次のうち、偶数<b>でない</b>ものを<b>すべて</b>選べ。<br>ア 4　イ 7　ウ 10　エ 15',opts:['ア','イ','イ・エ','ア・ウ'],ans:2,
+  zh:'偶数でない＝不是偶数（奇数）。すべて＝全部。',naru:'7 と 15 は奇数。「でない」と「すべて」に丸をつけて読む。',v:['9-2',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'次のうち、<b>正しいもの</b>を一つ選べ。<br>ア 3は偶数　イ 6は奇数　ウ 8は偶数　エ 9は偶数',opts:['ア','イ','ウ','エ'],ans:2,
+  zh:'正しいもの＝正确的。',naru:'ウ。8 は偶数。',v:['9-2',2]},
+ {type:'choice',id:'b3',tag:'boss',q:'「<b>適当でないもの</b>を<b>二つ</b>選べ」。何を、いくつ選ぶ？',opts:['合っているものを 1つ','合っていないものを 2つ','合っているものを 2つ'],ans:1,
+  zh:'適当でない＝不恰当（×），二つ＝两个。',naru:'「適当でない」＝×。「二つ」＝2つ。',v:['9-2',8]},
+ {type:'choice',id:'b4',tag:'boss',q:'「次の文章を読んで、下線部の理由を三十字以内で<b>説明せよ</b>。」　すること は？',opts:['下線部をそのまま書き写す','下線部の理由を、文で書く（30字まで）','ア〜エから記号を選ぶ'],ans:1,
+  zh:'从后往前读：说明→写句子；理由→写原因；三十字以内→30字以内。',naru:'後ろから読む：説明せよ（文で書く）→ 下線部の理由を（何を）→ 三十字以内で（どうやって）。',v:['9-1',5]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:902, field:9, label:'第2回', title:'長い問題文を区切る', sub:'下線部・傍線部／〜とあるが／〜について・〜とは',
+ next:'「三十字以内で答えよ」。30字ちょうどはいい？ 「20歳未満」に20歳は入る？ → 第3回へ',
+ goal:'<b>今日のゴール</b><br>① 下線部・傍線部・波線部がわかる<br>② 「〜とあるが」＝「〜と書いてあるが」（「しかし」ではない）<br>③ 長い問題文を「場所｜問い｜すること」に区切る',
+ steps:[
+ {sec:'1. 線の名前'},
+ {type:'info',tag:'see',q:'本文に引いた線の名前',html:`<table class="t">
+  <tr><td><b>下線部</b><br><span class="small" style="white-space:nowrap">かせんぶ</span></td><td>横書き・文字の下の線</td><td><button class="say" data-say="かせんぶ">🔊</button></td></tr>
+  <tr><td><b>傍線部</b><br><span class="small" style="white-space:nowrap">ぼうせんぶ</span></td><td>縦書き・文字の横の線（国語に多い）</td><td><button class="say" data-say="ぼうせんぶ">🔊</button></td></tr>
+  <tr><td><b>波線部</b><br><span class="small" style="white-space:nowrap">はせんぶ</span></td><td>波の形の線</td><td><button class="say" data-say="はせんぶ">🔊</button></td></tr></table>
+  <div class="small">下線部＝划线部分　傍线＝竖排文字旁边的线　波线＝波浪线</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'縦書きの文で、文字の<b>横</b>に引いた線は？',opts:['下線部','傍線部','波線部'],ans:1,
+  zh:'竖排文字旁边的线叫「傍線」。',naru:'傍線部（ぼうせんぶ）。国語のテストによく出る。',v:['9-3',3]},
+ {sec:'2. 「とあるが」「について」'},
+ {type:'choice',id:'c2',tag:'think',q:'「下線部①『彼は顔を曇らせた』<b>とある</b>が、それはなぜか。」　「とある」の意味は？',opts:['と書いてある','がある（有）','と言った'],ans:0,
+  zh:'〜とある＝文中写着〜。',naru:'「〜とある」＝本文に「〜」と書いてある。',v:['9-3',4]},
+ {type:'choice',id:'c3',tag:'think',q:'<span class="box b2">つまずき</span>「〜とある<b>が</b>、それはなぜか。」　この「が」は？',opts:['しかし（反対のことが来る）','話を始める「が」（反対ではない）','主語の「が」'],ans:1,
+  zh:'这里的「が」不是“但是”，只是引出问题。',naru:'「本文に〜と書いてある。それについて聞く」の「が」。反対の話は来ない。',v:['9-3',8]},
+ {type:'choice',id:'c4',tag:'think',q:'「『時は金なり』<b>とは、どういうことか</b>。」　何を聞いている？',opts:['理由','意味','場所'],ans:1,
+  zh:'〜とはどういうことか＝〜是什么意思。',naru:'「〜とは、どういうことか」は、意味を聞いている。',v:['9-3',5]},
+ {type:'choice',id:'c5',tag:'think',q:'「筆者がそう感じた<b>のはなぜか</b>。」　何を聞いている？',opts:['理由','意味','読み方'],ans:0,
+  zh:'なぜか＝为什么（问理由）。',naru:'「なぜか」は理由を聞いている。',v:['9-3',5]},
+ {type:'choice',id:'c6',tag:'think',q:'「江戸時代の鎖国<b>について</b>、その目的を説明せよ。」　「について」の意味は？',opts:['〜のことを（关于）','〜のために','〜によって'],ans:0,
+  zh:'について＝关于。',naru:'「〜について」＝そのことを。鎖国の目的を文で書く。',v:['9-3',5]},
+ {sec:'3. 区切って読む'},
+ {type:'order',id:'o902',tag:'do',q:'問題文を「場所 → 問い → すること」の順に並べよう。',words:['傍線部A「春が来た」とあるが、','筆者がそう感じたのはなぜか。','三十字以内で答えよ。'],ans:[0,1,2],
+  zh:'顺序：位置 → 问题 → 要做的事。',naru:'場所（傍線部A）｜問い（なぜか）｜すること（三十字以内で答える）。「とあるが、」と「。」で区切れる。',hint:'「とあるが、」で終わるかたまりが、いちばん前。',v:['9-3',6]},
+ {type:'choice',id:'c7',tag:'think',q:'<span class="box b2">つまずき</span>「本文中から十字で<b>抜き出せ</b>。」　どう答える？',opts:['自分のことばで、10字で書く','本文の字を、そのまま10字写す','10字より長く書く'],ans:1,
+  zh:'抜き出す＝从原文中摘出（原封不动地抄写）。',naru:'「抜き出せ」「本文中から」は、本文の字を<b>そのまま</b>写す。',v:['9-3',7]},
+ {type:'choice',id:'b1',tag:'boss',q:'「下線部②『それ』とは、何を<b>指す</b>か。」　何を聞いている？',opts:['理由','「それ」が表しているもの','読み方'],ans:1,
+  zh:'指す＝指（代词指的是什么）。',naru:'「何を指すか」は、「それ」「これ」が表すものを聞いている。',v:['9-3',7]},
+ {type:'choice',id:'b2',tag:'boss',q:'「波線部の<b>読み</b>を、ひらがなで書け。」　すること は？',opts:['意味を書く','読み方を、ひらがなで書く','漢字で書く'],ans:1,
+  zh:'読み＝读音。',naru:'読み方を、ひらがなで書く。',v:['9-3',9]},
+ {type:'choice',id:'b3',tag:'boss',q:'「環境問題について、筆者の考えを八十字<b>以内</b>で述べよ。」　ちょうど80字の答えは？',opts:['よい','だめ（79字まで）'],ans:0,
+  zh:'以内 包含这个数。',naru:'以内は、その数が入る。80字ちょうどはよい。81字はだめ。',v:['9-4',3]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:903, field:9, label:'第3回', title:'数の言い方と、条件', sub:'以上・以下・未満・割／ただし・〜とする',
+ goal:'<b>今日のゴール</b><br>① 以上・以下・以内は その数が<span class="g">入る</span>、未満・より・こえる は<span class="n">入らない</span><br>② 1割＝10％、3割引＝30％安い<br>③ 「ただし」「〜とする」の条件を守って答える',
+ next:'問題は読めた。答えを書くとき「でも、すごく大事だと思う。」と書いていい？ → 分野11へ',
+ steps:[
+ {sec:'1. その数は、入る？'},
+ {type:'info',tag:'see',q:'「以」がつくと、その数が入る',html:`<table class="t">
+  <tr><th>その数が入る ●</th><th>その数が入らない ○</th></tr>
+  <tr><td>〜<b>以上</b>　〜<b>以下</b>　〜<b>以内</b></td><td>〜<b>未満</b>　〜<b>より</b>大きい／小さい　〜を<b>こえる</b></td></tr></table>
+  <div class="naru">3以上 → 3 は入る。3未満 → 3 は入らない（2まで）。<button class="say" data-say="さんいじょう、さんみまん">🔊</button></div>
+  <div class="small">以上＝以上（含本数）　未満＝不满（不含本数）</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'「身長120cm<b>以上</b>の人が入れます」。身長120cmの人は？',opts:['入れる','入れない'],ans:0,
+  zh:'以上 包含这个数。',naru:'以上は、その数が入る。120cm の人も入れる。',v:['9-4',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「20歳<b>未満</b>は買えません」。20歳の人は？',opts:['買える','買えない'],ans:0,
+  zh:'未満 不包含这个数（19岁以下买不了）。',naru:'未満は、その数が入らない。買えないのは 19歳まで。20歳は買える。',v:['9-4',4]},
+ {type:'sort',id:'s1',tag:'do',q:'その数は、入る？入らない？　ボタンで分けよう。',labels:['入る ●','入らない ○'],
+  items:[['以上','',0,'●'],['未満','',1,'○'],['以下','',0,'●'],['より大きい','',1,'○'],['以内','',0,'●'],['をこえる','',1,'○']],
+  hint:'「以」の字がつくと、入る。',zh:'有「以」字的包含该数；未満・より・こえる 不包含。',naru:'以上・以下・以内は ●（入る）。未満・より・こえる は ○（入らない）。',v:['9-4',6]},
+ {type:'choice',id:'c3',tag:'think',q:'20 <b>以下</b>の整数で、いちばん大きい数は？',opts:['19','20','21'],ans:1,
+  zh:'以下 包含 20。',naru:'20。以下は、その数が入る。',v:['9-4',9]},
+ {type:'choice',id:'c4',tag:'think',q:'<i>x</i> は 2 以上 5 未満の整数である。<i>x</i> をすべて求めよ。',opts:['3、4','2、3、4','2、3、4、5'],ans:1,
+  zh:'2 以上：包含2；5 未満：不包含5。',naru:'2、3、4。2 は入る、5 は入らない。数直線をかくとわかりやすい。',v:['9-4',7]},
+ {sec:'2. 割'},
+ {type:'choice',id:'c5',tag:'think',q:'「<b>1割</b>」は、何パーセント？',opts:['1％','10％','100％'],ans:1,
+  zh:'1割＝一成＝10%。',naru:'1割＝10分の1＝10％。3割＝30％。',v:['9-4',5]},
+ {type:'choice',id:'c6',tag:'think',q:'<span class="box b2">つまずき</span>1000円の品物が「<b>3割引</b>」。いくらで買える？',opts:['300円','700円','970円'],ans:1,
+  zh:'3割引＝便宜30%＝打七折。',naru:'3割引＝3割（300円）安くなる。1000 − 300 ＝ 700円。「3割の値段」ではない。',v:['9-4',8]},
+ {sec:'3. 条件「ただし」「〜とする」'},
+ {type:'choice',id:'c7',tag:'think',q:'<span class="box b2">つまずき</span>問題文の「<b>ただし</b>、円周率は3.14とする。」　この「ただし」は？',opts:['しかし（前の文と反対のことを言う）','問題の決まり（条件）を足す','例えば'],ans:1,
+  zh:'题目中的「ただし」＝附加条件，不是“但是”。',naru:'問題文の「ただし」は、決まりを一つ足すだけ。反対の話は来ない。',v:['9-5',3]},
+ {type:'choice',id:'c8',tag:'think',q:'「円周率は 3.14 <b>とする</b>」。どう計算する？',opts:['π を使って答える','3.14 を使って計算する','どちらでもよい'],ans:1,
+  zh:'〜とする＝设〜／假定〜。',naru:'「〜とする」＝そう決めて考える。3.14 で計算する。',v:['9-5',4]},
+ {type:'choice',id:'b1',tag:'boss',q:'<i>x</i>² ＝ 4 を解け。ただし、<i>x</i> は正の数とする。',opts:['<i>x</i> ＝ 2','<i>x</i> ＝ −2','<i>x</i> ＝ 2、−2'],ans:0,
+  zh:'正の数＝正数。−2 不符合条件。',naru:'<i>x</i> ＝ ±2 だが、条件「正の数」で <i>x</i> ＝ 2 だけ。',v:['9-5',8]},
+ {type:'choice',id:'b2',tag:'boss',q:'「雨がふった。」は何字か。ただし、句読点も一字とする。',opts:['5字','6字','7字'],ans:1,
+  zh:'句読点（。、）也算一个字。',naru:'雨・が・ふ・っ・た で5字、「。」も1字で 6字。',v:['9-5',8]},
+ {type:'choice',id:'b3',tag:'boss',q:'半径 2cm の円の面積を求めよ。ただし、円周率は 3.14 とする。',opts:['4π cm²','12.56 cm²','6.28 cm²'],ans:1,
+  zh:'面积＝半径×半径×圆周率＝2×2×3.14。',naru:'2 × 2 × 3.14 ＝ 12.56 cm²。4π は計算は正しいが、条件に合わない。',v:['9-5',6]},
+ {type:'end'}
+]});
+
+
+</script>
+<script>
+// 分野10 教科のことば　回 1001〜1003
+LESSONS.push({
+ no:1001, field:10, label:'第1回', title:'数学と理科のことば', sub:'和・差・積・商／結果と考察',
+ goal:'<b>今日のゴール</b><br>① 和・差・積・商を、聞いてわかる<br>② 「x について解く」の意味がわかる<br>③ 理科の「結果」と「考察」を分けられる',
+ next:'社会のテスト「この戦争が生活にあたえた影響を書け」。影響は、原因？　結果？ → 第2回へ',
+ steps:[
+ {sec:'0. ふり返り：字は同じ、読みがちがう'},
+ {type:'info',tag:'see',q:'数学の計算の答えの名前',html:`<table class="t">
+  <tr><th>字</th><th>読み</th><th>計算</th><th></th></tr>
+  <tr><td class="k">和</td><td>わ</td><td>＋</td><td><button class="say" data-say="わ">🔊</button></td></tr>
+  <tr><td class="k">差</td><td>さ</td><td>−</td><td><button class="say" data-say="さ">🔊</button></td></tr>
+  <tr><td class="k">積</td><td>せき</td><td>×</td><td><button class="say" data-say="せき">🔊</button></td></tr>
+  <tr><td class="k">商</td><td>しょう</td><td>÷</td><td><button class="say" data-say="しょう">🔊</button></td></tr></table>
+  <div class="small">字は中国語と同じ（和・差・积・商）。読みをおぼえる。</div>`},
+ {sec:'1. 聞いてわかる'},
+ {type:'choice',id:'c1',tag:'think',q:'先生「3と5の<b>せき</b>は？」<button class="say" data-say="さんとごの、せきは">🔊</button>',opts:['8','15','2'],ans:1,
+  zh:'せき＝积（乘法的结果）。',naru:'15。せき（積）は、かけ算の答え。',v:['10-1',3]},
+ {type:'choice',id:'c2',tag:'think',q:'先生「10と4の<b>さ</b>は？」<button class="say" data-say="じゅうとよんの、さは">🔊</button>',opts:['6','14','40'],ans:0,
+  zh:'さ＝差（减法的结果）。',naru:'6。さ（差）は、ひき算の答え。',v:['10-1',3]},
+ {type:'choice',id:'c3',tag:'think',q:'先生「12を3でわった<b>しょう</b>は？」<button class="say" data-say="じゅうにをさんでわった、しょうは">🔊</button>',opts:['36','9','4'],ans:2,
+  zh:'しょう＝商（除法的结果）。',naru:'4。しょう（商）は、わり算の答え。',v:['10-1',3]},
+ {sec:'2. 「〜について解く」'},
+ {type:'choice',id:'c4',tag:'think',q:'「2x ＋ y ＝ 6 を、<b>y について解け</b>」。答えの形は？',opts:['y ＝ 2','y ＝ −2x ＋ 6','x ＝ 3'],ans:1,
+  zh:'“关于 y 解”＝变成 y＝… 的形式，不是求 y 的数值。',naru:'y ＝ −2x ＋ 6。「y ＝ …」の形にする。数を出すのではない。',hint:'y を左に、1つだけおく。',v:['10-1',5]},
+ {type:'choice',id:'c5',tag:'boss',q:'<b>つまずき</b>：「方程式の<b>解</b>を求めよ」の「解」の読みは？',opts:['こたえ','かい','とく'],ans:1,
+  zh:'方程的解＝かい。',naru:'かい。「解（かい）を求めよ」。',v:['10-1',7]},
+ {sec:'3. 理科：結果と考察'},
+ {type:'info',tag:'see',q:'結果と考察',html:`<div>結果 ＝ 見たこと・はかったこと（〜<b>た</b>）<br>考察 ＝ 結果から考えたこと（〜<b>と考えられる</b>）</div>
+  <div class="small zh">考察：日本理科报告里的“分析与讨论”，不是“实地考察”。</div>`},
+ {type:'choice',id:'c6',tag:'think',q:'「石灰水が、白くにごった。」は？',opts:['結果','考察'],ans:0,
+  zh:'看到的事情＝结果。',naru:'結果。見たことを、そのまま書いている（〜た）。',v:['10-2',4]},
+ {type:'choice',id:'c7',tag:'think',q:'「息の中に、二酸化炭素がふくまれていると考えられる。」は？',opts:['結果','考察'],ans:1,
+  zh:'从结果想到的事情＝考察。',naru:'考察。「〜と考えられる」は、考えたこと。',v:['10-2',4]},
+ {type:'choice',id:'c8',tag:'think',q:'「光が強いほど、植物はよく育つと考えられる。」は？',opts:['結果','考察'],ans:1,
+  zh:'“と考えられる”＝推测、考察。',naru:'考察。',v:['10-2',7]},
+ {type:'choice',id:'c9',tag:'boss',q:'<b>つまずき</b>：レポートの「考察」に書くことは？',opts:['実験で見たことを、もう一度書く','結果から、なぜそうなったかを考えて書く','実験の場所に行って調べたことを書く'],ans:1,
+  zh:'日语的“考察”≠中文“实地考察”。',naru:'結果から、なぜそうなったかを考えて書く。',v:['10-2',8]},
+ {type:'order',id:'o1_1001',tag:'do',q:'実験レポートの順番にならべよう。',words:['目的','予想','方法','結果','考察'],ans:[0,1,2,3,4],
+  zh:'目的→预测→方法→结果→分析讨论。',naru:'目的 → 予想 → 方法 → 結果 → 考察。',v:['10-2',3]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:1002, field:10, label:'第2回', title:'社会・国語・英語のことば', sub:'原因と影響／筆者・本文・和訳',
+ goal:'<b>今日のゴール</b><br>① 原因と影響を見分ける<br>② 「影響をあたえる」と「影響を受ける」の向きがわかる<br>③ 筆者・作者・和訳・ぬき出す がわかる',
+ next:'「この10年で、人口は減少している」。グラフの線は、上がる？　下がる？ → 第3回へ',
+ steps:[
+ {sec:'0. ふり返り'},
+ {type:'info',tag:'see',q:'原因 → できごと → 影響',html:`<div>原因（げんいん）＝ できごとの、もと<br>影響（えいきょう）＝ できごとの<b>あと</b>に出る変化</div>
+  <div class="small">鉄道ができた → 人や物の行き来がふえた（影響）</div><button class="say" data-say="げんいん、えいきょう">🔊</button>`},
+ {sec:'1. 原因？ 影響？'},
+ {type:'choice',id:'c1',tag:'think',q:'「<u>大雨がふった</u>ため、川の水があふれた。」下線は？',opts:['原因','影響'],ans:0,
+  zh:'“ため”前面是原因。',naru:'原因。「ため」の前は原因。',v:['10-3',6]},
+ {type:'choice',id:'c2',tag:'think',q:'「工場がふえた。その結果、<u>空気がよごれた</u>。」下線は？',opts:['原因','影響'],ans:1,
+  zh:'“その結果”后面是影响。',naru:'影響。「その結果」のあとは影響。',v:['10-3',6]},
+ {type:'choice',id:'c3',tag:'think',q:'「この戦争が、人々の生活にあたえた<b>影響</b>を書け」。書くことは？',opts:['戦争が起きた理由','戦争のあと、生活がどう変わったか'],ans:1,
+  zh:'影响＝之后出现的变化。',naru:'戦争のあと、生活がどう変わったか。',v:['10-3',2]},
+ {sec:'2. あたえる／受ける'},
+ {type:'choice',id:'c4',tag:'boss',q:'<b>つまずき</b>：正しい文は？',opts:['生活は、鉄道に影響をあたえた。','生活は、鉄道の影響を受けた。','鉄道は、生活の影響を受けた。'],ans:1,
+  zh:'A 给 B 影响＝B 受到 A 的影响。',naru:'生活は、鉄道の影響を受けた。変わった側から言うときは「受ける」。',v:['10-3',7]},
+ {type:'order',id:'o1_1002',tag:'do',q:'ならべて、文を作ろう。',words:['日本の文化は','中国の文化の','影響を','受けた。'],ans:[0,1,2,3],
+  say:'にほんのぶんかは、ちゅうごくのぶんかの、えいきょうをうけた',zh:'日本文化受到了中国文化的影响。',naru:'日本の文化は、中国の文化の影響を受けた。',v:['10-3',5]},
+ {sec:'3. 国語・英語の授業'},
+ {type:'choice',id:'c5',tag:'think',q:'次の英文を<b>和訳</b>しなさい。何をする？',opts:['日本語に訳す','中国語に訳す','英文の数をたす'],ans:0,
+  zh:'和訳的“和”＝日本。',naru:'日本語に訳す。和訳・和食・和室の「和」＝日本。',v:['10-4',2]},
+ {type:'choice',id:'c6',tag:'boss',q:'<b>つまずき</b>：「和訳」の「和」と同じ意味の「和」は？',opts:['3と5の和','和食','平和'],ans:1,
+  zh:'和食＝日本料理。',naru:'和食。「和」＝日本。足し算の「和」とはちがう。',v:['10-4',7]},
+ {type:'choice',id:'c7',tag:'think',q:'評論（説明の文章）を書いた人を、国語では何という？',opts:['筆者','作者','登場人物'],ans:0,
+  zh:'说明文、评论的作者＝筆者。',naru:'筆者（ひっしゃ）。小説を書いた人は作者。',v:['10-4',3]},
+ {type:'choice',id:'c8',tag:'think',q:'「本文から5字で<b>ぬき出せ</b>」。どう答える？',opts:['本文のことばを、そのまま写す','自分のことばで、短くまとめる','本文の意味を、中国語で書く'],ans:0,
+  zh:'ぬき出す＝从原文一字不改地摘抄。',naru:'本文のことばを、1字も変えずに写す。',v:['10-4',5]},
+ {type:'choice',id:'c9',tag:'think',q:'教科書を、声に出して読むことは？',opts:['音読','和訳','要約'],ans:0,
+  zh:'音読＝朗读。',naru:'音読（おんどく）。',v:['10-4',4]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:1003, field:10, label:'第3回', title:'グラフと、試験・成績のことば', sub:'増加・減少・割合／欠点・単位・追試',
+ goal:'<b>今日のゴール</b><br>① 増加・減少・横ばい・最も・〜に比べて を使える<br>② 「数」と「割合」のちがいがわかる<br>③ 欠点・単位・追試の、学校での意味がわかる',
+ next:'追試の日、熱が出て行けない。先生にどう伝える？ → 分野12「先生と話す」へ',
+ steps:[
+ {sec:'0. ふり返り'},
+ {type:'info',tag:'see',q:'グラフのことば',html:`<table class="t">
+  <tr><td class="k" style="font-size:24px">増加</td><td>ぞうか（ふえる）</td><td>↗</td></tr>
+  <tr><td class="k" style="font-size:24px">横ばい</td><td>よこばい（変わらない）</td><td>→</td></tr>
+  <tr><td class="k" style="font-size:24px">減少</td><td>げんしょう（へる）</td><td>↘</td></tr></table>`},
+ {sec:'1. グラフを読む'},
+ {type:'choice',id:'c1',tag:'think',q:'「この10年で、人口は<b>減少</b>している」。グラフの線は？',opts:['上がる ↗','下がる ↘','まっすぐ →'],ans:1,
+  zh:'減少＝减少。',naru:'下がる。減少＝へる。',v:['10-5',2]},
+ {type:'choice',id:'c2',tag:'think',q:'2005年 55千人 → 2010年 55千人。何という？',opts:['増加','減少','横ばい'],ans:2,
+  zh:'横ばい＝持平，没有变化。',naru:'横ばい。変わらない。',v:['10-5',3]},
+ {type:'choice',id:'c3',tag:'think',q:'A組30人、B組15人、C組45人。<b>最も</b>多いのは？',opts:['A組','B組','C組'],ans:2,
+  zh:'最も＝最。',naru:'C組。最も＝いちばん。',v:['10-5',4]},
+ {type:'choice',id:'c4',tag:'think',q:'C組45人は、B組15人の何倍？',opts:['2倍','3倍','30倍'],ans:1,
+  zh:'45 是 15 的 3 倍。',naru:'3倍。',v:['10-5',4]},
+ {type:'choice',id:'c5',tag:'boss',q:'<b>つまずき</b>：「A組は、B組に比べて多い」。多いのは？',opts:['A組','B組'],ans:0,
+  zh:'“A は B に比べて多い”＝A 比 B 多。',naru:'A組。「に比べて」の前（B組）が、くらべる相手。',v:['10-5',7]},
+ {type:'choice',id:'c6',tag:'think',q:'40人のうち20人が自転車通学。<b>割合</b>は？',opts:['20人','全体の半分（50％）','40人'],ans:1,
+  zh:'割合＝所占比例。',naru:'全体の半分（50％）。割合は、全体の中でどのくらいか。',v:['10-5',5]},
+ {sec:'2. 試験と成績'},
+ {type:'choice',id:'c7',tag:'boss',q:'<b>つまずき</b>：先生「<b>欠点</b>をとると、追試です」。欠点とは？',opts:['その人の悪いところ','合格しない、低い点数'],ans:1,
+  zh:'学校里的“欠点”＝不及格的分数，不是“缺点”。',naru:'合格しない、低い点数。赤点（あかてん）とも言う。',v:['10-6',2]},
+ {type:'choice',id:'c8',tag:'think',q:'学校の「<b>単位</b>」は？',opts:['長さや重さの単位','科目に合格したしるし','働く場所'],ans:1,
+  zh:'学校的“単位”＝学分。',naru:'科目に合格したしるし。足りないと、進級・卒業できないことがある。',v:['10-6',5]},
+ {type:'choice',id:'c9',tag:'think',q:'欠点をとったとき、もう一度受けるテストは？',opts:['追試','評定','範囲'],ans:0,
+  zh:'追試＝补考。',naru:'追試（ついし）。再試（さいし）とも言う学校がある。',v:['10-6',4]},
+ {type:'choice',id:'c10',tag:'think',q:'「<b>欠課</b>が多い」の意味は？',opts:['実験の結果が多い','授業を休んだ時間が多い','テストの点数が低い'],ans:1,
+  zh:'欠課＝缺课。和“結果”读音一样（けっか）。',naru:'授業を休んだ時間が多い。結果と同じ音なので注意。',v:['10-6',7]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野11 答えを書く　回 1101〜1102
+LESSONS.push({
+ no:1101, field:11, label:'第1回', title:'書き言葉にする', sub:'でも→しかし・すごく→非常に・〜じゃない→〜ではない',
+ goal:'<b>今日のゴール</b><br>① テストの答えは<span class="g">書き言葉</span>で書く<br>② よく使う言いかえができる<br>③ 文の終わりを「です・ます」か「だ・である」に<span class="n">そろえる</span>',
+ next:'「なぜ、主人公は泣いたのか。」答え「母に会えた。」　何が足りない？ → 第2回へ',
+ steps:[
+ {sec:'1. 話し言葉 → 書き言葉'},
+ {type:'info',tag:'see',q:'よく使う言いかえ',html:`<table class="t">
+  <tr><th>話し言葉</th><th>書き言葉</th></tr>
+  <tr><td>でも</td><td><b>しかし</b></td></tr>
+  <tr><td>だから・なので</td><td><b>そのため・したがって</b></td></tr>
+  <tr><td>すごく</td><td><b>非常に</b></td></tr>
+  <tr><td>なんで</td><td><b>なぜ</b></td></tr>
+  <tr><td>〜てる／〜じゃない</td><td><b>〜ている／〜ではない</b></td></tr></table>
+  <div class="small">話し言葉＝口语　書き言葉＝书面语</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'「<b>でも</b>」を書き言葉にすると？',opts:['しかし','だけど','それで'],ans:0,zh:'でも＝但是（口语）→ しかし（书面语）。',naru:'でも → しかし。<button class="say" data-say="しかし">🔊</button>',v:['11-1',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「<b>すごく</b>大きい」を書き言葉にすると？',opts:['めっちゃ大きい','非常に大きい','すごい大きい'],ans:1,zh:'すごく → 非常に。',naru:'すごく → 非常に（ひじょうに）。',v:['11-1',4]},
+ {type:'choice',id:'c3',tag:'think',q:'「<b>なんで</b>雨がふるのか」を書き言葉にすると？',opts:['どうして','なぜ','なんか'],ans:1,zh:'なんで → なぜ（为什么）。',naru:'なんで → なぜ。「どうして」も話し言葉に近い。答えやレポートでは「なぜ」。',v:['11-1',3]},
+ {type:'sort',id:'s1',tag:'do',q:'話し言葉？書き言葉？　ボタンで分けよう。',labels:['話し言葉','書き言葉'],
+  items:[['やっぱり','',0,'→ やはり'],['やはり','',1,'○'],['ちょっと','',0,'→ 少し'],['少し','',1,'○'],['いっぱい','',0,'→ 多く'],['多く','',1,'○']],
+  hint:'友だちと話すときに使うのは、どっち？',zh:'和朋友说话时用的是口语。',naru:'やっぱり→やはり、ちょっと→少し、いっぱい→多く。',v:['11-1',4]},
+ {sec:'2. 短くした形を、もとにもどす'},
+ {type:'choice',id:'c4',tag:'think',q:'「本を読ん<b>でる</b>」を書き言葉にすると？',opts:['本を読んでいる','本を読んでた','本を読む中'],ans:0,zh:'〜てる／〜でる → 〜ている／〜でいる。',naru:'〜てる → 〜ている。読んでる → 読んでいる。',v:['11-1',5]},
+ {type:'choice',id:'c5',tag:'think',q:'「宿題を忘れ<b>ちゃった</b>」を書き言葉にすると？',opts:['宿題を忘れた','宿題を忘れてしまった','宿題を忘れちゃう'],ans:1,zh:'〜ちゃう → 〜てしまう（表示遗憾、完成）。',naru:'〜ちゃった → 〜てしまった。',v:['11-1',5]},
+ {sec:'3. つまずき：始めのことばと、文の終わり'},
+ {type:'choice',id:'c6',tag:'think',q:'<span class="box b2">つまずき</span>「<b>なので</b>、実験をやり直した。」　書き言葉では？',opts:['なので、実験をやり直した。','そのため、実験をやり直した。','だって、実験をやり直した。'],ans:1,
+  zh:'句首的「なので」是口语。书面语用「そのため」「したがって」。',naru:'文の始めの「なので」は話し言葉。「そのため、」「したがって、」にする。',v:['11-1',8]},
+ {type:'choice',id:'c7',tag:'think',q:'<span class="box b2">つまずき</span>文の終わりが、そろっているのは？',opts:['水は100℃で沸騰します。これは重要である。','水は100℃で沸騰する。これは重要である。','水は100℃で沸騰する。これは重要です。'],ans:1,
+  zh:'一个答案里，句尾要统一（です・ます 或 だ・である）。',naru:'「する。」「である。」で、だ・である体にそろっている。まぜない。',v:['11-1',6]},
+ {type:'order',id:'o1101',tag:'do',q:'書き言葉の文になるように並べよう。（でも、この実験は、ちょっと失敗しちゃった。）',words:['しかし、','この実験は、','少し','失敗してしまった。'],ans:[0,1,2,3],
+  zh:'でも→しかし，ちょっと→少し，〜ちゃった→〜てしまった。',naru:'しかし、この実験は、少し失敗してしまった。',hint:'「しかし、」が文の始め。',v:['11-1',7]},
+ {sec:'4. 解く：一文を書き言葉に'},
+ {type:'choice',id:'b1',tag:'boss',q:'「でも、いろんな意見がある。」を書き言葉にすると？',opts:['しかし、さまざまな意見がある。','でも、さまざまな意見がある。','しかし、いろんな意見がある。'],ans:0,zh:'でも→しかし，いろんな→さまざまな。',naru:'2か所とも直す。しかし、さまざまな意見がある。',v:['11-1',4]},
+ {type:'choice',id:'b2',tag:'boss',q:'「人がいっぱい集まってる。」を書き言葉にすると？',opts:['人がいっぱい集まっている。','人が多く集まっている。','人が多く集まってる。'],ans:1,zh:'いっぱい→多く，〜てる→〜ている。',naru:'人が多く集まっている。',v:['11-1',5]},
+ {type:'choice',id:'b3',tag:'boss',q:'「これは正しい答えじゃない。だから、もう一度考える。」を書き言葉にすると？',opts:['これは正しい答えではない。だから、もう一度考える。','これは正しい答えではない。そのため、もう一度考える。','これは正しい答えじゃない。そのため、もう一度考える。'],ans:1,
+  zh:'じゃない→ではない，だから→そのため。',naru:'これは正しい答えではない。そのため、もう一度考える。',v:['11-1',9]},
+ {type:'end'}
+]});
+
+LESSONS.push({
+ no:1102, field:11, label:'第2回', title:'問いに合わせて答える・ノート', sub:'〜から。〜ということ。〜という点。／記号でノート',
+ goal:'<b>今日のゴール</b><br>① 「なぜか」→「〜<span class="n">から</span>。」、「どういうことか」→「〜<span class="g">ということ</span>。」<br>② 答えの最後を、先に決める<br>③ ノートは記号で短く。わからない言葉は「？」',
+ next:'「？」を先生に聞きたい。授業のあと、どう話しかける？ → 分野12「先生と話す」へ',
+ steps:[
+ {sec:'1. 問いの最後 → 答えの最後'},
+ {type:'info',tag:'see',q:'問いと答えのセット',html:`<table class="t">
+  <tr><th>問いの最後</th><th>答えの最後</th></tr>
+  <tr><td>なぜか</td><td>〜<span class="n">から</span>。／〜<span class="n">ため</span>。</td></tr>
+  <tr><td>どういうことか</td><td>〜<span class="g">ということ</span>。</td></tr>
+  <tr><td>どのような点か</td><td>〜という点。</td></tr>
+  <tr><td>どのような気持ちか</td><td>〜気持ち。</td></tr></table>
+  <div class="naru">問いのことばを、答えの最後にそのまま使う。</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'「〜のは、<b>なぜか</b>。」　答えの最後は？',opts:['〜から。','〜ということ。','〜という点。'],ans:0,zh:'问“为什么”，用「〜から。」「〜ため。」回答。',naru:'なぜか → 〜から。（〜ため。）',v:['11-2',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「〜とは、<b>どういうことか</b>。」　答えの最後は？',opts:['〜から。','〜ということ。','〜気持ち。'],ans:1,zh:'问“是什么意思”，用「〜ということ。」回答。',naru:'どういうことか → 〜ということ。',v:['11-2',3]},
+ {type:'choice',id:'c3',tag:'think',q:'「どのような<b>点</b>がすぐれているか。」　答えの最後は？',opts:['〜から。','〜ということ。','〜という点。'],ans:2,zh:'问“哪一点”，用「〜という点。」回答。',naru:'どのような点か → 〜という点。',v:['11-2',3]},
+ {type:'choice',id:'c4',tag:'think',q:'<span class="box b2">つまずき</span>「なぜ、主人公は泣いたのか。」　いちばんよい答えは？',opts:['母に会えた。','母に会えたから。','母に会えたということ。'],ans:1,
+  zh:'问“为什么”，句尾一定要加「から」。',naru:'母に会えた<b>から</b>。「から」がないと、理由の答えにならない。',v:['11-2',2]},
+ {type:'choice',id:'c5',tag:'think',q:'名詞「雨」で理由を書く。正しいのは？',opts:['雨から。','雨だから。','雨ため。'],ans:1,zh:'名词后面：〜だから／〜のため。',naru:'雨<b>だ</b>から。／雨<b>の</b>ため。名詞のあとは「だ」「の」がいる。',v:['11-2',4]},
+ {type:'order',id:'o1102',tag:'do',q:'「なぜ早起きをすすめるのか」の答えになるように並べよう。',words:['朝は','頭が','よく働く','から。'],ans:[0,1,2,3],
+  zh:'句尾用「から。」。',naru:'朝は頭がよく働くから。',hint:'「から。」が最後。',v:['11-2',5]},
+ {type:'choice',id:'b1',tag:'boss',q:'「『時は金なり』とは、どういうことか。」　いちばんよい答えは？',opts:['時間は大切だから。','時間はお金と同じように大切だということ。','お金。'],ans:1,
+  zh:'问意思 → 「〜ということ。」',naru:'「どういうことか」には「〜ということ。」。「〜から。」は「なぜか」の答えの形。',v:['11-2',6]},
+ {sec:'2. ノートを、短く・速く'},
+ {type:'info',tag:'see',q:'ノートで使う記号',html:`<table class="t">
+  <tr><td style="font-size:24px">→</td><td>だから・変わる</td><td style="font-size:24px">＝</td><td>同じ・〜とは</td></tr>
+  <tr><td style="font-size:24px">∵</td><td>なぜなら</td><td style="font-size:24px">∴</td><td>よって</td></tr>
+  <tr><td style="font-size:24px">★</td><td>大事</td><td style="font-size:24px">？</td><td>わからない</td></tr></table>
+  <div class="naru">ノートは、自分があとで読めればいい。テストの答え・提出物は、短くしない。</div>`},
+ {type:'choice',id:'c6',tag:'think',q:'ノートの「<b>∵</b>」の意味は？',opts:['よって','なぜなら','同じ'],ans:1,zh:'∵＝因为，∴＝所以。',naru:'∵＝なぜなら。∴＝よって。',v:['11-3',4]},
+ {type:'choice',id:'c7',tag:'think',q:'<span class="box b2">つまずき</span>授業で、知らない言葉が聞こえた。どうする？',opts:['書かないで、先に進む','聞こえた音をかなで書いて「？」をつけ、あとで調べる・聞く','全部わかるまで、先生の話を止めてもらう'],ans:1,
+  zh:'听到不懂的词：先用假名记下来，打个「？」，下课后查或问老师。',naru:'かなでメモして「？」。その日のうちに調べるか、先生に聞く。',v:['11-3',3]},
+ {type:'choice',id:'b2',tag:'boss',q:'先生「教科書の84ページを見てください。」　ノートには？',opts:['教科書の84ページを見てください','教 p.84','84'],ans:1,zh:'教科书第84页 → 教 p.84。',naru:'教 p.84。短く、でも、あとで読んでわかるように。',v:['11-3',5]},
+ {type:'choice',id:'b3',tag:'boss',q:'短く書いてよいのは、どれ？',opts:['テストの答え','自分のノート','先生に出すレポート'],ans:1,zh:'只有自己的笔记可以简写。',naru:'短くするのは自分のノートだけ。テストの答え・提出物は書き言葉で、ていねいに。',v:['11-3',5]},
+ {type:'end'}
+]});
+
+</script>
+<script>
+// 分野12 先生と話す　回 1201〜1202
+LESSONS.push({
+ no:1201, field:12, label:'第1回', title:'先生と、ていねいに話す', sub:'です・ます／職員室／敬語の入口',
+ goal:'<b>今日のゴール</b><br>① 先生には「です・ます」で話す<br>② 職員室で「失礼します」と言える<br>③ 先生を「あなた」と呼ばない',
+ next:'熱が出て学校を休む。先生へのメッセージは「今日休む」だけでいい？ → 第2回へ',
+ steps:[
+ {sec:'0. ふり返り'},
+ {type:'info',tag:'see',q:'友だちと先生では、話し方がちがう',html:`<table class="t">
+  <tr><th>友だちに</th><th>先生に</th></tr>
+  <tr><td>わかった</td><td>わかりました <button class="say" data-say="わかりました">🔊</button></td></tr>
+  <tr><td>教えて</td><td>教えてください <button class="say" data-say="おしえてください">🔊</button></td></tr>
+  <tr><td>ありがとう</td><td>ありがとうございます <button class="say" data-say="ありがとうございます">🔊</button></td></tr>
+  <tr><td>ごめん</td><td>すみません <button class="say" data-say="すみません">🔊</button></td></tr></table>`},
+ {sec:'1. 先生に言う'},
+ {type:'choice',id:'c1',tag:'think',q:'先生に「わかった」と言いたい。',opts:['わかった','わかりました','わかったよ'],ans:1,
+  zh:'对老师用です・ます形。',naru:'わかりました。',v:['12-1',3]},
+ {type:'choice',id:'c2',tag:'think',q:'先生にわからないところを聞きたい。いちばんていねいなのは？',opts:['これ、教えて。','これ、教えてください。','これ、教えていただけませんか。'],ans:2,
+  zh:'〜ていただけませんか 比 〜てください 更礼貌。',naru:'教えていただけませんか。「〜てください」より、ていねい。',v:['12-1',5]},
+ {type:'choice',id:'c3',tag:'boss',q:'<b>つまずき</b>：先生の名前を呼ぶとき、正しいのは？',opts:['あなた','田中先生','田中先生さん'],ans:1,
+  zh:'日语里不对老师说“あなた”；“先生”后面不加“さん”。',naru:'田中先生。「あなた」は使わない。「先生」に「さん」はつけない。',v:['12-1',7]},
+ {sec:'2. 職員室'},
+ {type:'choice',id:'c4',tag:'think',q:'職員室に入るとき、はじめに言うことばは？',opts:['失礼します','失礼しました','おじゃまします'],ans:0,
+  zh:'进办公室时说“失礼します”。',naru:'失礼します。出るときは「失礼しました」。',v:['12-1',4]},
+ {type:'order',id:'o1_1201',tag:'do',q:'職員室での言い方。ならべよう。',words:['失礼します。','1年2組の王明です。','田中先生はいらっしゃいますか。'],ans:[0,1,2],
+  say:'しつれいします。いちねんにくみの、おうめいです。たなかせんせいは、いらっしゃいますか',zh:'打扰了。我是一年二班的王明。田中老师在吗？',naru:'あいさつ → 名前 → 用事 の順。',v:['12-1',4]},
+ {type:'choice',id:'c5',tag:'think',q:'職員室で「田中先生、いる？」をていねいに言うと？',opts:['田中先生は、いますか。','田中先生は、いらっしゃいますか。','田中先生は、まいりますか。'],ans:1,
+  zh:'いらっしゃる＝“いる”的尊敬语（老师的动作）。',naru:'いらっしゃいますか。先生がすることは「いらっしゃる」。',v:['12-1',5]},
+ {sec:'3. 敬語の入口：だれがする？'},
+ {type:'choice',id:'c6',tag:'think',q:'自分の名前を、ていねいに言うと？「王と（　）。」',opts:['おっしゃいます','申します','いらっしゃいます'],ans:1,
+  zh:'自己的动作用谦让语：言う→申す。',naru:'申します。自分がすることは、自分を低くする。',v:['12-1',5]},
+ {type:'choice',id:'c7',tag:'think',q:'「先生が（　）とおりです。」先生が言ったこと。',opts:['申した','おっしゃった','まいった'],ans:1,
+  zh:'老师的动作用尊敬语：言う→おっしゃる。',naru:'おっしゃった。先生がすることは、先生を高くする。',v:['12-1',5]},
+ {type:'choice',id:'c8',tag:'think',q:'先生に、大きなまちがいをあやまるときは？',opts:['ごめん','申し訳ありません','どうも'],ans:1,
+  zh:'申し訳ありません＝非常抱歉（很正式）。',naru:'申し訳ありません。',v:['12-1',3]},
+ {type:'choice',id:'c9',tag:'think',q:'職員室から出るとき、言うことばは？',opts:['失礼します','失礼しました','さようなら'],ans:1,
+  zh:'离开办公室时说“失礼しました”。',naru:'失礼しました。入るときは「失礼します」。',v:['12-1',8]},
+ {type:'end'}
+]});
+LESSONS.push({
+ no:1202, field:12, label:'第2回', title:'欠席・遅刻・相談のメッセージ', sub:'あいさつ→名前→理由→用件→お願い',
+ goal:'<b>今日のゴール</b><br>① 連絡の順番がわかる<br>② 欠席・遅刻のメッセージを作れる<br>③ 相談したいとき、時間をお願いできる',
+ next:'先生から「わかりました。お大事に。」と返事が来た。何と返す？',
+ steps:[
+ {sec:'0. ふり返り'},
+ {type:'info',tag:'see',q:'連絡の5つの順番',html:`<div><b>あいさつ → 名前 → 理由 → 用件 → お願い</b></div>
+  <div class="small">おはようございます。1年2組の王明です。熱が38度あるので、今日は欠席します。よろしくお願いします。</div>
+  <button class="say" data-say="おはようございます。いちねんにくみの、おうめいです。ねつがさんじゅうはちどあるので、きょうはけっせきします。よろしくおねがいします">🔊</button>`},
+ {sec:'1. どのメッセージがいい？'},
+ {type:'choice',id:'c1',tag:'think',q:'熱が出て休む。先生へのメッセージ、いちばんいいのは？',opts:['今日休む','先生、熱があるので、今日は欠席します。','おはようございます。1年2組の王明です。熱があるので、今日は欠席します。よろしくお願いします。'],ans:2,
+  zh:'要写：问候、班级和名字、理由、事情、请求。',naru:'3つめ。名前がないと、先生はだれからかわからない。',v:['12-2',2]},
+ {type:'choice',id:'c2',tag:'boss',q:'<b>つまずき</b>：このメッセージに足りないものは？「熱があるので、今日は欠席します。よろしくお願いします。」',opts:['理由','名前（クラスとフルネーム）','用件'],ans:1,
+  zh:'一定要写班级和全名。',naru:'名前。クラスとフルネームを書く。',v:['12-2',8]},
+ {sec:'2. 作ってみよう'},
+ {type:'order',id:'o1_1202',tag:'do',q:'欠席のメッセージ。正しい順にならべよう。',words:['おはようございます。','1年2組の王明です。','熱があるので、','今日は欠席します。','よろしくお願いします。'],ans:[0,1,2,3,4],
+  zh:'问候→名字→理由→事情→请求。',naru:'あいさつ → 名前 → 理由 → 用件 → お願い。',v:['12-2',3]},
+ {type:'order',id:'o2_1202',tag:'do',q:'遅刻のメッセージ。ならべよう。',words:['おはようございます。','2年1組の李華です。','電車が止まっているので、','30分ぐらい遅刻します。','すみません。'],ans:[0,1,2,3,4],
+  zh:'迟到时，写大概晚多少时间。',naru:'何分ぐらい・何時間目から来るかを書くと、先生が安心する。',v:['12-2',4]},
+ {type:'choice',id:'c3',tag:'think',q:'「かぜをひいた（　）、今日は欠席します。」',opts:['ので','のに','でも'],ans:0,
+  zh:'表示理由用“ので”。',naru:'ので。理由は「〜ので」「〜ため」。',v:['12-2',6]},
+ {type:'choice',id:'c4',tag:'think',q:'「休みます」を、連絡でよく使う形にすると？',opts:['欠席します','欠点します','追試します'],ans:0,
+  zh:'欠席＝缺席；请假。',naru:'欠席します。おくれるときは「遅刻します」。',v:['12-2',3]},
+ {sec:'3. 相談したいとき'},
+ {type:'choice',id:'c5',tag:'think',q:'進路のことを先生と話したい。メッセージの用件は？',opts:['進路のことで、相談したいことがあります。','進路、教えて。','進路のことで、追試があります。'],ans:0,
+  zh:'相談＝商量、咨询。',naru:'進路のことで、相談したいことがあります。',v:['12-2',5]},
+ {type:'choice',id:'c6',tag:'think',q:'先生の都合を聞く言い方は？',opts:['今すぐ来てください。','お時間のあるときに、お話しできませんか。','いつでもいいです。'],ans:1,
+  zh:'先问老师方便的时间。',naru:'お時間のあるときに、お話しできませんか。',v:['12-2',5]},
+ {type:'choice',id:'c7',tag:'boss',q:'職員室で、先生に口で相談したい。はじめに言うのは？',opts:['今、よろしいですか。','相談！','あなた、時間ある？'],ans:0,
+  zh:'先问“现在方便吗？”',naru:'今、よろしいですか。先に先生の都合を聞く。',v:['12-2',5]},
+ {type:'choice',id:'c8',tag:'think',q:'先生「わかりました。お大事に。」と返事が来た。返すことばは？',opts:['ありがとうございます。','了解。','（何も返さない）'],ans:0,
+  zh:'お大事に＝请保重。回复“谢谢”。',naru:'ありがとうございます。一言返せるとよい。',v:['12-2',10]},
+ {type:'end'}
+]});
+
+</script>
+
+<script>
+const N=s=>`<span class="n">${s}</span>`, G=s=>`<span class="g">${s}</span>`;
+let S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();S.L=S.L||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let L=null;
+const LS=()=>S.L[L.no]=S.L[L.no]||{u:{}};
+const units=l=>l.steps.filter(s=>s.id);
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000)}
+function openVid(ch,slide){const v=VIDEO[ch];if(!v)return toast('動画は準備中です');const t=Math.floor((v.t&&v.t[slide])||0),b=document.getElementById('vbox');
+ if(v.yt)b.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.yt}?start=${t}&autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><div class="small" style="color:#ccc">ひらかないときは <a style="color:#9cf" href="https://www.youtube.com/watch?v=${v.yt}&t=${t}s" target="_blank">YouTube で見る</a></div>`;
+ else if(v.file){b.innerHTML=`<video controls playsinline autoplay src="${v.file}#t=${t}"></video>`}
+ document.getElementById('vid').classList.add('on')}
+function closeVid(){document.getElementById('vbox').innerHTML='';document.getElementById('vid').classList.remove('on')}
+const TAGS={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss']};
+const tg=t=>TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:'';
+function vbtn(s){if(!s.v)return '';const [ch,sl]=s.v;return `<button class="vb" data-vc="${ch}" data-vs="${sl}">▶ 動画 分野${ch.split('-')[0]} 第${ch.split('-')[1]}章（スライド${sl+1}）</button>`}
+function helpBtns(s){return (s.zh?`<button class="zhb" data-zh="${s.id}">中文提示</button>`:'')+vbtn(s)+(s.zh?`<div class="zhh zh" id="zh-${s.id}" hidden>${s.zh}</div>`:'')}
+function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
+function menu(){
+ L=null;document.getElementById('htitle').textContent='なっとく日本語';document.getElementById('tomenu').classList.remove('on');
+ document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
+ let h='<div class="card"><div class="q" style="font-size:20px">なっとく日本語</div><div class="small">日本語の授業・テストについていくための練習です。答えは日本語。わからないときは「中文提示」や「▶ 動画」を見よう。</div></div>';
+ let layer='';
+ FIELDS.forEach(f=>{
+  if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
+  const ls=LESSONS.filter(l=>l.field===f.no).sort((a,b)=>a.no-b.no);
+  if(!ls.length){h+=`<button class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.no}</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div></button>`;return}
+  const done=ls.filter(l=>stat(l).st>0).length;
+  h+=`<div class="fcard"><div class="fn">分野${f.no}　${done} / ${ls.length} 回</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div>`+
+   ls.map(l=>{const s=stat(l);return `<button class="lesson" onclick="location.hash='L${l.no}'"><span class="no">${l.label}</span><span class="tt">${l.title}<small>${l.sub||''}</small></span><span class="st">${s.st?'★'.repeat(s.st)+'☆'.repeat(3-s.st):(s.d?s.d+'/'+s.n:'')}</span></button>`}).join('')+'</div>';
+ });
+ document.getElementById('app').innerHTML=h;scrollTo(0,0);
+}
+function render(){
+ const l=L;document.getElementById('htitle').textContent='分野'+l.field+' '+l.label+'　'+l.title;document.getElementById('tomenu').classList.add('on');
+ let h=`<div class="card"><div class="q" style="font-size:20px">${l.title}</div><div class="goal">${l.goal}</div></div>`;
+ l.steps.forEach(s=>{
+  if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
+  if(s.type==='info')h+=`<div class="card">${tg(s.tag)}<div class="q">${s.q}</div>${s.html}</div>`;
+  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.opts.map((o,k)=>`<button class="opt" data-c="${s.id}" data-k="${k}">${o}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='sort')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.items.map((it,k)=>`<div class="sort${(s.wide||String(it[0]).replace(/<[^>]+>/g,'').length>2)?' wide':''}"><span class="kj">${it[0]}</span><span class="py">${it[1]||''}</span><span class="bt">`+s.labels.map((lb,a)=>`<button data-s="${s.id}" data-k="${k}" data-a="${a}">${lb}</button>`).join('')+`</span><span class="res" id="r-${s.id}-${k}"></span></div>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='order')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div><div class="chips line" id="ln-${s.id}"></div><div class="chips pool" id="pl-${s.id}"></div><button class="btn" data-ok="${s.id}">こたえあわせ</button> <button class="say" data-clr="${s.id}">やりなおす</button><div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='end')h+=`<div class="card" id="end"></div>`;
+ });
+ document.getElementById('app').innerHTML=h;
+ for(const k in ORD)delete ORD[k];
+ const u=LS().u;
+ units(l).forEach(s=>{const x=u[s.id];if(s.type==='order')drawOrder(s);if(!x)return;
+  if(s.type==='choice'&&x.done)markC(s,x.pick,true);
+  if(s.type==='sort')(x.picks||[]).forEach((p,k)=>p!=null&&markS(s,k,p,true));
+  if(s.type==='order'&&x.done){ORD[s.id]=s.ans.slice();drawOrder(s);fbOrder(s,true,true)}});
+ progress();scrollTo(0,0);
+}
+function rec(s,ok){const u=LS().u,x=u[s.id]=u[s.id]||{tries:0};x.tries++;if(ok){x.done=1;if(x.tries===1)x.first=1}save();progress();return x}
+function markC(s,k,restore){
+ const ok=k===s.ans;document.querySelectorAll(`[data-c="${s.id}"]`).forEach(b=>{if(ok)b.disabled=true;if(+b.dataset.k===k)b.classList.add(ok?'sel-ok':'sel-ng')});
+ document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！</div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。もう一度。${s.hint?s.hint:'わからないときは「中文提示」や「▶ 動画」を見よう。'}</div>`;
+ if(!restore){const x=rec(s,ok);if(ok)x.pick=k}
+}
+function markS(s,k,a,restore){
+ const it=s.items[k],ok=it[2]===a;
+ document.querySelectorAll(`[data-s="${s.id}"][data-k="${k}"]`).forEach(b=>{if(ok)b.disabled=true;b.classList.remove('sel-ng');if(+b.dataset.a===a)b.classList.add(ok?'sel-ok':'sel-ng')});
+ document.getElementById(`r-${s.id}-${k}`).innerHTML=ok?(it[3]||''):'';
+ if(restore)return;
+ const u=LS().u,x=u[s.id]=u[s.id]||{tries:0,picks:[]};x.picks=x.picks||[];x.tries++;if(ok)x.picks[k]=a;
+ if(s.items.every((y,j)=>x.picks[j]!=null)){x.done=1;if(x.tries===s.items.length)x.first=1;document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ok">ぜんぶできた！</div><div class="naru">${s.naru||''}</div>`}
+ else if(!ok)document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ng">ちがいます。${s.hint||''}</div>`;
+ save();progress();
+}
+const ORD={};
+function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const pool=s.words.map((w,i)=>i).filter(i=>!cur.includes(i));
+ const perm=[...pool].sort((a,b)=>((a*7919+s.id.length*31)%97)-((b*7919+s.id.length*31)%97));
+ document.getElementById('ln-'+s.id).innerHTML=cur.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="ln">${s.words[i]}</button>`).join('');
+ document.getElementById('pl-'+s.id).innerHTML=perm.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="pl">${s.words[i]}</button>`).join('')}
+function fbOrder(s,ok,restore){document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！ <button class="say" data-say="${s.say||s.ans.map(i=>s.words[i]).join('')}">🔊</button></div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。${s.hint||''}</div>`;if(!restore)rec(s,ok)}
+function progress(){
+ if(!L)return;const st=stat(L);document.getElementById('bar').style.width=(100*st.d/st.n)+'%';document.getElementById('cnt').textContent=`${st.d} / ${st.n} 問`;
+ const e=document.getElementById('end');if(!e)return;
+ if(st.d<st.n){e.innerHTML='<div class="small">ぜんぶ解くと、ここに結果が出ます。</div>';return}
+ e.innerHTML=`<div class="stars">${'★'.repeat(st.st)}${'☆'.repeat(3-st.st)}</div><div class="q">やったらできた！</div>1回目で正解：${st.f} / ${st.n} 問${L.next?`<div class="naru"><b>次への問い</b>　${L.next}</div>`:''}<button class="btn" data-reset="1">もう一度やる</button> <button class="btn" style="background:#fff;color:var(--main);border:2px solid var(--main)" onclick="location.hash=''">もくじへ</button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!L&&!b.dataset.vc)return;
+ if(b.dataset.say)say(b.dataset.say);
+ if(b.dataset.c){const s=L.steps.find(x=>x.id===b.dataset.c);const x=LS().u[s.id];if(!(x&&x.done))markC(s,+b.dataset.k)}
+ if(b.dataset.s){const s=L.steps.find(x=>x.id===b.dataset.s);markS(s,+b.dataset.k,+b.dataset.a)}
+ if(b.dataset.o){const s=L.steps.find(x=>x.id===b.dataset.o);const x=LS().u[s.id];if(x&&x.done)return;const i=+b.dataset.i,c=ORD[s.id];if(b.dataset.w==='pl')c.push(i);else c.splice(c.indexOf(i),1);drawOrder(s)}
+ if(b.dataset.clr){const x=LS().u[b.dataset.clr];if(x&&x.done)return;ORD[b.dataset.clr]=[];drawOrder(L.steps.find(y=>y.id===b.dataset.clr))}
+ if(b.dataset.ok){const s=L.steps.find(x=>x.id===b.dataset.ok);const x=LS().u[s.id];if(x&&x.done)return;const c=ORD[s.id];if(c.length<s.words.length)return toast('ぜんぶ並べてから');
+   const alt=[s.ans].concat(s.alts||[]);fbOrder(s,alt.some(a=>a.join()===c.join()))}
+ if(b.dataset.zh){const z=document.getElementById('zh-'+b.dataset.zh);z.hidden=!z.hidden}
+ if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
+ if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
+});
+function route(){closeVid();const m=location.hash.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
