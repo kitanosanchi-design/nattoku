@@ -11,3 +11,13 @@
 | 数C | c/ | https://kitanosanchi-design.github.io/nattoku/c/ |
 
 各フォルダーは index.html・sw.js・manifest・アイコンだけ。記録（localStorage）のキーは科目ごとに別（nattoku1 / nattoku2f / nattokuA / nattokuB / nattokuC）。制作一式は Google Drive「[至學舎]/なっとくシリーズ」。
+
+## いつでも日本語教室（見本）
+
+技能実習・特定技能で働く人むけの日本語アプリの見本（仕事の場面4「休む・遅れる連絡」第1回と、できたかチェック）。
+
+| アプリ | フォルダー | 公開ページ |
+|---|---|---|
+| いつでも日本語教室 | itsudemo/ | https://kitanosanchi-design.github.io/nattoku/itsudemo/ |
+
+index.html だけ。動画は YouTube（限定公開）。記録のキーは itsudemoNihongo.v1。音声は VOICEVOX:冥鳴ひまり（index.html に埋め込み）。
