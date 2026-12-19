@@ -202,7 +202,8 @@ let L=null;
 const CHECKNOTE=`<div class="note3" style="margin-top:10px;font-size:14px;line-height:1.7">
 ・これは 点数を つける テストでは ありません。<b>自分が どのくらい できるように なったか</b>を、自分で 確かめる ためです。<br>
 ・ヒントは 出ません。時間の 制限は ありません。何回 やっても いいです。<br>
-・アプリを よくする ために、開発者には <b>統計の 数（何人が 何問 できたか など）だけ</b>が 届きます。あなたの 名前や、一人ひとりの 答えは 届きません。</div>`;
+・アプリを よくする ために、開発者には <b>統計の 数（何人が 何問 できたか など）だけ</b>が 届きます。あなたの 名前や、一人ひとりの 答えは 届きません。<br>
+・このテストの 結果は、<b>会社には 見せません</b>。会社が 見られるのは、勉強した 時間などだけです。</div>`;
 // 母国語（ヒントの言語）。ready:true の言語だけ訳がある。ほかは準備中でも選べる。
 const LANGS=[
  {k:'vi',name:'Tiếng Việt',ja:'ベトナム語',ready:true},
@@ -213,12 +214,12 @@ const LG=()=>LANGS.find(x=>x.k===S.lang);
 
 // 記録は3つに分けて持つ（仮・見本）。どこにも送らない。端末の中だけ。
 //  S.L      … 本人だけ：答え・まちがい（今までどおり）
-//  S.share  … 会社に見せてよい項目：学習時間（秒）と、各回の★だけ
+//  S.share  … 会社に見せてよい項目：学習時間（秒）と、各回の★だけ（チェックテストの結果は入れない＝本人の決定 2026-12-19：評価・選別に使われるのを防ぐ）
 //  S.ops    … 運営の集計用：問題ごとの「1回目で正解した数／答えた数」だけ（名前・答えの中身は持たない）
 S.share=S.share||{sec:0,stars:{}};S.ops=S.ops||{};let lastT=Date.now();
 function rec3(s,ok,x){const now=Date.now();S.share.sec+=Math.min(120,Math.round((now-lastT)/1000));lastT=now;
  if(x.tries===1){const k=L.no+':'+s.id,o=S.ops[k]=S.ops[k]||[0,0];o[1]++;if(ok)o[0]++}
- const st=stat(L).st;if(st)S.share.stars[L.no]=Math.max(S.share.stars[L.no]||0,st)}
+ const st=stat(L).st;if(st&&!L.check)S.share.stars[L.no]=Math.max(S.share.stars[L.no]||0,st)}
 function recLine(){const m=Math.round((S.share&&S.share.sec||0)/60);return `<div class="small" style="margin-top:6px">これまでの学習時間：${m}分</div>`}
 
 const LS=()=>S.L[L.no]=S.L[L.no]||{u:{}};
