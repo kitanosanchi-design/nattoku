@@ -95,11 +95,11 @@ details summary{cursor:pointer;font-weight:700;color:var(--main)}
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
-<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
 
 <script>
 // ===== 設定 =====
-const APP='rika_seibutsu', APP_VER='v1';
+const APP='rika_seibutsu', APP_VER='v2';
 const GAS_URL=''; // 記録先（未接続）
 const KEY='nattokuRika_seibutsu.v1';
 const LESSONS=[];
@@ -116,8 +116,8 @@ b16_3:'p.3 かたち「アミノ酸とペプチド結合」',b16_4:'p.4 かた�
 
 LESSONS.push({
   no: 101, field: 1, label: '分野1 第1回', title: '生物の共通性と細胞のつくり', sub: '5つの共通性・原核と真核・ミクロメーター', kamoku: '生物基礎',
-  video: {ch:'第1章', title:'基礎講座 生物 分野1 第1章「多様性と共通性」', len:'6分', src:'kiso_b1_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野1 第2章「細胞の構造」', len:'6分', src:'kiso_b1_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 生物 分野1 第1章「多様性と共通性」', len:'6分', src:'kiso_b1_01.mp4', yt:'HhT1djYXcQ0'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野1 第2章「細胞の構造」', len:'6分', src:'kiso_b1_02.mp4', yt:'lqir07SU0RU'}},
   goal: '<b>今日のゴール</b><br>① すべての生物に共通する特徴を言える<br>② 原核細胞と真核細胞を見分けられる<br>③ ミクロメーターで細胞の大きさを求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -168,8 +168,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 102, field: 1, label: '分野1 第2回', title: '代謝・ATP・酵素', sub: '同化と異化・エネルギーの通貨・基質特異性', kamoku: '生物基礎',
-  video: {ch:'第3章', title:'基礎講座 生物 分野1 第3章「代謝とATP」', len:'6分', src:'kiso_b1_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野1 第4章「酵素」', len:'7分', src:'kiso_b1_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 生物 分野1 第3章「代謝とATP」', len:'6分', src:'kiso_b1_03.mp4', yt:'NwP3hby8B-Q'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野1 第4章「酵素」', len:'7分', src:'kiso_b1_04.mp4', yt:'95SW2lU_jV8'}},
   goal: '<b>今日のゴール</b><br>① 代謝を同化と異化に分けられる<br>② ATP がエネルギーを受けわたすしくみを言える<br>③ 酵素の性質（基質特異性・最適温度）を使って実験を読める',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -221,7 +221,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 103, field: 1, label: '分野1 第3回', title: '光合成と呼吸', sub: 'エネルギーは流れ、物質はめぐる', kamoku: '生物基礎',
-  video: {ch:'第5章', title:'基礎講座 生物 分野1 第5章「光合成と呼吸のあらまし」', len:'6分', src:'kiso_b1_05.mp4'},
+  video: {ch:'第5章', title:'基礎講座 生物 分野1 第5章「光合成と呼吸のあらまし」', len:'6分', src:'kiso_b1_05.mp4', yt:'EHOX0gj-wXw'},
   goal: '<b>今日のゴール</b><br>① 光合成と呼吸の材料・できるもの・場所を言える<br>② BTB 液の実験を「光合成と呼吸の差」で読める<br>③ エネルギーの流れを並べられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -268,7 +268,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 104, field: 1, label: '分野1 第4回', title: 'タンパク質と細胞膜', sub: '立体構造・受動輸送と能動輸送', kamoku: '生物',
-  video: {ch:'第6章', title:'基礎講座 生物 分野1 第6章「タンパク質と細胞膜のはたらき」', len:'7分', src:'kiso_b1_06.mp4'},
+  video: {ch:'第6章', title:'基礎講座 生物 分野1 第6章「タンパク質と細胞膜のはたらき」', len:'7分', src:'kiso_b1_06.mp4', yt:'4Dvw6RJ6kWI'},
   goal: '<b>今日のゴール</b><br>① タンパク質はアミノ酸のつながりで、形がはたらきを決める<br>② 変性で何が変わり、何が変わらないかを言える<br>③ 受動輸送と能動輸送を見分けられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -320,7 +320,7 @@ b25_3:'p.3 かたち「遺伝子組換え」',b25_4:'p.4 かたち「PCR 法」'
 
 LESSONS.push({
   no: 201, field: 2, label: '分野2 第1回', title: 'DNA の構造', sub: '相補性と塩基の割合', kamoku: '生物基礎',
-  video: {ch:'第1章', title:'基礎講座 生物 分野2 第1章「DNAの構造」', len:'6分', src:'kiso_b2_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 生物 分野2 第1章「DNAの構造」', len:'6分', src:'kiso_b2_01.mp4', yt:'NsIcQw3L0tU'},
   goal: '<b>今日のゴール</b><br>① DNA の部品（ヌクレオチド）と4種類の塩基を言える<br>② 相補的な鎖を書ける<br>③ 塩基の割合を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -366,7 +366,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 202, field: 2, label: '分野2 第2回', title: 'DNA の複製と細胞周期', sub: '半保存的複製・時間の計算', kamoku: '生物基礎',
-  video: {ch:'第2章', title:'基礎講座 生物 分野2 第2章「DNAの複製と細胞分裂」', len:'6分', src:'kiso_b2_02.mp4'},
+  video: {ch:'第2章', title:'基礎講座 生物 分野2 第2章「DNAの複製と細胞分裂」', len:'6分', src:'kiso_b2_02.mp4', yt:'dsaGfuojn8o'},
   goal: '<b>今日のゴール</b><br>① 半保存的複製を説明できる<br>② 細胞周期の順と DNA 量の変化を言える<br>③ 細胞の数から各時期の時間を求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -410,8 +410,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 203, field: 2, label: '分野2 第3回', title: '転写と翻訳', sub: 'DNA → RNA → タンパク質', kamoku: '生物基礎',
-  video: {ch:'第3章', title:'基礎講座 生物 分野2 第3章「転写と翻訳」', len:'7分', src:'kiso_b2_03.mp4'},
-  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野2 第3章付録「なぜ遺伝暗号は3文字？」', len:'4分', src:'kiso_b2_03ap.mp4'},
+  video: {ch:'第3章', title:'基礎講座 生物 分野2 第3章「転写と翻訳」', len:'7分', src:'kiso_b2_03.mp4', yt:'csetNlXGtlk'},
+  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野2 第3章付録「なぜ遺伝暗号は3文字？」', len:'4分', src:'kiso_b2_03ap.mp4', yt:'uJ-A1QcbBlc'},
   math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
   goal: '<b>今日のゴール</b><br>① DNA から mRNA を書ける（転写）<br>② コドン表からアミノ酸を読める（翻訳）<br>③ 塩基の数とアミノ酸の数の関係を使える',
   steps: [
@@ -460,8 +460,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 204, field: 2, label: '分野2 第4回', title: '発現調節と遺伝子を扱う技術', sub: 'オペロン・スプライシング・PCR・電気泳動', kamoku: '生物',
-  video: {ch:'第4章', title:'基礎講座 生物 分野2 第4章「遺伝子の発現調節」', len:'7分', src:'kiso_b2_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野2 第5章「遺伝子を扱う技術」', len:'7分', src:'kiso_b2_05.mp4'}},
+  video: {ch:'第4章', title:'基礎講座 生物 分野2 第4章「遺伝子の発現調節」', len:'7分', src:'kiso_b2_04.mp4', yt:'r06sXsAIZnI'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野2 第5章「遺伝子を扱う技術」', len:'7分', src:'kiso_b2_05.mp4', yt:'bcOR8bOTrHg'}},
   math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① ラクトースオペロンのスイッチを説明できる<br>② スプライシングでできる mRNA の種類を数えられる<br>③ PCR の倍数と電気泳動の結果を読める',
   steps: [
@@ -513,8 +513,8 @@ b34_3:'p.3 見る「根粒」',b34_4:'p.4 かたち「土の中の窒素」',b34
 
 LESSONS.push({
   no: 301, field: 3, label: '分野3 第1回', title: '呼吸と発酵', sub: '3つの段階・酸素のゆくえ・ATP の数・量の計算', kamoku: '生物',
-  video: {ch:'第1章', title:'基礎講座 生物 分野3 第1章「呼吸」', len:'7分', src:'kiso_b3_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野3 第2章「発酵」', len:'7分', src:'kiso_b3_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 生物 分野3 第1章「呼吸」', len:'7分', src:'kiso_b3_01.mp4', yt:'t4XUAN4YL7w'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野3 第2章「発酵」', len:'7分', src:'kiso_b3_02.mp4', yt:'_U0K3QfW4Ps'}},
   goal: '<b>今日のゴール</b><br>① 呼吸の3つの段階の場所とはたらきを言える<br>② 発酵では ATP が2つだけのわけを言える<br>③ 反応式の比を使って、酸素・二酸化炭素・グルコースの量を求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -573,9 +573,9 @@ LESSONS.push({
 
 LESSONS.push({
   no: 302, field: 3, label: '分野3 第2回', title: '光合成と窒素同化', sub: 'チラコイドとストロマ・見かけの光合成速度・窒素固定', kamoku: '生物',
-  video: {ch:'第3章', title:'基礎講座 生物 分野3 第3章「光合成」', len:'8分', src:'kiso_b3_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野3 第4章「窒素同化」', len:'6分', src:'kiso_b3_04.mp4'}},
-  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野3 第3章付録「呼吸と光合成は、なぜ似ている？」', len:'4分', src:'kiso_b3_03ap.mp4'},
+  video: {ch:'第3章', title:'基礎講座 生物 分野3 第3章「光合成」', len:'8分', src:'kiso_b3_03.mp4', yt:'25wnRznM8rE'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野3 第4章「窒素同化」', len:'6分', src:'kiso_b3_04.mp4', yt:'gB9Sly71xB4'}},
+  apvideo: {ch:'第3章付録', title:'基礎講座 生物 分野3 第3章付録「呼吸と光合成は、なぜ似ている？」', len:'4分', src:'kiso_b3_03ap.mp4', yt:'SaDdV9DZT08'},
   goal: '<b>今日のゴール</b><br>① チラコイドとストロマで起こる反応を言える<br>② 光合成速度＝見かけの光合成速度＋呼吸速度 で計算できる<br>③ 窒素固定・硝化・窒素同化を区別できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -636,7 +636,7 @@ b45_3:'p.3 見る「原尿と尿」',b45_4:'p.4 かたち「ネフロン」',b45
 
 LESSONS.push({
   no: 401, field: 4, label: '分野4 第1回', title: '体液と恒常性', sub: '体液の3つ・血液の成分・酸素解離曲線', kamoku: '生物基礎',
-  video: {ch:'第1章', title:'基礎講座 生物 分野4 第1章「体液と恒常性」', len:'7分', src:'kiso_b4_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 生物 分野4 第1章「体液と恒常性」', len:'7分', src:'kiso_b4_01.mp4', yt:'G6SJWICgv80'},
   goal: '<b>今日のゴール</b><br>① 体液の3つと、血液の成分のはたらきを言える<br>② 恒常性の意味を説明できる<br>③ 酸素解離曲線から、組織で放す酸素の割合を求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -687,8 +687,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 402, field: 4, label: '分野4 第2回', title: '神経とホルモン', sub: '交感神経と副交感神経・内分泌腺・負のフィードバック', kamoku: '生物基礎',
-  video: {ch:'第2章', title:'基礎講座 生物 分野4 第2章「神経系と自律神経」', len:'7分', src:'kiso_b4_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野4 第3章「ホルモン」', len:'7分', src:'kiso_b4_03.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 生物 分野4 第2章「神経系と自律神経」', len:'7分', src:'kiso_b4_02.mp4', yt:'3GNHMdC9-Go'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野4 第3章「ホルモン」', len:'7分', src:'kiso_b4_03.mp4', yt:'CQD9uGiUGkU'}},
   goal: '<b>今日のゴール</b><br>① 交感神経と副交感神経のはたらきを器官ごとに言える<br>② ホルモンが標的細胞だけにはたらくわけを言える<br>③ 負のフィードバックでホルモンの増減を予想できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -739,8 +739,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 403, field: 4, label: '分野4 第3回', title: '血糖値・体温・腎臓', sub: 'インスリン・糖尿病・体温調節・濃縮率', kamoku: '生物基礎',
-  video: {ch:'第4章', title:'基礎講座 生物 分野4 第4章「血糖値と体温の調節」', len:'7分', src:'kiso_b4_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野4 第5章「腎臓と肝臓」', len:'7分', src:'kiso_b4_05.mp4'}},
+  video: {ch:'第4章', title:'基礎講座 生物 分野4 第4章「血糖値と体温の調節」', len:'7分', src:'kiso_b4_04.mp4', yt:'Z74EjCy2QkM'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野4 第5章「腎臓と肝臓」', len:'7分', src:'kiso_b4_05.mp4', yt:'8Kabt-oGF98'}},
   goal: '<b>今日のゴール</b><br>① 血糖値を上げる・下げるしくみを言える<br>② 糖尿病のタイプと体温調節を説明できる<br>③ 濃縮率から原尿の量・再吸収の量を求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -794,8 +794,8 @@ b53_3:'p.3 見る「花粉症」',b53_4:'p.4 かたち「免疫の病気」',b53
 
 LESSONS.push({
   no: 501, field: 5, label: '分野5 第1回', title: '自然免疫と獲得免疫', sub: '3つの段階・食作用・抗原提示・体液性免疫と細胞性免疫', kamoku: '生物基礎',
-  video: {ch:'第1章', title:'基礎講座 生物 分野5 第1章「自然免疫」', len:'7分', src:'kiso_b5_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 生物 分野5 第1章「自然免疫」', len:'7分', src:'kiso_b5_01.mp4', yt:'X8nzv1iRXpo'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4', yt:'UARc37uwIAI'}},
   goal: '<b>今日のゴール</b><br>① 体を守る3つの段階を言える<br>② 食作用をする細胞を言える<br>③ 獲得免疫の流れ（抗原提示 → ヘルパーT細胞 → B細胞・キラーT細胞）を並べられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -843,8 +843,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 502, field: 5, label: '分野5 第2回', title: '免疫の記憶と病気・ワクチン', sub: '二次応答・アレルギー・エイズ・ワクチンと血清療法', kamoku: '生物基礎',
-  video: {ch:'第3章', title:'基礎講座 生物 分野5 第3章「免疫と病気・ワクチン」', len:'7分', src:'kiso_b5_03.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 生物 分野5 第3章「免疫と病気・ワクチン」', len:'7分', src:'kiso_b5_03.mp4', yt:'HN5bC5URiu0'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野5 第2章「獲得免疫」', len:'7分', src:'kiso_b5_02.mp4', yt:'UARc37uwIAI'}},
   goal: '<b>今日のゴール</b><br>① 二次応答のグラフを読める<br>② アレルギー・自己免疫疾患・免疫不全を区別できる<br>③ ワクチンと血清療法を使い分けられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -901,7 +901,7 @@ b64_3:'p.3 かたち「花粉と胚のう」',b64_4:'p.4 かたち「重複受�
 
 LESSONS.push({
   no: 601, field: 6, label: '分野6 第1回', title: '減数分裂と受精', sub: '2n → n・二価染色体・DNA 量・組み合わせ', kamoku: '生物',
-  video: {ch:'第1章', title:'基礎講座 生物 分野6 第1章「減数分裂と受精」', len:'7分', src:'kiso_b6_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 生物 分野6 第1章「減数分裂と受精」', len:'7分', src:'kiso_b6_01.mp4', yt:'shV6uN96o2Y'},
   goal: '<b>今日のゴール</b><br>① 減数分裂の第一分裂・第二分裂で、何が分かれるかを言える<br>② 染色体数・二価染色体の数・DNA 量を求められる<br>③ 配偶子の組み合わせの数を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -947,8 +947,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 602, field: 6, label: '分野6 第2回', title: '動物の発生と遺伝子', sub: '発生の順・三胚葉・誘導・母性因子・ホメオティック遺伝子', kamoku: '生物',
-  video: {ch:'第2章', title:'基礎講座 生物 分野6 第2章「動物の発生」', len:'6分', src:'kiso_b6_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野6 第3章「発生と遺伝子」', len:'6分', src:'kiso_b6_03.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 生物 分野6 第2章「動物の発生」', len:'6分', src:'kiso_b6_02.mp4', yt:'t6Kb3WWCUM0'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野6 第3章「発生と遺伝子」', len:'6分', src:'kiso_b6_03.mp4', yt:'fCf40OItj3U'}},
   goal: '<b>今日のゴール</b><br>① カエルの発生の順を並べられる<br>② 器官がどの胚葉からできるかを言える<br>③ 誘導・母性因子・ホメオティック遺伝子で、実験の結果を予想できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -995,7 +995,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 603, field: 6, label: '分野6 第3回', title: '植物の発生', sub: '重複受精・胚乳 3n・ABC モデル', kamoku: '生物',
-  video: {ch:'第4章', title:'基礎講座 生物 分野6 第4章「植物の発生」', len:'7分', src:'kiso_b6_04.mp4'},
+  video: {ch:'第4章', title:'基礎講座 生物 分野6 第4章「植物の発生」', len:'7分', src:'kiso_b6_04.mp4', yt:'Y1X3av_Szmo'},
   goal: '<b>今日のゴール</b><br>① 重複受精で何と何が受精するかを言える<br>② 胚・胚乳・精細胞の染色体数を求められる<br>③ ABC モデルで変異体の花を予想できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1049,8 +1049,8 @@ b75_3:'p.3 かたち「光受容体」',b75_4:'p.4 かたち「フィトクロ�
 
 LESSONS.push({
   no: 701, field: 7, label: '分野7 第1回', title: 'ニューロンと興奮', sub: '静止電位・活動電位・全か無か・伝導の速さ', kamoku: '生物',
-  video: {ch:'第1章', title:'基礎講座 生物 分野7 第1章「ニューロンと興奮の伝わり方」', len:'7分', src:'kiso_b7_01.mp4'},
-  apvideo: {ch:'第1章付録', title:'基礎講座 生物 分野7 第1章付録「なぜ細胞の内側はマイナス？」', len:'4分', src:'kiso_b7_01ap.mp4'},
+  video: {ch:'第1章', title:'基礎講座 生物 分野7 第1章「ニューロンと興奮の伝わり方」', len:'7分', src:'kiso_b7_01.mp4', yt:'qmROMxYdFmA'},
+  apvideo: {ch:'第1章付録', title:'基礎講座 生物 分野7 第1章付録「なぜ細胞の内側はマイナス？」', len:'4分', src:'kiso_b7_01ap.mp4', yt:'Sc97YvTkVeE'},
   goal: '<b>今日のゴール</b><br>① 静止電位と活動電位を、イオンで説明できる<br>② 全か無かの法則を使える<br>③ 2 点の刺激から伝導の速さを求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1094,8 +1094,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 702, field: 7, label: '分野7 第2回', title: '受容器・効果器と行動', sub: '視細胞・筋収縮・8の字ダンス・学習', kamoku: '生物',
-  video: {ch:'第2章', title:'基礎講座 生物 分野7 第2章「受容器と効果器」', len:'6分', src:'kiso_b7_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野7 第3章「動物の行動」', len:'7分', src:'kiso_b7_03.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 生物 分野7 第2章「受容器と効果器」', len:'6分', src:'kiso_b7_02.mp4', yt:'_zVGVYy-9ZI'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 生物 分野7 第3章「動物の行動」', len:'7分', src:'kiso_b7_03.mp4', yt:'lr40cnb5qBg'}},
   goal: '<b>今日のゴール</b><br>① 受容器と適刺激、錐体細胞と桿体細胞を区別できる<br>② サルコメアの長さの変化を計算できる<br>③ 8の字ダンスを読み、行動を生得的行動と学習に分けられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1139,8 +1139,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 703, field: 7, label: '分野7 第3回', title: '植物ホルモンと光', sub: 'オーキシン・重力屈性・フィトクロム・光周性', kamoku: '生物',
-  video: {ch:'第4章', title:'基礎講座 生物 分野7 第4章「植物ホルモン」', len:'6分', src:'kiso_b7_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野7 第5章「光と植物の応答」', len:'7分', src:'kiso_b7_05.mp4'}},
+  video: {ch:'第4章', title:'基礎講座 生物 分野7 第4章「植物ホルモン」', len:'6分', src:'kiso_b7_04.mp4', yt:'4oP0AM3AdVE'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野7 第5章「光と植物の応答」', len:'7分', src:'kiso_b7_05.mp4', yt:'108yfLPg-fI'}},
   goal: '<b>今日のゴール</b><br>① 実験から、芽ばえの曲がる向きを予想できる<br>② 植物ホルモンのはたらきを区別できる<br>③ 最後の光と、連続した暗期の長さで判断できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1194,8 +1194,8 @@ b87_2:'p.2 見る「落ち葉は、どこへ行く？」',b87_3:'p.3 かたち�
 
 LESSONS.push({
   no: 801, field: 8, label: '分野8 第1回', title: '植生の遷移とバイオーム', sub: '陽樹と陰樹・遷移の順番・暖かさの指数', kamoku: '生物基礎',
-  video: {ch:'第1章', title:'基礎講座 生物 分野8 第1章「植生と遷移」', len:'8分', src:'kiso_b8_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野8 第2章「バイオーム」', len:'8分', src:'kiso_b8_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 生物 分野8 第1章「植生と遷移」', len:'8分', src:'kiso_b8_01.mp4', yt:'Ov2zDHp3zSI'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 生物 分野8 第2章「バイオーム」', len:'8分', src:'kiso_b8_02.mp4', yt:'_C3bWU2R38k'}},
   goal: '<b>今日のゴール</b><br>① 陽樹林が陰樹林に変わる理由を、光で説明できる<br>② 一次遷移と二次遷移を見分けられる<br>③ 暖かさの指数を計算して、バイオームを決められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1251,8 +1251,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 802, field: 8, label: '分野8 第2回', title: '生態系のなりたちと保全', sub: '食物網・キーストーン種・生物濃縮・外来生物', kamoku: '生物基礎',
-  video: {ch:'第3章', title:'基礎講座 生物 分野8 第3章「生態系のなりたち」', len:'7分', src:'kiso_b8_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野8 第4章「生態系の保全」', len:'8分', src:'kiso_b8_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 生物 分野8 第3章「生態系のなりたち」', len:'7分', src:'kiso_b8_03.mp4', yt:'UOP9ccd9pEw'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野8 第4章「生態系の保全」', len:'8分', src:'kiso_b8_04.mp4', yt:'2W5Gdi7Relk'}},
   goal: '<b>今日のゴール</b><br>① 生産者・消費者・分解者を見分けられる<br>② 1種が減ったときの影響を、食物網でたどれる<br>③ 生物濃縮の倍率を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1304,8 +1304,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 803, field: 8, label: '分野8 第3回', title: '個体群と生物群集', sub: '標識再捕法・成長曲線・競争と共生', kamoku: '生物',
-  video: {ch:'第5章', title:'基礎講座 生物 分野8 第5章「個体群」', len:'7分', src:'kiso_b8_05.mp4'},
-  videos: {'第6章': {ch:'第6章', title:'基礎講座 生物 分野8 第6章「生物群集」', len:'7分', src:'kiso_b8_06.mp4'}},
+  video: {ch:'第5章', title:'基礎講座 生物 分野8 第5章「個体群」', len:'7分', src:'kiso_b8_05.mp4', yt:'fZ1btLxZYo8'},
+  videos: {'第6章': {ch:'第6章', title:'基礎講座 生物 分野8 第6章「生物群集」', len:'7分', src:'kiso_b8_06.mp4', yt:'pUnQYH66vjA'}},
   goal: '<b>今日のゴール</b><br>① 標識再捕法で個体数を求められる<br>② 成長曲線が S 字になる理由を言える<br>③ 2種の関係（競争・捕食・共生・寄生）を見分けられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1359,7 +1359,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 804, field: 8, label: '分野8 第4回', title: '物質の循環とエネルギーの流れ', sub: '純生産量・成長量・炭素と窒素の循環・エネルギー効率', kamoku: '生物',
-  video: {ch:'第7章', title:'基礎講座 生物 分野8 第7章「物質の循環とエネルギーの流れ」', len:'8分', src:'kiso_b8_07.mp4'},
+  video: {ch:'第7章', title:'基礎講座 生物 分野8 第7章「物質の循環とエネルギーの流れ」', len:'8分', src:'kiso_b8_07.mp4', yt:'Vd-GeryLk7g'},
   goal: '<b>今日のゴール</b><br>① 総生産量・純生産量・成長量を計算できる<br>② 炭素と窒素の循環を説明できる<br>③ エネルギー効率を求め、エネルギーが循環しない理由を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1421,8 +1421,8 @@ b95_2:'p.2 見る「自分の手と目を見てみよう」',b95_3:'p.3 かた�
 
 LESSONS.push({
   no: 901, field: 9, label: '分野9 第1回', title: '生命の起源と生物の系統', sub: '化学進化・細胞内共生説・3ドメイン・分子時計', kamoku: '生物',
-  video: {ch:'第1章', title:'基礎講座 生物 分野9 第1章「生命の起源と細胞の進化」', len:'8分', src:'kiso_b9_01_v2.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野9 第4章「系統と分類」', len:'6分', src:'kiso_b9_04.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 生物 分野9 第1章「生命の起源と細胞の進化」', len:'8分', src:'kiso_b9_01_v2.mp4', yt:'zuOvpU0gTMY'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 生物 分野9 第4章「系統と分類」', len:'6分', src:'kiso_b9_04.mp4', yt:'PmhADuu_TDE'}},
   goal: '<b>今日のゴール</b><br>① 生命誕生から真核細胞までの流れを、順に言える<br>② 細胞内共生説の根拠を選べる<br>③ 分子時計で、分かれた年代を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1473,9 +1473,9 @@ LESSONS.push({
 
 LESSONS.push({
   no: 902, field: 9, label: '分野9 第2回', title: '遺伝の法則（独立と連鎖）', sub: '9:3:3:1・検定交雑・組換え価', kamoku: '生物',
-  video: {ch:'第2章', title:'基礎講座 生物 分野9 第2章「遺伝の法則（独立・連鎖）」', len:'8分', src:'kiso_b9_02.mp4'},
-  videos: {'第2章付録': {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4'}},
-  apvideo: {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4'},
+  video: {ch:'第2章', title:'基礎講座 生物 分野9 第2章「遺伝の法則（独立・連鎖）」', len:'8分', src:'kiso_b9_02.mp4', yt:'Or8NXwuYBY0'},
+  videos: {'第2章付録': {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4', yt:'fPWjP7gB58Y'}},
+  apvideo: {ch:'第2章付録', title:'基礎講座 生物 分野9 第2章付録「なぜ同じ遺伝子でもちがう子が生まれる？」', len:'4分', src:'kiso_b9_02ap.mp4', yt:'fPWjP7gB58Y'},
   math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
   goal: '<b>今日のゴール</b><br>① 2組の遺伝子の配偶子と、子の分離比を求められる<br>② 検定交雑の結果から、独立か連鎖かを見分けられる<br>③ 組換え価を計算できる',
   steps: [
@@ -1527,8 +1527,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 903, field: 9, label: '分野9 第3回', title: '進化のしくみと人類の進化', sub: '自然選択・遺伝的浮動・ハーディ・ワインベルグ・直立二足歩行', kamoku: '生物',
-  video: {ch:'第3章', title:'基礎講座 生物 分野9 第3章「進化のしくみ」', len:'8分', src:'kiso_b9_03.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野9 第5章「人類の進化」', len:'7分', src:'kiso_b9_05.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 生物 分野9 第3章「進化のしくみ」', len:'8分', src:'kiso_b9_03.mp4', yt:'bJs7zveM5N4'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 生物 分野9 第5章「人類の進化」', len:'7分', src:'kiso_b9_05.mp4', yt:'vXIUJoLTYkE'}},
   math: [{t:'数A 場合の数と確率', u:'https://www.youtube.com/playlist?list=PLR0GUd4_Skh0'}],
   goal: '<b>今日のゴール</b><br>① 自然選択と遺伝的浮動のちがいを言える<br>② ハーディ・ワインベルグの法則で、遺伝子頻度を計算できる<br>③ ヒトの特徴を、直立二足歩行と結びつけられる',
   steps: [
@@ -1680,13 +1680,12 @@ function menu(){
   app.innerHTML=h;window.scrollTo(0,0);
 }
 function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
-  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
   document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
-  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+  const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
 document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
   const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
-  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
   const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
   if(e.target.closest('[data-home]')){FIELD=null;menu()}});
 

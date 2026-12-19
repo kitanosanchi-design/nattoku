@@ -95,11 +95,11 @@ details summary{cursor:pointer;font-weight:700;color:var(--main)}
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
-<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
 
 <script>
 // ===== 設定 =====
-const APP='rika_kagaku', APP_VER='v1';
+const APP='rika_kagaku', APP_VER='v2';
 const GAS_URL=''; // 記録先（未接続）
 const KEY='nattokuRika_kagaku.v1';
 const LESSONS=[];
@@ -113,7 +113,7 @@ Object.assign(VMAP,{
 });
 LESSONS.push({
   no: 101, field: 1, label: '分野1 第1回', title: '純物質と混合物・分ける方法', sub: '「まじっているか」を見ぬいて、分け方を選ぶ', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野1 第1章「純物質と混合物・物質の分離」', len:'8分', src:'kiso_c1_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 化学 分野1 第1章「純物質と混合物・物質の分離」', len:'8分', src:'kiso_c1_01.mp4', yt:'YjlxFzWh-C4'},
   goal: '<b>今日のゴール</b><br>① 身のまわりの物質を、純物質と混合物に分けられる<br>② 混合物を分ける方法を、性質のちがいから選べる<br>③ 蒸留の装置のポイントを、理由つきで言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -172,8 +172,8 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 102, field: 1, label: '分野1 第2回', title: '元素・単体・化合物と、物質の三態', sub: '「何でできているか」と「どんな状態か」', kamoku: '化学基礎',
-  video: {ch:'第2章', title:'基礎講座 化学 分野1 第2章「元素と単体・化合物」', len:'7分', src:'kiso_c1_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野1 第3章「熱運動と物質の三態」', len:'8分', src:'kiso_c1_03.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 化学 分野1 第2章「元素と単体・化合物」', len:'7分', src:'kiso_c1_02.mp4', yt:'3kafulXd1P0'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野1 第3章「熱運動と物質の三態」', len:'8分', src:'kiso_c1_03.mp4', yt:'aRljVrgobBs'}},
   goal: '<b>今日のゴール</b><br>① 純物質を、単体と化合物に分けられる<br>② 「元素」と「単体」の使い分けができる<br>③ 状態変化の名前を言え、加熱曲線を読める<br>④ セルシウス温度と絶対温度を行き来できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -247,8 +247,8 @@ Object.assign(VMAP,{
 });
 LESSONS.push({
   no: 201, field: 2, label: '分野2 第1回', title: '原子の中身と電子配置', sub: '陽子・中性子・電子を数え、電子を殻に入れる', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野2 第1章「原子の構造と同位体」', len:'7分', src:'kiso_c2_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野2 第2章「電子配置」', len:'7分', src:'kiso_c2_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野2 第1章「原子の構造と同位体」', len:'7分', src:'kiso_c2_01.mp4', yt:'yij5dg194kA'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野2 第2章「電子配置」', len:'7分', src:'kiso_c2_02.mp4', yt:'3F2IKqK9YhY'}},
   goal: '<b>今日のゴール</b><br>① 原子番号・質量数から、陽子・中性子・電子の数を出せる<br>② 同位体と同素体を区別できる<br>③ 原子番号 20 までの電子配置をかき、価電子の数を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -299,8 +299,8 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 202, field: 2, label: '分野2 第2回', title: 'イオンと周期表', sub: '電子を出し入れする原子と、くり返す性質', kamoku: '化学基礎',
-  video: {ch:'第3章', title:'基礎講座 化学 分野2 第3章「イオン」', len:'7分', src:'kiso_c2_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野2 第4章「周期表と周期律」', len:'7分', src:'kiso_c2_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 化学 分野2 第3章「イオン」', len:'7分', src:'kiso_c2_03.mp4', yt:'lGiJQhMV058'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野2 第4章「周期表と周期律」', len:'7分', src:'kiso_c2_04.mp4', yt:'0sXk1gy5nWs'}},
   goal: '<b>今日のゴール</b><br>① 原子がどんなイオンになるかを、価電子から言える<br>② イオンの式・名前・電子の数がわかる<br>③ 周期・族を決め、原子の大きさやイオンへのなりやすさを比べられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -363,8 +363,8 @@ Object.assign(VMAP,{ap:'付録（全体）',
 });
 LESSONS.push({
   no: 301, field: 3, label: '分野3 第1回', title: 'イオン結合と共有結合', sub: '電子を「わたす」か「出し合う」か', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野3 第1章「イオン結合」', len:'6分', src:'kiso_c3_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野3 第2章「共有結合と分子」', len:'7分', src:'kiso_c3_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野3 第1章「イオン結合」', len:'6分', src:'kiso_c3_01.mp4', yt:'iZAhYTrUgYA'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野3 第2章「共有結合と分子」', len:'7分', src:'kiso_c3_02.mp4', yt:'A1AY4n6xZA8'}},
   goal: '<b>今日のゴール</b><br>① イオンの価数から組成式と名前をかける<br>② イオン結晶の性質を説明できる<br>③ 電子式・構造式をかき、共有電子対・非共有電子対を数えられる<br>④ 配位結合がわかる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -418,10 +418,10 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 302, field: 3, label: '分野3 第2回', title: '極性・分子間力・金属結合・結晶の種類', sub: '結びつき方で、性質が決まる', kamoku: '化学基礎',
-  video: {ch:'第3章', title:'基礎講座 化学 分野3 第3章「分子の極性と分子間力」', len:'7分', src:'kiso_c3_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野3 第4章「金属結合」', len:'6分', src:'kiso_c3_04.mp4'},
-           '第5章': {ch:'第5章', title:'基礎講座 化学 分野3 第5章「結晶の種類」', len:'7分', src:'kiso_c3_05.mp4'}},
-  apvideo: {ch:'第3章付録', title:'基礎講座 化学 分野3 第3章付録「なぜ氷は水に浮く？」', len:'4分', src:'kiso_c3_03ap.mp4'},
+  video: {ch:'第3章', title:'基礎講座 化学 分野3 第3章「分子の極性と分子間力」', len:'7分', src:'kiso_c3_03.mp4', yt:'rjVfge7rcmw'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野3 第4章「金属結合」', len:'6分', src:'kiso_c3_04.mp4', yt:'WmmxUyqAR2A'},
+           '第5章': {ch:'第5章', title:'基礎講座 化学 分野3 第5章「結晶の種類」', len:'7分', src:'kiso_c3_05.mp4', yt:'8w9ynutlVMc'}},
+  apvideo: {ch:'第3章付録', title:'基礎講座 化学 分野3 第3章付録「なぜ氷は水に浮く？」', len:'4分', src:'kiso_c3_03ap.mp4', yt:'yB_SzNG37GQ'},
   goal: '<b>今日のゴール</b><br>① 分子の形から、極性分子かどうかを判断できる<br>② 水素結合と分子量から、沸点の高い・低いを比べられる<br>③ 金属の性質を自由電子で説明できる<br>④ 物質名から、結晶の種類を見分けられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -486,7 +486,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 303, field: 3, label: '分野3 第3回', title: '結晶格子', sub: '単位格子で、数・半径・密度を出す', kamoku: '化学',
-  video: {ch:'第6章', title:'基礎講座 化学 分野3 第6章「結晶格子」', len:'8分', src:'kiso_c3_06.mp4'},
+  video: {ch:'第6章', title:'基礎講座 化学 分野3 第6章「結晶格子」', len:'8分', src:'kiso_c3_06.mp4', yt:'ekUoK0yDttk'},
   math: [{t:'数Ⅰ 図形と計量（三平方の定理・立体の見方）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
   goal: '<b>今日のゴール</b><br>① 単位格子の中の原子の数を数えられる<br>② 一辺の長さ a と原子半径 r の関係を、図から出せる<br>③ 結晶の密度を計算できる',
   steps: [
@@ -549,9 +549,9 @@ Object.assign(VMAP,{ap:'付録（全体）',
 });
 LESSONS.push({
   no: 401, field: 4, label: '分野4 第1回', title: '原子量と物質量（mol）', sub: 'はかれる量と、粒子の数をつなぐ', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野4 第1章「原子量・分子量」', len:'8分', src:'kiso_c4_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野4 第2章「物質量（mol）」', len:'7分', src:'kiso_c4_02.mp4'}},
-  apvideo: {ch:'第2章付録', title:'基礎講座 化学 分野4 第2章付録「なぜ mol という数え方をする？」', len:'4分', src:'kiso_c4_02ap.mp4'},
+  video: {ch:'第1章', title:'基礎講座 化学 分野4 第1章「原子量・分子量」', len:'8分', src:'kiso_c4_01.mp4', yt:'st7tXfh9gXk'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野4 第2章「物質量（mol）」', len:'7分', src:'kiso_c4_02.mp4', yt:'nWnBM-WUvrQ'}},
+  apvideo: {ch:'第2章付録', title:'基礎講座 化学 分野4 第2章付録「なぜ mol という数え方をする？」', len:'4分', src:'kiso_c4_02ap.mp4', yt:'BPK_khJSTf8'},
   math: [{t:'数Ⅱ 指数・対数関数（10 の累乗）', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① 同位体の存在比から原子量を出せる<br>② 分子量・式量を化学式から計算できる<br>③ 質量・粒子の数・気体の体積を、mol に直せる',
   steps: [
@@ -606,8 +606,8 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 402, field: 4, label: '分野4 第2回', title: '濃度と化学反応式', sub: 'モル濃度と、係数の決め方', kamoku: '化学基礎',
-  video: {ch:'第3章', title:'基礎講座 化学 分野4 第3章「溶液の濃度」', len:'6分', src:'kiso_c4_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野4 第4章「化学反応式」', len:'7分', src:'kiso_c4_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 化学 分野4 第3章「溶液の濃度」', len:'6分', src:'kiso_c4_03.mp4', yt:'MEAk487_kbY'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野4 第4章「化学反応式」', len:'7分', src:'kiso_c4_04.mp4', yt:'9HW6520vp8g'}},
   goal: '<b>今日のゴール</b><br>① 質量パーセント濃度・モル濃度を計算できる<br>② 原子の数がそろうように、係数を決められる<br>③ イオン反応式で電荷もそろえられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -655,7 +655,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 403, field: 4, label: '分野4 第3回', title: '反応の量的関係', sub: 'mol に直す → 係数の比 → もとに戻す', kamoku: '化学基礎',
-  video: {ch:'第5章', title:'基礎講座 化学 分野4 第5章「反応の量的関係」', len:'6分', src:'kiso_c4_05.mp4'},
+  video: {ch:'第5章', title:'基礎講座 化学 分野4 第5章「反応の量的関係」', len:'6分', src:'kiso_c4_05.mp4', yt:'ff-BfXJgUc8'},
   goal: '<b>今日のゴール</b><br>① 係数の比 ＝ mol の比 と読める<br>② 質量・体積を、mol を通して求められる<br>③ 過不足のとき、先になくなるほうを基準にできる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -711,8 +711,8 @@ Object.assign(VMAP,{
 });
 LESSONS.push({
   no: 501, field: 5, label: '分野5 第1回', title: '酸・塩基と、その強さ', sub: 'H⁺ のやりとり・価数・電離度', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野5 第1章「酸・塩基とは」', len:'6分', src:'kiso_c5_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野5 第2章「電離度と酸・塩基の強弱」', len:'6分', src:'kiso_c5_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野5 第1章「酸・塩基とは」', len:'6分', src:'kiso_c5_01.mp4', yt:'OMPKUUFk62s'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野5 第2章「電離度と酸・塩基の強弱」', len:'6分', src:'kiso_c5_02.mp4', yt:'FtXMj-P91_4'}},
   goal: '<b>今日のゴール</b><br>① H⁺ の動きで、酸か塩基かを判断できる<br>② 価数を答えられる<br>③ [H⁺] ＝ 価数 × 濃度 × 電離度 を使える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -760,7 +760,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 502, field: 5, label: '分野5 第2回', title: '水の電離と pH', sub: 'pH は「10 の何乗か」', kamoku: '化学基礎',
-  video: {ch:'第3章', title:'基礎講座 化学 分野5 第3章「水の電離と pH」', len:'6分', src:'kiso_c5_03.mp4'},
+  video: {ch:'第3章', title:'基礎講座 化学 分野5 第3章「水の電離と pH」', len:'6分', src:'kiso_c5_03.mp4', yt:'-5ZTTIlQM8Q'},
   math: [{t:'数Ⅱ 指数・対数関数（10 の累乗と常用対数）', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① [H⁺][OH⁻] ＝ 1.0×10⁻¹⁴ を使える<br>② [H⁺] から pH を出せる<br>③ うすめたときの pH の変化がわかる',
   steps: [
@@ -806,8 +806,8 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 503, field: 5, label: '分野5 第3回', title: '中和と中和滴定', sub: 'H⁺ の mol ＝ OH⁻ の mol', kamoku: '化学基礎',
-  video: {ch:'第4章', title:'基礎講座 化学 分野5 第4章「中和と塩」', len:'6分', src:'kiso_c5_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野5 第5章「中和滴定」', len:'7分', src:'kiso_c5_05.mp4'}},
+  video: {ch:'第4章', title:'基礎講座 化学 分野5 第4章「中和と塩」', len:'6分', src:'kiso_c5_04.mp4', yt:'inVcGRjmJY8'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野5 第5章「中和滴定」', len:'7分', src:'kiso_c5_05.mp4', yt:'Fu1ktIMpf4g'}},
   goal: '<b>今日のゴール</b><br>① 中和の反応式と、塩の水溶液の性質がわかる<br>② 価数 × <i>c</i> × <i>V</i> で中和の計算ができる<br>③ 滴定の器具と指示薬を選べる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -861,8 +861,8 @@ c65_3:'p.3 見る「塩化銅(Ⅱ)水溶液に電流を流す」',c65_4:'p.4 か
 
 LESSONS.push({
   no: 601, field: 6, label: '分野6 第1回', title: '酸化数と、酸化剤・還元剤', sub: '電子のやりとりを数で追う', kamoku: '化学基礎',
-  video: {ch:'第1章', title:'基礎講座 化学 分野6 第1章「酸化と還元・酸化数」', len:'8分', src:'kiso_c6_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野6 第2章「酸化剤と還元剤」', len:'8分', src:'kiso_c6_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野6 第1章「酸化と還元・酸化数」', len:'8分', src:'kiso_c6_01.mp4', yt:'xVoD3Jb4EBM'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野6 第2章「酸化剤と還元剤」', len:'8分', src:'kiso_c6_02.mp4', yt:'lVOO5II5180'}},
   goal: '<b>今日のゴール</b><br>① 酸化・還元を「電子」で説明できる<br>② 酸化数を計算し、増減で判定できる<br>③ 半反応式の電子の数から、量の関係を出せる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -924,8 +924,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 602, field: 6, label: '分野6 第2回', title: 'イオン化傾向と、電池のしくみ', sub: '電子を出しやすい金属が負極に', kamoku: '化学基礎',
-  video: {ch:'第3章', title:'基礎講座 化学 分野6 第3章「金属のイオン化傾向」', len:'8分', src:'kiso_c6_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 化学 分野6 第3章「金属のイオン化傾向」', len:'8分', src:'kiso_c6_03.mp4', yt:'wBC07_0yhUo'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4', yt:'-24HYOSqQ5Q'}},
   goal: '<b>今日のゴール</b><br>① イオン化傾向で、反応が起こるか判断できる<br>② 電池の負極・正極の反応がわかる<br>③ 電子の物質量から、極板の質量変化を出せる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -979,8 +979,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 603, field: 6, label: '分野6 第3回', title: '実用電池と電気分解', sub: '鉛蓄電池・燃料電池・ファラデーの法則', kamoku: '化学',
-  video: {ch:'第5章', title:'基礎講座 化学 分野6 第5章「電気分解」', len:'8分', src:'kiso_c6_05.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4'}},
+  video: {ch:'第5章', title:'基礎講座 化学 分野6 第5章「電気分解」', len:'8分', src:'kiso_c6_05.mp4', yt:'lRTVwht7Mc8'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野6 第4章「電池」', len:'8分', src:'kiso_c6_04.mp4', yt:'-24HYOSqQ5Q'}},
   goal: '<b>今日のゴール</b><br>① 鉛蓄電池・燃料電池の反応と量がわかる<br>② 電気分解で、各極に何が出るか予想できる<br>③ 電気量（<i>Q</i> ＝ <i>It</i>）から生成物の量を出せる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1044,7 +1044,7 @@ c76_3:'p.3 見る「光の通り道が見える液体」',c76_4:'p.4 かたち�
 
 LESSONS.push({
   no: 701, field: 7, label: '分野7 第1回', title: '状態変化と蒸気圧', sub: '沸点は外圧で決まる', kamoku: '化学',
-  video: {ch:'第1章', title:'基礎講座 化学 分野7 第1章「状態変化と蒸気圧」', len:'7分', src:'kiso_c7_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 化学 分野7 第1章「状態変化と蒸気圧」', len:'7分', src:'kiso_c7_01.mp4', yt:'w82FC59g5jU'},
   goal: '<b>今日のゴール</b><br>① 状態変化に必要な熱を計算できる<br>② 蒸気圧が「温度だけ」で決まるとわかる<br>③ 蒸気圧曲線から沸点を読める',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1090,9 +1090,9 @@ LESSONS.push({
 
 LESSONS.push({
   no: 702, field: 7, label: '分野7 第2回', title: '気体の状態方程式と混合気体', sub: 'PV ＝ nRT を使いこなす', kamoku: '化学',
-  video: {ch:'第2章', title:'基礎講座 化学 分野7 第2章「気体の状態方程式」', len:'7分', src:'kiso_c7_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野7 第3章「混合気体と実在気体」', len:'7分', src:'kiso_c7_03.mp4'}},
-  apvideo: {title:'基礎講座 化学 分野7 第2章 付録（もう一歩）「なぜ気体の種類によらない？」', len:'4分', src:'kiso_c7_02ap.mp4'},
+  video: {ch:'第2章', title:'基礎講座 化学 分野7 第2章「気体の状態方程式」', len:'7分', src:'kiso_c7_02.mp4', yt:'yEWj7oCJmVI'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 化学 分野7 第3章「混合気体と実在気体」', len:'7分', src:'kiso_c7_03.mp4', yt:'4Fl2aSV7XTQ'}},
+  apvideo: {title:'基礎講座 化学 分野7 第2章 付録（もう一歩）「なぜ気体の種類によらない？」', len:'4分', src:'kiso_c7_02ap.mp4', yt:'GbnEI38BIhg'},
   goal: '<b>今日のゴール</b><br>① <i>PV</i> ＝ <i>nRT</i> で圧力・体積・分子量を求められる<br>② 分圧をモル分率から出せる<br>③ 実在気体が理想気体に近づく条件がわかる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1145,8 +1145,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 703, field: 7, label: '分野7 第3回', title: '溶ける量と、溶液の性質', sub: '溶解度・ヘンリーの法則・沸点上昇・浸透圧', kamoku: '化学',
-  video: {ch:'第4章', title:'基礎講座 化学 分野7 第4章「溶解と溶解度」', len:'7分', src:'kiso_c7_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野7 第5章「希薄溶液の性質」', len:'7分', src:'kiso_c7_05.mp4'}},
+  video: {ch:'第4章', title:'基礎講座 化学 分野7 第4章「溶解と溶解度」', len:'7分', src:'kiso_c7_04.mp4', yt:'jmJmaef6SSA'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野7 第5章「希薄溶液の性質」', len:'7分', src:'kiso_c7_05.mp4', yt:'fT5cqNnDNjk'}},
   goal: '<b>今日のゴール</b><br>① 溶解度から、再結晶で出る量を計算できる<br>② ヘンリーの法則を使える<br>③ 沸点上昇・凝固点降下・浸透圧を「粒子の数」で計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1197,7 +1197,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 704, field: 7, label: '分野7 第4回', title: 'コロイド', sub: '大きな粒子が散らばった液', kamoku: '化学',
-  video: {ch:'第6章', title:'基礎講座 化学 分野7 第6章「コロイド」', len:'7分', src:'kiso_c7_06.mp4'},
+  video: {ch:'第6章', title:'基礎講座 化学 分野7 第6章「コロイド」', len:'7分', src:'kiso_c7_06.mp4', yt:'ECI8bCOtR8M'},
   goal: '<b>今日のゴール</b><br>① コロイド粒子の大きさと、半透膜を通らないことがわかる<br>② 4つの性質を区別できる<br>③ 凝析・塩析と、効くイオンを選べる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1251,8 +1251,8 @@ Object.assign(VMAP,{
 
 LESSONS.push({
   no: 801, field: 8, label: '分野8 第1回', title: '反応エンタルピーとヘスの法則', sub: '熱の出入りを Δ<i>H</i> で表し、足し引きで求める', kamoku: '化学',
-  video: {ch:'第1章', title:'基礎講座 化学 分野8 第1章「反応エンタルピー」', len:'7分', src:'kiso_c8_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野8 第2章「ヘスの法則」', len:'8分', src:'kiso_c8_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野8 第1章「反応エンタルピー」', len:'7分', src:'kiso_c8_01.mp4', yt:'6Cu2Ct0t_SY'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野8 第2章「ヘスの法則」', len:'8分', src:'kiso_c8_02.mp4', yt:'Ymj2f40a3Jg'}},
   goal: '<b>今日のゴール</b><br>① 発熱は Δ<i>H</i> ＜ 0、吸熱は Δ<i>H</i> ＞ 0<br>② 物質量から熱の量を計算できる<br>③ 反応式の足し引き（ヘスの法則）で Δ<i>H</i> を求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1300,7 +1300,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 802, field: 8, label: '分野8 第2回', title: '反応の速さ', sub: '速さの計算と、速さを変える条件', kamoku: '化学',
-  video: {ch:'第3章', title:'基礎講座 化学 分野8 第3章「反応の速さ」', len:'7分', src:'kiso_c8_03.mp4'},
+  video: {ch:'第3章', title:'基礎講座 化学 分野8 第3章「反応の速さ」', len:'7分', src:'kiso_c8_03.mp4', yt:'HPG7b4R4zXs'},
   goal: '<b>今日のゴール</b><br>① 反応の速さ ＝ 濃度の変化 ÷ 時間 を計算できる<br>② 速度式から、濃度を変えたときの速さを出せる<br>③ 活性化エネルギーと触媒のはたらきを説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1345,10 +1345,10 @@ LESSONS.push({
 
 LESSONS.push({
   no: 803, field: 8, label: '分野8 第3回', title: '化学平衡と平衡定数', sub: 'ルシャトリエの原理を、K で説明する', kamoku: '化学',
-  video: {ch:'第4章', title:'基礎講座 化学 分野8 第4章「化学平衡とルシャトリエの原理」', len:'7分', src:'kiso_c8_04.mp4'},
-  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野8 第5章「平衡定数」', len:'7分', src:'kiso_c8_05.mp4'},
-            '付録': {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4'}},
-  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4'},
+  video: {ch:'第4章', title:'基礎講座 化学 分野8 第4章「化学平衡とルシャトリエの原理」', len:'7分', src:'kiso_c8_04.mp4', yt:'wQVIfLmxiAA'},
+  videos: {'第5章': {ch:'第5章', title:'基礎講座 化学 分野8 第5章「平衡定数」', len:'7分', src:'kiso_c8_05.mp4', yt:'VTRO5K_jxx4'},
+            '付録': {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4', yt:'-MGEVnbZq_g'}},
+  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野8 第5章付録「ルシャトリエの原理の正体」', len:'5分', src:'kiso_c8_05ap.mp4', yt:'-MGEVnbZq_g'},
   goal: '<b>今日のゴール</b><br>① 条件を変えたとき、平衡がどちらへ動くか言える<br>② 平衡定数 <i>K</i> を計算し、<i>K</i> から量を求められる<br>③ <i>Q</i> と <i>K</i> をくらべて、動く向きを説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1398,8 +1398,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 804, field: 8, label: '分野8 第4回', title: '電離平衡・緩衝液・溶解度積', sub: '水溶液の中の平衡を計算する', kamoku: '化学',
-  video: {ch:'第6章', title:'基礎講座 化学 分野8 第6章「電離平衡と緩衝液」', len:'8分', src:'kiso_c8_06.mp4'},
-  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野8 第7章「溶解度積」', len:'6分', src:'kiso_c8_07.mp4'}},
+  video: {ch:'第6章', title:'基礎講座 化学 分野8 第6章「電離平衡と緩衝液」', len:'8分', src:'kiso_c8_06.mp4', yt:'3h7cItE7RiY'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野8 第7章「溶解度積」', len:'6分', src:'kiso_c8_07.mp4', yt:'607q7QV9r-I'}},
   math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① 弱酸の [H⁺] と pH を <i>K</i><sub>a</sub> から求められる<br>② 緩衝液のしくみと [H⁺] がわかる<br>③ 溶解度積から溶解度・沈殿の判定ができる',
   steps: [
@@ -1454,8 +1454,8 @@ Object.assign(VMAP,{
 
 LESSONS.push({
   no: 901, field: 9, label: '分野9 第1回', title: '非金属の元素', sub: 'ハロゲン・酸素・硫黄・窒素・リン', kamoku: '化学',
-  video: {ch:'第1章', title:'基礎講座 化学 分野9 第1章「ハロゲン」', len:'7分', src:'kiso_c9_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野9 第2章「酸素・硫黄・窒素・リン」', len:'8分', src:'kiso_c9_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野9 第1章「ハロゲン」', len:'7分', src:'kiso_c9_01.mp4', yt:'X6jqPsBbeT8'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野9 第2章「酸素・硫黄・窒素・リン」', len:'8分', src:'kiso_c9_02.mp4', yt:'iruDOyxhWpQ'}},
   goal: '<b>今日のゴール</b><br>① ハロゲンの色・状態・酸化力の順がわかる<br>② 気体のつくり方・集め方・乾燥のしかたを選べる<br>③ 製法の反応式から量を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1501,8 +1501,8 @@ LESSONS.push({
 
 LESSONS.push({
   no: 902, field: 9, label: '分野9 第2回', title: '金属の元素', sub: '典型金属・両性金属・遷移元素', kamoku: '化学',
-  video: {ch:'第3章', title:'基礎講座 化学 分野9 第3章「炭素・ケイ素・典型金属」', len:'7分', src:'kiso_c9_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野9 第4章「遷移元素」', len:'8分', src:'kiso_c9_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 化学 分野9 第3章「炭素・ケイ素・典型金属」', len:'7分', src:'kiso_c9_03.mp4', yt:'rNK6JyToEOA'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野9 第4章「遷移元素」', len:'8分', src:'kiso_c9_04.mp4', yt:'mJXY2Eyop-g'}},
   goal: '<b>今日のゴール</b><br>① 炎色反応・典型金属の性質がわかる<br>② 両性金属の反応で量を計算できる<br>③ 鉄・銅・銀のイオンの反応と錯イオンがわかる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1549,7 +1549,7 @@ LESSONS.push({
 
 LESSONS.push({
   no: 903, field: 9, label: '分野9 第3回', title: '金属イオンの分離', sub: '試薬を選んで、1つずつ取り出す', kamoku: '化学',
-  video: {ch:'第5章', title:'基礎講座 化学 分野9 第5章「金属イオンの分離」', len:'7分', src:'kiso_c9_05.mp4'},
+  video: {ch:'第5章', title:'基礎講座 化学 分野9 第5章「金属イオンの分離」', len:'7分', src:'kiso_c9_05.mp4', yt:'enQHgaPm-fU'},
   goal: '<b>今日のゴール</b><br>① 試薬ごとの沈殿と色がわかる<br>② 系統分離の順番と理由を説明できる<br>③ 2つのイオンを分ける試薬を選べる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1604,8 +1604,8 @@ c10_7_3:'p.3 かたち「付加重合」',c10_7_4:'p.4 かたち「縮合重合�
 // ===== 第1回：有機化合物の見方と炭化水素（第1章・第2章）=====
 LESSONS.push({
   no: 1001, field: 10, label: '分野10 第1回', title: '有機化合物の見方と炭化水素', sub: '官能基・元素分析・異性体・付加と置換', kamoku: '化学',
-  video: {ch:'第1章', title:'基礎講座 化学 分野10 第1章「有機化合物の特徴と構造」', len:'9分', src:'kiso_c10_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野10 第2章「炭化水素」', len:'8分', src:'kiso_c10_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 化学 分野10 第1章「有機化合物の特徴と構造」', len:'9分', src:'kiso_c10_01.mp4', yt:'I3-O9VXMxus'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野10 第2章「炭化水素」', len:'8分', src:'kiso_c10_02.mp4', yt:'DJTfZGDnP2Q'}},
   goal: '<b>今日のゴール</b><br>① 官能基の名前と形がわかる<br>② 元素分析から組成式・分子式を出せる<br>③ 異性体をもれなく数えられる<br>④ アルケンの付加とシス-トランス異性体がわかる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1669,8 +1669,8 @@ LESSONS.push({
 // ===== 第2回：酸素をふくむ有機化合物（第3章・第4章）=====
 LESSONS.push({
   no: 1002, field: 10, label: '分野10 第2回', title: 'アルコール・アルデヒド・カルボン酸・エステル', sub: '酸化のつながりと見分ける反応', kamoku: '化学',
-  video: {ch:'第3章', title:'基礎講座 化学 分野10 第3章「アルコールとカルボニル化合物」', len:'8分', src:'kiso_c10_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野10 第4章「カルボン酸とエステル」', len:'7分', src:'kiso_c10_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 化学 分野10 第3章「アルコールとカルボニル化合物」', len:'8分', src:'kiso_c10_03.mp4', yt:'LJYLALg4IJ8'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 化学 分野10 第4章「カルボン酸とエステル」', len:'7分', src:'kiso_c10_04.mp4', yt:'A0txkwnmBL4'}},
   goal: '<b>今日のゴール</b><br>① アルコールの級と、酸化でできるものがわかる<br>② 銀鏡反応・ヨードホルム反応で見分けられる<br>③ カルボン酸の強さとエステル・けん化の量を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1723,8 +1723,8 @@ LESSONS.push({
 // ===== 第3回：芳香族化合物（第5章＋付録）=====
 LESSONS.push({
   no: 1003, field: 10, label: '分野10 第3回', title: '芳香族化合物', sub: 'ベンゼンの置換・フェノール・分離', kamoku: '化学',
-  video: {ch:'第5章', title:'基礎講座 化学 分野10 第5章「芳香族化合物」', len:'8分', src:'kiso_c10_05.mp4'},
-  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野10 第5章 付録「ベンゼンは、なぜこわれにくい？」', len:'4分', src:'kiso_c10_05ap.mp4'},
+  video: {ch:'第5章', title:'基礎講座 化学 分野10 第5章「芳香族化合物」', len:'8分', src:'kiso_c10_05.mp4', yt:'5cQXlQMnFGA'},
+  apvideo: {ch:'第5章 付録', title:'基礎講座 化学 分野10 第5章 付録「ベンゼンは、なぜこわれにくい？」', len:'4分', src:'kiso_c10_05ap.mp4', yt:'Ugr5C8aik88'},
   goal: '<b>今日のゴール</b><br>① ベンゼンの置換反応がわかる<br>② フェノール・サリチル酸・アニリンの反応を言える<br>③ 酸・塩基の強さで、混合物を分離できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1775,8 +1775,8 @@ LESSONS.push({
 // ===== 第4回：天然高分子と合成高分子（第6章・第7章）=====
 LESSONS.push({
   no: 1004, field: 10, label: '分野10 第4回', title: '天然高分子と合成高分子', sub: '糖・タンパク質・プラスチック', kamoku: '化学',
-  video: {ch:'第6章', title:'基礎講座 化学 分野10 第6章「天然高分子」', len:'9分', src:'kiso_c10_06.mp4'},
-  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野10 第7章「合成高分子」', len:'7分', src:'kiso_c10_07.mp4'}},
+  video: {ch:'第6章', title:'基礎講座 化学 分野10 第6章「天然高分子」', len:'9分', src:'kiso_c10_06.mp4', yt:'NKLtxdOuv14'},
+  videos: {'第7章': {ch:'第7章', title:'基礎講座 化学 分野10 第7章「合成高分子」', len:'7分', src:'kiso_c10_07.mp4', yt:'7OUCwYSaM8w'}},
   goal: '<b>今日のゴール</b><br>① 糖の分類と還元性、デンプンとセルロースのちがいがわかる<br>② ペプチド結合と検出反応がわかる<br>③ 付加重合・縮合重合を見分け、重合度を計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1927,13 +1927,12 @@ function menu(){
   app.innerHTML=h;window.scrollTo(0,0);
 }
 function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
-  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
   document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
-  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+  const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
 document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
   const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
-  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
   const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
   if(e.target.closest('[data-home]')){FIELD=null;menu()}});
 
