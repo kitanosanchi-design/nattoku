@@ -84,12 +84,21 @@ header .menu{display:none}header .menu.on{display:inline-block}
 .note3{font-size:13px;color:var(--sub);background:#fffaf0;border-radius:10px;padding:8px 12px;margin-top:10px}
 header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:13px}
 .cover .purpose{font-size:16px;line-height:1.75;margin:12px 4px 4px;text-align:left;background:var(--main2);border-radius:12px;padding:10px 14px}
+.doors{display:grid;gap:12px;margin:14px 0 6px}
+.door{display:block;border-radius:18px;padding:16px;text-decoration:none;color:#fff;border:0;text-align:left;width:100%}
+.door b{display:block;font-size:21px;line-height:1.3}.door span{display:block;font-size:14px;opacity:.92;margin-top:4px}
+.door.a{background:#0f6e78}.door.v{background:#c4302b}
+.back{display:inline-block;font-size:14px;color:var(--main);text-decoration:none;margin:4px 0 2px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.vcard .vt{font-weight:700;font-size:17px;line-height:1.45;margin:2px 0 8px}
+.vcard .pl{display:block;width:100%;text-align:left;background:#c4302b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:17px;font-weight:700;margin:6px 0}
+.vcard .ap{display:block;width:100%;text-align:left;background:var(--main2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px;margin:6px 0}
 .notr{font-size:14px;color:#7a5600;background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:7px 12px;margin:14px 0 0;text-align:center}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="htitle">いつでも日本語教室</h1><button class="lgb" id="lgb" onclick="location.hash='lang'"></button><button class="menu" id="tomenu" onclick="location.hash=''">≡ もくじ</button></div>
+  <div class="top"><h1 id="htitle">いつでも日本語教室</h1><button class="lgb" id="lgb" onclick="location.hash='lang'"></button><button class="menu" id="tomenu" onclick="location.hash='app'">≡ もくじ</button></div>
   <div class="bar"><i id="bar"></i></div>
   <div class="meta" id="cnt"></div>
 </header>
@@ -113,7 +122,7 @@ const FIELDS=[
  {"no":12,"layer":"からだと家族","name":"子育て・保育園・学校","sub":"お便りを読む・先生と話す"}
 ]
 ;          // [{no,name,sub,layer}]
-const VIDEO={"4-1": {"yt": "1BKb1lctm60", "file": "video.mp4", "t": [0, 34.9, 56.0, 79.2, 121.1, 151.5, 188.4, 218.5, 250.1, 282.9]}};            // {'2-2': {yt:'...', file:'...', t:[各スライドの開始秒]}}
+const VIDEO={"4-1": {"yt": "1BKb1lctm60", "file": "video.mp4", "t": [0, 34.9, 56.0, 79.2, 121.1, 151.5, 188.4, 218.5, 250.1, 282.9], "title": "休む・遅れるときは、始まる前に電話する", "len": "5分25秒"}};            // {'2-2': {yt:'...', file:'...', t:[各スライドの開始秒]}}
 const LESSONS=[];
 </script>
 <script>
@@ -247,17 +256,20 @@ function cover(){
  <div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
+ (S.lang?`<div class="lgh" id="doorh">どちらから 始めますか</div><div class="doors">
+ <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
+ <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
  `<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
 function langNote(){const g=LG();return g&&!g.ready?`<div class="note3">${g.ja}の ヒントは、じゅんび中です。今は 日本語と 動画で 練習できます。</div>`:''}
-function pickLang(k){S.lang=k;save();location.hash='';route()}
+function pickLang(k){S.lang=k;save();if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
 function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'</div>';
+ let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -266,6 +278,22 @@ function menu(){
   const done=ls.filter(l=>stat(l).st>0).length;
   h+=`<div class="fcard"><div class="fn">${f.layer} ${f.no}　${done} / ${ls.length} 回</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div>`+
    ls.map(l=>{const s=stat(l);return `<button class="lesson" onclick="location.hash='L${l.no}'"><span class="no">${l.label}</span><span class="tt">${l.title}<small>${l.sub||''}</small></span><span class="st">${l.check&&s.d===s.n?'✓ '+s.f+'/'+s.n:s.st?'★'.repeat(s.st)+'☆'.repeat(3-s.st):(s.d?s.d+'/'+s.n:'')}</span></button>`}).join('')+'</div>';
+ });
+ document.getElementById('app').innerHTML=h;scrollTo(0,0);
+}
+function vlist(){
+ L=null;document.getElementById('htitle').textContent='動画から 見る';document.getElementById('tomenu').classList.add('on');lgBtn();
+ document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
+ let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">動画から 見る</div><div class="small">場面を えらんで、動画を 見ます。とちゅうで 止めて、考えて いいです。見た あとは「この 動画の 練習」で 答えて みましょう。</div><div class="small" style="margin-top:6px">動画は YouTube で 見ます。Wi-Fi が あると 安心です。</div></div>';
+ let layer='';
+ FIELDS.forEach(f=>{
+  if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
+  const chs=Object.keys(VIDEO).filter(k=>+k.split('-')[0]===f.no).sort((a,b)=>+a.split('-')[1]-+b.split('-')[1]);
+  if(!chs.length){h+=`<button class="fcard off"><span class="soon">準備中</span><div class="fn">${f.layer} ${f.no}</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div></button>`;return}
+  h+=`<div class="fcard"><div class="fn">${f.layer} ${f.no}</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div>`+
+   chs.map(ch=>{const v=VIDEO[ch],ls=LESSONS.filter(l=>l.steps.some(s=>s.v&&s.v[0]===ch)).sort((a,b)=>a.no-b.no);
+    return `<div class="vcard"><div class="fn">第${ch.split('-')[1]}章</div><div class="vt">${v.title||''}</div><button class="pl" onclick="openVid('${ch}',0)">▶ 動画を 見る${v.len?'（'+v.len+'）':''}</button>`+
+     ls.map(l=>`<button class="ap" onclick="location.hash='L${l.no}'">この 動画の 練習：${l.label}「${l.title}」</button>`).join('')+'</div>'}).join('')+'</div>';
  });
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
@@ -329,7 +357,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
  if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
 });
-function route(){closeVid();if(!S.lang||location.hash==='#lang')return cover();const m=location.hash.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+function route(){closeVid();const H=location.hash;if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 </script>
 </body>
