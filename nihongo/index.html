@@ -1118,7 +1118,7 @@ LESSONS.push({
   <button class="say" data-say="おはようございます。いちねんにくみの、おうめいです。ねつがさんじゅうはちどあるので、きょうはけっせきします。よろしくおねがいします">🔊</button>`},
  {sec:'1. どのメッセージがいい？'},
  {type:'choice',id:'c1',tag:'think',q:'熱が出て休む。先生へのメッセージ、いちばんいいのは？',opts:['今日休む','先生、熱があるので、今日は欠席します。','おはようございます。1年2組の王明です。熱があるので、今日は欠席します。よろしくお願いします。'],ans:2,
-  zh:'要写：问候、班级和名字、理由、事情、请求。',naru:'3つめ。名前がないと、先生はだれからかわからない。',v:['12-2',2]},
+  zh:'要写：问候、班级和名字、理由、事情、请求。',naru:'名前がないと、先生はだれからかわからない。',v:['12-2',2]},
  {type:'choice',id:'c2',tag:'boss',q:'<b>つまずき</b>：このメッセージに足りないものは？「熱があるので、今日は欠席します。よろしくお願いします。」',opts:['理由','名前（クラスとフルネーム）','用件'],ans:1,
   zh:'一定要写班级和全名。',naru:'名前。クラスとフルネームを書く。',v:['12-2',8]},
  {sec:'2. 作ってみよう'},
@@ -1184,13 +1184,14 @@ function render(){
  l.steps.forEach(s=>{
   if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
   if(s.type==='info')h+=`<div class="card">${tg(s.tag)}<div class="q">${s.q}</div>${s.html}</div>`;
-  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.opts.map((o,k)=>`<button class="opt" data-c="${s.id}" data-k="${k}">${o}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+rperm(s.opts.length).map(k=>`<button class="opt" data-c="${s.id}" data-k="${k}">${s.opts[k]}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='sort')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.items.map((it,k)=>`<div class="sort${(s.wide||String(it[0]).replace(/<[^>]+>/g,'').length>2)?' wide':''}"><span class="kj">${it[0]}</span><span class="py">${it[1]||''}</span><span class="bt">`+s.labels.map((lb,a)=>`<button data-s="${s.id}" data-k="${k}" data-a="${a}">${lb}</button>`).join('')+`</span><span class="res" id="r-${s.id}-${k}"></span></div>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='order')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div><div class="chips line" id="ln-${s.id}"></div><div class="chips pool" id="pl-${s.id}"></div><button class="btn" data-ok="${s.id}">こたえあわせ</button> <button class="say" data-clr="${s.id}">やりなおす</button><div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='end')h+=`<div class="card" id="end"></div>`;
  });
  document.getElementById('app').innerHTML=h;
- for(const k in ORD)delete ORD[k];
+ for(const k in ORD)delete ORD[k];for(const k in POOL)delete POOL[k];
+ units(l).forEach(s=>{if(s.type==='order')POOL[s.id]=poolPerm(s)});
  const u=LS().u;
  units(l).forEach(s=>{const x=u[s.id];if(s.type==='order')drawOrder(s);if(!x)return;
   if(s.type==='choice'&&x.done)markC(s,x.pick,true);
@@ -1214,9 +1215,11 @@ function markS(s,k,a,restore){
  else if(!ok)document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ng">ちがいます。${s.hint||''}</div>`;
  save();progress();
 }
-const ORD={};
-function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const pool=s.words.map((w,i)=>i).filter(i=>!cur.includes(i));
- const perm=[...pool].sort((a,b)=>((a*7919+s.id.length*31)%97)-((b*7919+s.id.length*31)%97));
+const ORD={},POOL={};
+// 出すたびに順番を入れかえる（正答の位置で当たらないように）
+function rperm(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function poolPerm(s){const n=s.words.length,ok=[s.ans].concat(s.alts||[]).map(a=>a.join());let p=rperm(n);for(let t=0;t<20&&n>1&&ok.includes(p.join());t++)p=rperm(n);return p}
+function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const perm=(POOL[s.id]||(POOL[s.id]=poolPerm(s))).filter(i=>!cur.includes(i));
  document.getElementById('ln-'+s.id).innerHTML=cur.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="ln">${s.words[i]}</button>`).join('');
  document.getElementById('pl-'+s.id).innerHTML=perm.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="pl">${s.words[i]}</button>`).join('')}
 function fbOrder(s,ok,restore){document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！ <button class="say" data-say="${s.say||s.ans.map(i=>s.words[i]).join('')}">🔊</button></div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。${s.hint||''}</div>`;if(!restore)rec(s,ok)}

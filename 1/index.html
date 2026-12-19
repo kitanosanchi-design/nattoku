@@ -4068,9 +4068,11 @@ function renderItem(it){
     card.appendChild(el("div","q",R(it.q)));
     const ops=el("div","opts"), fb=el("div","fb"); const picked=new Set();
     const isRight=i=> it.t==="multi" ? it.ans.includes(i) : i===it.ans;
-    const finish=(msg)=>{ ops.querySelectorAll(".opt").forEach((x,i)=>{ x.disabled=true; x.classList.remove("sel","wrong"); if(isRight(i)) x.classList.add("right"); }); const g=card.querySelector(".go"); if(g) g.remove(); fbSet(fb,true,msg); showWhy(card,it); };
-    it.opts.forEach((o,i)=>{
-      const b=el("button","opt",R(o)); b.type="button";
+    const finish=(msg)=>{ ops.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; x.classList.remove("sel","wrong"); if(isRight(+x.dataset.i)) x.classList.add("right"); }); const g=card.querySelector(".go"); if(g) g.remove(); fbSet(fb,true,msg); showWhy(card,it); };
+    // 出すたびに選択肢の順番を入れかえる（正答の位置で当たらないように）。i は元の番号
+    const ord=it.opts.map((o,i)=>i); for(let j=ord.length-1;j>0;j--){ const r=Math.floor(Math.random()*(j+1)); [ord[j],ord[r]]=[ord[r],ord[j]]; }
+    ord.forEach(i=>{ const o=it.opts[i];
+      const b=el("button","opt",R(o)); b.type="button"; b.dataset.i=i;
       b.addEventListener("click",()=>{
         if(it.t==="choice"){
           const ok=i===it.ans; const rr=mark(it.id, ok);
