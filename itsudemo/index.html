@@ -1474,8 +1474,13 @@ const PROF=[
   {ja:'たいていの 話が わかる',vi:'Hiểu hầu hết',id:'Mengerti sebagian besar pembicaraan',my:'စကားအများစု နားလည်သည်',zh:'大部分的话都能听懂'}]},
  {k:'jlpt',q:{ja:'日本語能力試験（JLPT）',vi:'Kỳ thi năng lực tiếng Nhật (JLPT)',id:'Ujian Kemampuan Bahasa Jepang (JLPT)',my:'ဂျပန်စာ စွမ်းရည်စာမေးပွဲ (JLPT)',zh:'日语能力考试（JLPT）'},o:[
   {ja:'もって いない',vi:'Chưa có',id:'Belum punya',my:'မရှိပါ',zh:'没有'},{ja:'N5'},{ja:'N4'},{ja:'N3'},{ja:'N2'},{ja:'N1'}]},
- {k:'reg',q:{ja:'住んで いる 地方',vi:'Vùng bạn sống',id:'Wilayah tempat tinggal',my:'နေထိုင်သော ဒေသ',zh:'居住的地区'},o:[
-  {ja:'北海道 Hokkaido'},{ja:'東北 Tohoku'},{ja:'関東 Kanto'},{ja:'中部 Chubu'},{ja:'近畿 Kinki'},{ja:'中国 Chugoku'},{ja:'四国 Shikoku'},{ja:'九州・沖縄 Kyushu, Okinawa'}]},
+ {k:'reg',q:{ja:'住んで いる ところ（日本の 地方、または 国）',vi:'Nơi bạn sống (vùng ở Nhật, hoặc nước)',id:'Tempat tinggal (wilayah di Jepang, atau negara)',my:'နေထိုင်သည့်နေရာ (ဂျပန်ဒေသ သို့မဟုတ် နိုင်ငံ)',zh:'居住的地方（日本的地区，或国家）'},o:[
+  {ja:'北海道 Hokkaido'},{ja:'東北 Tohoku'},{ja:'関東 Kanto'},{ja:'中部 Chubu'},{ja:'近畿 Kinki'},{ja:'中国 Chugoku'},{ja:'四国 Shikoku'},{ja:'九州・沖縄 Kyushu, Okinawa'},
+  {ja:'日本の 外：ベトナム',vi:'Ngoài Nhật: Việt Nam',id:'Di luar Jepang: Vietnam',my:'ဂျပန်ပြင်ပ- ဗီယက်နမ်',zh:'日本以外：越南'},
+  {ja:'日本の 外：インドネシア',vi:'Ngoài Nhật: Indonesia',id:'Di luar Jepang: Indonesia',my:'ဂျပန်ပြင်ပ- အင်ဒိုနီးရှား',zh:'日本以外：印度尼西亚'},
+  {ja:'日本の 外：ミャンマー',vi:'Ngoài Nhật: Myanmar',id:'Di luar Jepang: Myanmar',my:'ဂျပန်ပြင်ပ- မြန်မာ',zh:'日本以外：缅甸'},
+  {ja:'日本の 外：中国',vi:'Ngoài Nhật: Trung Quốc',id:'Di luar Jepang: Tiongkok',my:'ဂျပန်ပြင်ပ- တရုတ်',zh:'日本以外：中国'},
+  {ja:'日本の 外：そのほかの 国',vi:'Ngoài Nhật: nước khác',id:'Di luar Jepang: negara lain',my:'ဂျပန်ပြင်ပ- အခြားနိုင်ငံ',zh:'日本以外：其他国家'}]},
  {k:'job',q:{ja:'仕事の 種類',vi:'Loại công việc',id:'Jenis pekerjaan',my:'အလုပ်အမျိုးအစား',zh:'工作种类'},o:[
   {ja:'製造（食品）',vi:'Sản xuất (thực phẩm)',id:'Manufaktur (makanan)',my:'ထုတ်လုပ်ရေး (အစားအစာ)',zh:'制造（食品）'},
   {ja:'製造（縫製・繊維）',vi:'Sản xuất (may mặc, dệt)',id:'Manufaktur (jahit, tekstil)',my:'ထုတ်လုပ်ရေး (အပ်ချုပ်၊ အထည်)',zh:'制造（缝纫・纺织）'},
@@ -1495,7 +1500,8 @@ const PROF=[
  {k:'yrs',q:{ja:'日本に 来てから',vi:'Đã ở Nhật bao lâu',id:'Sudah berapa lama di Jepang',my:'ဂျပန်ကို ရောက်တာ ဘယ်လောက်ကြာပြီလဲ',zh:'来日本多久了'},o:[
   {ja:'1年 より みじかい',vi:'Dưới 1 năm',id:'Kurang dari 1 tahun',my:'၁ နှစ်အောက်',zh:'不到1年'},
   {ja:'1〜3年',vi:'1–3 năm',id:'1–3 tahun',my:'၁-၃ နှစ်',zh:'1〜3年'},
-  {ja:'3年 より 長い',vi:'Trên 3 năm',id:'Lebih dari 3 tahun',my:'၃ နှစ်ကျော်',zh:'超过3年'}]},
+  {ja:'3年 より 長い',vi:'Trên 3 năm',id:'Lebih dari 3 tahun',my:'၃ နှစ်ကျော်',zh:'超过3年'},
+  {ja:'まだ 日本に 来て いない',vi:'Chưa đến Nhật',id:'Belum datang ke Jepang',my:'ဂျပန်ကို မရောက်သေးပါ',zh:'还没来日本'}]},
  {k:'cls',q:{ja:'日本語教室に 通って いますか',vi:'Bạn có đi lớp học tiếng Nhật không?',id:'Apakah Anda ikut kelas bahasa Jepang?',my:'ဂျပန်စာ သင်တန်း တက်နေပါသလား',zh:'你在上日语教室吗？'},o:[
   {ja:'はい',vi:'Có',id:'Ya',my:'တက်နေသည်',zh:'是'},{ja:'いいえ',vi:'Không',id:'Tidak',my:'မတက်ပါ',zh:'否'}]}];
 function otx(o){const g=LG();const t=g&&!g.none&&o[g.k];return o.ja+(t?` <small${g.k==='zh'?' class="sc" lang="zh-Hans"':g.k==='my'?' class="my"':''}>${t}</small>`:'')}
