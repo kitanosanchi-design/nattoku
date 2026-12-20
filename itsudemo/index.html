@@ -86,6 +86,7 @@ header .menu{display:none}header .menu.on{display:inline-block}
 .lg .bd{font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub);white-space:nowrap}
 .lg .bd.ok{background:var(--ok2);color:#145c33}
 .my{font-family:"Noto Sans Myanmar","Myanmar Text","Padauk",sans-serif}
+.newsbar{display:block;background:#fff4d6;border:2px solid #e0a100;border-radius:12px;padding:10px 12px;margin:10px 0;color:#5a3d00;font-weight:700;text-decoration:none}.newb{background:#c0392b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
 .sc{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
 .note3{font-size:13px;color:var(--sub);background:#fffaf0;border-radius:10px;padding:8px 12px;margin-top:10px}
 header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:13px}
@@ -113,6 +114,16 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 <div class="toast" id="toast"></div>
 <script>
 const KEY='itsudemoNihongo.v1';
+const NOTICES=[
+ {"id":"N001","date":"2026-08-01","rule":"R04","lesson":701,
+  "ja":"病院や 薬局では、マイナ保険証か 資格確認書を 出します。前の 健康保険証は もう 使えません（2026年7月31日まで）。",
+  "tr":{"vi":"Ở bệnh viện và nhà thuốc, hãy xuất trình thẻ My Number dùng làm thẻ bảo hiểm hoặc giấy xác nhận tư cách. Thẻ bảo hiểm y tế cũ không còn dùng được nữa (đến hết 31/7/2026).",
+        "id":"Di rumah sakit dan apotek, tunjukkan kartu My Number sebagai kartu asuransi atau surat konfirmasi kepesertaan. Kartu asuransi kesehatan lama sudah tidak bisa dipakai (sampai 31 Juli 2026).",
+        "my":"ဆေးရုံနှင့် ဆေးဆိုင်တွင် My Number အာမခံကတ် သို့မဟုတ် အရည်အချင်းအတည်ပြုစာ ကို ပြပါ။ ယခင် ကျန်းမာရေးအာမခံကတ်ကို မသုံးနိုင်တော့ပါ (၂၀၂၆ ခုနှစ် ဇူလိုင် ၃၁ ရက်အထိ)။",
+        "zh":"在医院和药店，请出示My Number保险卡或资格确认书。以前的健康保险证已经不能用了（到2026年7月31日为止）。"},
+  "src":"https://www.mhlw.go.jp/stf/web_magazine/closeup/50.html"}
+]
+;     // お知らせ（公的な決まりが変わったとき）[{id,date,rule,lesson,ja,tr,src}]。新しいものほど上に出す
 const WORDS=[
  {
   "layer": "生活の 基本の ことば",
@@ -1276,7 +1287,7 @@ function cover(){
  <div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
- (S.lang?`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
+ (S.lang?newsBar()+`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
  <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
  <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a>
  <a class="door w" href="#words"><b>ことばから 始める</b><span>生活と 仕事の 単語を おぼえる</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
@@ -1285,12 +1296,23 @@ function cover(){
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
 function langNote(){const g=LG();return g&&!g.ready?`<div class="note3">${g.ja}の ヒントは、じゅんび中です。今は 日本語と 動画で 練習できます。</div>`:''}
+function newsNew(){const seen=S.seen||[];return NOTICES.filter(n=>!seen.includes(n.id))}
+function newsBar(){const n=newsNew();return n.length?`<a class="newsbar" href="#news">📢 お知らせが ${n.length}つ あります（決まりが かわりました）</a>`:''}
+function news(){
+ L=null;document.getElementById('htitle').textContent='お知らせ';document.getElementById('tomenu').classList.add('on');lgBtn();
+ document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
+ const g=LG(),ns=NOTICES.slice().sort((a,b)=>a.date<b.date?1:-1),nw=newsNew().map(n=>n.id);
+ let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">📢 お知らせ</div><div class="small">日本の 決まりが かわって、アプリの 中身を 直したときに 知らせます。くわしくは、市役所・会社・先生に 聞いて ください。</div></div>';
+ h+=ns.length?ns.map(n=>{const t=g&&n.tr&&n.tr[g.k];const l=LESSONS.find(x=>x.no===n.lesson);return `<div class="fcard"><div class="fs">${n.date.replace(/-/g,'/')}${nw.includes(n.id)?' <b class="newb">新しい</b>':''}</div><div class="ft">${n.ja}</div>${t?`<div class="small${g.k==='zh'?' sc':''}" lang="${g.k==='zh'?'zh-Hans':g.k}">${t}（仮訳）</div>`:''}${l?`<button class="ap" onclick="location.hash='L${l.no}'">練習する：${l.title}</button>`:''}</div>`}).join(''):'<div class="note3">お知らせは まだ ありません。</div>';
+ document.getElementById('app').innerHTML=h;scrollTo(0,0);
+ S.seen=NOTICES.map(n=>n.id);save();
+}
 function pickLang(k){S.lang=k;save();if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
 function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -1391,7 +1413,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
  if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
 });
-function route(){closeVid();const H=location.hash;if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+function route(){closeVid();const H=location.hash;if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 // ホーム画面に入れたとき、電波が なくても 開けるように（sw.js）。file:// では 動かさない
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
