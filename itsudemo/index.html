@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer}
 .zhb{background:#fff;border:1px solid #c9a227;color:#7a5600;border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
 .vb{background:#fff;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
 .zh{font-family:"Noto Sans",-apple-system,sans-serif}
+.trr{margin-top:6px;font-size:12px;color:#8a6d00}.trb{background:none;border:0;color:#0b6e99;text-decoration:underline;font-size:12px;padding:0 4px}
 .zhh{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5b4300;font-size:15px}
 .fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
 .fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}
@@ -1344,7 +1345,13 @@ const TAGS={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考え�
 const tg=t=>TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:'';
 function vbtn(s){if(!s.v)return '';const [ch,sl]=s.v;return `<button class="vb" data-vc="${ch}" data-vs="${sl}">▶ 動画 第${ch.split('-')[1]}章（スライド${sl+1}）</button>`}
 function hintOf(s){const g=LG();if(!g||g.none)return null;const t=s.tr&&s.tr[g.k];return t||'（このことばのヒントは、じゅんび中です）'}
-function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}${g.k==='zh'?' sc':''}"${g.k==='zh'?' lang="zh-Hans"':''} id="zh-${s.id}" hidden>${t}</div>`:'')}
+function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}${g.k==='zh'?' sc':''}"${g.k==='zh'?' lang="zh-Hans"':''} id="zh-${s.id}" hidden>${t}<div class="trr">仮の 訳です。<button class="trb" data-tr="${s.id}">訳が おかしい？ 知らせる</button></div><div id="trf-${s.id}"></div></div>`:'')}
+// 訳の報告（本人の決定 2026-12-21：訳は公開前に全部点検せず、使う人の報告で直す）。声（T.voice）と同じ道で送る
+function trForm(id){const f=document.getElementById('trf-'+id);if(f.innerHTML){f.innerHTML='';return}
+ f.innerHTML=`<textarea id="trt-${id}" maxlength="500" rows="3" placeholder="正しい 訳 や、どこが おかしいか" style="width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:8px;margin-top:6px"></textarea><button class="say" data-trs="${id}">送る</button>`}
+function trSend(id){const t=document.getElementById('trt-'+id).value.trim().slice(0,500);if(!t)return toast('書いてから 送って ください');const s=L.steps.find(x=>x.id===id),g=LG();
+ T.voice.push({t:`[訳] ${L.no}/${id} ${g?g.k:''}：今の訳「${(s.tr&&s.tr[g.k]||'').slice(0,300)}」→ ${t}`,d:today(),no:L.no});save();teleFlush(1);
+ document.getElementById('trf-'+id).innerHTML='<div class="small">ありがとう！ 電波が ある ときに 送ります。</div>'}
 function cover(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.toggle('on',!!S.lang);document.getElementById('lgb').style.display='none';
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
@@ -1481,6 +1488,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.clr){const x=LS().u[b.dataset.clr];if(x&&x.done)return;ORD[b.dataset.clr]=[];drawOrder(L.steps.find(y=>y.id===b.dataset.clr))}
  if(b.dataset.ok){const s=L.steps.find(x=>x.id===b.dataset.ok);const x=LS().u[s.id];if(x&&x.done)return;const c=ORD[s.id];if(c.length<s.words.length)return toast('ぜんぶ並べてから');
    const alt=[s.ans].concat(s.alts||[]);fbOrder(s,alt.some(a=>a.join()===c.join()))}
+ if(b.dataset.tr)trForm(b.dataset.tr);if(b.dataset.trs)trSend(b.dataset.trs);
  if(b.dataset.zh){const z=document.getElementById('zh-'+b.dataset.zh);z.hidden=!z.hidden;HINT[b.dataset.zh]=1}
  if(b.dataset.rt)rateTap(b.dataset.rt);
  if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
