@@ -87,6 +87,7 @@ header .menu{display:none}header .menu.on{display:inline-block}
 .lg .bd.ok{background:var(--ok2);color:#145c33}
 .my{font-family:"Noto Sans Myanmar","Myanmar Text","Padauk",sans-serif}
 .nwb{position:relative;background:none;border:0;font-size:20px;padding:4px 6px;opacity:.55}.nwb.has{opacity:1}.nwb span{position:absolute;top:-2px;right:-4px;background:#c0392b;color:#fff;border-radius:9px;font-size:11px;min-width:16px;line-height:16px;text-align:center}.nwb span:empty{display:none}
+.free{background:#eaf7ee;border:2px solid #2e8b57;border-radius:12px;padding:10px 12px;margin:10px 0;color:#174d2f;font-size:14px;line-height:1.6}.free b{display:block;font-size:15px}.free div{margin-top:4px}
 .newsbar{display:block;background:#fff4d6;border:2px solid #e0a100;border-radius:12px;padding:10px 12px;margin:10px 0;color:#5a3d00;font-weight:700;text-decoration:none}.newb{background:#c0392b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
 .sc{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
 .note3{font-size:13px;color:var(--sub);background:#fffaf0;border-radius:10px;padding:8px 12px;margin-top:10px}
@@ -1285,7 +1286,7 @@ function cover(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.toggle('on',!!S.lang);document.getElementById('lgb').style.display='none';
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
  let h=`<div class="cover"><div class="ill">📱🗾</div><div class="logo">いつでも日本語教室</div><div class="purpose">日本で はたらく 人が、仕事と 生活で こまらないように、<b>自分で</b> 話せる・わかる 日本語を 身につける 教室です。</div><div class="tag2">すきな 時間に、どこでも。</div></div>
- <div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
+ ${freeBox()}<div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
  (S.lang?newsBar()+`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
@@ -1297,6 +1298,13 @@ function cover(){
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
 function langNote(){const g=LG();return g&&!g.ready?`<div class="note3">${g.ja}の ヒントは、じゅんび中です。今は 日本語と 動画で 練習できます。</div>`:''}
+// 無料の表示（料金の話し合いで決定 2026-12-21：支援機関などが本人からアプリ代を取るのを防ぐ）。訳は仮
+const FREE={ja:'このアプリは 無料です。お金を はらう ひつようは ありません。アプリの ために お金を 求められても、はらわないで ください。',
+ vi:'Ứng dụng này miễn phí. Bạn không cần trả tiền. Nếu ai đó đòi tiền cho ứng dụng này, đừng trả.',
+ id:'Aplikasi ini gratis. Anda tidak perlu membayar. Jika ada yang meminta uang untuk aplikasi ini, jangan bayar.',
+ my:'ဤအက်ပ်သည် အခမဲ့ဖြစ်သည်။ ငွေပေးရန် မလိုပါ။ ဤအက်ပ်အတွက် ငွေတောင်းလျှင် မပေးပါနှင့်။',
+ zh:'这个应用是免费的。你不需要付钱。如果有人为这个应用向你要钱，请不要付。'};
+function freeBox(){const g=LG(),ks=g&&!g.none?[g.k]:(S.lang?[]:['vi','id','my','zh']);return `<div class="free"><b>${FREE.ja}</b>${ks.map(k=>`<div class="${k==='zh'?'sc':''}" lang="${k==='zh'?'zh-Hans':k}">${FREE[k]}</div>`).join('')}</div>`}
 function newsNew(){const seen=S.seen||[];return NOTICES.filter(n=>!seen.includes(n.id))}
 function newsBar(){const n=newsNew();return n.length?`<a class="newsbar" href="#news">📢 お知らせが ${n.length}つ あります（決まりが かわりました）</a>`:''}
 function news(){
@@ -1313,7 +1321,7 @@ function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
