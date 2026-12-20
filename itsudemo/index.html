@@ -538,13 +538,17 @@ function wlist(){
   const s=stat(l);return `<div class="fcard"><div class="ft">${x.name}</div><div class="fs">${x.sub}</div><button class="lesson" onclick="location.hash='L${l.no}'"><span class="no">ことば</span><span class="tt">${l.title}<small>${l.steps.filter(z=>z.id).length}問</small></span><span class="st">${s.st?'★'.repeat(s.st)+'☆'.repeat(3-s.st):(s.d?s.d+'/'+s.n:'')}</span></button></div>`}).join('')});
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
+// 選ぶ問題の 答えの 位置を 散らす（本人の依頼 2026-12-20：1番目に かたよっていた）。
+// 回の 中で ○番目の 選ぶ問題なら、答えを (○×7＋回の番号) を 選択肢の数で わった あまり の 位置に 出す。毎回 同じ 並びなので、記録（data-k は 元の 番号）と ずれない。
+function optOrder(l,s){const cs=l.steps.filter(x=>x.type==='choice'),i=cs.indexOf(s),n=s.opts.length,pos=((i<0?0:i)*7+l.no)%n;
+ const rest=[...Array(n).keys()].filter(k=>k!==s.ans);rest.splice(pos,0,s.ans);return rest}
 function render(){
  const l=L;document.getElementById('htitle').textContent=l.label+'　'+l.title;document.getElementById('tomenu').classList.add('on');lgBtn();
  let h=`<div class="card"><div class="q" style="font-size:20px">${l.title}</div><div class="goal">${l.goal}</div>${l.check?CHECKNOTE:''}</div>`;
  l.steps.forEach(s=>{
   if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
   if(s.type==='info')h+=`<div class="card">${tg(s.tag)}<div class="q">${s.q}</div>${s.html}</div>`;
-  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.opts.map((o,k)=>`<button class="opt" data-c="${s.id}" data-k="${k}">${o}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+optOrder(l,s).map(k=>`<button class="opt" data-c="${s.id}" data-k="${k}">${s.opts[k]}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='sort')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.items.map((it,k)=>`<div class="sort${(s.wide||String(it[0]).replace(/<[^>]+>/g,'').length>2)?' wide':''}"><span class="kj">${it[0]}</span><span class="py">${it[1]||''}</span><span class="bt">`+s.labels.map((lb,a)=>`<button data-s="${s.id}" data-k="${k}" data-a="${a}">${lb}</button>`).join('')+`</span><span class="res" id="r-${s.id}-${k}"></span></div>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='order')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div><div class="chips line" id="ln-${s.id}"></div><div class="chips pool" id="pl-${s.id}"></div><button class="btn" data-ok="${s.id}">こたえあわせ</button> <button class="say" data-clr="${s.id}">やりなおす</button><div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='end')h+=`<div class="card" id="end"></div>`;
