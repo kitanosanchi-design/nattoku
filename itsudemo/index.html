@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer}
 .vb{background:#fff;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
 .zh{font-family:"Noto Sans",-apple-system,sans-serif}
 .trr{margin-top:6px;font-size:12px;color:#8a6d00}.trb{background:none;border:0;color:#0b6e99;text-decoration:underline;font-size:12px;padding:0 4px}
-.tbox{background:#eef4ff;border:2px solid #3b6fd8;border-radius:12px;padding:10px 12px;margin:10px 0;color:#1d3566;font-size:14px;line-height:1.6}.tbox b{display:block}.tsteps{margin:6px 0 6px 1.2em;padding:0}.tsteps li{margin:4px 0}.demo{display:inline-block;pointer-events:none;margin:0 2px}span.trb.demo{border:1px dashed #0b6e99;border-radius:6px;padding:0 4px;text-decoration:none}
+.tbox{background:#eef4ff;border:2px solid #3b6fd8;border-radius:12px;padding:10px 12px;margin:10px 0;color:#1d3566;font-size:14px;line-height:1.6}.tbox b{display:block}.tsteps{margin:6px 0 6px 1.2em;padding:0}.tsteps li{margin:4px 0}.demo{display:inline-block;pointer-events:none;margin:0 2px}
 .zhh{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5b4300;font-size:15px}
 .fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
 .fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}
@@ -1587,8 +1587,8 @@ function role(){pageTop('使う 人');const g=LG(),t=g&&ROLE_S[g.k];
  <div class="small">あとで「設定」から かえられます。</div></div>`;scrollTo(0,0)}
 function setRole(r){S.role=r;save();const b=S.roleBack||'';if(T.ok==null){T.back=b;location.hash='consent'}else location.hash=b}
 function teacherBox(){if(S.role!=='t')return '';const g=LG(),lb=g&&!g.none?(g.btn||g.name):null;
- return `<div class="tbox"><b>先生・支援者の 方へ（お願い）</b>練習の 問題には、学ぶ 人の 母国語で 説明を 出す ボタンが あります。この 説明は、まだ 話者が 点検して いない <b style="display:inline">仮訳</b>です。おかしい ところが あれば 教えて ください。
- <ol class="tsteps"><li>練習の 問題の 下に ある ことばの ボタン ${lb?`<span class="zhb demo">${lb}</span>`:'（ことばの 名前の ボタン）'} を 押すと、訳が 出ます。</li>
+ return `<div class="tbox"><b>先生・支援者の 方へ（お願い）</b>各問題の ヒント（えらんだ 母国語で 表示されて いる ボタン　例：${lb?`<span class="zhb demo">${lb}</span>`:'<span class="zhb demo">Tiếng Việt</span>'}）の 訳は、まだ 話者が 点検して いない <b style="display:inline">仮訳</b>です。おかしい ところが あれば 教えて ください。
+ <ol class="tsteps"><li>問題の 下の ヒント ${lb?`<span class="zhb demo">${lb}</span>`:'<span class="zhb demo">Tiếng Việt</span>'} を 押すと、訳が 出ます。</li>
  <li>訳の 下の <span class="trb demo">訳が おかしい？ 知らせる</span> を 押して、正しい 訳 や おかしい ところを 書いて 送って ください。</li></ol>
  ${lb?`<div class="small">いまは ${lb} の 訳が 出ます。ほかの ことばを 見るときは、上の 🌐 で かえます。</div>`:`<div class="small">いまは「にほんご だけ」なので、訳の ボタンは 出ません。上の 🌐 で 見たい ことばを えらんで ください。</div>`}
  <div class="small">いただいた 報告で 直して いきます。</div></div>`}
