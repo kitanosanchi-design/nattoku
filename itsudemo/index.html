@@ -1606,12 +1606,11 @@ function prof(){pageTop('あなたの こと');
  h+=`<button class="btn" onclick="T.profAt=today();save();teleFlush(1);location.hash=T.back||''">OK</button>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0)}
 // 回の 終わりの 評価（顔マーク2問。とばして いい）
-function rateBox(){if(T.ok!==true||S.role==='t'||!L||T.rated[L.no])return '';// 先生・支援者には 出さない（集計に まぜないため）
-const r=RT[L.no]||{};const row=(k,q)=>`<div style="margin:6px 0">${tx(q)}<div class="faces">`+[3,2,1].map(v=>`<button class="face${r[k]===v?' on':''}" data-rt="${k}:${v}">${['','🙁','😐','😀'][v]}</button>`).join('')+'</div></div>';
+function rateBox(){if(T.ok!==true||!L||T.rated[L.no])return '';const r=RT[L.no]||{};const row=(k,q)=>`<div style="margin:6px 0">${tx(q)}<div class="faces">`+[3,2,1].map(v=>`<button class="face${r[k]===v?' on':''}" data-rt="${k}:${v}">${['','🙁','😐','😀'][v]}</button>`).join('')+'</div></div>';
  return `<div class="rate">${row('c','r1')}${row('u','r2')}<button class="say" data-rt="skip">とばす</button></div>`}
 const RT={};
 function rateTap(v){if(v==='skip'){T.rated[L.no]=1;save();progress();return}const [k,n]=v.split(':');const r=RT[L.no]=RT[L.no]||{};r[k]=+n;
- if(r.c&&r.u){T.rate.push({no:L.no,c:r.c,u:r.u,d:today()});T.rated[L.no]=1;save();toast('ありがとう！');teleFlush(1)}progress()}
+ if(r.c&&r.u){T.rate.push({no:L.no,c:r.c,u:r.u,d:today(),r:S.role==='t'?'t':'s'});T.rated[L.no]=1;save();toast('ありがとう！');teleFlush(1)}progress()}
 // 自由に 書ける 声（＝要望を 送れる 場所）
 function voice(){pageTop('こうして ほしい・うまく 動かない');const keep=(document.getElementById('vtx')||{}).value||'';
  document.getElementById('app').innerHTML=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">${tx('vi')}</div>
@@ -1644,7 +1643,8 @@ let lastFlush=0;
 async function teleFlush(now){if(!SEND_URL||!navigator.onLine)return;if(!now&&Date.now()-lastFlush<3600e3)return;lastFlush=Date.now();
  const td=today(),o={t:'put',id:T.id,v:APPV,lang:S.lang||'',role:S.role||''};
  // 先生・支援者（S.role==='t'）の 練習は 集計に 入れない。声（訳の報告・要望）だけ 送る（本人の決定 2026-12-21）
- if(T.ok===true&&S.role!=='t'){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.rate=T.rate.slice();o.prof=T.prof}
+ if(T.ok===true){o.rate=T.rate.slice();// 顔マークは 先生も 送る（r:'t' の 印で 分けて 数える。本人の決定 2026-12-21）
+  if(S.role!=='t'){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.prof=T.prof}}
  if(T.voice.length)o.voice=T.voice.slice().map(x=>({...x,id:T.ok===true}));
  if(T.sync)o.prog={L:S.L,share:S.share,at:td};
  const has=(o.days&&Object.keys(o.days).length)||(o.rate&&o.rate.length)||o.voice||o.prog||(T.ok===true&&now);if(!has)return;

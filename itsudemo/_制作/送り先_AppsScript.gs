@@ -7,7 +7,7 @@
 const SHEETS = {
   use:   ['受けた日時', 'id', '日付', '言語', '版', '秒', '回ごとの秒', '終えた回', 'チェック（1回目でできた数/問題数）'],
   q:     ['id', '日付', '回', '問題', '1回目で合った', '訳を見た'],
-  rate:  ['受けた日時', 'id', '回', 'わかりやすい(1-3)', '使えそう(1-3)', '日付'],
+  rate:  ['受けた日時', 'id', '回', 'わかりやすい(1-3)', '使えそう(1-3)', '日付', '使う人'],
   voice: ['受けた日時', 'id', '言語', '回', '声'],
   prof:  ['id', '更新', '言語', 'lv', 'jlpt', 'reg', 'job', 'st', 'yrs', 'cls'],
   sync:  ['id', '更新', '続き1', '続き2', '続き3', '続き4']
@@ -58,7 +58,7 @@ function put(o) {
     if (U.length) sh('use').getRange(sh('use').getLastRow() + 1, 1, U.length, U[0].length).setValues(U);
     if (Q.length) sh('q').getRange(sh('q').getLastRow() + 1, 1, Q.length, Q[0].length).setValues(Q);
   }
-  (o.rate || []).slice(0, 100).forEach(r => sh('rate').appendRow([now, id, num(r.no, 99999), num(r.c, 3), num(r.u, 3), day(r.d)]));
+  (o.rate || []).slice(0, 100).forEach(r => sh('rate').appendRow([now, id, num(r.no, 99999), num(r.c, 3), num(r.u, 3), day(r.d), r.r === 't' ? '先生' : '学ぶ人']));
   (o.voice || []).slice(0, 20).forEach(x => sh('voice').appendRow([now, x.id === true ? id : '', lang, num(x.no, 99999), txt(x.t, 1000)]));
   if (o.prof && typeof o.prof === 'object') upsert('prof', id, [id, now, lang].concat(PROFK.map(k => num(o.prof[k], 20))));
   if (o.prog) {
@@ -126,10 +126,14 @@ function makeSummary() {
   const L = {};
   use.forEach(r => { const ls = JSON.parse(r[6] || '{}'); Object.keys(ls).forEach(no => { const x = L[no] = L[no] || { ids: new Set(), sec: 0, done: new Set() }; x.ids.add(r[1]); x.sec += Number(ls[no]) || 0; });
     String(r[7]).split(' ').filter(Boolean).forEach(no => { const x = L[no] = L[no] || { ids: new Set(), sec: 0, done: new Set() }; x.done.add(r[1]); }); });
-  const R = {}; rate.forEach(r => { const x = R[r[2]] = R[r[2]] || { n: 0, c: 0, u: 0 }; x.n++; x.c += r[3]; x.u += r[4]; });
-  rows.push(['回', '使った端末', '1台あたりの分', '終えた端末', '評価の数', 'わかりやすい(平均1-3)', '使えそう(平均1-3)']);
+  // 顔マーク：学ぶ人と 先生・支援者を 分けて 数える（前の 版の 行は 学ぶ人）。先生の 評価は 自己申告と 結びつかないので、少なくても 数を 出す
+  const R = {}, RT = {}; rate.forEach(r => { const M = r[6] === '先生' ? RT : R, x = M[r[2]] = M[r[2]] || { n: 0, c: 0, u: 0 }; x.n++; x.c += r[3]; x.u += r[4]; });
+  rows.push(['回', '使った端末', '1台あたりの分', '終えた端末', '評価の数', 'わかりやすい(平均1-3)', '使えそう(平均1-3)', '先生の評価の数', '先生:わかりやすい', '先生:使えそう']);
+  Object.keys(RT).forEach(no => { L[no] = L[no] || { ids: new Set(), sec: 0, done: new Set() }; });
+  const av = (x, k) => x.n < MIN ? '' : Math.round(x[k] / x.n * 100) / 100;
   Object.keys(L).sort((a, b) => a - b).forEach(no => { const x = L[no], r = R[no] || { n: 0 }, n = x.ids.size;
-    rows.push([Number(no), cnt(n), n < MIN ? '' : Math.round(x.sec / 60 / n * 10) / 10, cnt(x.done.size), cnt(r.n), r.n < MIN ? '' : Math.round(r.c / r.n * 100) / 100, r.n < MIN ? '' : Math.round(r.u / r.n * 100) / 100]); });
+    const t = RT[no] || { n: 0 };
+    rows.push([Number(no), cnt(n), n < MIN ? '' : Math.round(x.sec / 60 / n * 10) / 10, cnt(x.done.size), cnt(r.n), av(r, 'c'), av(r, 'u'), t.n, t.n ? Math.round(t.c / t.n * 100) / 100 : '', t.n ? Math.round(t.u / t.n * 100) / 100 : '']); });
   rows.push([]);
   // 問題ごと：1回目で 合った 割合が 低い 順
   const Qm = {}; q.forEach(r => { const k = r[2] + ':' + r[3], x = Qm[k] = Qm[k] || { n: 0, ok: 0, tr: 0 }; x.n++; x.ok += r[4]; x.tr += r[5]; });
@@ -142,7 +146,7 @@ function makeSummary() {
 }
 // 最初に 1回だけ 実行する：シートを 作り、週に1回（月曜の朝）の 集計を 予約する
 function setup() {
-  Object.keys(SHEETS).forEach(sh);
+  Object.keys(SHEETS).forEach(n => { const s = sh(n); s.getRange(1, 1, 1, SHEETS[n].length).setValues([SHEETS[n]]); });  // 見出しを 今の 版に そろえる
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('makeSummary').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(6).create();
   makeSummary();
