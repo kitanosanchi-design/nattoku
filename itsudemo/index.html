@@ -1449,7 +1449,7 @@ function render(){
  for(const k in ORD)delete ORD[k];
  const u=LS().u;
  units(l).forEach(s=>{const x=u[s.id];if(s.type==='order')drawOrder(s);if(!x)return;
-  if(s.type==='choice'&&x.done)markC(s,x.pick,true);
+  if(s.type==='choice'&&x.done)markC(s,x.pick!=null?x.pick:s.ans,true);  // pick が 残って いない 古い 記録は 正解で 出す
   if(s.type==='sort')(x.picks||[]).forEach((p,k)=>p!=null&&markS(s,k,p,true));
   if(s.type==='order'&&x.done){ORD[s.id]=s.ans.slice();drawOrder(s);fbOrder(s,true,true)}});
  progress();scrollTo(0,0);
@@ -1458,7 +1458,7 @@ function rec(s,ok){const u=LS().u,x=u[s.id]=u[s.id]||{tries:0};x.tries++;if(ok){
 function markC(s,k,restore){
  const ok=k===s.ans;document.querySelectorAll(`[data-c="${s.id}"]`).forEach(b=>{if(ok)b.disabled=true;if(+b.dataset.k===k)b.classList.add(ok?'sel-ok':'sel-ng')});
  document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！</div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。もう一度。${L.check?'':(s.hint?s.hint:'わからないときは「ヒント」や「▶ 動画」を見よう。')}</div>`;
- if(!restore){const x=rec(s,ok);if(ok)x.pick=k}
+ if(!restore){const x=rec(s,ok);if(ok){x.pick=k;save()}}  // pick を 残してから 保存（前は 保存の あとに 入れて いたので、開き直すと「ちがいます」で 押せなく なった）
 }
 function markS(s,k,a,restore){
  const it=s.items[k],ok=it[2]===a;
