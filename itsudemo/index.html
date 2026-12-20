@@ -37,6 +37,7 @@ button{font:inherit;cursor:pointer}
 .vb{background:#fff;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
 .zh{font-family:"Noto Sans",-apple-system,sans-serif}
 .trr{margin-top:6px;font-size:12px;color:#8a6d00}.trb{background:none;border:0;color:#0b6e99;text-decoration:underline;font-size:12px;padding:0 4px}
+.tbox{background:#eef4ff;border:2px solid #3b6fd8;border-radius:12px;padding:10px 12px;margin:10px 0;color:#1d3566;font-size:14px;line-height:1.6}.tbox b{display:block}
 .zhh{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5b4300;font-size:15px}
 .fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
 .fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}
@@ -1350,7 +1351,7 @@ function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class
 function trForm(id){const f=document.getElementById('trf-'+id);if(f.innerHTML){f.innerHTML='';return}
  f.innerHTML=`<textarea id="trt-${id}" maxlength="500" rows="3" placeholder="正しい 訳 や、どこが おかしいか" style="width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:8px;margin-top:6px"></textarea><button class="say" data-trs="${id}">送る</button>`}
 function trSend(id){const t=document.getElementById('trt-'+id).value.trim().slice(0,500);if(!t)return toast('書いてから 送って ください');const s=L.steps.find(x=>x.id===id),g=LG();
- T.voice.push({t:`[訳] ${L.no}/${id} ${g?g.k:''}：今の訳「${(s.tr&&s.tr[g.k]||'').slice(0,300)}」→ ${t}`,d:today(),no:L.no});save();teleFlush(1);
+ T.voice.push({t:`[訳${S.role==='t'?'・先生':''}] ${L.no}/${id} ${g?g.k:''}：今の訳「${(s.tr&&s.tr[g.k]||'').slice(0,300)}」→ ${t}`,d:today(),no:L.no});save();teleFlush(1);
  document.getElementById('trf-'+id).innerHTML='<div class="small">ありがとう！ 電波が ある ときに 送ります。</div>'}
 function cover(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.toggle('on',!!S.lang);document.getElementById('lgb').style.display='none';
@@ -1363,7 +1364,7 @@ function cover(){
  <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
  <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a>
  <a class="door w" href="#words"><b>ことばから 始める</b><span>生活と 仕事の 単語を おぼえる</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
- `<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>・iPhone：Safari の 共有ボタン（□↑）→「ホーム画面に追加」<br>・Android：Chrome の メニュー（︙）→「ホーム画面に追加」または「アプリを インストール」</details>`;
+ teacherBox()+`<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>・iPhone：Safari の 共有ボタン（□↑）→「ホーム画面に追加」<br>・Android：Chrome の メニュー（︙）→「ホーム画面に追加」または「アプリを インストール」</details>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
@@ -1386,12 +1387,12 @@ function news(){
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
  S.seen=NOTICES.map(n=>n.id);save();
 }
-function pickLang(k){S.lang=k;save();if(T.ok==null){T.back='';location.hash='consent';return}if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
+function pickLang(k){S.lang=k;save();if(S.role==null){S.roleBack='';location.hash='role';return}if(T.ok==null){T.back='';location.hash='consent';return}if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
 function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・感想</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+teacherBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・感想</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -1573,6 +1574,15 @@ const PROF=[
 function otx(o){const g=LG();const t=g&&!g.none&&o[g.k];return o.ja+(t?` <small${g.k==='zh'?' class="sc" lang="zh-Hans"':g.k==='my'?' class="my"':''}>${t}</small>`:'')}
 function pageTop(t){L=null;document.getElementById('htitle').textContent=t;document.getElementById('tomenu').classList.add('on');lgBtn();document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent=''}
 // 同意の 画面（ことばを 選んだ すぐ あとに 1回。設定から また 開ける）
+// 使う人の区別（本人の決定 2026-12-21）：学ぶ人（s）／先生・支援者（t）。先生・支援者には、訳の報告をお願いする
+const ROLE_S={vi:'Người học tiếng Nhật',id:'Pelajar bahasa Jepang',my:'ဂျပန်ဘာသာ သင်ယူသူ',zh:'学习日语的人'};
+function role(){pageTop('使う 人');const g=LG(),t=g&&ROLE_S[g.k];
+ document.getElementById('app').innerHTML=`<div class="card"><div class="q">この アプリを 使うのは だれですか</div>
+ <button class="lg" onclick="setRole('s')"><span class="nm">日本語を 学ぶ 人${t?`<small class="${g.k==='zh'?'sc':''}">${t}</small>`:''}</span></button>
+ <button class="lg" onclick="setRole('t')"><span class="nm">先生・支援する 人<small>日本語教室の 先生、外国人を 支援する 団体の 人 など</small></span></button>
+ <div class="small">あとで「設定」から かえられます。</div></div>`;scrollTo(0,0)}
+function setRole(r){S.role=r;save();const b=S.roleBack||'';if(T.ok==null){T.back=b;location.hash='consent'}else location.hash=b}
+function teacherBox(){return S.role==='t'?`<div class="tbox"><b>先生・支援者の 方へ（お願い）</b>ヒントの 母国語訳は、まだ 話者が 点検して いない 仮訳です。おかしい ところに 気づいたら、ヒントを 開いた 下の「訳が おかしい？ 知らせる」から 教えて ください。いただいた 報告で 直して いきます。</div>`:''}
 function consent(){pageTop('使い方を 送る？');
  document.getElementById('app').innerHTML=`<div class="card"><div class="q" style="font-size:19px">${tx('cq')}</div>
  <div class="note3" style="text-align:left;line-height:1.7">${tx('cs')}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('cn')}</div>
@@ -1597,10 +1607,10 @@ function voice(){pageTop('こうして ほしい・感想');
  <textarea id="vtx" maxlength="1000" rows="6" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px"></textarea>
  <button class="btn" onclick="sendVoice()">送る</button></div>`;scrollTo(0,0)}
 function sendVoice(){const t=document.getElementById('vtx').value.trim().slice(0,1000);if(!t)return toast('書いてから 送って ください');
- T.voice.push({t,d:today(),no:T.lastNo||0});save();toast('ありがとう！ 電波が ある ときに 送ります');teleFlush(1);location.hash='app'}
+ T.voice.push({t:(S.role==='t'?'[先生] ':'')+t,d:today(),no:T.lastNo||0});save();toast('ありがとう！ 電波が ある ときに 送ります');teleFlush(1);location.hash='app'}
 // 設定
 function settings(){pageTop('設定');
- let h=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">使い方を 送る</div><div class="small">いまは：<b>${T.ok===true?'送って いい':'送らない'}</b></div>
+ let h=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">使う 人</div><div class="small">いまは：<b>${S.role==='t'?'先生・支援する 人':'日本語を 学ぶ 人'}</b></div><button class="ap" onclick="S.roleBack='settings';location.hash='role'">えらび直す</button></div><div class="card"><div class="q">使い方を 送る</div><div class="small">いまは：<b>${T.ok===true?'送って いい':'送らない'}</b></div>
  <button class="ap" onclick="T.back='settings';location.hash='consent'">えらび直す</button>
  ${T.ok===true?'<button class="ap" onclick="T.back=\'settings\';location.hash=\'prof\'">あなたの こと（日本語の レベル など）を 直す</button>':''}</div>
  <div class="card"><div class="q">ほかの 端末で つづける</div>${T.sync?`<div class="code">${T.id}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('sy')}</div>`:`<div class="note3" style="text-align:left;line-height:1.7">${tx('sy')}</div><button class="ap" onclick="T.sync=true;save();teleFlush(1);settings()">コードを 出す</button>`}
@@ -1618,7 +1628,7 @@ async function delReq(){if(!SEND_URL){T.days={};T.rate=[];T.voice=[];save();retu
 // 送る：前の日までの 使い方・評価・声を まとめて。電波が ない ときは 次に 開いた とき
 let lastFlush=0;
 async function teleFlush(now){if(!SEND_URL||!navigator.onLine)return;if(!now&&Date.now()-lastFlush<3600e3)return;lastFlush=Date.now();
- const td=today(),o={t:'put',id:T.id,v:APPV,lang:S.lang||''};
+ const td=today(),o={t:'put',id:T.id,v:APPV,lang:S.lang||'',role:S.role||''};
  if(T.ok===true){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.rate=T.rate.slice();o.prof=T.prof}
  if(T.voice.length)o.voice=T.voice.slice().map(x=>({...x,id:T.ok===true}));
  if(T.sync)o.prog={L:S.L,share:S.share,at:td};
@@ -1631,7 +1641,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.pf){const [k,n]=b.dataset.pf.split(':');T.prof[k]=+n;save();const y=scrollY;prof();scrollTo(0,y)}});
 function newsBell(){const b=document.getElementById('newsb');if(!b)return;const n=newsNew().length;b.style.display=S.lang?'':'none';b.classList.toggle('has',n>0);document.getElementById('newsn').textContent=n?n:''}
 function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H==='#news')return news();
- if(S.lang){if(H==='#consent')return consent();if(T.ok==null){T.back=H.slice(1);location.hash='consent';return}if(H==='#prof')return prof();if(H==='#settings')return settings();if(H==='#voice')return voice()}if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+ if(S.lang){if(H==='#role')return role();if(S.role==null){S.roleBack=H.slice(1);location.hash='role';return}if(H==='#consent')return consent();if(T.ok==null){T.back=H.slice(1);location.hash='consent';return}if(H==='#prof')return prof();if(H==='#settings')return settings();if(H==='#voice')return voice()}if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 // ホーム画面に入れたとき、電波が なくても 開けるように（sw.js）。file:// では 動かさない
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
