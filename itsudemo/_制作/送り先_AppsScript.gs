@@ -129,7 +129,7 @@ function makeSummary() {
   // 顔マーク：学ぶ人と 先生・支援者を 分けて 数える（前の 版の 行は 学ぶ人）。先生の 評価は 自己申告と 結びつかないので、少なくても 数を 出す
   const R = {}, RT = {}; rate.forEach(r => { const M = r[6] === '先生' ? RT : R, x = M[r[2]] = M[r[2]] || { n: 0, c: 0, u: 0 }; x.n++; x.c += r[3]; x.u += r[4]; });
   rows.push(['回', '使った端末', '1台あたりの分', '終えた端末', '評価の数', 'わかりやすい(平均1-3)', '使えそう(平均1-3)', '先生の評価の数', '先生:わかりやすい', '先生:使えそう']);
-  Object.keys(RT).forEach(no => { L[no] = L[no] || { ids: new Set(), sec: 0, done: new Set() }; });
+  Object.keys(R).concat(Object.keys(RT)).forEach(no => { L[no] = L[no] || { ids: new Set(), sec: 0, done: new Set() }; });
   const av = (x, k) => x.n < MIN ? '' : Math.round(x[k] / x.n * 100) / 100;
   Object.keys(L).sort((a, b) => a - b).forEach(no => { const x = L[no], r = R[no] || { n: 0 }, n = x.ids.size;
     const t = RT[no] || { n: 0 };
