@@ -1606,7 +1606,8 @@ function prof(){pageTop('あなたの こと');
  h+=`<button class="btn" onclick="T.profAt=today();save();teleFlush(1);location.hash=T.back||''">OK</button>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0)}
 // 回の 終わりの 評価（顔マーク2問。とばして いい）
-function rateBox(){if(T.ok!==true||!L||T.rated[L.no])return '';const r=RT[L.no]||{};const row=(k,q)=>`<div style="margin:6px 0">${tx(q)}<div class="faces">`+[3,2,1].map(v=>`<button class="face${r[k]===v?' on':''}" data-rt="${k}:${v}">${['','🙁','😐','😀'][v]}</button>`).join('')+'</div></div>';
+function rateBox(){if(T.ok!==true||S.role==='t'||!L||T.rated[L.no])return '';// 先生・支援者には 出さない（集計に まぜないため）
+const r=RT[L.no]||{};const row=(k,q)=>`<div style="margin:6px 0">${tx(q)}<div class="faces">`+[3,2,1].map(v=>`<button class="face${r[k]===v?' on':''}" data-rt="${k}:${v}">${['','🙁','😐','😀'][v]}</button>`).join('')+'</div></div>';
  return `<div class="rate">${row('c','r1')}${row('u','r2')}<button class="say" data-rt="skip">とばす</button></div>`}
 const RT={};
 function rateTap(v){if(v==='skip'){T.rated[L.no]=1;save();progress();return}const [k,n]=v.split(':');const r=RT[L.no]=RT[L.no]||{};r[k]=+n;
