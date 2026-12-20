@@ -103,6 +103,11 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 .vcard .pl{display:block;width:100%;text-align:left;background:#c4302b;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:17px;font-weight:700;margin:6px 0}
 .vcard .ap{display:block;width:100%;text-align:left;background:var(--main2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px;margin:6px 0}
 .notr{font-size:14px;color:#7a5600;background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:7px 12px;margin:14px 0 0;text-align:center}
+.card .ap{display:block;width:100%;text-align:left;background:var(--main2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px;margin:6px 0}
+.cbtn{display:flex;gap:10px;margin-top:12px}.cbtn .btn{flex:1;margin:0}
+.faces{display:flex;gap:10px;margin:4px 0}.face{font-size:30px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 14px}.face.on{border-color:var(--main);background:var(--main2)}
+.rate{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.code{font-size:30px;font-weight:700;letter-spacing:3px;text-align:center;background:var(--main2);border-radius:10px;padding:8px;margin:8px 0;font-family:monospace}
 </style>
 </head>
 <body>
@@ -1243,7 +1248,7 @@ let L=null;
 const CHECKNOTE=`<div class="note3" style="margin-top:10px;font-size:14px;line-height:1.7">
 ・これは 点数を つける テストでは ありません。<b>自分が どのくらい できるように なったか</b>を、自分で 確かめる ためです。<br>
 ・ヒントは 出ません。時間の 制限は ありません。何回 やっても いいです。<br>
-・アプリを よくする ために、開発者には <b>統計の 数（何人が 何問 できたか など）だけ</b>が 届きます。あなたの 名前や、一人ひとりの 答えは 届きません。<br>
+・アプリを よくする ために、「送って いい」を 選んだ 人だけ、開発者に <b>1回目で 合ったか どうか と、人数の 数</b>が 届きます。あなたの 名前や、答えの 中身は 届きません。<br>
 ・このテストの 結果は、<b>会社には 見せません</b>。会社が 見られるのは、勉強した 時間と、どの 回まで 終えたか だけです。</div>`;
 // 母国語（ヒントの言語）。ready:true の言語だけ訳がある。ほかは準備中でも選べる。
 const LANGS=[
@@ -1259,9 +1264,9 @@ const LG=()=>LANGS.find(x=>x.k===S.lang);
 //  S.share  … 会社に見せてよい項目：学習時間（秒）と、どの回まで終えたか だけ（★・点数・チェックテストの結果は入れない＝本人の決定 2026-12-19/20：評価・選別に使われるのを防ぐ。暫定）
 //  S.ops    … 運営の集計用：問題ごとの「1回目で正解した数／答えた数」だけ（名前・答えの中身は持たない）
 S.share=S.share||{sec:0};S.share.done=S.share.done||{};delete S.share.stars;S.ops=S.ops||{};let lastT=Date.now();
-function rec3(s,ok,x){const now=Date.now();S.share.sec+=Math.min(120,Math.round((now-lastT)/1000));lastT=now;
+function rec3(s,ok,x){const now=Date.now(),dt=Math.min(120,Math.round((now-lastT)/1000));S.share.sec+=dt;lastT=now;teleRec(s,ok,x,dt);
  if(x.tries===1){const k=L.no+':'+s.id,o=S.ops[k]=S.ops[k]||[0,0];o[1]++;if(ok)o[0]++}
- const t=stat(L);if(!L.check&&t.n&&t.d===t.n)S.share.done[L.no]=1}
+ const t=stat(L);if(!L.check&&t.n&&t.d===t.n)S.share.done[L.no]=1;if(t.n&&t.d===t.n)teleDone()}
 function recLine(){const m=Math.round((S.share&&S.share.sec||0)/60);return `<div class="small" style="margin-top:6px">これまでの学習時間：${m}分</div>`}
 
 const LS=()=>S.L[L.no]=S.L[L.no]||{u:{}};
@@ -1316,12 +1321,12 @@ function news(){
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
  S.seen=NOTICES.map(n=>n.id);save();
 }
-function pickLang(k){S.lang=k;save();if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
+function pickLang(k){S.lang=k;save();if(T.ok==null){T.back='';location.hash='consent';return}if(location.hash){location.hash=''}else route();setTimeout(()=>{const d=document.getElementById('doorh');if(d)d.scrollIntoView({behavior:'smooth'})},50)}
 function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・感想</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -1363,7 +1368,7 @@ function wlist(){
 function optOrder(l,s){const cs=l.steps.filter(x=>x.type==='choice'),i=cs.indexOf(s),n=s.opts.length,pos=((i<0?0:i)*7+l.no)%n;
  const rest=[...Array(n).keys()].filter(k=>k!==s.ans);rest.splice(pos,0,s.ans);return rest}
 function render(){
- const l=L;document.getElementById('htitle').textContent=l.label+'　'+l.title;document.getElementById('tomenu').classList.add('on');lgBtn();
+ const l=L;HINT={};T.lastNo=l.no;document.getElementById('htitle').textContent=l.label+'　'+l.title;document.getElementById('tomenu').classList.add('on');lgBtn();
  let h=`<div class="card"><div class="q" style="font-size:20px">${l.title}</div><div class="goal">${l.goal}</div>${l.check?CHECKNOTE:''}</div>`;
  l.steps.forEach(s=>{
   if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
@@ -1394,7 +1399,7 @@ function markS(s,k,a,restore){
  document.getElementById(`r-${s.id}-${k}`).innerHTML=ok?(it[3]||''):'';
  if(restore)return;
  const u=LS().u,x=u[s.id]=u[s.id]||{tries:0,picks:[]};x.picks=x.picks||[];x.tries++;if(ok)x.picks[k]=a;
- if(s.items.every((y,j)=>x.picks[j]!=null)){x.done=1;if(x.tries===s.items.length)x.first=1;document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ok">ぜんぶできた！</div><div class="naru">${s.naru||''}</div>`}
+ if(s.items.every((y,j)=>x.picks[j]!=null)){x.done=1;if(x.tries===s.items.length)x.first=1;if(T.ok===true){tday().q[L.no+':'+s.id]=[x.first?1:0,HINT[s.id]?1:0];const t=stat(L);if(t.d===t.n)teleDone()}document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ok">ぜんぶできた！</div><div class="naru">${s.naru||''}</div>`}
  else if(!ok)document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ng">ちがいます。${s.hint||''}</div>`;
  save();progress();
 }
@@ -1408,7 +1413,7 @@ function progress(){
  if(!L)return;const st=stat(L);document.getElementById('bar').style.width=(100*st.d/st.n)+'%';document.getElementById('cnt').textContent=`${st.d} / ${st.n} 問`;
  const e=document.getElementById('end');if(!e)return;
  if(st.d<st.n){e.innerHTML='<div class="small">ぜんぶ解くと、ここに結果が出ます。</div>';return}
- if(L.check){const us=units(L),u=LS().u,miss=us.filter(s=>!(u[s.id]&&u[s.id].first));e.innerHTML=`<div class="q">1回目で できた：${us.length-miss.length} / ${us.length} 問</div>`+(miss.length?`<div class="small">もう一度 見ると いい ところ：</div>`+miss.map(s=>`<div style="margin:4px 0">・${s.q.replace(/<[^>]+>/g,'').slice(0,24)}… ${s.rv?`<button class="vb" data-vc="${s.rv[0]}" data-vs="${s.rv[1]}">▶ 動画（スライド${s.rv[1]+1}）</button>`:''}</div>`).join(''):`<div class="naru">ぜんぶ できました。この 場面は だいじょうぶ！</div>`)+`<button class="btn" data-reset="1" style="margin-top:8px">もう一度 やる</button>`;return}e.innerHTML=`<div class="stars">${'★'.repeat(st.st)}${'☆'.repeat(3-st.st)}</div><div class="q">やったらできた！</div>1回目で正解：${st.f} / ${st.n} 問${L.next?`<div class="naru"><b>次への問い</b>　${L.next}</div>`:''}<button class="btn" data-reset="1">もう一度やる</button> <button class="btn" style="background:#fff;color:var(--main);border:2px solid var(--main)" onclick="location.hash=L.words?'words':'app'">${L.words?'ことばの 練習へ':'もくじへ'}</button>`;
+ if(L.check){const us=units(L),u=LS().u,miss=us.filter(s=>!(u[s.id]&&u[s.id].first));e.innerHTML=`<div class="q">1回目で できた：${us.length-miss.length} / ${us.length} 問</div>`+(miss.length?`<div class="small">もう一度 見ると いい ところ：</div>`+miss.map(s=>`<div style="margin:4px 0">・${s.q.replace(/<[^>]+>/g,'').slice(0,24)}… ${s.rv?`<button class="vb" data-vc="${s.rv[0]}" data-vs="${s.rv[1]}">▶ 動画（スライド${s.rv[1]+1}）</button>`:''}</div>`).join(''):`<div class="naru">ぜんぶ できました。この 場面は だいじょうぶ！</div>`)+`<button class="btn" data-reset="1" style="margin-top:8px">もう一度 やる</button>`+rateBox();return}e.innerHTML=`<div class="stars">${'★'.repeat(st.st)}${'☆'.repeat(3-st.st)}</div><div class="q">やったらできた！</div>1回目で正解：${st.f} / ${st.n} 問${L.next?`<div class="naru"><b>次への問い</b>　${L.next}</div>`:''}<button class="btn" data-reset="1">もう一度やる</button> <button class="btn" style="background:#fff;color:var(--main);border:2px solid var(--main)" onclick="location.hash=L.words?'words':'app'">${L.words?'ことばの 練習へ':'もくじへ'}</button>`+rateBox();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!L&&!b.dataset.vc)return;
  if(b.dataset.say)say(b.dataset.say);
@@ -1418,12 +1423,143 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.clr){const x=LS().u[b.dataset.clr];if(x&&x.done)return;ORD[b.dataset.clr]=[];drawOrder(L.steps.find(y=>y.id===b.dataset.clr))}
  if(b.dataset.ok){const s=L.steps.find(x=>x.id===b.dataset.ok);const x=LS().u[s.id];if(x&&x.done)return;const c=ORD[s.id];if(c.length<s.words.length)return toast('ぜんぶ並べてから');
    const alt=[s.ans].concat(s.alts||[]);fbOrder(s,alt.some(a=>a.join()===c.join()))}
- if(b.dataset.zh){const z=document.getElementById('zh-'+b.dataset.zh);z.hidden=!z.hidden}
+ if(b.dataset.zh){const z=document.getElementById('zh-'+b.dataset.zh);z.hidden=!z.hidden;HINT[b.dataset.zh]=1}
+ if(b.dataset.rt)rateTap(b.dataset.rt);
  if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
  if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
 });
+// ── 評価と利用状況（本人の決定 2026-12-20。くわしくは _制作/評価と利用状況.md）──────────
+// ・送るのは【本人】が「送って いい」を 選んだ ときだけ。選ばなくても アプリは ぜんぶ 使える。
+// ・名前・会社・招待コード・答えの中身は 送らない。端末で 作った 意味のない 番号（ID）で つなぐ。
+// ・SEND_URL が 空の あいだは、どこにも 送らない（Apps Script を 公開したら URL を 入れる）。
+const SEND_URL='';
+const APPV='2026-12-21';
+S.tele=S.tele||{};const T=S.tele;T.days=T.days||{};T.rate=T.rate||[];T.voice=T.voice||[];T.rated=T.rated||{};T.prof=T.prof||{};
+const IDC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newId(){const a=new Uint8Array(8);crypto.getRandomValues(a);const s=[...a].map(x=>IDC[x%32]).join('');return s.slice(0,4)+'-'+s.slice(4)}
+if(!T.id)T.id=newId();
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function tday(){const k=today();return T.days[k]=T.days[k]||{sec:0,ls:{},q:{},done:[],chk:{}}}
+let HINT={};
+// rec3 から呼ぶ：使った秒・問題ごとの「1回目で合ったか」・終えた回（送って いい 人だけ ためる）
+function teleRec(s,ok,x,dt){if(T.ok!==true||!L)return;const d=tday();d.sec+=dt;d.ls[L.no]=(d.ls[L.no]||0)+dt;
+ if(x&&x.tries===1){d.q[L.no+':'+s.id]=[ok?1:0,HINT[s.id]?1:0]}}
+function teleDone(){if(T.ok!==true||!L)return;const d=tday();if(!d.done.includes(L.no))d.done.push(L.no);
+ if(L.check){const us=units(L),u=LS().u;d.chk[L.no]=[us.filter(s=>u[s.id]&&u[s.id].first).length,us.length]}}
+// 訳（すべて仮訳）
+const TX={
+ cq:{ja:'アプリを よくする ために、使い方を 送っても いいですか。',vi:'Bạn có đồng ý gửi cách bạn dùng ứng dụng để chúng tôi cải thiện ứng dụng không?',id:'Bolehkah kami menerima data cara Anda memakai aplikasi, untuk memperbaiki aplikasi?',my:'အက်ပ်ကို ပိုကောင်းအောင် လုပ်ရန် သင် အသုံးပြုပုံကို ပို့ခွင့်ပြုပါသလား။',zh:'为了改进这个应用，可以发送你的使用情况吗？'},
+ cs:{ja:'送る もの：どの 回を 何分 したか、どの 問題が むずかしかったか（1回目で 合ったか）、あなたが 選んだ 日本語の レベル・地方・仕事の 種類。',vi:'Sẽ gửi: bạn học bài nào, bao nhiêu phút, câu nào khó (lần đầu đúng hay sai), trình độ tiếng Nhật, vùng, loại công việc mà bạn tự chọn.',id:'Yang dikirim: pelajaran mana dan berapa menit, soal mana yang sulit (benar pada percobaan pertama atau tidak), serta level bahasa Jepang, wilayah, dan jenis pekerjaan yang Anda pilih.',my:'ပို့မည့်အရာ- မည်သည့်သင်ခန်းစာကို မိနစ်မည်မျှ လေ့လာခဲ့သည်၊ မည်သည့်မေးခွန်း ခက်ခဲသည် (ပထမအကြိမ် မှန်/မမှန်)၊ သင်ရွေးချယ်သော ဂျပန်စာအဆင့်၊ ဒေသ၊ အလုပ်အမျိုးအစား။',zh:'发送的内容：学了哪一课、学了几分钟、哪道题比较难（第一次是否答对），以及你自己选的日语水平、地区、工作种类。'},
+ cn:{ja:'送らない もの：名前、電話番号、会社の 名前、写真、住所。',vi:'Không gửi: tên, số điện thoại, tên công ty, ảnh, địa chỉ.',id:'Tidak dikirim: nama, nomor telepon, nama perusahaan, foto, alamat.',my:'မပို့သည့်အရာ- အမည်၊ ဖုန်းနံပါတ်၊ ကုမ္ပဏီအမည်၊ ဓာတ်ပုံ၊ လိပ်စာ။',zh:'不发送的内容：名字、电话号码、公司名称、照片、住址。'},
+ cw:{ja:'送った ものは、アプリを 作る 人だけが、人数の 数として 見ます。アプリを よくする ためだけに 使います。会社には 見せません。',vi:'Chỉ người làm ứng dụng xem, dưới dạng con số thống kê, và chỉ dùng để cải thiện ứng dụng. Không cho công ty xem.',id:'Hanya pembuat aplikasi yang melihatnya sebagai angka statistik, dan hanya untuk memperbaiki aplikasi. Tidak ditunjukkan kepada perusahaan.',my:'အက်ပ်ပြုလုပ်သူသာ စာရင်းအင်းကိန်းဂဏန်းအဖြစ် ကြည့်ပြီး အက်ပ်ကို ပိုကောင်းအောင် လုပ်ရန်အတွက်သာ သုံးမည်။ ကုမ္ပဏီကို မပြပါ။',zh:'只有制作应用的人以统计数字的形式查看，只用于改进应用。不会给公司看。'},
+ cf:{ja:'送らなくても、アプリは ぜんぶ 使えます。設定（⚙）で いつでも 止められます。',vi:'Dù không gửi, bạn vẫn dùng được toàn bộ ứng dụng. Có thể dừng bất cứ lúc nào trong Cài đặt (⚙).',id:'Tanpa mengirim pun, semua fitur aplikasi tetap bisa dipakai. Anda bisa berhenti kapan saja di Pengaturan (⚙).',my:'မပို့လည်း အက်ပ်ကို အပြည့်အစုံ သုံးနိုင်သည်။ ဆက်တင် (⚙) တွင် အချိန်မရွေး ရပ်နိုင်သည်။',zh:'不发送也可以使用应用的全部功能。随时可以在设置（⚙）中停止。'},
+ yes:{ja:'送って いい',vi:'Đồng ý gửi',id:'Boleh kirim',my:'ပို့ခွင့်ပြုသည်',zh:'可以发送'},
+ no:{ja:'送らない',vi:'Không gửi',id:'Jangan kirim',my:'မပို့ပါ',zh:'不发送'},
+ none:{ja:'答えない',vi:'Không trả lời',id:'Tidak menjawab',my:'မဖြေပါ',zh:'不回答'},
+ pi:{ja:'あなたの ことを 教えて ください。どれも「答えない」で いいです。',vi:'Hãy cho chúng tôi biết về bạn. Có thể chọn "Không trả lời" cho bất kỳ câu nào.',id:'Ceritakan sedikit tentang Anda. Semua boleh "Tidak menjawab".',my:'သင့်အကြောင်း ပြောပြပါ။ မည်သည့်မေးခွန်းကိုမဆို "မဖြေပါ" ရွေးနိုင်သည်။',zh:'请告诉我们一些你的情况。每一项都可以选"不回答"。'},
+ r1:{ja:'わかりやすかった？',vi:'Có dễ hiểu không?',id:'Mudah dimengerti?',my:'နားလည်ရလွယ်သလား',zh:'容易懂吗？'},
+ r2:{ja:'仕事や 生活で 使えそう？',vi:'Có dùng được trong công việc, cuộc sống không?',id:'Bisa dipakai di kerja atau kehidupan?',my:'အလုပ်၊ နေ့စဉ်ဘဝမှာ သုံးလို့ရမလား',zh:'在工作和生活中用得上吗？'},
+ vi:{ja:'こうして ほしい こと・感想を 書いて ください。母国語で いいです。',vi:'Hãy viết mong muốn hoặc cảm nghĩ. Có thể viết bằng tiếng mẹ đẻ.',id:'Tulis permintaan atau kesan Anda. Boleh dengan bahasa ibu.',my:'လိုချင်သည့်အရာ သို့မဟုတ် ခံစားချက်ကို ရေးပါ။ မိခင်ဘာသာဖြင့် ရေးနိုင်သည်။',zh:'请写下希望改进的地方或感想。可以用母语写。'},
+ vw:{ja:'書いた ことは、アプリを よくする ためだけに 使います。返事は しません。仕事や 生活の 相談には こたえられません。こまった ときは、会社・先生・市役所に 相談して ください。名前・会社の 名前・電話番号は 書かないで ください。',vi:'Nội dung chỉ dùng để cải thiện ứng dụng. Chúng tôi không trả lời và không thể tư vấn về công việc hay cuộc sống. Khi gặp khó khăn, hãy hỏi công ty, giáo viên hoặc tòa thị chính. Đừng viết tên, tên công ty, số điện thoại.',id:'Tulisan Anda hanya dipakai untuk memperbaiki aplikasi. Kami tidak membalas dan tidak bisa menerima konsultasi soal pekerjaan atau kehidupan. Jika ada masalah, tanyakan ke perusahaan, guru, atau kantor kota. Jangan menulis nama, nama perusahaan, atau nomor telepon.',my:'ရေးသားချက်ကို အက်ပ်ကို ပိုကောင်းအောင် လုပ်ရန်အတွက်သာ သုံးမည်။ ပြန်မဖြေပါ။ အလုပ် သို့မဟုတ် နေ့စဉ်ဘဝဆိုင်ရာ တိုင်ပင်မှုကို မဖြေနိုင်ပါ။ အခက်အခဲရှိလျှင် ကုမ္ပဏီ၊ ဆရာ၊ မြို့နယ်ရုံးတွင် တိုင်ပင်ပါ။ အမည်၊ ကုမ္ပဏီအမည်၊ ဖုန်းနံပါတ် မရေးပါနှင့်။',zh:'你写的内容只用于改进应用。我们不会回复，也不能回答工作或生活方面的咨询。遇到困难时，请找公司、老师或市政府商量。请不要写名字、公司名称、电话号码。'},
+ sy:{ja:'ほかの 端末（スマホ）で つづける とき：この コードを 書いて おいて ください。ほかの 端末で コードを 入れると、続きが 出ます。コードを 出すと、あなたの 続き（どの 回まで・答え）を アプリを 作る 人の ところに あずけます。名前は あずけません。コードを なくすと、もどせません。',vi:'Khi muốn học tiếp trên điện thoại khác: hãy ghi lại mã này. Nhập mã trên máy khác thì tiến độ sẽ hiện ra. Khi tạo mã, tiến độ học (đến bài nào, câu trả lời) sẽ được gửi giữ ở chỗ người làm ứng dụng. Không gửi tên. Nếu mất mã thì không khôi phục được.',id:'Untuk melanjutkan di ponsel lain: catat kode ini. Masukkan kode di perangkat lain, maka kemajuan Anda muncul. Saat membuat kode, kemajuan belajar (sampai pelajaran mana, jawaban) dititipkan kepada pembuat aplikasi. Nama tidak dititipkan. Jika kode hilang, tidak bisa dikembalikan.',my:'အခြားဖုန်းတွင် ဆက်လေ့လာလိုလျှင် ဤကုဒ်ကို မှတ်ထားပါ။ အခြားစက်တွင် ကုဒ်ထည့်လျှင် ဆက်လက်လေ့လာနိုင်သည်။ ကုဒ်ထုတ်လျှင် သင့်လေ့လာမှုမှတ်တမ်း (မည်သည့်သင်ခန်းစာအထိ၊ အဖြေများ) ကို အက်ပ်ပြုလုပ်သူထံ အပ်ထားမည်။ အမည် မအပ်ပါ။ ကုဒ်ပျောက်လျှင် ပြန်မရနိုင်ပါ။',zh:'在其他手机上继续时：请记下这个代码。在其他设备上输入代码，就能接着学。生成代码后，你的学习进度（学到哪一课、答案）会保存在制作应用的人那里。不保存名字。代码丢失后无法恢复。'}};
+function tx(k){const g=LG(),t=TX[k];const o=g&&!g.none&&t[g.k];return `<b>${t.ja}</b>`+(o?`<div class="small${g.k==='zh'?' sc':''}${g.k==='my'?' my':''}" lang="${g.k==='zh'?'zh-Hans':g.k}">${o}</div>`:'')}
+function tx1(k){const g=LG(),t=TX[k];const o=g&&!g.none&&t[g.k];return t.ja+(o?' / '+o:'')}
+// 自己申告の 項目（値は 番号で 送る。答えない＝0）
+const PROF=[
+ {k:'lv',q:{ja:'日本語は どのくらい できますか',vi:'Tiếng Nhật của bạn ở mức nào?',id:'Seberapa bisa bahasa Jepang Anda?',my:'ဂျပန်စာ ဘယ်လောက် တတ်ပါသလဲ',zh:'你的日语怎么样？'},o:[
+  {ja:'ひらがなが まだ 読めない',vi:'Chưa đọc được hiragana',id:'Belum bisa membaca hiragana',my:'ဟီရာဂါနာ မဖတ်နိုင်သေး',zh:'还不会读平假名'},
+  {ja:'ひらがなは 読める',vi:'Đọc được hiragana',id:'Bisa membaca hiragana',my:'ဟီရာဂါနာ ဖတ်နိုင်သည်',zh:'会读平假名'},
+  {ja:'かんたんな あいさつが できる',vi:'Chào hỏi đơn giản được',id:'Bisa salam sederhana',my:'ရိုးရှင်းသော နှုတ်ဆက်စကား ပြောနိုင်သည်',zh:'会简单的问候'},
+  {ja:'仕事の 話が 少し わかる',vi:'Hiểu một chút chuyện công việc',id:'Sedikit mengerti pembicaraan kerja',my:'အလုပ်နှင့်ပတ်သက်သော စကား အနည်းငယ် နားလည်သည်',zh:'能听懂一点工作上的话'},
+  {ja:'たいていの 話が わかる',vi:'Hiểu hầu hết',id:'Mengerti sebagian besar pembicaraan',my:'စကားအများစု နားလည်သည်',zh:'大部分的话都能听懂'}]},
+ {k:'jlpt',q:{ja:'日本語能力試験（JLPT）',vi:'Kỳ thi năng lực tiếng Nhật (JLPT)',id:'Ujian Kemampuan Bahasa Jepang (JLPT)',my:'ဂျပန်စာ စွမ်းရည်စာမေးပွဲ (JLPT)',zh:'日语能力考试（JLPT）'},o:[
+  {ja:'もって いない',vi:'Chưa có',id:'Belum punya',my:'မရှိပါ',zh:'没有'},{ja:'N5'},{ja:'N4'},{ja:'N3'},{ja:'N2'},{ja:'N1'}]},
+ {k:'reg',q:{ja:'住んで いる 地方',vi:'Vùng bạn sống',id:'Wilayah tempat tinggal',my:'နေထိုင်သော ဒေသ',zh:'居住的地区'},o:[
+  {ja:'北海道 Hokkaido'},{ja:'東北 Tohoku'},{ja:'関東 Kanto'},{ja:'中部 Chubu'},{ja:'近畿 Kinki'},{ja:'中国 Chugoku'},{ja:'四国 Shikoku'},{ja:'九州・沖縄 Kyushu, Okinawa'}]},
+ {k:'job',q:{ja:'仕事の 種類',vi:'Loại công việc',id:'Jenis pekerjaan',my:'အလုပ်အမျိုးအစား',zh:'工作种类'},o:[
+  {ja:'製造（食品）',vi:'Sản xuất (thực phẩm)',id:'Manufaktur (makanan)',my:'ထုတ်လုပ်ရေး (အစားအစာ)',zh:'制造（食品）'},
+  {ja:'製造（縫製・繊維）',vi:'Sản xuất (may mặc, dệt)',id:'Manufaktur (jahit, tekstil)',my:'ထုတ်လုပ်ရေး (အပ်ချုပ်၊ အထည်)',zh:'制造（缝纫・纺织）'},
+  {ja:'製造（金属・機械）',vi:'Sản xuất (kim loại, máy móc)',id:'Manufaktur (logam, mesin)',my:'ထုတ်လုပ်ရေး (သတ္တု၊ စက်)',zh:'制造（金属・机械）'},
+  {ja:'製造（そのほか）',vi:'Sản xuất (khác)',id:'Manufaktur (lainnya)',my:'ထုတ်လုပ်ရေး (အခြား)',zh:'制造（其他）'},
+  {ja:'建設・内装',vi:'Xây dựng, nội thất',id:'Konstruksi, interior',my:'ဆောက်လုပ်ရေး၊ အတွင်းအလှဆင်',zh:'建筑・内装'},
+  {ja:'介護',vi:'Điều dưỡng (chăm sóc)',id:'Perawatan lansia',my:'သက်ကြီးစောင့်ရှောက်မှု',zh:'护理'},
+  {ja:'農業・漁業',vi:'Nông nghiệp, ngư nghiệp',id:'Pertanian, perikanan',my:'စိုက်ပျိုးရေး၊ ငါးဖမ်း',zh:'农业・渔业'},
+  {ja:'外食・宿泊',vi:'Nhà hàng, khách sạn',id:'Restoran, perhotelan',my:'စားသောက်ဆိုင်၊ ဟိုတယ်',zh:'餐饮・住宿'},
+  {ja:'清掃',vi:'Vệ sinh tòa nhà',id:'Kebersihan gedung',my:'သန့်ရှင်းရေး',zh:'清洁'},
+  {ja:'そのほか',vi:'Khác',id:'Lainnya',my:'အခြား',zh:'其他'}]},
+ {k:'st',q:{ja:'在留資格',vi:'Tư cách lưu trú',id:'Status izin tinggal',my:'နေထိုင်ခွင့်အမျိုးအစား',zh:'在留资格'},o:[
+  {ja:'技能実習',vi:'Thực tập kỹ năng',id:'Pemagangan teknis',my:'နည်းပညာသင်တန်း',zh:'技能实习'},
+  {ja:'特定技能',vi:'Kỹ năng đặc định',id:'Keterampilan spesifik',my:'သတ်မှတ်ကျွမ်းကျင်မှု',zh:'特定技能'},
+  {ja:'育成就労',vi:'Đào tạo và việc làm',id:'Pelatihan kerja',my:'ပြုစုပျိုးထောင်အလုပ်',zh:'育成就劳'},
+  {ja:'そのほか',vi:'Khác',id:'Lainnya',my:'အခြား',zh:'其他'}]},
+ {k:'yrs',q:{ja:'日本に 来てから',vi:'Đã ở Nhật bao lâu',id:'Sudah berapa lama di Jepang',my:'ဂျပန်ကို ရောက်တာ ဘယ်လောက်ကြာပြီလဲ',zh:'来日本多久了'},o:[
+  {ja:'1年 より みじかい',vi:'Dưới 1 năm',id:'Kurang dari 1 tahun',my:'၁ နှစ်အောက်',zh:'不到1年'},
+  {ja:'1〜3年',vi:'1–3 năm',id:'1–3 tahun',my:'၁-၃ နှစ်',zh:'1〜3年'},
+  {ja:'3年 より 長い',vi:'Trên 3 năm',id:'Lebih dari 3 tahun',my:'၃ နှစ်ကျော်',zh:'超过3年'}]},
+ {k:'cls',q:{ja:'日本語教室に 通って いますか',vi:'Bạn có đi lớp học tiếng Nhật không?',id:'Apakah Anda ikut kelas bahasa Jepang?',my:'ဂျပန်စာ သင်တန်း တက်နေပါသလား',zh:'你在上日语教室吗？'},o:[
+  {ja:'はい',vi:'Có',id:'Ya',my:'တက်နေသည်',zh:'是'},{ja:'いいえ',vi:'Không',id:'Tidak',my:'မတက်ပါ',zh:'否'}]}];
+function otx(o){const g=LG();const t=g&&!g.none&&o[g.k];return o.ja+(t?` <small${g.k==='zh'?' class="sc" lang="zh-Hans"':g.k==='my'?' class="my"':''}>${t}</small>`:'')}
+function pageTop(t){L=null;document.getElementById('htitle').textContent=t;document.getElementById('tomenu').classList.add('on');lgBtn();document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent=''}
+// 同意の 画面（ことばを 選んだ すぐ あとに 1回。設定から また 開ける）
+function consent(){pageTop('使い方を 送る？');
+ document.getElementById('app').innerHTML=`<div class="card"><div class="q" style="font-size:19px">${tx('cq')}</div>
+ <div class="note3" style="text-align:left;line-height:1.7">${tx('cs')}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('cn')}</div>
+ <div class="note3" style="text-align:left;line-height:1.7">${tx('cw')}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('cf')}</div>
+ <div class="cbtn"><button class="btn" data-cs="1">${tx1('yes')}</button><button class="btn" data-cs="0">${tx1('no')}</button></div></div>`;scrollTo(0,0)}
+function setConsent(v){T.ok=!!v;if(!v){T.days={};T.rate=[]}save();if(v&&!T.profAsked){T.profAsked=1;save();location.hash='prof'}else location.hash=T.back||''}
+function prof(){pageTop('あなたの こと');
+ let h=`<a class="back" href="#settings">← 設定</a><div class="card"><div class="q">${tx('pi')}</div></div>`;
+ PROF.forEach(p=>{const v=T.prof[p.k]||0;h+=`<div class="card"><div class="q">${otx(p.q)}</div>`+p.o.map((o,i)=>`<button class="opt${v===i+1?' sel-ok':''}" data-pf="${p.k}:${i+1}">${otx(o)}</button>`).join('')+`<button class="opt${v?'':' sel-ok'}" data-pf="${p.k}:0">${otx(TX.none)}</button></div>`});
+ h+=`<button class="btn" onclick="T.profAt=today();save();teleFlush(1);location.hash=T.back||''">OK</button>`;
+ document.getElementById('app').innerHTML=h;scrollTo(0,0)}
+// 回の 終わりの 評価（顔マーク2問。とばして いい）
+function rateBox(){if(T.ok!==true||!L||T.rated[L.no])return '';const r=RT[L.no]||{};const row=(k,q)=>`<div style="margin:6px 0">${tx(q)}<div class="faces">`+[3,2,1].map(v=>`<button class="face${r[k]===v?' on':''}" data-rt="${k}:${v}">${['','🙁','😐','😀'][v]}</button>`).join('')+'</div></div>';
+ return `<div class="rate">${row('c','r1')}${row('u','r2')}<button class="say" data-rt="skip">とばす</button></div>`}
+const RT={};
+function rateTap(v){if(v==='skip'){T.rated[L.no]=1;save();progress();return}const [k,n]=v.split(':');const r=RT[L.no]=RT[L.no]||{};r[k]=+n;
+ if(r.c&&r.u){T.rate.push({no:L.no,c:r.c,u:r.u,d:today()});T.rated[L.no]=1;save();toast('ありがとう！');teleFlush(1)}progress()}
+// 自由に 書ける 声（＝要望を 送れる 場所）
+function voice(){pageTop('こうして ほしい・感想');
+ document.getElementById('app').innerHTML=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">${tx('vi')}</div>
+ <div class="note3" style="text-align:left;line-height:1.7">${tx('vw')}</div>
+ <textarea id="vtx" maxlength="1000" rows="6" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px"></textarea>
+ <button class="btn" onclick="sendVoice()">送る</button></div>`;scrollTo(0,0)}
+function sendVoice(){const t=document.getElementById('vtx').value.trim().slice(0,1000);if(!t)return toast('書いてから 送って ください');
+ T.voice.push({t,d:today(),no:T.lastNo||0});save();toast('ありがとう！ 電波が ある ときに 送ります');teleFlush(1);location.hash='app'}
+// 設定
+function settings(){pageTop('設定');
+ let h=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">使い方を 送る</div><div class="small">いまは：<b>${T.ok===true?'送って いい':'送らない'}</b></div>
+ <button class="ap" onclick="T.back='settings';location.hash='consent'">えらび直す</button>
+ ${T.ok===true?'<button class="ap" onclick="T.back=\'settings\';location.hash=\'prof\'">あなたの こと（日本語の レベル など）を 直す</button>':''}</div>
+ <div class="card"><div class="q">ほかの 端末で つづける</div>${T.sync?`<div class="code">${T.id}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('sy')}</div>`:`<div class="note3" style="text-align:left;line-height:1.7">${tx('sy')}</div><button class="ap" onclick="T.sync=true;save();teleFlush(1);settings()">コードを 出す</button>`}
+ <div class="small" style="margin-top:8px">ほかの 端末の コードを 入れる：</div><input id="rcode" maxlength="9" placeholder="XXXX-XXXX" autocapitalize="characters" style="font-size:20px;letter-spacing:2px;width:10em;padding:6px;border:1px solid var(--line);border-radius:8px"> <button class="say" onclick="restore()">続きを 出す</button></div>
+ <div class="card"><div class="q">送った ものを 消す</div><div class="small">これまで 送った もの（使い方・声・あずけた 続き）を ぜんぶ 消して ほしい ときに 押します。この 端末の 記録は 消えません。</div><button class="ap" onclick="delReq()">送った ものを ぜんぶ 消して ほしい</button></div>
+ <div class="card"><a class="back" href="#voice">✉ こうして ほしい・感想を 送る</a></div>`;
+ document.getElementById('app').innerHTML=h;scrollTo(0,0)}
+function post(o){return fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
+async function restore(){const c=document.getElementById('rcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8||[...c].some(x=>!IDC.includes(x)))return toast('コードは 8文字です');
+ if(!SEND_URL)return toast('まだ 使えません（じゅんび中）');const id=c.slice(0,4)+'-'+c.slice(4);
+ try{const r=await post({t:'get',id});if(!r.ok||!r.prog)return toast('コードが 見つかりません');
+  S.L=r.prog.L||{};S.share=r.prog.share||{sec:0,done:{}};S.share.done=S.share.done||{};T.id=id;T.sync=true;if(r.prof)T.prof=r.prof;save();toast('続きを 出しました');location.hash='app'}catch(e){toast('電波が ある ときに もう一度')}}
+async function delReq(){if(!SEND_URL){T.days={};T.rate=[];T.voice=[];save();return toast('まだ 何も 送って いません')}
+ try{const r=await post({t:'del',id:T.id});if(!r.ok)throw 0;T.days={};T.rate=[];T.voice=[];T.sync=false;T.ok=false;T.id=newId();save();toast('消しました。送るのも 止めました');settings()}catch(e){toast('電波が ある ときに もう一度')}}
+// 送る：前の日までの 使い方・評価・声を まとめて。電波が ない ときは 次に 開いた とき
+let lastFlush=0;
+async function teleFlush(now){if(!SEND_URL||!navigator.onLine)return;if(!now&&Date.now()-lastFlush<3600e3)return;lastFlush=Date.now();
+ const td=today(),o={t:'put',id:T.id,v:APPV,lang:S.lang||''};
+ if(T.ok===true){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.rate=T.rate.slice();o.prof=T.prof}
+ if(T.voice.length)o.voice=T.voice.slice().map(x=>({...x,id:T.ok===true}));
+ if(T.sync)o.prog={L:S.L,share:S.share,at:td};
+ const has=(o.days&&Object.keys(o.days).length)||(o.rate&&o.rate.length)||o.voice||o.prog||(T.ok===true&&now);if(!has)return;
+ try{const r=await post(o);if(!r.ok)return;if(o.days)for(const k in o.days)delete T.days[k];T.rate=T.rate.slice((o.rate||[]).length);T.voice=T.voice.slice((o.voice||[]).length);save()}catch(e){}}
+addEventListener('online',()=>teleFlush());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')teleFlush()});setTimeout(()=>teleFlush(),3000);
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cs)setConsent(b.dataset.cs==='1');
+ if(b.dataset.pf){const [k,n]=b.dataset.pf.split(':');T.prof[k]=+n;save();const y=scrollY;prof();scrollTo(0,y)}});
 function newsBell(){const b=document.getElementById('newsb');if(!b)return;const n=newsNew().length;b.style.display=S.lang?'':'none';b.classList.toggle('has',n>0);document.getElementById('newsn').textContent=n?n:''}
-function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H==='#news')return news();if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H==='#news')return news();
+ if(S.lang){if(H==='#consent')return consent();if(T.ok==null){T.back=H.slice(1);location.hash='consent';return}if(H==='#prof')return prof();if(H==='#settings')return settings();if(H==='#voice')return voice()}if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 // ホーム画面に入れたとき、電波が なくても 開けるように（sw.js）。file:// では 動かさない
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
