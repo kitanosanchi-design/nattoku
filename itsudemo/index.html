@@ -88,7 +88,7 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 .doors{display:grid;gap:12px;margin:14px 0 6px}
 .door{display:block;border-radius:18px;padding:16px;text-decoration:none;color:#fff;border:0;text-align:left;width:100%}
 .door b{display:block;font-size:21px;line-height:1.3}.door span{display:block;font-size:14px;opacity:.92;margin-top:4px}
-.door.a{background:#0f6e78}.door.v{background:#c4302b}
+.door.a{background:#0f6e78}.door.v{background:#c4302b}.door.w{background:#8a5a00}
 .back{display:inline-block;font-size:14px;color:var(--main);text-decoration:none;margin:4px 0 2px}
 .vcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .vcard .vt{font-weight:700;font-size:17px;line-height:1.45;margin:2px 0 8px}
@@ -108,19 +108,77 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 <div class="toast" id="toast"></div>
 <script>
 const KEY='itsudemoNihongo.v1';
+const WORDS=[
+ {
+  "layer": "生活の 基本の ことば",
+  "items": [
+   {
+    "name": "数・お金・時間",
+    "sub": "いくら・何時・何曜日"
+   },
+   {
+    "name": "人・家族",
+    "sub": "わたし・ともだち・上司"
+   },
+   {
+    "name": "からだ・ぐあい",
+    "sub": "頭・おなか・いたい"
+   },
+   {
+    "name": "食べ物・飲み物",
+    "sub": "ごはん・水・肉・野菜"
+   },
+   {
+    "name": "家・へや・もの",
+    "sub": "かぎ・電気・ごみ"
+   },
+   {
+    "name": "店・乗り物・場所",
+    "sub": "駅・スーパー・コンビニ"
+   },
+   {
+    "name": "天気・季節",
+    "sub": "雨・雪・あつい・さむい"
+   },
+   {
+    "name": "よく 使う 動き",
+    "sub": "行く・来る・食べる・休む"
+   }
+  ]
+ },
+ {
+  "layer": "仕事べつの ことば",
+  "items": [
+   {
+    "name": "縫製（ほうせい）",
+    "sub": "ミシン・糸・針・生地・検品"
+   },
+   {
+    "name": "内装・家具",
+    "sub": "板・ねじ・寸法・取り付け・運ぶ"
+   },
+   {
+    "name": "ほかの 仕事",
+    "sub": "使う 人が いたら 足します"
+   }
+  ]
+ }
+]
+;           // 「ことば」の柱 [{layer,items:[{name,sub}]}]（中身は準備中）
 const FIELDS=[
- {"no":1,"layer":"仕事の場面","name":"あいさつ・報告・相談","sub":"おはようございます・終わりました・ちょっといいですか"},
- {"no":2,"layer":"仕事の場面","name":"指示を聞く・聞き返す","sub":"〜てください・もう一度お願いします"},
- {"no":3,"layer":"仕事の場面","name":"安全の注意と掲示","sub":"あぶない・立入禁止・止まれ"},
- {"no":4,"layer":"仕事の場面","name":"休む・遅れる連絡","sub":"名前→理由→休む・遅れる→おわび"},
- {"no":5,"layer":"仕事の場面","name":"給料明細・困ったときの相談","sub":"明細を読む・相談先"},
- {"no":6,"layer":"生活の場面","name":"病院・薬","sub":"どこが痛い・いつから・薬の飲み方"},
- {"no":7,"layer":"生活の場面","name":"役所・銀行・郵便","sub":"住所・在留カード・書類"},
- {"no":8,"layer":"生活の場面","name":"買い物・電車・バス","sub":"値段・乗りかえ"},
- {"no":9,"layer":"生活の場面","name":"住まい","sub":"ごみの出し方・近所の人と話す"},
- {"no":10,"layer":"生活の場面","name":"地震・台風・110と119","sub":"にげる・助けをよぶ"},
- {"no":11,"layer":"からだと家族","name":"妊娠・出産","sub":"病院・母子手帳・職場に伝える"},
- {"no":12,"layer":"からだと家族","name":"子育て・保育園・学校","sub":"お便りを読む・先生と話す"}
+ {"no": 1, "layer": "仕事の場面", "name": "あいさつ・報告・相談", "sub": "おはようございます・終わりました・ちょっといいですか"},
+ {"no": 2, "layer": "仕事の場面", "name": "指示を聞く・聞き返す", "sub": "〜てください・もう一度お願いします"},
+ {"no": 3, "layer": "仕事の場面", "name": "安全の注意と掲示", "sub": "あぶない・立入禁止・止まれ"},
+ {"no": 4, "layer": "仕事の場面", "name": "休む・遅れる連絡", "sub": "名前→理由→休む・遅れる→おわび"},
+ {"no": 5, "layer": "仕事の場面", "name": "ミスをしたとき", "sub": "すみません・うっかりしていました・これから気をつけます"},
+ {"no": 6, "layer": "仕事の場面", "name": "給料明細・困ったときの相談", "sub": "明細を読む・相談先"},
+ {"no": 7, "layer": "生活の場面", "name": "病院・薬", "sub": "どこが痛い・いつから・薬の飲み方"},
+ {"no": 8, "layer": "生活の場面", "name": "役所・銀行・郵便", "sub": "住所・在留カード・書類"},
+ {"no": 9, "layer": "生活の場面", "name": "買い物・電車・バス", "sub": "値段・乗りかえ"},
+ {"no": 10, "layer": "生活の場面", "name": "住まい", "sub": "ごみの出し方・近所の人と話す"},
+ {"no": 11, "layer": "生活の場面", "name": "地震・台風・110と119", "sub": "にげる・助けをよぶ"},
+ {"no": 12, "layer": "からだと家族", "name": "妊娠・出産", "sub": "病院・母子手帳・職場に伝える"},
+ {"no": 13, "layer": "からだと家族", "name": "子育て・保育園・学校", "sub": "お便りを読む・先生と話す"}
 ]
 ;          // [{no,name,sub,layer}]
 const VIDEO={"4-1": {"yt": "1BKb1lctm60", "file": "video.mp4", "t": [0, 34.9, 56.0, 79.2, 121.1, 151.5, 188.4, 218.5, 250.1, 282.9], "title": "休む・遅れるときは、始まる前に電話する", "len": "5分25秒"}};            // {'2-2': {yt:'...', file:'...', t:[各スライドの開始秒]}}
@@ -258,9 +316,10 @@ function cover(){
  <div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
- (S.lang?`<div class="lgh" id="doorh">どちらから 始めますか</div><div class="doors">
+ (S.lang?`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
  <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
- <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
+ <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a>
+ <a class="door w" href="#words"><b>ことばから 始める</b><span>生活と 仕事の 単語を おぼえる</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
  `<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
@@ -271,7 +330,7 @@ function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -297,6 +356,13 @@ function vlist(){
     return `<div class="vcard"><div class="fn">第${ch.split('-')[1]}章</div><div class="vt">${v.title||''}</div><button class="pl" onclick="openVid('${ch}',0)">▶ 動画を 見る${v.len?'（'+v.len+'）':''}</button>`+
      ls.map(l=>`<button class="ap" onclick="location.hash='L${l.no}'">この 動画の 練習：${l.label}「${l.title}」</button>`).join('')+'</div>'}).join('')+'</div>';
  });
+ document.getElementById('app').innerHTML=h;scrollTo(0,0);
+}
+function wlist(){
+ L=null;document.getElementById('htitle').textContent='ことばの 練習';document.getElementById('tomenu').classList.add('on');lgBtn();
+ document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
+ let h='<a class="back" href="#">← 表紙</a><div class="card"><div class="q" style="font-size:20px">ことばの 練習</div><div class="small">場面の 練習の 前に、よく 使う 単語を おぼえます。生活の 基本の ことばと、仕事べつの ことばが あります。</div><div class="small" style="margin-top:6px">今は じゅんび中です。</div></div>';
+ WORDS.forEach(g=>{h+=`<div class="layer">${g.layer}</div>`+g.items.map(x=>`<button class="fcard off"><span class="soon">準備中</span><div class="ft">${x.name}</div><div class="fs">${x.sub}</div></button>`).join('')});
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
 function render(){
@@ -359,7 +425,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
  if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
 });
-function route(){closeVid();const H=location.hash;if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+function route(){closeVid();const H=location.hash;if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 </script>
 </body>
