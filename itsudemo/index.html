@@ -107,6 +107,8 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 .notr{font-size:14px;color:#7a5600;background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:7px 12px;margin:14px 0 0;text-align:center}
 .card .ap{display:block;width:100%;text-align:left;background:var(--main2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:15px;margin:6px 0}
 .bigb{display:block;width:100%;font-size:19px;padding:14px 16px;margin:10px 0 4px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.bgb{display:inline-block;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;color:#888;padding:3px 8px;margin:8px 0 0 0}
+.bgform{border:1px dashed var(--line);border-radius:10px;padding:8px;margin-top:6px}.bgo{font-size:14px;padding:6px 10px}
 .cbtn{display:flex;gap:10px;margin-top:12px}.cbtn .btn{flex:1;margin:0}
 .faces{display:flex;gap:10px;margin:4px 0}.face{font-size:30px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 14px}.face.on{border-color:var(--main);background:var(--main2)}
 .rate{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
@@ -1347,7 +1349,7 @@ const TAGS={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考え�
 const tg=t=>TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:'';
 function vbtn(s){if(!s.v)return '';const [ch,sl]=s.v;return `<button class="vb" data-vc="${ch}" data-vs="${sl}">▶ 動画 第${ch.split('-')[1]}章（スライド${sl+1}）</button>`}
 function hintOf(s){const g=LG();if(!g||g.none)return null;const t=s.tr&&s.tr[g.k];return t||'（このことばのヒントは、じゅんび中です）'}
-function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}${g.k==='zh'?' sc':''}"${g.k==='zh'?' lang="zh-Hans"':''} id="zh-${s.id}" hidden>${t}<div class="trr">仮の 訳です。<button class="trb" data-tr="${s.id}">訳が おかしい？ 知らせる</button></div><div id="trf-${s.id}"></div></div>`:'')}
+function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}${g.k==='zh'?' sc':''}"${g.k==='zh'?' lang="zh-Hans"':''} id="zh-${s.id}" hidden>${t}<div class="trr">仮の 訳です。<button class="trb" data-tr="${s.id}">訳が おかしい？ 知らせる</button></div><div id="trf-${s.id}"></div></div>`:'')+bugBtn(s)}
 // 訳の報告（本人の決定 2026-12-21：訳は公開前に全部点検せず、使う人の報告で直す）。声（T.voice）と同じ道で送る
 function trForm(id){const f=document.getElementById('trf-'+id);if(f.innerHTML){f.innerHTML='';return}
  f.innerHTML=`<textarea id="trt-${id}" maxlength="500" rows="3" placeholder="正しい 訳 や、どこが おかしいか" style="width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:8px;margin-top:6px"></textarea><button class="say" data-trs="${id}">送る</button>`}
@@ -1393,7 +1395,7 @@ function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+teacherBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・感想</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+teacherBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・うまく 動かない</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -1610,13 +1612,15 @@ const RT={};
 function rateTap(v){if(v==='skip'){T.rated[L.no]=1;save();progress();return}const [k,n]=v.split(':');const r=RT[L.no]=RT[L.no]||{};r[k]=+n;
  if(r.c&&r.u){T.rate.push({no:L.no,c:r.c,u:r.u,d:today()});T.rated[L.no]=1;save();toast('ありがとう！');teleFlush(1)}progress()}
 // 自由に 書ける 声（＝要望を 送れる 場所）
-function voice(){pageTop('こうして ほしい・感想');
+function voice(){pageTop('こうして ほしい・うまく 動かない');const keep=(document.getElementById('vtx')||{}).value||'';
  document.getElementById('app').innerHTML=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">${tx('vi')}</div>
+ <div class="vks">`+VK.map((v,i)=>`<button class="opt${VKS===i?' sel-ok':''}" data-vk="${i}">${otx(v)}</button>`).join('')+`</div>
+ ${VK[VKS].k==='不具合'?'<div class="small">どの 画面で、何を したら、どう なったかを 書いて ください。端末の 種類（例：iOS/Safari）が いっしょに 送られます。</div>':''}
  <div class="note3" style="text-align:left;line-height:1.7">${tx('vw')}</div>
  <textarea id="vtx" maxlength="1000" rows="6" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px"></textarea>
- <button class="btn" onclick="sendVoice()">送る</button></div>`;scrollTo(0,0)}
-function sendVoice(){const t=document.getElementById('vtx').value.trim().slice(0,1000);if(!t)return toast('書いてから 送って ください');
- T.voice.push({t:(S.role==='t'?'[先生] ':'')+t,d:today(),no:T.lastNo||0});save();toast('ありがとう！ 電波が ある ときに 送ります');teleFlush(1);location.hash='app'}
+ <button class="btn" onclick="sendVoice()">送る</button></div>`;document.getElementById('vtx').value=keep;scrollTo(0,0)}
+function sendVoice(){const t=document.getElementById('vtx').value.trim().slice(0,1000);if(!t)return toast('書いてから 送って ください');const k=VK[VKS].k;
+ T.voice.push({t:`[${k}${S.role==='t'?'・先生':''}] `+(k==='不具合'?`${dev()} v${APPV} ${S.lang||''} 画面:${T.lastNo||''}：`:'')+t,d:today(),no:T.lastNo||0});save();toast('ありがとう！ 電波が ある ときに 送ります');teleFlush(1);VKS=0;location.hash='app'}
 // 設定
 function settings(){pageTop('設定');
  let h=`<a class="back" href="#app">← もくじ</a><div class="card"><div class="q">使う 人</div><div class="small">いまは：<b>${S.role==='t'?'先生・支援する 人':'日本語を 学ぶ 人'}</b></div><button class="ap" onclick="S.roleBack='settings';location.hash='role'">えらび直す</button></div><div class="card"><div class="q">使い方を 送る</div><div class="small">いまは：<b>${T.ok===true?'送って いい':'送らない'}</b></div>
@@ -1625,7 +1629,7 @@ function settings(){pageTop('設定');
  <div class="card"><div class="q">ほかの 端末で つづける</div>${T.sync?`<div class="code">${T.id}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('sk')}</div><div class="small" style="line-height:1.6">${tx('sy')}</div>`:`<div class="note3" style="text-align:left;line-height:1.7">${tx('sb')}</div><button class="btn bigb" onclick="T.sync=true;save();teleFlush(1);settings()">${tx1('sbtn')}</button><div class="small" style="line-height:1.6;margin-top:8px">${tx('sy')}</div>`}
  <div class="small" style="margin-top:8px">ほかの 端末の コードを 入れる：</div><input id="rcode" maxlength="9" placeholder="XXXX-XXXX" autocapitalize="characters" style="font-size:20px;letter-spacing:2px;width:10em;padding:6px;border:1px solid var(--line);border-radius:8px"> <button class="say" onclick="restore()">続きを 出す</button></div>
  <div class="card"><div class="q">送った ものを 消す</div><div class="small">これまで 送った もの（使い方・声・あずけた 続き）を ぜんぶ 消して ほしい ときに 押します。この 端末の 記録は 消えません。</div><button class="ap" onclick="delReq()">送った ものを ぜんぶ 消して ほしい</button></div>
- <div class="card"><a class="back" href="#voice">✉ こうして ほしい・感想を 送る</a><br><a class="back" href="#privacy" onclick="PB=\'settings\'">📄 集める 情報に ついて（くわしく）</a></div>`;
+ <div class="card"><a class="back" href="#voice">✉ こうして ほしい・うまく 動かない・感想を 送る</a><br><a class="back" href="#privacy" onclick="PB=\'settings\'">📄 集める 情報に ついて（くわしく）</a></div>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0)}
 function post(o){return fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
 async function restore(){const c=document.getElementById('rcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8||[...c].some(x=>!IDC.includes(x)))return toast('コードは 8文字です');
@@ -1647,17 +1651,18 @@ async function teleFlush(now){if(!SEND_URL||!navigator.onLine)return;if(!now&&Da
 addEventListener('online',()=>teleFlush());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')teleFlush()});setTimeout(()=>teleFlush(),3000);
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bg)bugForm(b.dataset.bg);if(b.dataset.bgo)bugPick(b.dataset.bgo);if(b.dataset.bgs)bugSend(b.dataset.bgs);if(b.dataset.vk){VKS=+b.dataset.vk;voice()}
  if(b.dataset.cs)setConsent(b.dataset.cs==='1');
  if(b.dataset.pf){const [k,n]=b.dataset.pf.split(':');T.prof[k]=+n;save();const y=scrollY;prof();scrollTo(0,y)}});
 // 集める情報の説明ページ（#privacy）。本人の依頼 2026-12-21。訳はすべて仮訳。
 const OPNAME='いつでも日本語教室の運営者';
 const PRIV=[
  {h:{ja:'集める もの（「送って いい」を 選んだ 人だけ）',vi:'Thông tin thu thập (chỉ với người chọn "Đồng ý gửi")',id:'Yang dikumpulkan (hanya dari yang memilih "Boleh kirim")',my:'စုဆောင်းသည့်အရာ ("ပို့ခွင့်ပြုသည်" ရွေးသူများသာ)',zh:'收集的内容（只限选择了"可以发送"的人）'},
-  b:{ja:'・どの 回を 何分 したか、どの 回を 終えたか<br>・問題ごとに、1回目で 合ったか、訳を 見たか（答えの 中身は 送りません）<br>・回の 終わりの 顔マークの 評価<br>・あなたが 選んだ こと：日本語の レベル、住んで いる ところ（日本の 地方 または 国）、仕事の 種類、在留資格、日本に 来てからの 長さ、日本語教室に 通って いるか（どれも「答えない」で いいです）<br>・「こうして ほしい・感想」に 書いた こと',
-   vi:'・Bạn học bài nào, bao nhiêu phút, đã xong bài nào<br>・Mỗi câu: lần đầu đúng hay sai, có xem bản dịch không (không gửi nội dung câu trả lời)<br>・Đánh giá bằng mặt cười ở cuối bài<br>・Những gì bạn tự chọn: trình độ tiếng Nhật, nơi sống (vùng ở Nhật hoặc nước), loại công việc, tư cách lưu trú, thời gian ở Nhật, có đi lớp tiếng Nhật không (đều có thể chọn "Không trả lời")<br>・Những gì bạn viết trong "Mong muốn, cảm nghĩ"',
-   id:'・Pelajaran mana, berapa menit, pelajaran mana yang selesai<br>・Untuk tiap soal: benar pada percobaan pertama atau tidak, melihat terjemahan atau tidak (isi jawaban tidak dikirim)<br>・Penilaian wajah di akhir pelajaran<br>・Yang Anda pilih sendiri: level bahasa Jepang, tempat tinggal (wilayah di Jepang atau negara), jenis pekerjaan, status izin tinggal, lama di Jepang, ikut kelas bahasa Jepang atau tidak (semua boleh "Tidak menjawab")<br>・Yang Anda tulis di "Permintaan, kesan"',
-   my:'・မည်သည့်သင်ခန်းစာကို မိနစ်မည်မျှ လေ့လာခဲ့သည်၊ မည်သည့်သင်ခန်းစာ ပြီးသည်<br>・မေးခွန်းတိုင်း- ပထမအကြိမ် မှန်/မမှန်၊ ဘာသာပြန်ကို ကြည့်/မကြည့် (အဖြေ၏အကြောင်းအရာ မပို့ပါ)<br>・သင်ခန်းစာအဆုံးရှိ မျက်နှာအမှတ်အသား အကဲဖြတ်ချက်<br>・သင်ကိုယ်တိုင်ရွေးသည့်အရာ- ဂျပန်စာအဆင့်၊ နေထိုင်ရာ (ဂျပန်ဒေသ သို့မဟုတ် နိုင်ငံ)၊ အလုပ်အမျိုးအစား၊ နေထိုင်ခွင့်အမျိုးအစား၊ ဂျပန်ရောက်သည့်ကာလ၊ ဂျပန်စာသင်တန်း တက်/မတက် (အားလုံး "မဖြေပါ" ရွေးနိုင်သည်)<br>・"လိုချင်သည့်အရာ၊ ခံစားချက်" တွင် ရေးသည့်အရာ',
-   zh:'・学了哪一课、几分钟，完成了哪一课<br>・每道题第一次是否答对、是否看了翻译（不发送答案的内容）<br>・每课结束时的表情评价<br>・你自己选择的内容：日语水平、居住的地方（日本的地区或国家）、工作种类、在留资格、来日本多久、是否上日语教室（都可以选"不回答"）<br>・你在"希望・感想"里写的内容'}},
+  b:{ja:'・どの 回を 何分 したか、どの 回を 終えたか<br>・問題ごとに、1回目で 合ったか、訳を 見たか（答えの 中身は 送りません）<br>・回の 終わりの 顔マークの 評価<br>・あなたが 選んだ こと：日本語の レベル、住んで いる ところ（日本の 地方 または 国）、仕事の 種類、在留資格、日本に 来てからの 長さ、日本語教室に 通って いるか（どれも「答えない」で いいです）<br>・「こうして ほしい・感想」に 書いた こと<br>・「うまく 動かない？」で 送った ことと、アプリの エラー（回・問題の 番号と、端末の 種類：例 iOS/Safari を ふくむ）',
+   vi:'・Bạn học bài nào, bao nhiêu phút, đã xong bài nào<br>・Mỗi câu: lần đầu đúng hay sai, có xem bản dịch không (không gửi nội dung câu trả lời)<br>・Đánh giá bằng mặt cười ở cuối bài<br>・Những gì bạn tự chọn: trình độ tiếng Nhật, nơi sống (vùng ở Nhật hoặc nước), loại công việc, tư cách lưu trú, thời gian ở Nhật, có đi lớp tiếng Nhật không (đều có thể chọn "Không trả lời")<br>・Những gì bạn viết trong "Mong muốn, cảm nghĩ"<br>・Báo lỗi "うまく 動かない？" và lỗi của ứng dụng (kèm số bài, số câu, loại máy như iOS/Safari)',
+   id:'・Pelajaran mana, berapa menit, pelajaran mana yang selesai<br>・Untuk tiap soal: benar pada percobaan pertama atau tidak, melihat terjemahan atau tidak (isi jawaban tidak dikirim)<br>・Penilaian wajah di akhir pelajaran<br>・Yang Anda pilih sendiri: level bahasa Jepang, tempat tinggal (wilayah di Jepang atau negara), jenis pekerjaan, status izin tinggal, lama di Jepang, ikut kelas bahasa Jepang atau tidak (semua boleh "Tidak menjawab")<br>・Yang Anda tulis di "Permintaan, kesan"<br>・Laporan "うまく 動かない？" dan error aplikasi (termasuk nomor pelajaran, nomor soal, jenis perangkat seperti iOS/Safari)',
+   my:'・မည်သည့်သင်ခန်းစာကို မိနစ်မည်မျှ လေ့လာခဲ့သည်၊ မည်သည့်သင်ခန်းစာ ပြီးသည်<br>・မေးခွန်းတိုင်း- ပထမအကြိမ် မှန်/မမှန်၊ ဘာသာပြန်ကို ကြည့်/မကြည့် (အဖြေ၏အကြောင်းအရာ မပို့ပါ)<br>・သင်ခန်းစာအဆုံးရှိ မျက်နှာအမှတ်အသား အကဲဖြတ်ချက်<br>・သင်ကိုယ်တိုင်ရွေးသည့်အရာ- ဂျပန်စာအဆင့်၊ နေထိုင်ရာ (ဂျပန်ဒေသ သို့မဟုတ် နိုင်ငံ)၊ အလုပ်အမျိုးအစား၊ နေထိုင်ခွင့်အမျိုးအစား၊ ဂျပန်ရောက်သည့်ကာလ၊ ဂျပန်စာသင်တန်း တက်/မတက် (အားလုံး "မဖြေပါ" ရွေးနိုင်သည်)<br>・"လိုချင်သည့်အရာ၊ ခံစားချက်" တွင် ရေးသည့်အရာ<br>・"うまく 動かない？" ဖြင့် ပို့သည့်အရာနှင့် အက်ပ်အမှား (သင်ခန်းစာနံပါတ်၊ မေးခွန်းနံပါတ်၊ iOS/Safari ကဲ့သို့ စက်အမျိုးအစား ပါဝင်)',
+   zh:'・学了哪一课、几分钟，完成了哪一课<br>・每道题第一次是否答对、是否看了翻译（不发送答案的内容）<br>・每课结束时的表情评价<br>・你自己选择的内容：日语水平、居住的地方（日本的地区或国家）、工作种类、在留资格、来日本多久、是否上日语教室（都可以选"不回答"）<br>・你在"希望・感想"里写的内容<br>・用"うまく 動かない？"发送的内容和应用的错误（包括课号、题号、设备种类如iOS/Safari）'}},
  {h:{ja:'「コードを 出す」を 押した 人だけ',vi:'Chỉ với người bấm "Tạo mã"',id:'Hanya bagi yang menekan "Buat kode"',my:'"ကုဒ်ထုတ်ရန်" နှိပ်သူများသာ',zh:'只限按了"生成代码"的人'},
   b:{ja:'ほかの 端末で つづけられる ように、あなたの 続き（どの 回まで・答え）を あずかります。',vi:'Để học tiếp trên máy khác, chúng tôi giữ tiến độ học của bạn (đến bài nào, câu trả lời).',id:'Agar bisa dilanjutkan di perangkat lain, kemajuan belajar Anda (sampai pelajaran mana, jawaban) kami simpan.',my:'အခြားစက်တွင် ဆက်လေ့လာနိုင်ရန် သင့်လေ့လာမှုမှတ်တမ်း (မည်သည့်သင်ခန်းစာအထိ၊ အဖြေများ) ကို သိမ်းထားပါမည်။',zh:'为了能在其他设备上继续，我们会保存你的学习进度（学到哪一课、答案）。'}},
  {h:{ja:'集めない もの',vi:'Thông tin KHÔNG thu thập',id:'Yang TIDAK dikumpulkan',my:'မစုဆောင်းသည့်အရာ',zh:'不收集的内容'},
@@ -1678,6 +1683,43 @@ function privacy(){pageTop('集める 情報に ついて');const g=LG(),k=g&&!g
  PRIV.forEach(p=>{h+=`<div style="margin-top:14px"><b>${p.h.ja}</b>${k?`<div class="small${cl}" lang="${lg}"><b>${p.h[k]}</b></div>`:''}<div style="line-height:1.7;margin-top:4px">${p.b.ja}</div>${k?`<div class="small${cl}" lang="${lg}" style="line-height:1.6;margin-top:4px">${p.b[k]}</div>`:''}</div>`});
  h+=`<div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:10px"><b>運営者</b>：${OPNAME}</div><div class="small">2026-12-21 版。訳は 仮の 訳です。</div></div>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0)}
+
+// ── 不具合の報告（本人の依頼 2026-12-21）。声（T.voice）と同じ道で送る。頭の印：[不具合] [エラー] [要望] [感想] ──
+// 端末の種類は おおまかに だけ（OS・ブラウザ・ホーム画面か・画面の幅）。細かい 機種名は 送らない。
+function dev(){const u=navigator.userAgent,v=(u.match(/OS (\d+)_/)||u.match(/Android (\d+)/)||[])[1]||'';
+ const os=/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'other';
+ const br=/Edg/.test(u)?'Edge':/CriOS|Chrome/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'other';
+ const pwa=(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'home':'web';return `${os}${v}/${br}/${pwa}/${innerWidth}px`}
+const BUGR=[
+ {ja:'正しい 答えなのに「ちがいます」と 出る',vi:'Trả lời đúng nhưng hiện "Sai"',id:'Jawaban benar tapi muncul "Salah"',my:'အဖြေမှန်သော်လည်း "မှားသည်" ဟုပြသည်',zh:'答对了却显示"不对"'},
+ {ja:'ボタンが 押せない・反応 しない',vi:'Không bấm được nút',id:'Tombol tidak bisa ditekan',my:'ခလုတ် နှိပ်၍မရ',zh:'按钮按不了'},
+ {ja:'🔊 音が 出ない・へん',vi:'Âm thanh không phát / lạ',id:'Suara tidak keluar / aneh',my:'အသံ မထွက်/ထူးဆန်း',zh:'没有声音/声音奇怪'},
+ {ja:'動画が 見られない',vi:'Không xem được video',id:'Video tidak bisa diputar',my:'ဗီဒီယို ကြည့်၍မရ',zh:'视频看不了'},
+ {ja:'字が 見えない・はみ出る',vi:'Chữ không thấy / bị tràn',id:'Huruf tidak terlihat / keluar batas',my:'စာ မမြင်ရ/ဘောင်ကျော်',zh:'字看不到/超出画面'},
+ {ja:'問題や 説明が まちがって いる',vi:'Câu hỏi hoặc giải thích bị sai',id:'Soal atau penjelasan salah',my:'မေးခွန်း သို့မဟုတ် ရှင်းလင်းချက် မှားနေသည်',zh:'题目或说明有错'},
+ {ja:'そのほか',vi:'Khác',id:'Lainnya',my:'အခြား',zh:'其他'}];
+const BUGQ={ja:'どう なりましたか（いくつ 選んでも いいです）',vi:'Đã xảy ra chuyện gì? (chọn bao nhiêu cũng được)',id:'Apa yang terjadi? (boleh pilih lebih dari satu)',my:'ဘာဖြစ်ခဲ့သလဲ (အများအပြား ရွေးနိုင်သည်)',zh:'出现了什么情况？（可以多选）'};
+const BUGP={};
+function bugBtn(s){return `<button class="bgb" data-bg="${s.id}">⚠ うまく 動かない？</button><div id="bgf-${s.id}"></div>`}
+function bugForm(id){const f=document.getElementById('bgf-'+id);if(f.innerHTML){f.innerHTML='';return}BUGP[id]=BUGP[id]||[];
+ f.innerHTML=`<div class="bgform"><div class="small">${otx(BUGQ)}</div>`+BUGR.map((r,i)=>`<button class="opt bgo${BUGP[id].includes(i)?' sel-ok':''}" data-bgo="${id}:${i}">${otx(r)}</button>`).join('')+
+ `<textarea id="bgt-${id}" maxlength="500" rows="2" placeholder="くわしく（なくても いい）" style="width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:8px;margin-top:6px"></textarea><button class="say" data-bgs="${id}">送る</button><div class="small">回の 番号・問題の 番号・端末の 種類（例：iOS/Safari）が いっしょに 送られます。名前は 送りません。</div></div>`}
+function bugPick(v){const [id,i]=v.split(':');const a=BUGP[id]=BUGP[id]||[];const k=+i;a.includes(k)?a.splice(a.indexOf(k),1):a.push(k);
+ document.querySelectorAll(`[data-bgo="${id}:${k}"]`).forEach(b=>b.classList.toggle('sel-ok',a.includes(k)))}
+function bugSend(id){const a=BUGP[id]||[],t=(document.getElementById('bgt-'+id).value||'').trim().slice(0,500);if(!a.length&&!t)return toast('どう なったか 選んで ください');
+ const g=LG();T.voice.push({t:`[不具合${S.role==='t'?'・先生':''}] ${L.no}/${id} ${a.map(i=>BUGR[i].ja).join('、')} | ${dev()} v${APPV} ${g?g.k:''}${t?'：'+t:''}`,d:today(),no:L.no});save();teleFlush(1);
+ delete BUGP[id];document.getElementById('bgf-'+id).innerHTML='<div class="small">ありがとう！ 電波が ある ときに 送ります。返事は しませんが、直す ときに 使います。</div>'}
+// 声の 種類
+const VK=[{k:'要望',ja:'こうして ほしい',vi:'Mong muốn',id:'Permintaan',my:'လိုချင်သည့်အရာ',zh:'希望'},
+ {k:'不具合',ja:'うまく 動かない',vi:'Không hoạt động đúng',id:'Tidak berjalan baik',my:'ကောင်းကောင်း အလုပ်မလုပ်',zh:'无法正常使用'},
+ {k:'感想',ja:'感想',vi:'Cảm nghĩ',id:'Kesan',my:'ခံစားချက်',zh:'感想'}];
+let VKS=0;
+// アプリの エラー（「送って いい」を 選んだ 人だけ。同じ ものは 1日1回、1日3件まで）
+function errRec(msg,at){try{if(T.ok!==true||!SEND_URL)return;const d=today();T.errs=T.errs&&T.errs.d===d?T.errs:{d,k:[]};const key=String(msg).slice(0,120)+'@'+at;
+ if(T.errs.k.includes(key)||T.errs.k.length>=3)return;T.errs.k.push(key);
+ T.voice.push({t:`[エラー] ${String(msg).slice(0,200)} @${at} 画面:${location.hash||'#'} | ${dev()} v${APPV} ${S.lang||''}`,d,no:L?L.no:0});save()}catch(e){}}
+addEventListener('error',e=>errRec(e.message,(e.lineno||0)+':'+(e.colno||0)));
+addEventListener('unhandledrejection',e=>errRec(e.reason&&e.reason.message||e.reason,'promise'));
 
 function newsBell(){const b=document.getElementById('newsb');if(!b)return;const n=newsNew().length;b.style.display=S.lang?'':'none';b.classList.toggle('has',n>0);document.getElementById('newsn').textContent=n?n:''}
 function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H==='#news')return news();if(H==='#privacy')return privacy();
