@@ -14,10 +14,10 @@
 
 ## いつでも日本語教室（見本）
 
-技能実習・特定技能で働く人むけの日本語アプリの見本（仕事の場面4「休む・遅れる連絡」第1回と、できたかチェック）。
+技能実習・特定技能で働く人むけの日本語アプリ（無料配布の最初の版）。仕事の場面4「休む・遅れる連絡」・場面5「ミスをしたとき」（各 第1回＋できたかチェック）、ことばの練習（数・お金・時間／からだ・ぐあい）。ヒントはベトナム語・インドネシア語・ミャンマー語・中国語（すべて仮訳）。
 
 | アプリ | フォルダー | 公開ページ |
 |---|---|---|
 | いつでも日本語教室 | itsudemo/ | https://kitanosanchi-design.github.io/nattoku/itsudemo/ |
 
-index.html だけ。動画は YouTube（限定公開）。記録のキーは itsudemoNihongo.v1。音声は VOICEVOX:冥鳴ひまり（index.html に埋め込み）。
+index.html と、ホーム画面に入れるための manifest.webmanifest・sw.js（電波がなくても開ける）・icon-*.png。動画は YouTube（限定公開）。記録のキーは itsudemoNihongo.v1。音声は VOICEVOX:冥鳴ひまり（index.html に埋め込み）。
