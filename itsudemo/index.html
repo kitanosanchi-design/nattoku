@@ -81,6 +81,7 @@ header .menu{display:none}header .menu.on{display:inline-block}
 .lg .bd{font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub);white-space:nowrap}
 .lg .bd.ok{background:var(--ok2);color:#145c33}
 .my{font-family:"Noto Sans Myanmar","Myanmar Text","Padauk",sans-serif}
+.sc{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
 .note3{font-size:13px;color:var(--sub);background:#fffaf0;border-radius:10px;padding:8px 12px;margin-top:10px}
 header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:13px}
 .cover .purpose{font-size:16px;line-height:1.75;margin:12px 4px 4px;text-align:left;background:var(--main2);border-radius:12px;padding:10px 14px}
@@ -142,41 +143,41 @@ LESSONS.push({
  {sec:'1. 4つの順番'},
  {type:'choice',id:'c1',tag:'think',q:'熱があって、仕事を休む。いちばんいい電話は？',
   opts:['休みます。','熱があります。','おはようございます。グエンです。熱があるので、今日は休ませてください。すみません。'],ans:2,
-  tr:{vi:'Hãy nói theo thứ tự: tên → lý do → nghỉ / đến muộn → xin lỗi.',id:'Katakan dengan urutan: nama → alasan → tidak masuk / terlambat → minta maaf.',my:'အစီအစဉ်အတိုင်း ပြောပါ။ နာမည် → အကြောင်းပြချက် → ခွင့်ယူ / နောက်ကျ → တောင်းပန်'},naru:'名前・理由・休む・おわび、ぜんぶ入っている。',v:['4-1',3]},
+  tr:{vi:'Hãy nói theo thứ tự: tên → lý do → nghỉ / đến muộn → xin lỗi.',id:'Katakan dengan urutan: nama → alasan → tidak masuk / terlambat → minta maaf.',my:'အစီအစဉ်အတိုင်း ပြောပါ။ နာမည် → အကြောင်းပြချက် → ခွင့်ယူ / နောက်ကျ → တောင်းပန်',zh:'请按顺序说：名字 → 理由 → 请假／迟到 → 道歉。'},naru:'3つめ。名前・理由・休む・おわび、ぜんぶ入っている。',v:['4-1',3]},
  {type:'order',id:'o1',tag:'do',q:'休むときの電話。ならべよう。',words:['おはようございます。グエンです。','熱があるので、','今日は休ませてください。','すみません。'],ans:[0,1,2,3],
   say:'おはようございます。グエンです。ねつがあるので、きょうは、やすませてください。すみません。',
-  tr:{vi:'Chào buổi sáng. Tôi là Nguyễn. Vì tôi bị sốt nên hôm nay xin cho tôi nghỉ. Xin lỗi.',id:'Selamat pagi. Saya Nguyen. Karena saya demam, mohon izinkan saya libur hari ini. Maaf.',my:'မင်္ဂလာနံနက်ခင်းပါ။ ငုယင် ပါ။ ဖျားနေလို့ ဒီနေ့ ခွင့်ပေးပါ။ တောင်းပန်ပါတယ်။'},naru:'名前 → 理由 → 休む → おわび。',v:['4-1',5]},
+  tr:{vi:'Chào buổi sáng. Tôi là Nguyễn. Vì tôi bị sốt nên hôm nay xin cho tôi nghỉ. Xin lỗi.',id:'Selamat pagi. Saya Nguyen. Karena saya demam, mohon izinkan saya libur hari ini. Maaf.',my:'မင်္ဂလာနံနက်ခင်းပါ။ ငုယင် ပါ။ ဖျားနေလို့ ဒီနေ့ ခွင့်ပေးပါ။ တောင်းပန်ပါတယ်။',zh:'早上好。我是阮。因为我发烧了，今天请让我休息。对不起。'},naru:'名前 → 理由 → 休む → おわび。',v:['4-1',5]},
  {type:'sort',id:'s1',tag:'do',q:'どの部分？　分けよう。',labels:['名前','理由','休む・遅れる','おわび'],wide:true,
   items:[['グエンです。','',0,''],['電車が止まっているので、','',1,''],['30分ぐらい遅れます。','',2,''],['よろしくお願いします。','',3,''],['頭がいたいので、','',1,'']],
-  tr:{vi:'Phân loại: tên / lý do / nghỉ・đến muộn / xin lỗi. 〜ので là lý do.',id:'Kelompokkan: nama / alasan / tidak masuk・terlambat / minta maaf. 〜ので adalah alasan.',my:'ခွဲပါ။ နာမည် / အကြောင်းပြချက် / ခွင့်ယူ・နောက်ကျ / တောင်းပန်။ 〜ので က အကြောင်းပြချက်။'},naru:'「〜ので」がついているのは、理由。',v:['4-1',5]},
+  tr:{vi:'Phân loại: tên / lý do / nghỉ・đến muộn / xin lỗi. 〜ので là lý do.',id:'Kelompokkan: nama / alasan / tidak masuk・terlambat / minta maaf. 〜ので adalah alasan.',my:'ခွဲပါ။ နာမည် / အကြောင်းပြချက် / ခွင့်ယူ・နောက်ကျ / တောင်းပန်။ 〜ので က အကြောင်းပြချက်။',zh:'分类：名字／理由／请假・迟到／道歉。〜ので 表示理由。'},naru:'「〜ので」がついているのは、理由。',v:['4-1',5]},
  {sec:'2. 理由「〜ので」'},
  {type:'choice',id:'c2',tag:'think',q:'バスが来ない（　）、遅れます。',opts:['ので','のに','でも'],ans:0,
-  tr:{vi:'〜ので = vì ~ nên. 〜のに = mặc dù ~ (nghĩa khác).',id:'〜ので = karena ~. 〜のに = padahal ~ (artinya berbeda).',my:'〜ので = 〜လို့ / 〜ကြောင့်။ 〜のに = 〜ပေမဲ့ (အဓိပ္ပာယ် မတူ)။'},naru:'ので。「バスが来ない」が理由。',v:['4-1',1]},
+  tr:{vi:'〜ので = vì ~ nên. 〜のに = mặc dù ~ (nghĩa khác).',id:'〜ので = karena ~. 〜のに = padahal ~ (artinya berbeda).',my:'〜ので = 〜လို့ / 〜ကြောင့်။ 〜のに = 〜ပေမဲ့ (အဓိပ္ပာယ် မတူ)။',zh:'〜ので ＝ 因为～所以。〜のに ＝ 虽然～却（意思不同）。'},naru:'ので。「バスが来ない」が理由。',v:['4-1',1]},
  {type:'choice',id:'c3',tag:'think',q:'熱（　）あるので、休ませてください。',opts:['が','を','に'],ans:0,
-  tr:{vi:'“bị sốt” = 熱が ある.',id:'“demam” = 熱が ある.',my:'“ဖျားတယ်” = 熱が ある။'},naru:'熱があります。「熱が」。',v:['4-1',3]},
+  tr:{vi:'“bị sốt” = 熱が ある.',id:'“demam” = 熱が ある.',my:'“ဖျားတယ်” = 熱が ある။',zh:'“发烧” ＝ 熱が ある。'},naru:'熱があります。「熱が」。',v:['4-1',3]},
  {type:'order',id:'o2',tag:'do',q:'ならべよう。',words:['雪で','バスが','来ないので、','少し','遅れます。'],ans:[0,1,2,3,4],
   say:'ゆきで、バスがこないので、すこし、おくれます。',
-  tr:{vi:'Vì tuyết nên xe buýt không đến, tôi sẽ đến muộn một chút.',id:'Karena salju, bus tidak datang, jadi saya akan sedikit terlambat.',my:'နှင်းကျလို့ ဘတ်စ်ကား မလာဘူး။ နည်းနည်း နောက်ကျပါမယ်။'},naru:'雪で、バスが来ないので、少し遅れます。',v:['4-1',4]},
+  tr:{vi:'Vì tuyết nên xe buýt không đến, tôi sẽ đến muộn một chút.',id:'Karena salju, bus tidak datang, jadi saya akan sedikit terlambat.',my:'နှင်းကျလို့ ဘတ်စ်ကား မလာဘူး။ နည်းနည်း နောက်ကျပါမယ်။',zh:'因为下雪，公交车没来，我会稍微迟到一点。'},naru:'雪で、バスが来ないので、少し遅れます。',v:['4-1',4]},
  {sec:'3. 休む・遅れる の言い方'},
  {type:'choice',id:'c4',tag:'boss',q:'<b>つまずき</b>：上司に、休むことをお願いしたい。正しいのは？',opts:['今日は休ませてください。','今日は休んでください。','今日は休みましょう。'],ans:0,
-  tr:{vi:'休ませてください = xin cho tôi nghỉ. 休んでください = bảo người khác “hãy nghỉ đi”.',id:'休ませてください = mohon izinkan saya libur. 休んでください = menyuruh orang lain “silakan istirahat”.',my:'休ませてください = ခွင့်ပေးပါ (ကိုယ်တိုင် နားချင်တယ်)။ 休んでください = တခြားသူကို “နားပါ” လို့ ပြောတာ။'},
+  tr:{vi:'休ませてください = xin cho tôi nghỉ. 休んでください = bảo người khác “hãy nghỉ đi”.',id:'休ませてください = mohon izinkan saya libur. 休んでください = menyuruh orang lain “silakan istirahat”.',my:'休ませてください = ခွင့်ပေးပါ (ကိုယ်တိုင် နားချင်တယ်)။ 休んでください = တခြားသူကို “နားပါ” လို့ ပြောတာ။',zh:'休ませてください ＝ 请让我休息（自己要休息）。休んでください ＝ 对别人说“请休息吧”。'},
   naru:'休ませてください。「休んでください」は、上司に「休んで」と言うことになる。',hint:'だれが休む？　自分です。',v:['4-1',3]},
  {type:'choice',id:'c5',tag:'think',q:'遅れるとき、「遅れます」のほかに言うといいことは？',opts:['何分ぐらい遅れるか','何時に起きたか','電車の名前'],ans:0,
-  tr:{vi:'Nên nói sẽ đến muộn khoảng bao nhiêu phút.',id:'Sebaiknya katakan kira-kira berapa menit Anda akan terlambat.',my:'ဘယ်နှမိနစ်လောက် နောက်ကျမလဲ ပြောပါ။'},naru:'何分ぐらい遅れるか。上司は、仕事の準備ができる。',v:['4-1',4]},
+  tr:{vi:'Nên nói sẽ đến muộn khoảng bao nhiêu phút.',id:'Sebaiknya katakan kira-kira berapa menit Anda akan terlambat.',my:'ဘယ်နှမိနစ်လောက် နောက်ကျမလဲ ပြောပါ။',zh:'最好说清楚大约会迟到几分钟。'},naru:'何分ぐらい遅れるか。上司は、仕事の準備ができる。',v:['4-1',4]},
  {type:'choice',id:'c6',tag:'boss',q:'<b>つまずき</b>：30分（　）遅れます。',opts:['ぐらい','ごろ','まで'],ans:0,
-  tr:{vi:'ぐらい = khoảng (độ dài thời gian: 30 phút). ごろ = khoảng (thời điểm: 8 giờ).',id:'ぐらい = kira-kira (lamanya waktu: 30 menit). ごろ = sekitar (titik waktu: jam 8).',my:'ぐらい = လောက် (ကြာချိန်: ၃၀ မိနစ်)။ ごろ = ဝန်းကျင် (အချိန်: ၈ နာရီ)။'},
+  tr:{vi:'ぐらい = khoảng (độ dài thời gian: 30 phút). ごろ = khoảng (thời điểm: 8 giờ).',id:'ぐらい = kira-kira (lamanya waktu: 30 menit). ごろ = sekitar (titik waktu: jam 8).',my:'ぐらい = လောက် (ကြာချိန်: ၃၀ မိနစ်)။ ごろ = ဝန်းကျင် (အချိန်: ၈ နာရီ)။',zh:'ぐらい ＝ 大约（时间长度：30分钟）。ごろ ＝ 左右（时间点：8点）。'},
   naru:'ぐらい。「30分」は長さ → ぐらい。「8時」は時こく → 8時ごろ。',hint:'「30分」は時こく？　長さ？',v:['4-1',4]},
  {sec:'4. いつ？　連絡しないと？'},
  {type:'choice',id:'c7',tag:'think',q:'休むとき、いつ連絡する？',opts:['仕事が始まる前','仕事が終わったあと','次の日'],ans:0,
-  tr:{vi:'Liên lạc trước khi bắt đầu giờ làm.',id:'Hubungi sebelum jam kerja dimulai.',my:'အလုပ်မစခင် ဆက်သွယ်ပါ။'},naru:'仕事が始まる前。電話がいちばん早く伝わる。',v:['4-1',5]},
+  tr:{vi:'Liên lạc trước khi bắt đầu giờ làm.',id:'Hubungi sebelum jam kerja dimulai.',my:'အလုပ်မစခင် ဆက်သွယ်ပါ။',zh:'在上班开始之前联系。'},naru:'仕事が始まる前。電話がいちばん早く伝わる。',v:['4-1',5]},
  {type:'choice',id:'c8',tag:'think',q:'連絡しないで休むと、どうなる？',opts:['会社の人はこまらない','会社の人が心配する。仕事の人数も足りなくなる'],ans:1,
-  tr:{vi:'Nghỉ mà không liên lạc thì công ty sẽ lo lắng và thiếu người.',id:'Kalau tidak masuk tanpa memberi kabar, perusahaan akan khawatir dan kekurangan orang.',my:'မဆက်သွယ်ဘဲ အလုပ်ပျက်ရင် ကုမ္ပဏီက စိုးရိမ်မယ်၊ လူလည်း မလောက်ဘူး။'},naru:'かならず連絡する。',v:['4-1',7]},
+  tr:{vi:'Nghỉ mà không liên lạc thì công ty sẽ lo lắng và thiếu người.',id:'Kalau tidak masuk tanpa memberi kabar, perusahaan akan khawatir dan kekurangan orang.',my:'မဆက်သွယ်ဘဲ အလုပ်ပျက်ရင် ကုမ္ပဏီက စိုးရိမ်မယ်၊ လူလည်း မလောက်ဘူး။',zh:'不联系就不来上班，公司会担心，人手也会不够。'},naru:'かならず連絡する。',v:['4-1',7]},
  {type:'choice',id:'c9',tag:'think',q:'上司が「お大事に。」と言った。何と答える？',opts:['ありがとうございます。','お大事に。','いただきます。'],ans:0,
-  tr:{vi:'お大事に = giữ gìn sức khỏe nhé. Trả lời: cảm ơn.',id:'お大事に = semoga cepat sembuh. Jawab: terima kasih.',my:'お大事に = ကျန်းမာရေး ဂရုစိုက်ပါ။ ပြန်ဖြေ: ကျေးဇူးတင်ပါတယ်။'},naru:'ありがとうございます。',v:['4-1',3]},
+  tr:{vi:'お大事に = giữ gìn sức khỏe nhé. Trả lời: cảm ơn.',id:'お大事に = semoga cepat sembuh. Jawab: terima kasih.',my:'お大事に = ကျန်းမာရေး ဂရုစိုက်ပါ။ ပြန်ဖြေ: ကျေးဇူးတင်ပါတယ်။',zh:'お大事に ＝ 请多保重。回答：谢谢。'},naru:'ありがとうございます。',v:['4-1',3]},
  {sec:'5. やってみよう'},
  {type:'order',id:'o3',tag:'do',q:'ねぼうした。20分ぐらい遅れる。電話をならべよう。',words:['おはようございます。グエンです。','ねぼうしたので、','20分ぐらい遅れます。','すみません。'],ans:[0,1,2,3],
   say:'おはようございます。グエンです。ねぼうしたので、にじゅっぷんぐらい、おくれます。すみません。',
-  tr:{vi:'Chào buổi sáng. Tôi là Nguyễn. Vì tôi ngủ quên nên sẽ đến muộn khoảng 20 phút. Xin lỗi.',id:'Selamat pagi. Saya Nguyen. Karena saya kesiangan, saya akan terlambat sekitar 20 menit. Maaf.',my:'မင်္ဂလာနံနက်ခင်းပါ။ ငုယင် ပါ။ အိပ်ရာ နောက်ကျလို့ မိနစ် ၂၀ လောက် နောက်ကျပါမယ်။ တောင်းပန်ပါတယ်။'},naru:'ほんとうの理由を、正直に言う。',v:['4-1',5]},
+  tr:{vi:'Chào buổi sáng. Tôi là Nguyễn. Vì tôi ngủ quên nên sẽ đến muộn khoảng 20 phút. Xin lỗi.',id:'Selamat pagi. Saya Nguyen. Karena saya kesiangan, saya akan terlambat sekitar 20 menit. Maaf.',my:'မင်္ဂလာနံနက်ခင်းပါ။ ငုယင် ပါ။ အိပ်ရာ နောက်ကျလို့ မိနစ် ၂၀ လောက် နောက်ကျပါမယ်။ တောင်းပန်ပါတယ်။',zh:'早上好。我是阮。因为我睡过头了，大约会迟到20分钟。对不起。'},naru:'ほんとうの理由を、正直に言う。',v:['4-1',5]},
  {type:'end'}
 ]});
 // 場面4 のチェック（自分で確かめる）。ヒント・動画は出さない。終わったら、まちがえた所の動画へ
@@ -218,6 +219,7 @@ const LANGS=[
  {k:'vi',name:'Tiếng Việt',ja:'ベトナム語',ready:true},
  {k:'id',name:'Bahasa Indonesia',ja:'インドネシア語',ready:true},
  {k:'my',name:'<span class="my">မြန်မာဘာသာ</span>',btn:'<span class="my">မြန်မာ</span>',ja:'ミャンマー語',ready:true},
+ {k:'zh',name:'<span class="sc" lang="zh-Hans">中文（简体）</span>',btn:'<span class="sc" lang="zh-Hans">中文</span>',ja:'中国語',ready:true},
  {k:'ja',name:'にほんご だけ',ja:'ヒントなし（やさしい日本語）',ready:true,none:true}];
 const LG=()=>LANGS.find(x=>x.k===S.lang);
 
@@ -248,7 +250,7 @@ const TAGS={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考え�
 const tg=t=>TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:'';
 function vbtn(s){if(!s.v)return '';const [ch,sl]=s.v;return `<button class="vb" data-vc="${ch}" data-vs="${sl}">▶ 動画 第${ch.split('-')[1]}章（スライド${sl+1}）</button>`}
 function hintOf(s){const g=LG();if(!g||g.none)return null;const t=s.tr&&s.tr[g.k];return t||'（このことばのヒントは、じゅんび中です）'}
-function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}" id="zh-${s.id}" hidden>${t}</div>`:'')}
+function helpBtns(s){const g=LG(),t=s.tr?hintOf(s):null;return (t?`<button class="zhb" data-zh="${s.id}">${g.btn||g.name}</button>`:'')+vbtn(s)+(t?`<div class="zhh zh${g.k==='my'?' my':''}${g.k==='zh'?' sc':''}"${g.k==='zh'?' lang="zh-Hans"':''} id="zh-${s.id}" hidden>${t}</div>`:'')}
 function cover(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.toggle('on',!!S.lang);document.getElementById('lgb').style.display='none';
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
@@ -303,14 +305,13 @@ function render(){
  l.steps.forEach(s=>{
   if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
   if(s.type==='info')h+=`<div class="card">${tg(s.tag)}<div class="q">${s.q}</div>${s.html}</div>`;
-  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+rperm(s.opts.length).map(k=>`<button class="opt" data-c="${s.id}" data-k="${k}">${s.opts[k]}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.opts.map((o,k)=>`<button class="opt" data-c="${s.id}" data-k="${k}">${o}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='sort')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.items.map((it,k)=>`<div class="sort${(s.wide||String(it[0]).replace(/<[^>]+>/g,'').length>2)?' wide':''}"><span class="kj">${it[0]}</span><span class="py">${it[1]||''}</span><span class="bt">`+s.labels.map((lb,a)=>`<button data-s="${s.id}" data-k="${k}" data-a="${a}">${lb}</button>`).join('')+`</span><span class="res" id="r-${s.id}-${k}"></span></div>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='order')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div><div class="chips line" id="ln-${s.id}"></div><div class="chips pool" id="pl-${s.id}"></div><button class="btn" data-ok="${s.id}">こたえあわせ</button> <button class="say" data-clr="${s.id}">やりなおす</button><div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
   if(s.type==='end')h+=`<div class="card" id="end"></div>`;
  });
  document.getElementById('app').innerHTML=h;
- for(const k in ORD)delete ORD[k];for(const k in POOL)delete POOL[k];
- units(l).forEach(s=>{if(s.type==='order')POOL[s.id]=poolPerm(s)});
+ for(const k in ORD)delete ORD[k];
  const u=LS().u;
  units(l).forEach(s=>{const x=u[s.id];if(s.type==='order')drawOrder(s);if(!x)return;
   if(s.type==='choice'&&x.done)markC(s,x.pick,true);
@@ -334,11 +335,9 @@ function markS(s,k,a,restore){
  else if(!ok)document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ng">ちがいます。${s.hint||''}</div>`;
  save();progress();
 }
-const ORD={},POOL={};
-// 出すたびに順番を入れかえる（正答の位置で当たらないように）
-function rperm(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function poolPerm(s){const n=s.words.length,ok=[s.ans].concat(s.alts||[]).map(a=>a.join());let p=rperm(n);for(let t=0;t<20&&n>1&&ok.includes(p.join());t++)p=rperm(n);return p}
-function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const perm=(POOL[s.id]||(POOL[s.id]=poolPerm(s))).filter(i=>!cur.includes(i));
+const ORD={};
+function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const pool=s.words.map((w,i)=>i).filter(i=>!cur.includes(i));
+ const perm=[...pool].sort((a,b)=>((a*7919+s.id.length*31)%97)-((b*7919+s.id.length*31)%97));
  document.getElementById('ln-'+s.id).innerHTML=cur.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="ln">${s.words[i]}</button>`).join('');
  document.getElementById('pl-'+s.id).innerHTML=perm.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="pl">${s.words[i]}</button>`).join('')}
 function fbOrder(s,ok,restore){document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！ <button class="say" data-say="${s.say||s.ans.map(i=>s.words[i]).join('')}">🔊</button></div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。${s.hint||''}</div>`;if(!restore)rec(s,ok)}
