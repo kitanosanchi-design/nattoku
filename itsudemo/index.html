@@ -1629,7 +1629,8 @@ async function delReq(){if(!SEND_URL){T.days={};T.rate=[];T.voice=[];save();retu
 let lastFlush=0;
 async function teleFlush(now){if(!SEND_URL||!navigator.onLine)return;if(!now&&Date.now()-lastFlush<3600e3)return;lastFlush=Date.now();
  const td=today(),o={t:'put',id:T.id,v:APPV,lang:S.lang||'',role:S.role||''};
- if(T.ok===true){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.rate=T.rate.slice();o.prof=T.prof}
+ // 先生・支援者（S.role==='t'）の 練習は 集計に 入れない。声（訳の報告・要望）だけ 送る（本人の決定 2026-12-21）
+ if(T.ok===true&&S.role!=='t'){o.days={};for(const k in T.days)if(k<td)o.days[k]=T.days[k];o.rate=T.rate.slice();o.prof=T.prof}
  if(T.voice.length)o.voice=T.voice.slice().map(x=>({...x,id:T.ok===true}));
  if(T.sync)o.prog={L:S.L,share:S.share,at:td};
  const has=(o.days&&Object.keys(o.days).length)||(o.rate&&o.rate.length)||o.voice||o.prog||(T.ok===true&&now);if(!has)return;
