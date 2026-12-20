@@ -1,16 +1,297 @@
 {
  "説明": "アプリに載せた公的な決まりの台帳。定期点検（毎月）で、出典を開き直して内容が変わっていないか確かめる。変わっていたら、使っている問題（where）を直し、last_checked と history を書きかえる。",
  "rules": [
-  {"id":"R01","内容":"引っこししたら、新しい住居地に移った日から14日以内に、住居地の市区町村の窓口に在留カードを出して届ける","出典":"https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00023.html","where":[["801","c3"],["891","k3"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R02","内容":"在留カードは常に携帯する義務がある","出典":"https://www.moj.go.jp/isa/content/001420065.pdf","where":[["801","c4"],["891","k4"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R03","内容":"通帳・キャッシュカードの売買は犯罪で、売った人も買った人もつかまる。帰国するときは銀行で解約する","出典":"https://www.keishicho.metro.tokyo.lg.jp/multilingual/japanese/safe_society/law_violations/sell_buy_Japanese.html","where":[["801","c9"],["891","k6"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R04","内容":"病院・薬局の受付では、マイナ保険証か資格確認書を出す（従来の健康保険証は2025-12-01で期限切れ）","出典":"https://www.mhlw.go.jp/stf/web_magazine/closeup/50.html","where":[["701","c1"],["791","k1"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R05","内容":"110＝警察（事件・事故）、119＝火事・急病・大けが。119では救急か火事かと場所を言う","出典":"https://www.city.minato.tokyo.jp/easyjp/accidentanddisaster/crime.html","where":[["1101","c5"],["1101","c6"],["1101","c7"],["1101","c8"],["1191","k2"],["1191","k3"],["1191","k6"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R06","内容":"警戒レベル4「避難指示」が出たら必ず避難する（避難勧告は廃止）","出典":"https://www.gov-online.go.jp/pr/media/paper/tsukidashi/1715.html","where":[["1101","c4"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R07","内容":"妊娠・出産等を理由とする解雇その他の不利益取扱いは禁止（男女雇用機会均等法9条）。技能実習生も同じ","出典":"https://www.moj.go.jp/isa/content/001349152.pdf","where":[["1201","c6"],["1291","k3"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R08","内容":"妊娠中の女性が請求したら、事業主は軽易な業務に転換させなければならない（労働基準法65条3項）","出典":"https://www.bosei-navi.mhlw.go.jp/glossary/base09.html","where":[["1201","c7"],["1291","k6"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R09","内容":"妊娠したら市区町村に届け、母子健康手帳を受け取る（大きい市は区の窓口）","出典":"https://www.city.yokohama.lg.jp/kosodate-kyoiku/oyakokenko/shido/kenshin/boshitetyou.html","where":[["1201","c4"],["1291","k2"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R10","内容":"妊婦健康診査の公費負担は全市区町村で14回以上","出典":"https://www.mhlw.go.jp/stf/houdou/0000044116.html","where":[["1201","c5"]],"last_checked":"2026-12-20","history":[]},
-  {"id":"R11","内容":"自転車は夜間ライト点灯。傘差し運転はすべての都道府県で禁止","出典":"https://www8.cao.go.jp/koutu/kyouiku/pdf/bicycle-safety_ja.pdf","where":[["9006","w4"]],"last_checked":"2026-12-20","history":[]}
+  {
+   "id": "R01",
+   "内容": "引っこししたら、新しい住居地に移った日から14日以内に、住居地の市区町村の窓口に在留カードを出して届ける",
+   "出典": "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00023.html",
+   "where": [
+    [
+     "801",
+     "c3"
+    ],
+    [
+     "891",
+     "k3"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R02",
+   "内容": "在留カードは常に携帯する義務がある",
+   "出典": "https://www.moj.go.jp/isa/content/001420065.pdf",
+   "where": [
+    [
+     "801",
+     "c4"
+    ],
+    [
+     "891",
+     "k4"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R03",
+   "内容": "通帳・キャッシュカードの売買は犯罪で、売った人も買った人もつかまる。帰国するときは銀行で解約する",
+   "出典": "https://www.keishicho.metro.tokyo.lg.jp/multilingual/japanese/safe_society/law_violations/sell_buy_Japanese.html",
+   "where": [
+    [
+     "801",
+     "c9"
+    ],
+    [
+     "891",
+     "k6"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R04",
+   "内容": "病院・薬局の受付では、マイナ保険証か資格確認書を出す（従来の健康保険証は2025-12-01で期限切れ）",
+   "出典": "https://www.mhlw.go.jp/stf/web_magazine/closeup/50.html",
+   "where": [
+    [
+     "701",
+     "c1"
+    ],
+    [
+     "791",
+     "k1"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R05",
+   "内容": "110＝警察（事件・事故）、119＝火事・急病・大けが。119では救急か火事かと場所を言う",
+   "出典": "https://www.city.minato.tokyo.jp/easyjp/accidentanddisaster/crime.html",
+   "where": [
+    [
+     "1101",
+     "c5"
+    ],
+    [
+     "1101",
+     "c6"
+    ],
+    [
+     "1101",
+     "c7"
+    ],
+    [
+     "1101",
+     "c8"
+    ],
+    [
+     "1191",
+     "k2"
+    ],
+    [
+     "1191",
+     "k3"
+    ],
+    [
+     "1191",
+     "k6"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R06",
+   "内容": "警戒レベル4「避難指示」が出たら必ず避難する（避難勧告は廃止）",
+   "出典": "https://www.gov-online.go.jp/pr/media/paper/tsukidashi/1715.html",
+   "where": [
+    [
+     "1101",
+     "c4"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R07",
+   "内容": "妊娠・出産等を理由とする解雇その他の不利益取扱いは禁止（男女雇用機会均等法9条）。技能実習生も同じ",
+   "出典": "https://www.moj.go.jp/isa/content/001349152.pdf",
+   "where": [
+    [
+     "1201",
+     "c6"
+    ],
+    [
+     "1291",
+     "k3"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R08",
+   "内容": "妊娠中の女性が請求したら、事業主は軽易な業務に転換させなければならない（労働基準法65条3項）",
+   "出典": "https://www.bosei-navi.mhlw.go.jp/glossary/base09.html",
+   "where": [
+    [
+     "1201",
+     "c7"
+    ],
+    [
+     "1291",
+     "k6"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R09",
+   "内容": "妊娠したら市区町村に届け、母子健康手帳を受け取る（大きい市は区の窓口）",
+   "出典": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/oyakokenko/shido/kenshin/boshitetyou.html",
+   "where": [
+    [
+     "1201",
+     "c4"
+    ],
+    [
+     "1291",
+     "k2"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R10",
+   "内容": "妊婦健康診査の公費負担は全市区町村で14回以上",
+   "出典": "https://www.mhlw.go.jp/stf/houdou/0000044116.html",
+   "where": [
+    [
+     "1201",
+     "c5"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R11",
+   "内容": "自転車は夜間ライト点灯。傘差し運転はすべての都道府県で禁止",
+   "出典": "https://www8.cao.go.jp/koutu/kyouiku/pdf/bicycle-safety_ja.pdf",
+   "where": [
+    [
+     "9006",
+     "w4"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R12",
+   "内容": "警戒レベル3「高齢者等避難」＝高齢者等は危険な場所から避難、4「避難指示」＝危険な場所から全員避難、5「緊急安全確保」＝命の危険、直ちに安全確保（必ず出るとは限らない）",
+   "出典": "https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_3.pdf",
+   "where": [
+    [
+     "1102",
+     "c5"
+    ],
+    [
+     "1102",
+     "c6"
+    ],
+    [
+     "1102",
+     "c7"
+    ],
+    [
+     "1192",
+     "k1"
+    ],
+    [
+     "1192",
+     "k2"
+    ],
+    [
+     "1192",
+     "k3"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R13",
+   "内容": "避難先は避難所だけでなく、安全な親戚・知人宅、ホテル・旅館等でもよい",
+   "出典": "https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_3.pdf",
+   "where": [
+    [
+     "1102",
+     "c8"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R14",
+   "内容": "Safety tips は観光庁監修の無料アプリ。15言語（ベトナム語・インドネシア語・ビルマ語を含む）で緊急地震速報・津波警報・避難情報・Jアラート等を通知する",
+   "出典": "https://www.mlit.go.jp/kankocho/content/810002936.pdf",
+   "where": [
+    [
+     "1102",
+     "c2"
+    ],
+    [
+     "1192",
+     "k5"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R15",
+   "内容": "緊急速報メールは無料。会社によって受信の設定が必要（au）。電源を切っている・電波の届かない所では受信できない場合がある",
+   "出典": "https://www.au.com/mobile/anti-disaster/kinkyu-sokuho/ （あわせて https://www.docomo.ne.jp/service/areamail/index.html ）",
+   "where": [
+    [
+     "1102",
+     "c3"
+    ],
+    [
+     "1102",
+     "c4"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  },
+  {
+   "id": "R16",
+   "内容": "ハザードマップポータルサイト（国土地理院）で、浸水・土砂災害の区域と指定緊急避難場所を地図で見られる",
+   "出典": "https://www.gsi.go.jp/bousaichiri/bousaichiri61053.html",
+   "where": [
+    [
+     "1102",
+     "c9"
+    ],
+    [
+     "1192",
+     "k6"
+    ]
+   ],
+   "last_checked": "2026-12-20",
+   "history": []
+  }
  ]
 }
