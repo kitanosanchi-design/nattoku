@@ -98,7 +98,7 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 .doors{display:grid;gap:12px;margin:14px 0 6px}
 .door{display:block;border-radius:18px;padding:16px;text-decoration:none;color:#fff;border:0;text-align:left;width:100%}
 .door b{display:block;font-size:21px;line-height:1.3}.door span{display:block;font-size:14px;opacity:.92;margin-top:4px}
-.door.a{background:#0f6e78}.door.v{background:#c4302b}.door.w{background:#8a5a00}
+.door.a{background:#0f6e78}.door.h{background:#fff;color:var(--main);border:2px solid var(--main)}.door.v{background:#c4302b}.door.w{background:#8a5a00}
 .back{display:inline-block;font-size:14px;color:var(--main);text-decoration:none;margin:4px 0 2px}
 .vcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .vcard .vt{font-weight:700;font-size:17px;line-height:1.45;margin:2px 0 8px}
@@ -112,12 +112,15 @@ header .lgb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8
 .cbtn{display:flex;gap:10px;margin-top:12px}.cbtn .btn{flex:1;margin:0}
 .faces{display:flex;gap:10px;margin:4px 0}.face{font-size:30px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 14px}.face.on{border-color:var(--main);background:var(--main2)}
 .rate{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+header .hpb{background:#fff;color:var(--main);border:0;border-radius:50%;width:26px;height:26px;font-size:16px;font-weight:700;padding:0;line-height:26px;flex:none}
+.hsec{border-top:1px solid var(--line);padding:10px 2px}.hsec summary{cursor:pointer;list-style:none;position:relative;padding-right:22px}.hsec summary::-webkit-details-marker{display:none}.hsec summary:after{content:'＋';position:absolute;right:0;top:0;color:var(--main);font-weight:700}.hsec[open] summary:after{content:'－'}
+.htab{display:flex;gap:6px;margin:10px 0 2px}.htab button{flex:1;font-size:15px;padding:8px 6px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}.htab button.on{border-color:var(--main);background:var(--main2);font-weight:700}
 .code{font-size:30px;font-weight:700;letter-spacing:3px;text-align:center;background:var(--main2);border-radius:10px;padding:8px;margin:8px 0;font-family:monospace}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="htitle">いつでも日本語教室</h1><button class="lgb" id="lgb" onclick="location.hash='lang'"></button><button class="nwb" id="newsb" onclick="location.hash='news'" aria-label="お知らせ">📢<span id="newsn"></span></button><button class="menu" id="tomenu" onclick="location.hash='app'">≡ もくじ</button></div>
+  <div class="top"><h1 id="htitle">いつでも日本語教室</h1><button class="lgb" id="lgb" onclick="location.hash='lang'"></button><button class="nwb" id="newsb" onclick="location.hash='news'" aria-label="お知らせ">📢<span id="newsn"></span></button><button class="hpb" id="helpb" onclick="location.hash='help'" aria-label="使い方">？</button><button class="menu" id="tomenu" onclick="location.hash='app'">≡ もくじ</button></div>
   <div class="bar"><i id="bar"></i></div>
   <div class="meta" id="cnt"></div>
 </header>
@@ -1360,14 +1363,14 @@ function cover(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.toggle('on',!!S.lang);document.getElementById('lgb').style.display='none';
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
  let h=`<div class="cover"><div class="ill">📱🗾</div><div class="logo">いつでも日本語教室</div><div class="purpose">日本で はたらく 人が、仕事と 生活で こまらないように、<b>自分で</b> 話せる・わかる 日本語を 身につける 教室です。</div><div class="tag2">すきな 時間に、どこでも。</div></div>
- ${freeBox()}<div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
+ ${INAPP()?`<div class="notr" style="text-align:left">⚠ ${INAPP_JA}</div>`:''}${freeBox()}<div class="notr">通訳アプリでは ありません。<b>あなたが</b> 話せるように なる 教室です。</div>
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
  (S.lang?newsBar()+`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
  <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
  <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a>
  <a class="door w" href="#words"><b>ことばから 始める</b><span>生活と 仕事の 単語を おぼえる</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
- teacherBox()+`<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>・iPhone：Safari の 共有ボタン（□↑）→「ホーム画面に追加」<br>・Android：Chrome の メニュー（︙）→「ホーム画面に追加」または「アプリを インストール」</details>`;
+ teacherBox()+`<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>${HOME_JA}</details><a class="door h" href="#help" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">？ 使い方を 読む</b></a>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
@@ -1395,7 +1398,7 @@ function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>
 function menu(){
  L=null;document.getElementById('htitle').textContent='いつでも日本語教室';document.getElementById('tomenu').classList.remove('on');lgBtn();
  document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
- let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+teacherBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・うまく 動かない</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
+ let h='<a class="back" href="#">← 表紙</a>'+(newsBar()||'<a class="back" href="#news" style="float:right">📢 お知らせ</a>')+'<div class="card"><div class="q" style="font-size:20px">いつでも日本語教室</div><div class="small">仕事と生活の日本語を、すきな時間に練習します。答えは日本語。わからないときは「ヒント」や「▶ 動画」を見よう。1回ぜんぶでなくても、とちゅうでやめてだいじょうぶ。</div>'+langNote()+freeBox()+teacherBox()+'<div class="small" style="margin-top:6px">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div>'+recLine()+'<div class="small" style="margin-top:6px"><a href="#help">？ 使い方</a>　<a href="#settings">⚙ 設定（送る・ほかの 端末で つづける）</a>　<a href="#voice">✉ こうして ほしい・うまく 動かない</a></div><a class="door v" href="#video" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">▶ 動画から 見る</b></a><a class="door w" href="#words" style="margin-top:8px;padding:10px 14px"><b style="font-size:17px">あ ことばの 練習</b></a></div>';
  let layer='';
  FIELDS.forEach(f=>{
   if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
@@ -1629,7 +1632,7 @@ function settings(){pageTop('設定');
  <div class="card"><div class="q">ほかの 端末で つづける</div>${T.sync?`<div class="code">${T.id}</div><div class="note3" style="text-align:left;line-height:1.7">${tx('sk')}</div><div class="small" style="line-height:1.6">${tx('sy')}</div>`:`<div class="note3" style="text-align:left;line-height:1.7">${tx('sb')}</div><button class="btn bigb" onclick="T.sync=true;save();teleFlush(1);settings()">${tx1('sbtn')}</button><div class="small" style="line-height:1.6;margin-top:8px">${tx('sy')}</div>`}
  <div class="small" style="margin-top:8px">ほかの 端末の コードを 入れる：</div><input id="rcode" maxlength="9" placeholder="XXXX-XXXX" autocapitalize="characters" style="font-size:20px;letter-spacing:2px;width:10em;padding:6px;border:1px solid var(--line);border-radius:8px"> <button class="say" onclick="restore()">続きを 出す</button></div>
  <div class="card"><div class="q">送った ものを 消す</div><div class="small">これまで 送った もの（使い方・声・あずけた 続き）を ぜんぶ 消して ほしい ときに 押します。この 端末の 記録は 消えません。</div><button class="ap" onclick="delReq()">送った ものを ぜんぶ 消して ほしい</button></div>
- <div class="card"><a class="back" href="#voice">✉ こうして ほしい・うまく 動かない・感想を 送る</a><br><a class="back" href="#privacy" onclick="PB=\'settings\'">📄 集める 情報に ついて（くわしく）</a></div>`;
+ <div class="card"><a class="back" href="#help">？ 使い方</a><br><a class="back" href="#voice">✉ こうして ほしい・うまく 動かない・感想を 送る</a><br><a class="back" href="#privacy" onclick="PB=\'settings\'">📄 集める 情報に ついて（くわしく）</a></div>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0)}
 function post(o){return fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
 async function restore(){const c=document.getElementById('rcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8||[...c].some(x=>!IDC.includes(x)))return toast('コードは 8文字です');
@@ -1723,7 +1726,89 @@ addEventListener('error',e=>errRec(e.message,(e.lineno||0)+':'+(e.colno||0)));
 addEventListener('unhandledrejection',e=>errRec(e.reason&&e.reason.message||e.reason,'promise'));
 
 function newsBell(){const b=document.getElementById('newsb');if(!b)return;const n=newsNew().length;b.style.display=S.lang?'':'none';b.classList.toggle('has',n>0);document.getElementById('newsn').textContent=n?n:''}
-function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H==='#news')return news();if(H==='#privacy')return privacy();
+// ── 使い方のページ #help（本人の依頼 2026-12-21：「気になったときに いつでも 読める ところ」「生徒用と 先生用の 2種類」）──
+// 上の「？」ボタン（すべての 画面）・表紙・もくじ・設定から 開く。ことばを 選ぶ 前でも 開ける。
+// 学ぶ 人むけ（HELP.s）は やさしい日本語＋選んだ ことば（仮訳）。先生・支援者むけ（HELP.t）は 日本語だけ。
+// ホーム画面に 入れる 手順の 出典：iPhone https://www.softbank.jp/support/faq/view/12288 （iOS 26 と iOS 18 以前）、Android https://www.android.com/intl/ja_jp/articles/385 （2026-12-21 に 確かめた）
+const INAPP=()=>/FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger/i.test(navigator.userAgent);  // Facebook・Messenger・Instagram・LINE の 中の ブラウザ
+const INAPP_JA='<b>Facebook や LINE の 中で 開いた ときは</b>、まず Safari（iPhone）か Chrome（Android）で 開き直して ください（その アプリの メニュー「…」や「︙」から「ブラウザで 開く」など）。アプリの 中の ままだと、ホーム画面に 入れられず、練習の 記録が 消える ことが あります。';
+const HOME_JA=INAPP_JA+'<br><b>iPhone（iOS 26）</b>：Safari の 下の「・・・」→「共有」→「その他」→「ホーム画面に追加」→「追加」<br><b>iPhone（iOS 18 まで）</b>：Safari の 共有ボタン（□↑）→「ホーム画面に追加」→「追加」<br><b>Android</b>：Chrome の 右上の「︙」→「ホーム画面に追加」→「追加」';
+const HELP={
+ s:[
+ {h:{ja:'この アプリで できること',vi:'Ứng dụng này làm được gì',id:'Apa yang bisa dilakukan aplikasi ini',my:'ဤအက်ပ်ဖြင့် လုပ်နိုင်သည်များ',zh:'这个应用能做什么'},
+  b:{ja:'仕事と 生活の 場面の 日本語を、スマホで 練習します。すきな 時間に、どこでも できます。答えは 日本語です。お金は いりません。',
+   vi:'Luyện tiếng Nhật dùng trong công việc và cuộc sống bằng điện thoại. Học lúc nào, ở đâu cũng được. Câu trả lời bằng tiếng Nhật. Miễn phí.',
+   id:'Berlatih bahasa Jepang untuk situasi kerja dan kehidupan sehari-hari dengan ponsel. Bisa kapan saja dan di mana saja. Jawabannya dalam bahasa Jepang. Gratis.',
+   my:'အလုပ်နှင့် နေ့စဉ်ဘဝ အခြေအနေများအတွက် ဂျပန်စကားကို ဖုန်းဖြင့် လေ့ကျင့်ပါ။ ကြိုက်သည့်အချိန်၊ ကြိုက်သည့်နေရာတွင် လုပ်နိုင်သည်။ အဖြေများကို ဂျပန်လို ဖြေရသည်။ အခမဲ့ ဖြစ်သည်။',
+   zh:'用手机练习工作和生活场景中的日语。随时随地都可以学习。用日语回答。免费。'}},
+ {h:{ja:'はじめかた',vi:'Cách bắt đầu',id:'Cara memulai',my:'စတင်နည်း',zh:'怎么开始'},
+  b:{ja:'1.「≡ もくじ」を 押して、場面を 選びます。<br>2. 回（第1回・チェック）を 選びます。<br>「▶ 動画から 見る」で、先に 動画を 見ても いいです。「あ ことばの 練習」は、数・お金・からだ などの ことばです。',
+   vi:'1. Bấm "≡ もくじ" (mục lục) rồi chọn tình huống.<br>2. Chọn bài (第1回 = bài 1, チェック = kiểm tra).<br>Có thể xem video trước bằng "▶ 動画から 見る". "あ ことばの 練習" là luyện từ vựng như số, tiền, cơ thể.',
+   id:'1. Tekan "≡ もくじ" (daftar isi), lalu pilih situasi.<br>2. Pilih pelajaran (第1回 = pelajaran 1, チェック = cek).<br>Boleh menonton video dulu lewat "▶ 動画から 見る". "あ ことばの 練習" untuk berlatih kosakata seperti angka, uang, dan tubuh.',
+   my:'၁။ "≡ もくじ" (မာတိကာ) ကို နှိပ်ပြီး အခြေအနေကို ရွေးပါ။<br>၂။ သင်ခန်း (第1回 = ပထမ၊ チェック = စစ်ဆေးမှု) ကို ရွေးပါ။<br>"▶ 動画から 見る" ဖြင့် ဗီဒီယိုကို အရင် ကြည့်လည်း ရသည်။ "あ ことばの 練習" သည် နံပါတ်၊ ငွေ၊ ခန္ဓာကိုယ် စသည့် စကားလုံး လေ့ကျင့်ခန်း ဖြစ်သည်။',
+   zh:'1. 点"≡ もくじ"（目录），选择场景。<br>2. 选择课（第1回 = 第1课，チェック = 自我检测）。<br>也可以先点"▶ 動画から 見る"看视频。"あ ことばの 練習"是数字、钱、身体等词语的练习。'}},
+ {h:{ja:'問題の 答え方',vi:'Cách trả lời câu hỏi',id:'Cara menjawab soal',my:'မေးခွန်း ဖြေနည်း',zh:'怎么答题'},
+  b:{ja:'・選ぶ 問題：合う 答えを 押します。<br>・分ける 問題：ことばごとに、横の ボタンを 押します。<br>・並べる 問題：ことばを 順番に 押して、「こたえあわせ」を 押します。<br>まちがえても、何回でも できます。とちゅうで やめても だいじょうぶです。',
+   vi:'・Câu chọn: bấm câu trả lời đúng.<br>・Câu phân loại: với mỗi từ, bấm nút bên cạnh.<br>・Câu sắp xếp: bấm các từ theo thứ tự rồi bấm "こたえあわせ" (kiểm tra).<br>Sai cũng làm lại được nhiều lần. Dừng giữa chừng cũng không sao.',
+   id:'・Soal pilihan: tekan jawaban yang benar.<br>・Soal mengelompokkan: untuk setiap kata, tekan tombol di sebelahnya.<br>・Soal menyusun: tekan kata-kata sesuai urutan, lalu tekan "こたえあわせ" (cek jawaban).<br>Kalau salah, boleh coba berkali-kali. Berhenti di tengah juga tidak apa-apa.',
+   my:'・ရွေးရသည့် မေးခွန်း: မှန်သည့် အဖြေကို နှိပ်ပါ။<br>・ခွဲရသည့် မေးခွန်း: စကားလုံးတစ်ခုစီအတွက် ဘေးရှိ ခလုတ်ကို နှိပ်ပါ။<br>・စီရသည့် မေးခွန်း: စကားလုံးများကို အစဉ်လိုက် နှိပ်ပြီး "こたえあわせ" (အဖြေစစ်) ကို နှိပ်ပါ။<br>မှားလည်း အကြိမ်ကြိမ် ပြန်လုပ်နိုင်သည်။ အလယ်တွင် ရပ်လည်း ရသည်။',
+   zh:'・选择题：点正确的答案。<br>・分类题：每个词语点旁边的按钮。<br>・排序题：按顺序点词语，再点"こたえあわせ"（对答案）。<br>错了也可以做很多次。中途停下也没关系。'}},
+ {h:{ja:'わからない とき',vi:'Khi không hiểu',id:'Kalau tidak mengerti',my:'နားမလည်သည့်အခါ',zh:'不懂的时候'},
+  b:{ja:'・問題の 下の、あなたの ことばの ボタン（{LB}）を 押すと、訳が 出ます。<br>・「▶ 動画」で、説明の 動画を 見られます。<br>・🔊 を 押すと、日本語の 音が 聞けます。',
+   vi:'・Bấm nút ngôn ngữ của bạn (ví dụ: Tiếng Việt) dưới câu hỏi để xem bản dịch.<br>・Bấm "▶ 動画" để xem video giải thích.<br>・Bấm 🔊 để nghe tiếng Nhật.',
+   id:'・Tekan tombol bahasa Anda (contoh: Bahasa Indonesia) di bawah soal untuk melihat terjemahan.<br>・Tekan "▶ 動画" untuk menonton video penjelasan.<br>・Tekan 🔊 untuk mendengar bahasa Jepang.',
+   my:'・မေးခွန်းအောက်ရှိ သင့်ဘာသာစကား ခလုတ် (ဥပမာ: မြန်မာ) ကို နှိပ်လျှင် ဘာသာပြန် ပေါ်လာသည်။<br>・"▶ 動画" ဖြင့် ရှင်းပြချက် ဗီဒီယိုကို ကြည့်နိုင်သည်။<br>・🔊 ကို နှိပ်လျှင် ဂျပန်အသံကို နားထောင်နိုင်သည်။',
+   zh:'・点题目下面你的语言按钮（例：中文），会出现翻译。<br>・点"▶ 動画"可以看讲解视频。<br>・点 🔊 可以听日语发音。'}},
+ {h:{ja:'★ と「チェック」',vi:'★ và "チェック" (kiểm tra)',id:'★ dan "チェック" (cek)',my:'★ နှင့် "チェック" (စစ်ဆေးမှု)',zh:'★ 和"チェック"（自我检测）'},
+  b:{ja:'・★は、1回目で 合った 数で 決まります。<br>・「チェック」は ヒントが ありません。自分の 力を 確かめる ためです。何回 やっても いいです。結果は 会社に 見せません。',
+   vi:'・Số ★ tính theo số câu đúng ngay lần đầu.<br>・"チェック" không có gợi ý. Dùng để tự kiểm tra năng lực. Làm bao nhiêu lần cũng được. Kết quả không cho công ty xem.',
+   id:'・Jumlah ★ ditentukan oleh jumlah soal yang benar pada percobaan pertama.<br>・"チェック" tidak ada petunjuk. Gunanya untuk mengecek kemampuan sendiri. Boleh dikerjakan berkali-kali. Hasilnya tidak diperlihatkan ke perusahaan.',
+   my:'・★ သည် ပထမအကြိမ်တွင် မှန်သည့် အရေအတွက်ဖြင့် ဆုံးဖြတ်သည်။<br>・"チェック" တွင် အရိပ်အမြွက် မပါ။ ကိုယ့်စွမ်းရည်ကို ကိုယ်တိုင် စစ်ရန် ဖြစ်သည်။ အကြိမ်ကြိမ် လုပ်နိုင်သည်။ ရလဒ်ကို ကုမ္ပဏီကို မပြပါ။',
+   zh:'・★ 按第一次就答对的题数来定。<br>・"チェック"没有提示，是用来自己确认能力的。做几次都可以。结果不给公司看。'}},
+ {h:{ja:'記録と スマホを かえる とき',vi:'Lưu kết quả và khi đổi điện thoại',id:'Catatan belajar dan saat ganti ponsel',my:'မှတ်တမ်းနှင့် ဖုန်းပြောင်းသည့်အခါ',zh:'学习记录和换手机的时候'},
+  b:{ja:'練習の 記録は、この スマホの 中に 残ります。スマホを かえる ときは、前の スマホで「⚙ 設定」→「ほかの 端末で つづける」の コードを 出して、書いて おきます（写真でも いい）。新しい スマホで その コードを 入れます。',
+   vi:'Kết quả luyện tập được lưu trong điện thoại này. Khi đổi điện thoại, ở máy cũ vào "⚙ 設定" (cài đặt) → "ほかの 端末で つづける" để lấy mã, rồi ghi lại (chụp ảnh cũng được). Nhập mã đó ở máy mới.',
+   id:'Catatan latihan tersimpan di ponsel ini. Saat ganti ponsel, di ponsel lama buka "⚙ 設定" (pengaturan) → "ほかの 端末で つづける" untuk mendapatkan kode, lalu catat (boleh difoto). Masukkan kode itu di ponsel baru.',
+   my:'လေ့ကျင့်မှု မှတ်တမ်းသည် ဤဖုန်းထဲတွင် ကျန်ရှိသည်။ ဖုန်းပြောင်းသည့်အခါ ဖုန်းဟောင်းတွင် "⚙ 設定" (ဆက်တင်) → "ほかの 端末で つづける" မှ ကုဒ်ကို ထုတ်ပြီး ရေးမှတ်ထားပါ (ဓာတ်ပုံရိုက်လည်း ရသည်)။ ဖုန်းအသစ်တွင် ထိုကုဒ်ကို ထည့်ပါ။',
+   zh:'练习记录保存在这部手机里。换手机时，在旧手机上点"⚙ 設定"（设置）→"ほかの 端末で つづける"，取得代码并记下来（拍照也可以）。在新手机上输入这个代码。'}},
+ {h:{ja:'📱 ホーム画面に 入れる',vi:'📱 Thêm vào màn hình chính',id:'📱 Tambahkan ke layar utama',my:'📱 ပင်မစခရင်သို့ ထည့်ရန်',zh:'📱 添加到主屏幕'},
+  b:{ja:'ホーム画面に 入れると、アイコンから すぐ 開けます。電波が なくても 練習できます（動画は 電波が いります）。<br>'+HOME_JA,
+   vi:'Nếu mở trong Facebook hoặc LINE, hãy mở lại bằng Safari (iPhone) hoặc Chrome (Android) trước (từ menu "…" hoặc "︙" chọn mở bằng trình duyệt). Nếu không, không thêm được vào màn hình chính và kết quả luyện tập có thể bị mất. Khi thêm vào màn hình chính, bạn mở ngay từ biểu tượng. Không có sóng vẫn luyện được (video thì cần mạng). Cách làm xem phần tiếng Nhật ở trên.',
+   id:'Kalau dibuka di dalam Facebook atau LINE, buka ulang dulu dengan Safari (iPhone) atau Chrome (Android) (dari menu "…" atau "︙" pilih buka di browser). Kalau tidak, aplikasi tidak bisa ditambahkan ke layar utama dan catatan latihan bisa hilang. Kalau ditambahkan ke layar utama, aplikasi bisa langsung dibuka dari ikon. Bisa berlatih tanpa sinyal (video perlu internet). Caranya lihat bagian bahasa Jepang di atas.',
+   my:'Facebook သို့မဟုတ် LINE ထဲတွင် ဖွင့်ထားလျှင် Safari (iPhone) သို့မဟုတ် Chrome (Android) ဖြင့် အရင် ပြန်ဖွင့်ပါ ("…" သို့မဟုတ် "︙" မီနူးမှ ဘရောက်ဇာဖြင့် ဖွင့်ရန် ရွေးပါ)။ မဟုတ်လျှင် ပင်မစခရင်သို့ မထည့်နိုင်ဘဲ လေ့ကျင့်မှု မှတ်တမ်း ပျောက်နိုင်သည်။ ပင်မစခရင်သို့ ထည့်ထားလျှင် အိုင်ကွန်မှ ချက်ချင်း ဖွင့်နိုင်သည်။ အင်တာနက် မရှိလည်း လေ့ကျင့်နိုင်သည် (ဗီဒီယိုအတွက် အင်တာနက် လိုသည်)။ လုပ်နည်းကို အပေါ်ရှိ ဂျပန်စာတွင် ကြည့်ပါ။',
+   zh:'如果是在 Facebook 或 LINE 里打开的，请先用 Safari（iPhone）或 Chrome（Android）重新打开（从"…"或"︙"菜单选择用浏览器打开）。否则无法添加到主屏幕，练习记录也可能丢失。添加到主屏幕后，可以从图标直接打开。没有网络也能练习（视频需要网络）。操作方法请看上面的日语部分。'}},
+ {h:{ja:'上の ボタン',vi:'Các nút ở trên cùng',id:'Tombol di bagian atas',my:'အပေါ်ရှိ ခလုတ်များ',zh:'上方的按钮'},
+  b:{ja:'🌐 ヒントの ことばを かえる<br>📢 お知らせ（日本の 決まりが かわった とき）<br>？ 使い方（この ページ）<br>≡ もくじ',
+   vi:'🌐 đổi ngôn ngữ gợi ý<br>📢 thông báo (khi quy định ở Nhật thay đổi)<br>？ cách dùng (trang này)<br>≡ mục lục',
+   id:'🌐 ganti bahasa petunjuk<br>📢 pemberitahuan (saat aturan di Jepang berubah)<br>？ cara pakai (halaman ini)<br>≡ daftar isi',
+   my:'🌐 အရိပ်အမြွက် ဘာသာစကား ပြောင်းရန်<br>📢 အသိပေးချက် (ဂျပန်၏ စည်းမျဉ်း ပြောင်းသည့်အခါ)<br>？ အသုံးပြုနည်း (ဤစာမျက်နှာ)<br>≡ မာတိကာ',
+   zh:'🌐 更换提示的语言<br>📢 通知（日本的规定改变时）<br>？ 使用方法（本页）<br>≡ 目录'}},
+ {h:{ja:'こまった とき',vi:'Khi gặp khó khăn',id:'Kalau ada masalah',my:'အခက်အခဲ ရှိသည့်အခါ',zh:'遇到问题的时候'},
+  b:{ja:'・問題が うまく 動かない ときは、問題の 下の「⚠ うまく 動かない？」を 押します。<br>・「こうして ほしい」や 感想は、もくじの「✉ こうして ほしい・うまく 動かない」から 送れます。<br>・この アプリは 日本語の 練習の ための ものです。仕事や 生活の 相談は、会社・支援機関・市役所などに して ください。',
+   vi:'・Khi câu hỏi không chạy đúng, bấm "⚠ うまく 動かない？" dưới câu hỏi.<br>・Mong muốn và cảm nghĩ có thể gửi từ "✉ こうして ほしい・うまく 動かない" trong mục lục.<br>・Ứng dụng này dùng để luyện tiếng Nhật. Hãy hỏi công ty, cơ quan hỗ trợ, tòa thị chính… về công việc và cuộc sống.',
+   id:'・Kalau soal tidak berjalan dengan baik, tekan "⚠ うまく 動かない？" di bawah soal.<br>・Permintaan dan kesan bisa dikirim dari "✉ こうして ほしい・うまく 動かない" di daftar isi.<br>・Aplikasi ini untuk berlatih bahasa Jepang. Untuk konsultasi pekerjaan atau kehidupan, tanyakan ke perusahaan, lembaga pendukung, kantor kota, dan lain-lain.',
+   my:'・မေးခွန်း ကောင်းကောင်း အလုပ်မလုပ်လျှင် မေးခွန်းအောက်ရှိ "⚠ うまく 動かない？" ကို နှိပ်ပါ။<br>・တောင်းဆိုချက်နှင့် အမြင်များကို မာတိကာရှိ "✉ こうして ほしい・うまく 動かない" မှ ပို့နိုင်သည်။<br>・ဤအက်ပ်သည် ဂျပန်စကား လေ့ကျင့်ရန် ဖြစ်သည်။ အလုပ်နှင့် နေထိုင်မှုဆိုင်ရာ တိုင်ပင်မှုကို ကုမ္ပဏီ၊ ထောက်ပံ့ရေးအဖွဲ့၊ မြို့တော်ခန်းမ စသည်တို့တွင် မေးပါ။',
+   zh:'・题目不能正常使用时，点题目下面的"⚠ うまく 動かない？"。<br>・希望和感想可以从目录里的"✉ こうして ほしい・うまく 動かない"发送。<br>・这个应用是用来练习日语的。工作和生活上的问题，请咨询公司、支援机构、市政府等。'}}
+ ],
+ t:[
+ {h:'この アプリに ついて',b:'日本で 働く 人が、仕事と 生活の 場面の 日本語を、自分で 練習して 身に つける ための アプリです。無料です。近くに 教室が ない 人や、教室の 時間に 合わない 人も、すきな 時間に 練習できます。'},
+ {h:'中身',b:'・場面（仕事・生活・からだと家族）ごとに「第1回」と「チェック」があります。<br>・生活の 基本の ことばと、仕事べつの ことば（縫製・内装家具）の 練習があります。<br>・答えは 日本語です。ヒントの 訳（ベトナム語・インドネシア語・ミャンマー語・中国語）と 解説動画が あります。'},
+ {h:'学ぶ 人に すすめる とき',b:'・この アプリの アドレスを 送るか、いっしょに 開いて ください。ホーム画面に 入れると、電波が なくても 練習できます（動画は 電波が いります）。<br>・最初に、ことば → 使う 人 → 使い方を 送るか を 聞かれます。使う 人は「日本語を 学ぶ 人」を 選ぶように 伝えて ください。<br>・ホーム画面に 入れる 手順：<br>'+HOME_JA},
+ {h:'Facebook などで 広める とき',b:'Facebook の コミュニティーなどで リンクを 広める ときは、次の ことも 伝えて ください。Facebook・LINE の 中の ブラウザで 開くと、ホーム画面に 入れられず、記録が 消える ことが あるので、Safari か Chrome で 開き直すように 伝えて ください。アプリも、その ときは 表紙に 案内を 出します。'},
+ {h:'訳の 報告の お願い',b:'ヒントの 訳は 仮の 訳です。おかしい 訳を 見つけたら、問題の 下の ことばの ボタンを 押して 訳を 出し、「訳が おかしい？ 知らせる」から 送って ください。正しい 訳や、どこが おかしいかを 書いて ください。'},
+ {h:'先生・支援する 人の 記録',b:'「先生・支援する 人」を 選ぶと、練習の 記録は 送りません（学ぶ 人の 集計に まぜないため）。声・訳の 報告・回の 終わりの 顔マークは「先生」の 印を 付けて 届きます。使う 人は「⚙ 設定」→「使う 人」で えらび直せます。'},
+ {h:'練習の 結果に ついて',b:'この アプリは、学ぶ 人が 自分で 力を 確かめて 伸ばす ための ものです。★や「チェック」の 結果を、評価や 選別には 使わないで ください。チェックの 結果は 会社には 見せない 作りです。'},
+ {h:'こまった とき・要望',b:'・問題が うまく 動かない ときは、問題の 下の「⚠ うまく 動かない？」から 送れます。<br>・要望や 感想は、もくじの「✉ こうして ほしい・うまく 動かない」から 送って ください。'}
+ ]};
+let HV=null,HB='';
+function help(){pageTop('使い方');const v=HV||(S.role==='t'?'t':'s'),g=LG(),k=v==='s'&&g&&!g.none?g.k:null,cl=k==='zh'?' sc':k==='my'?' my':'',lg=k==='zh'?'zh-Hans':k;
+ let h=`<a class="back" href="#${HB}">← もどる</a><div class="card"><div class="q" style="font-size:20px">？ 使い方</div><div class="htab"><button class="${v==='s'?'on':''}" onclick="HV='s';help()">日本語を 学ぶ 人</button><button class="${v==='t'?'on':''}" onclick="HV='t';help()">先生・支援する 人</button></div>`;
+ h+='<div class="small" style="margin-top:8px">読みたい ところを 押して ください。</div>';if(v==='s')HELP.s.forEach(p=>{h+=`<details class="hsec"><summary><b>${p.h.ja}</b>${k?`<div class="small${cl}" lang="${lg}"><b>${p.h[k]}</b></div>`:''}</summary><div style="line-height:1.7;margin-top:4px">${p.b.ja.replace('{LB}',k?(g.btn||g.name):'例：Tiếng Việt')}</div>${k?`<div class="small${cl}" lang="${lg}" style="line-height:1.6;margin-top:4px">${p.b[k]}</div>`:''}</details>`});
+ else HELP.t.forEach(p=>{h+=`<details class="hsec"><summary><b>${p.h}</b></summary><div style="line-height:1.7;margin-top:4px">${p.b}</div></details>`});
+ h+=`<div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:10px"><a class="back" href="#privacy" onclick="PB='help'">📄 集める 情報に ついて（くわしく）</a></div><div class="small">2026-12-21 版。${v==='s'?'訳は 仮の 訳です。':''}</div></div>`;
+ document.getElementById('app').innerHTML=h;scrollTo(0,0)}
+
+function route(){setTimeout(newsBell,0);closeVid();const H=location.hash;if(H!=='#help'&&H!=='#privacy')HB=H.slice(1);if(H==='#help')return help();if(H==='#news')return news();if(H==='#privacy')return privacy();
  if(S.lang){if(H==='#role')return role();if(S.role==null){S.roleBack=H.slice(1);location.hash='role';return}if(H==='#consent')return consent();if(T.ok==null){T.back=H.slice(1);location.hash='consent';return}if(H==='#prof')return prof();if(H==='#settings')return settings();if(H==='#voice')return voice()}if(!S.lang||H===''||H==='#'||H==='#lang')return cover();if(H==='#video')return vlist();if(H==='#words')return wlist();if(H==='#news')return news();const m=H.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
 addEventListener('hashchange',route);route();
 // ホーム画面に入れたとき、電波が なくても 開けるように（sw.js）。file:// では 動かさない
