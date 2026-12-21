@@ -1367,10 +1367,11 @@ function cover(){
  <div class="lgh">ことばを えらんで ください</div>`+
  LANGS.map(g=>`<button class="lg${S.lang===g.k?' on':''}" onclick="pickLang('${g.k}')"><span class="nm">${g.name}<small>${g.ja}</small></span>${g.none?'':`<span class="bd${g.ready?' ok':''}">${g.ready?'あり（仮）':'じゅんび中'}</span>`}</button>`).join('')+
  (S.lang?newsBar()+`<div class="lgh" id="doorh">どこから 始めますか</div><div class="doors">
+ <a class="door h" href="#help" style="padding:10px 14px"><b style="font-size:17px">？ 使い方を 読む</b></a>
  <a class="door a" href="#app"><b>アプリ（練習）から 始める</b><span>問題に 答えて、言えるように なる</span></a>
  <a class="door v" href="#video"><b>動画から 始める</b><span>場面ごとの 動画を 見る</span></a>
  <a class="door w" href="#words"><b>ことばから 始める</b><span>生活と 仕事の 単語を おぼえる</span></a></div>`:`<div class="note3" style="text-align:center">ことばを えらぶと、始められます。</div>`)+
- teacherBox()+`<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>${HOME_JA}</details><a class="door h" href="#help" style="margin-top:10px;padding:10px 14px"><b style="font-size:17px">？ 使い方を 読む</b></a>`;
+ teacherBox()+`<div class="note3">ヒントの ことばは、あとで いつでも かえられます（上の 🌐 ボタン）。答えは どの ことばでも 日本語です。</div><div class="note3">🔊 音声は 参考です。アクセントや イントネーションは、住んでいる 地域に よって ちがいます。</div><details class="note3"><summary>📱 ホーム画面に 入れる</summary>ホーム画面に 入れると、アプリのように 使えます。電波が なくても 練習できます（動画は 電波が いります）。<br>${HOME_JA}</details>`;
  document.getElementById('app').innerHTML=h;scrollTo(0,0);
 }
 function lgBtn(){const g=LG(),b=document.getElementById('lgb');b.style.display='';b.innerHTML='🌐 '+(g?(g.btn||g.name):'ことば')}
