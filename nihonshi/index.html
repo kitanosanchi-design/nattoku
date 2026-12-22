@@ -1,0 +1,2344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく日本史</title>
+<meta name="claude:search" content="高校日本史の自学アプリ。概念の分野のカードから選び、各回を選択・数値の入力・並べかえで解く。歴史総合だけを表示する切りかえつき。まちがえると基礎講座の解説動画をアプリの中で見られる。">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#1f5fa8;--main2:#e8f0fa;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--s:#2a7de1;--v:#e0532f;--o:#2e9d5b;--c:#8a4fc4;--gold:#e9a700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px;white-space:nowrap}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}.t-why{background:#6b7a8c}.t-ear{background:#c2457a}
+.q{font-weight:700;margin:2px 0 8px}
+.en{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}
+.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn:disabled{opacity:.45}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:3px 12px;font-size:15px;margin:2px 4px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}
+.pool{background:#f1f4f8}
+.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 1px 0 #c8d2de,0 0 0 1px #c8d2de inset;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;color:var(--ink)}
+.chip.c-s{box-shadow:0 0 0 2px var(--s) inset}.chip.c-v{box-shadow:0 0 0 2px var(--v) inset}.chip.c-o{box-shadow:0 0 0 2px var(--o) inset}.chip.c-c{box-shadow:0 0 0 2px var(--c) inset}.chip.c-w{box-shadow:0 0 0 2px #c99a00 inset}
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}.fb.hint{background:#fff7dd;color:#6b5000}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.naru b:first-child{color:#8a6300}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0}
+.bs{background:#dceafc;color:#174f96}.bv{background:#fde3dc;color:#9c3216}.bo{background:#dcf3e5;color:#1b6a3c}.bc{background:#efe3fa;color:#5d2f8f}.bw{background:#fff0c2;color:#7a5600;font-weight:700}
+.legend{font-size:13px;color:var(--sub)}
+.morph{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;text-align:center;padding:16px 4px;background:#f7f9fc;border-radius:10px;margin:8px 0;min-height:70px}
+.morph .out{display:inline-block;max-width:320px;transition:all .6s;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.morph.on .out{max-width:0;opacity:0}
+.morph .in{display:none}.morph.on .in{display:inline-block}
+.passage p{margin:6px 0}
+.g{border-bottom:2px dotted #8aa6c8;cursor:pointer}
+.gloss{font-size:14px;color:var(--sub);min-height:22px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.vocab .en{font-size:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--main)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.kmk{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;border:1.5px solid}
+.kmk.kb{color:#0f766e;border-color:#0f766e;background:#f0fdfa}.kmk.kh{color:#9333ea;border-color:#9333ea;background:#faf5ff}
+.kmode{margin-top:10px;font-size:14px}.kmb{border:1.5px solid #94a3b8;background:#fff;border-radius:999px;padding:4px 12px;margin-left:6px;font-size:14px}.kmb.on{background:#1d2733;color:#fff;border-color:#1d2733}
+.mathbox{margin-top:8px;font-size:13px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:6px 10px}.mathbox a{display:inline-block;margin:2px 6px 0 0;color:#1d4ed8;font-weight:700}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.numrow .numin{width:7.5em !important;flex:0 0 auto;margin:0;font-size:20px;padding:6px 10px;border:2px solid #94a3b8;border-radius:10px}.nunit{font-size:17px}
+.fml{font-family:"Times New Roman",serif;font-size:21px;text-align:center;background:#f8fafc;border-radius:10px;padding:8px;margin:8px 0}
+.cv{color:#2563eb;font-weight:700}.ca{color:#15803d;font-weight:700}.cf{color:#dc2626;font-weight:700}.ce{color:#e06500;font-weight:700}.cm{color:#7c3aed;font-weight:700}
+.vbtn{display:block;width:100%;text-align:left;margin-top:8px;background:#eef4ff;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:8px 12px;font-weight:700}.vbtn small{display:block;font-weight:400;color:#4b5563;font-size:13px}
+.vmap{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.vmap th,.vmap td{border:1px solid var(--line);padding:5px 8px;text-align:left}.vmap th{background:#f1f4f8}
+#vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}#vmodal[hidden]{display:none}.vbox{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:720px}.vhd{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15px}.vhd button{border:0;background:#1d2733;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}#vplayer{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9}
+.two .row{margin:4px 0}.two .lab{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--main)}
+.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.lesson .st{color:var(--gold);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.half{font-size:13px;color:var(--sub);font-weight:700;margin:18px 0 0}
+.t-say{background:#0f8a6a}
+.sp{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sp .wd{display:inline-block;padding:0 3px;border-radius:5px;margin:1px 0}
+.sp .wd.hit{background:var(--ok2);color:#145c33}.sp .wd.miss{background:var(--ng2);color:#8a2219;text-decoration:underline wavy}
+.mic{background:#0f8a6a;color:#fff;border:0;border-radius:99px;padding:4px 14px;font-size:15px;margin:2px 4px 2px 0}
+.mic.on{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="htitle">なっとく日本史</h1><button class="menu" id="tomenu" hidden>≡ もくじ</button></div>
+  <div class="bar" id="hbar"><i id="bar"></i></div>
+  <div class="meta"><span id="cnt"></span><span id="streak"></span></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
+
+<script>
+// ===== 設定 =====
+const APP='rika_nihonshi', APP_VER='v1';
+const GAS_URL=''; // 記録先（未接続）
+const KEY='nattokuRika_nihonshi.v1';
+const LESSONS=[];
+</script>
+<script>
+var VMAP={};
+Object.assign(VMAP,{k1_3:'p.3 見る「古代：土地は、国のもの」',k1_4:'p.4 かたち「国のものから自分のものへ」',k1_5:'p.5 かたち「荘園」',k1_6:'p.6 かたち「太閤検地」',k1_7:'p.7 かたち「地租改正」',k1_8:'p.8 かたち「農地改革」',k1_9:'p.9 例題',
+ k2_3:'p.3 見る「古代：中国から学ぶ」',k2_4:'p.4 見る「中世：貿易と、戦い」',k2_5:'p.5 かたち「ヨーロッパがやってきた」',k2_6:'p.6 かたち「四つの口」',k2_7:'p.7 かたち「開国」',k2_8:'p.8 例題',
+ k3_3:'p.3 見る「古代：天皇と、藤原氏」',k3_4:'p.4 かたち「院政」',k3_5:'p.5 かたち「武家」',k3_6:'p.6 かたち「憲法と議会」',k3_7:'p.7 かたち「政党から、国民へ」',k3_8:'p.8 例題',
+ k4_3:'p.3 見る「古代：国がお金をつくる」',k4_4:'p.4 かたち「中世：外国のお金にたよる」',k4_5:'p.5 かたち「江戸：三貨」',k4_6:'p.6 かたち「明治：円」',k4_7:'p.7 見る「一枚で見る」',
+ k5_3:'p.3 見る「仏教がやってきた」',k5_4:'p.4 かたち「国を守る仏教」',k5_5:'p.5 かたち「自分の救い」',k5_6:'p.6 かたち「みんなのための仏教」',k5_7:'p.7 かたち「キリスト教と禁教」',k5_8:'p.8 かたち「寺が人をつかむ」',k5_9:'p.9 例題'});
+var NIH_KV = n => ({1:{ch:'串刺し1', title:'基礎講座 日本史 付録 串刺し1「土地はだれのもの？」', len:'約8分', src:'kiso_nk1.mp4',yt:'TW2draQ0a6M'},
+  2:{ch:'串刺し2', title:'基礎講座 日本史 付録 串刺し2「日本は外とどう付き合った？」', len:'約8分', src:'kiso_nk2.mp4',yt:'O4tCTFcbKnQ'},
+  3:{ch:'串刺し3', title:'基礎講座 日本史 付録 串刺し3「だれが政治を動かした？」', len:'約8分', src:'kiso_nk3.mp4',yt:'Vp0sKF6GI3k'},
+  4:{ch:'串刺し4', title:'基礎講座 日本史 付録 串刺し4「お金の歴史」', len:'約8分', src:'kiso_nk4.mp4',yt:'gepCvFz_sZU'},
+  5:{ch:'串刺し5', title:'基礎講座 日本史 付録 串刺し5「信じる心」', len:'約8分', src:'kiso_nk5.mp4',yt:'L3JDxXfn3TY'}})[n];
+LESSONS.push({
+  no: 1501, field: 15, label: '串刺し 第1回', title: '土地はだれのもの？', sub: '何が変わったから、土地のしくみが変わったかを説明する', kamoku: '日本史探究',
+  video: NIH_KV(1),
+  goal: '<b>今日のゴール</b><br>① 土地のしくみを、古代から戦後まで順に並べられる<br>② 変わるたびに「何が変わったから」を説明できる<br>③ 「耕す人＝持つ人」がいつできたか言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 付録 串刺し1 土地はだれのもの？」と同じことを扱います。串刺しは、ひとつのテーマを時代を通して見る回です。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 国のもの → 自分のもの</td><td>p.3〜p.5</td></tr>
+    <tr><td>2. 整理して、お金で</td><td>p.6〜p.7</td></tr>
+    <tr><td>3. 耕す人が持つ人へ</td><td>p.8〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 串刺し1を見る</button>`},
+  {sec:'1. 国のもの → 自分のもの（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k1_3', q:'班田収授のしくみで、口分田はだれのもの？', opts:['国のもの（死んだら国に返す）','耕す人が売り買いできる','寺のもの'], ans:0,
+    hint:'6歳以上に与え、死んだら…？',
+    naru:'土地は<b>国のもの</b>。民は国から借りて耕した（公地公民）。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'k1_4', q:'743年、墾田永年私財法で「開いた土地はずっと自分のもの」にしたのは、なぜ？', opts:['国が田を増やしたく、ずっと持てるなら人が開墾するから','国の土地が多すぎて困ったから','武士に土地を与えるため'], ans:0,
+    hint:'723年の三世一身法は「3代まで」。3代で返すなら、人は開墾する？',
+    naru:'国は<b>田を増やしたかった</b>。だから「ずっと持てる」にして開墾をすすめた → 荘園へ。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k1_5', q:'中世の荘園で起きていたことは？', opts:['1つの土地に、何人もの権利が重なる','土地がすべて国にもどる','土地の税がお金になる'], ans:0,
+    hint:'耕す農民・管理する地頭・持ち主の貴族や寺社。',
+    naru:'権利が<b>重なる</b>ややこしい形。これをあとで整理したのは…？'},
+  {type:'choice', id:'c8', tag:'think', vid:'k1_5', q:'1185年、源頼朝が置くことを認められ、荘園の管理や年貢の取り立てに関わった役は？', opts:['地頭','国司','名主'], ans:0,
+    hint:'守護と、もう一つ。',
+    naru:'<b>地頭</b>。荘園に武士が入り、権利がさらに重なっていく。'},
+  {sec:'2. 整理して、お金で（8分）'},
+  {type:'choice', id:'c4', tag:'boss', vid:'k1_6', q:'太閤検地で、重なっていた土地の権利を整理できたのは、何が変わったから？', opts:['天下を統一した政権ができ、全国の土地を直接つかめたから','外国から測る道具が来たから','荘園領主が自分から土地を返したから'], ans:0,
+    hint:'豊臣秀吉は、だれと同じ立場？',
+    naru:'<b>統一政権</b>ができたから。耕す百姓を検地帳に登録し、荘園のしくみが終わる。'},
+  {type:'choice', id:'c9', tag:'think', vid:'k1_6', q:'太閤検地で、田畑を表すのに使ったものさしは？', opts:['とれる米の量（石高）','田畑の広さだけ','持ち主の身分'], ans:0,
+    hint:'「広さ」ではなく…？',
+    naru:'<b>石高</b>で表し、実際に耕す百姓を検地帳に登録した。'},
+  {type:'choice', id:'c5', tag:'think', vid:'k1_7', q:'地租改正（1873年〜）で、税はどう変わった？', opts:['地価の3％を、土地の持ち主がお金で納める','とれた米の半分を、米で納める','税がなくなった'], ans:0,
+    hint:'「米」と「お金」を取りちがえない。',
+    naru:'<b>地価の3％・お金</b>。1877年に2.5％へ引き下げ。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'k1_7', q:'新政府が、税を米からお金に変えたかったのは、なぜ？', opts:['近代国家づくりに、毎年決まった額のお金が必要だったから','米が足りなくなったから','農民が米を食べられるようにするため'], ans:0,
+    hint:'豊作・不作で、米の量は変わる。',
+    naru:'毎年<b>決まった額</b>が必要。国が何を必要としたかで、土地のしくみが変わる。'},
+  {sec:'3. 耕す人が、持つ人へ（7分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'k1_8', q:'農地改革で、小作地の割合はどう変わった？', opts:['46％（1941）→ 9％（1955）','9％ → 46％','変わらない'], ans:0,
+    hint:'小作人に売り渡した。',
+    naru:'耕す人が<b>持つ人</b>になった。いまのしくみはここでできた。'},
+  {type:'order', id:'o1', tag:'boss', vid:'k1_9', q:'古い順に並べよう。', words:['班田収授','墾田永年私財法','太閤検地','地租改正','農地改革'], sep:'→',
+    hint:'国のもの → 自分のもの → 整理 → お金 → 耕す人が持つ。',
+    naru:'古代から戦後まで、<b>土地を串刺し</b>で並べられた！'},
+  {type:'why', q:'なんで？　土地のしくみが変わるとき、いつも共通していたことは？',
+    a:'いつも「<b>国（政権）が何を必要としたか</b>」で変わった。田を増やしたい（墾田永年私財法）、全国をつかみたい（太閤検地）、毎年決まったお金がほしい（地租改正）、民主化して戦争を支えたしくみをなくしたい（農地改革）。'}
+  ]
+});
+LESSONS.push({
+  no: 1502, field: 15, label: '串刺し 第2回', title: '外とのつきあいと、お金', sub: '外の世界の変化が、外交とお金をどう変えたかを説明する', kamoku: '日本史探究',
+  video: NIH_KV(2), videos: {'串刺し2': NIH_KV(2), '串刺し4': NIH_KV(4)},
+  goal: '<b>今日のゴール</b><br>① 外とのつきあい方を、古代から開国まで順に並べられる<br>② 中世に「外国のお金」を使ったわけを説明できる<br>③ 「円」がいつ、なぜできたか言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「串刺し2 日本は外とどう付き合った？」と「串刺し4 お金の歴史」を合わせて扱います。外とのつきあいは、お金も運んできました。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 外交の軸</td><td>串刺し2 p.3〜p.7</td></tr>
+    <tr><td>2. お金はだれのもの</td><td>串刺し4 p.3〜p.7</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="串刺し2">▶ 動画 串刺し2を見る</button> <button class="vbtn" data-vid="all" data-vch="串刺し4">▶ 動画 串刺し4を見る</button>`},
+  {sec:'1. 外交の軸（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k2_3', vch:'串刺し2', q:'遣隋使・遣唐使のころの外交は、何のため？', opts:['強い中国から制度や文化を学ぶため','中国に攻めこむため','ヨーロッパと貿易するため'], ans:0,
+    hint:'唐の制度 → 律令・平城京。',
+    naru:'<b>学ぶ</b>ための外交。894年に遣唐使をやめる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'k2_4', vch:'串刺し2', q:'中世の日宋貿易・日明貿易は、何のため？', opts:['貿易でもうけるため','中国の制度を学ぶため','キリスト教を広めるため'], ans:0,
+    hint:'日明貿易では「勘合」という証明書を使った。',
+    naru:'学ぶ → <b>もうける</b>へ。中国の王朝が変わるたびに、つきあい方も変わる。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'k2_5', vch:'串刺し2', q:'江戸幕府がキリスト教を禁止したのに、オランダとの貿易を続けたのは、なぜ？', opts:['貿易はほしいが、キリスト教は支配のじゃまになるので、切りはなしたかったから','オランダがキリスト教の国ではなかったから','貿易をやめると、法律違反になるから'], ans:0,
+    hint:'貿易と信仰を、別々にあつかう。',
+    naru:'貿易と信仰を<b>切りはなす</b>。だから窓口をしぼって管理した。'},
+  {type:'choice', id:'c4', tag:'think', vid:'k2_6', vch:'串刺し2', q:'江戸時代、朝鮮との窓口になったのは？', opts:['対馬（対馬藩・宗氏）','長崎（長崎奉行）','松前（松前藩）'], ans:0,
+    hint:'長崎＝オランダ・中国、薩摩＝琉球、松前＝アイヌの人々。',
+    naru:'<b>四つの口</b>。「鎖国」でも外とつながっていた。'},
+  {type:'order', id:'o1', tag:'boss', vid:'k2_8', vch:'串刺し2', q:'古い順に並べよう。', words:['遣隋使','遣唐使をやめる','日明貿易（勘合）','キリスト教の禁止','日米修好通商条約'], sep:'→',
+    hint:'学ぶ → もうける → 信仰を切りはなす → 欧米と条約。',
+    naru:'外交の<b>軸</b>が、中国 → 欧米へ移っていった。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'k2_7', vch:'串刺し2', q:'1850年代に日本が開国したのは、外の世界の何が変わったから？', opts:['産業が発達した欧米が、市場や寄港地を求めてアジアへ来たから','中国の王朝が日本に使いを求めたから','オランダが貿易をやめたから'], ans:0,
+    hint:'ペリーはどこの国から来た？　その国は何を求めていた？',
+    naru:'欧米が来て、<b>中国中心の秩序</b>がくずれる → 日本も条約の世界へ。'},
+  {sec:'2. お金はだれのもの（12分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'k4_3', vch:'串刺し4', q:'708年につくられたお金は？', opts:['和同開珎','寛永通宝','宋銭'], ans:0,
+    hint:'武蔵国で自然の銅が見つかったことがきっかけ。',
+    naru:'<b>和同開珎</b>。その前、7世紀後半の富本銭が最初の金属のお金とされる。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'k4_4', vch:'串刺し4', q:'中世の人々が、中国の銭（渡来銭）を使ったのは、なぜ？', opts:['お金を使う暮らしが広がるのに、国がお金をつくらなかったから','日本のお金より中国の銭のほうが安かったから','法律で中国の銭しか使えなかったから'], ans:0,
+    hint:'958年の乾元大宝のあと、朝廷は…？',
+    naru:'国がつくらない → 貿易で入った<b>外国のお金</b>にたよった。外交とお金がつながる！'},
+  {type:'choice', id:'c7', tag:'think', vid:'k4_5', vch:'串刺し4', q:'江戸幕府が「国のお金」（三貨）をつくれたのは、何が変わったから？', opts:['天下を統一した政権ができ、金山・銀山とお金づくりをにぎったから','中国から銭が来なくなったから','円ができたから'], ans:0,
+    hint:'太閤検地と同じ理由。',
+    naru:'<b>統一政権</b>の力。1636年 寛永通宝、1670年 渡来銭の禁止。'},
+  {type:'choice', id:'c8', tag:'think', vid:'k4_6', vch:'串刺し4', q:'1871年の新貨条例で決まったことは？', opts:['単位を「円」にし、十進法にした','金・銀・銭の三貨にした','お金をなくした'], ans:0,
+    hint:'円・銭・厘。',
+    naru:'欧米と貿易する近代国家には、わかりやすい<b>一つのお金</b>が必要だった。'},
+  {type:'why', q:'なんで？　外交とお金の歴史に、共通して見えることは？',
+    a:'どちらも<b>外の世界の変化</b>と<b>国内の政権の強さ</b>で変わった。中国との貿易が銭を運び（宋銭・明銭）、統一政権ができると国のお金がつくられ（三貨）、欧米と向き合うと「円」と条約の世界になった。'}
+  ]
+});
+LESSONS.push({
+  no: 1503, field: 15, label: '串刺し 第3回', title: '政治を動かす力と、信じる心', sub: '権力の移り変わりと、宗教との関わりを説明する', kamoku: '日本史探究',
+  video: NIH_KV(3), videos: {'串刺し3': NIH_KV(3), '串刺し5': NIH_KV(5)},
+  goal: '<b>今日のゴール</b><br>① 政治を動かした人を、古代から戦後まで順に並べられる<br>② それぞれ「何を力にしたか」を言える<br>③ 宗教が「だれのためのもの」だったか、どう変わったか説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「串刺し3 だれが政治を動かした？」と「串刺し5 信じる心」を合わせて扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 政治を動かす力</td><td>串刺し3 p.3〜p.8</td></tr>
+    <tr><td>2. 信じる心</td><td>串刺し5 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="串刺し3">▶ 動画 串刺し3を見る</button> <button class="vbtn" data-vid="all" data-vch="串刺し5">▶ 動画 串刺し5を見る</button>`},
+  {sec:'1. 政治を動かす力（12分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'k3_3', vch:'串刺し3', q:'摂関政治で、藤原氏の力のもとになったのは？', opts:['天皇家との結婚（天皇の母方の親戚になる）','武力','選挙'], ans:0,
+    hint:'摂政・関白になれたのは、天皇の何だったから？',
+    naru:'<b>結婚</b>で天皇の母方の親戚に。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'k3_4', vch:'串刺し3', q:'1086年に院政が始まったのは、何が変わったから？', opts:['藤原氏を母方にもたない天皇があらわれ、天皇家の親が自分で政治をにぎろうとした','武士が上皇になった','藤原氏が上皇になった'], ans:0,
+    hint:'上皇は、天皇家の人（位をゆずった天皇）。',
+    naru:'天皇家の<b>父や祖父</b>（上皇）が動かす。その争いに武士が使われていく。'},
+  {type:'choice', id:'c3', tag:'think', vid:'k3_5', vch:'串刺し3', q:'武家の時代、天皇はどうなっていた？', opts:['将軍に位を与える権威として続いていた','いなくなった','将軍より強い力で政治をしていた'], ans:0,
+    hint:'1192年、頼朝は征夷大将軍に「任じられた」。',
+    naru:'天皇は<b>権威</b>として残る。実際に動かすのは将軍・武家。'},
+  {type:'choice', id:'c7', tag:'think', vid:'k3_6', vch:'串刺し3', q:'1890年に開かれ、選挙で選ばれる衆議院があったものは？', opts:['帝国議会','院','幕府'], ans:0,
+    hint:'近代国家には、憲法と○○が必要。',
+    naru:'<b>帝国議会</b>。力のもとに「選挙」が加わる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'k3_7', vch:'串刺し3', q:'1918年、大臣の多くを政友会員でかため、初の本格的な政党内閣と呼ばれた内閣は？', opts:['原敬内閣','吉田茂内閣','池田勇人内閣'], ans:0,
+    hint:'分野13 大正デモクラシーのころ。',
+    naru:'<b>原敬</b>内閣。戦後は日本国憲法で国民主権へ。'},
+  {type:'order', id:'o1', tag:'boss', vid:'k3_8', vch:'串刺し3', q:'政治を動かした人を、古い順に並べよう。', words:['天皇と貴族（律令）','藤原氏（摂関）','上皇（院政）','将軍（武家）','政党の内閣','選挙で選ぶ国民（国民主権）'], sep:'→',
+    hint:'結婚 → 天皇家の親 → 武力と土地 → 選挙。',
+    naru:'形の上のトップと、<b>実際に動かす人</b>の流れを串刺しにできた！'},
+  {sec:'2. 信じる心（12分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'k5_4', vch:'串刺し5', q:'聖武天皇が国分寺や大仏をつくらせたのは、何のため？', opts:['仏教の力で国を守るため（鎮護国家）','民衆一人ひとりを救うため','キリスト教に対抗するため'], ans:0,
+    hint:'741年 国分寺、743年 大仏をつくる詔、752年 開眼。',
+    naru:'<b>国のため</b>の仏教。国が寺を建て、僧を管理した。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'k5_6', vch:'串刺し5', q:'鎌倉時代に、念仏や禅などの新しい仏教が広まったのは、何が変わったから？', opts:['戦乱や災害の中、武士や民衆も救いを求めたから','国が寺をたくさん建てたから','ヨーロッパから伝わったから'], ans:0,
+    hint:'寺を建てられない人でも、続けやすい教え。',
+    naru:'国のため → 貴族の救い → <b>武士・民衆の救い</b>へ。'},
+  {type:'choice', id:'c6', tag:'think', vid:'k5_8', vch:'串刺し5', q:'江戸時代の寺請制度のねらいは？', opts:['キリシタンでないことを寺が証明し、幕府が人々をつかむ','仏教を外国に広める','寺の数を減らす'], ans:0,
+    hint:'すべての人がどこかの寺の檀家になる。',
+    naru:'寺が<b>支配のしくみ</b>に組みこまれた。'},
+  {type:'order', id:'o2', tag:'boss', vid:'k5_9', vch:'串刺し5', q:'古い順に並べよう。', words:['仏教が伝わる','東大寺の大仏の開眼','平等院ができる','法然・親鸞の念仏の教え','キリスト教の全国での禁止'], sep:'→',
+    hint:'伝来 → 国のため → 貴族の救い → みんなの救い → 取りしまり。',
+    naru:'「だれのための宗教か」で並べられた！'},
+  {type:'why', q:'なんで？　政治と宗教の関わり方は、どう変わってきた？',
+    a:'古代は政治が仏教を<b>使って</b>国を守ろうとし（鎮護国家）、江戸は宗教を<b>取りしまり、支配に組みこんだ</b>（禁教・寺請制度）。戦後の日本国憲法は、<b>信教の自由</b>と<b>政教分離</b>で、国家と宗教を切りはなした。'}
+  ]
+});
+
+Object.assign(VMAP,{n11_2:'p.2 ふり返り「中学で習った、時代の名前」',n11_3:'p.3 見る「時代の名前は、どう付けた？」',n11_4:'p.4 見る「古代・中世・近代は、どこから？」',n11_5:'p.5 かたち「にほんにあてはめると」',n11_6:'p.6 かたち「区切りは、しくみが変わった所」',n11_7:'p.7 かたち「この講座の地図」',n11_8:'p.8 例題',n11_9:'p.9 つまずき注意',n11_10:'p.10 練習',
+n12_3:'p.3 見る「過去を知る手がかり」',n12_4:'p.4 見る「文字と、ものが、ぴったり合う」',n12_5:'p.5 かたち「史料を読む、4つの問い」',n12_6:'p.6 かたち「4つの問いで読んでみる」',n12_7:'p.7 かたち「いくつかの史料を、くらべる」',n12_8:'p.8 例題',n12_9:'p.9 つまずき注意',n12_10:'p.10 練習'});
+LESSONS.push({
+  no: 101, field: 1, label: '分野1 第1回', title: '時代の名前と区切りを説明する', sub: '名前は目じるし、区切りはしくみの変化', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野1 第1章「時代の区切り方」', len:'7分', src:'kiso_n1_01.mp4',yt:'OuCjyxuWmSU'},
+  goal: '<b>今日のゴール</b><br>① 時代の名前の付け方（道具・遺跡／政治の中心地／元号）を見分けられる<br>② 古代・中世・近世・近代が、日本のどの時代にあたるか言える<br>③ 区切りは「しくみが変わった所」と説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野1 第1章 時代の区切り方」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 時代の名前</td><td>p.2 ふり返り・p.3 見る・p.8 例題</td></tr>
+    <tr><td>2. 古代・中世・近世・近代</td><td>p.4 見る・p.5 かたち</td></tr>
+    <tr><td>3. どこで区切る？</td><td>p.6・p.7 かたち・p.9 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>`},
+  {sec:'1. 時代の名前（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n11_2', q:'古い順に並べよう。', words:['縄文','弥生','古墳','奈良','平安','鎌倉','室町','江戸'], sep:'→',
+    hint:'中学で習った順。「古墳」は弥生のあと、「奈良」は都の名前。',
+    naru:'縄文 → 弥生 → 古墳 → 奈良 → 平安 → 鎌倉 → 室町 → 江戸。まずはこの<b>並び</b>が地図になる。'},
+  {type:'choice', id:'c1', tag:'think', vid:'n11_3', q:'「鎌倉・室町・江戸」は、何から付けた名前？', opts:['幕府があった場所（政治の中心地）','その時代の土器','その時代の元号'], ans:0,
+    hint:'鎌倉も江戸も、地名。そこに何があった？',
+    naru:'<b>幕府があった場所</b>。奈良・平安は<b>都</b>の名前。どちらも「政治の中心地」から。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n11_3', q:'「縄文」の名前は、どこから来た？', opts:['縄の文様がついた土器','縄文という地名','縄文という人の名前'], ans:0,
+    hint:'道具・遺跡から付けた名前のなかま。',
+    naru:'<b>縄の文様の土器</b>。弥生は、その土器が見つかった<b>地名</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n11_8', q:'「明治・大正・昭和」は、何から付けた名前？', opts:['元号','都の名前','道具の名前'], ans:0,
+    hint:'平成・令和も同じなかま。',
+    naru:'<b>元号</b>。名前の付け方はバラバラ ＝ 名前は<b>あとの人が付けた目じるし</b>。'},
+  {sec:'2. 古代・中世・近世・近代（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n11_4', q:'「中世」という言葉は、もともとどんな意味？', opts:['古代と、自分たち（ルネサンス）の時代のあいだ','世界の真ん中の時代','いちばん栄えた時代'], ans:0,
+    hint:'ルネサンスの学者は、自分たちを「古代の文化がよみがえった時代」と考えた。',
+    naru:'古代と自分たちの<b>あいだ</b>＝中世。ヨーロッパで生まれた分け方を、日本にもあてはめた。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n11_5', q:'日本で「中世」にあたるのは？', opts:['鎌倉・室町','奈良・平安','安土桃山・江戸'], ans:0,
+    hint:'武士が力をもつ時代。',
+    naru:'中世＝<b>鎌倉・室町</b>（武士が力をもつ）。古代＝古墳〜平安、近世＝安土桃山・江戸。'},
+  {type:'order', id:'o2', tag:'do', vid:'n11_5', q:'古い順に並べよう。', words:['原始','古代','中世','近世','近代・現代'], sep:'→',
+    hint:'「近世」は日本で加えた区切り。江戸時代のこと。',
+    naru:'原始 → 古代 → 中世 → 近世 → 近代・現代。<b>だれが中心か</b>で見ると、むら → 貴族 → 武士 → 統一政権 → 国民。'},
+  {sec:'3. どこで区切る？（8分）'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n11_6', q:'時代の区切りは、どこに置く？', opts:['だれが治める・土地・外とのつながりが大きく変わった所','100年ごとに機械的に','有名な人が生まれた年'], ans:0,
+    hint:'この講座が、どの時代にもなげかける3つの問い。',
+    naru:'<b>しくみが変わった所</b>。例：貴族の政治 → 武士の政権（古代 → 中世）。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n11_9', q:'「ある年に、時代がいっせいに切りかわる」は正しい？', opts:['正しくない。変化はゆっくりで、区切りの年は目じるし','正しい。その年から人びとの暮らしは全部変わる'], ans:0,
+    hint:'区切りの年を決めたのは、だれ？',
+    naru:'変化は<b>ゆっくり</b>。区切りの年は、あとの人が決めた目じるし。'},
+  {type:'order', id:'o3', tag:'boss', vid:'n11_6', q:'「古代 → 中世」の区切りを、原因から結果の順に説明しよう。', words:['武士が力をつける','武士が政権（幕府）をつくる','政治の中心が、貴族から武士へ','ここを「中世」の始まりとする'], sep:'→',
+    hint:'しくみ（だれが治める）が変わった所を、区切りにする。',
+    naru:'武士が力をつけ → 幕府をつくり → 中心が武士へ → だから<b>ここで区切る</b>。区切りの「わけ」が言えた！'},
+  {type:'why', q:'なんで？　同じ「中世」でも、ヨーロッパと日本では始まる時期がちがう。なぜ？',
+    a:'「古代・中世・近代」はヨーロッパの歴史から生まれた分け方を、日本に<b>あてはめた</b>もの。区切りは「しくみが変わった所」なので、しくみが変わる時期が国によってちがえば、区切りもちがう。'}
+  ]
+});
+LESSONS.push({
+  no: 102, field: 1, label: '分野1 第2回', title: '史料を読んで、確かめる', sub: 'だれが・いつ・だれに・なんのため', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第2章', title:'基礎講座 日本史 分野1 第2章「史料を読むとは」', len:'6分', src:'kiso_n1_02.mp4',yt:'yOQeKAjO-Qs'},
+  goal: '<b>今日のゴール</b><br>① 史料には、文字のものと「もの」があると言える<br>② 4つの問い（だれが・いつ・だれに・なんのため）で史料を読める<br>③ いくつかの史料をくらべると、確かさが増すと説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野1 第2章 史料を読むとは」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 史料ってなに？</td><td>p.3 見る・p.8 例題</td></tr>
+    <tr><td>2. 4つの問い</td><td>p.5・p.6 かたち</td></tr>
+    <tr><td>3. くらべて確かめる</td><td>p.4 見る・p.7 かたち・p.9 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 史料ってなに？（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n12_8', q:'次のうち、「史料」と言えないものは？', opts:['今の人が作った歴史ドラマ','古墳から出た刀','平安時代の貴族の日記'], ans:0,
+    hint:'史料＝その時代を知る手がかり。',
+    naru:'ドラマは<b>今の人が作ったお話</b>。刀（もの）や日記（文字）は、その時代の手がかり＝史料。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n12_3', q:'文字のない時代のことを知る、いちばんの手がかりは？', opts:['土器・石器・住まいのあとなどの「もの」','あとの時代の人の想像','中国の皇帝の手紙'], ans:0,
+    hint:'文字がない＝書いた記録はない。',
+    naru:'<b>もの（遺物・遺跡）</b>が手がかり。分野2で、ものから暮らしを読む。'},
+  {sec:'2. 4つの問い（10分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n12_5', q:'史料を読む「4つの問い」を、動画の順に並べよう。', words:['だれが書いた？','いつ書いた？','だれに向けて書いた？','なんのために書いた？'], sep:'→',
+    hint:'だれが → いつ → だれに → なんのため。',
+    naru:'この4つで、書いた人の<b>立場と目的</b>が見えてくる。'},
+  {type:'info', tag:'see', q:'史料：倭王 武の手紙（478年）', html:`
+    『宋書』倭国伝より：倭の王 武が、宋の皇帝に送った手紙。<br>「東は毛人を征すること<b>五十五国</b>、西は衆夷を服すること<b>六十六国</b>」
+    <div class="naru">（わたしの祖先は、東で55、西で66の国を従えた）</div>
+    <div class="small">出典：『宋書』倭国伝（文は「世界史の窓」倭の五王 の解説による）</div>`},
+  {type:'choice', id:'c3', tag:'think', vid:'n12_6', q:'この手紙は、だれに向けて書かれた？', opts:['中国（宋）の皇帝','倭の人びと','朝鮮半島の王'], ans:0,
+    hint:'手紙を送った先は？',
+    naru:'読む相手は<b>宋の皇帝</b>。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n12_6', q:'武がこの手紙を書いた目的から考えると、「55国・66国」という数は？', opts:['高い位をもらうため、力を大きく見せているかもしれない','皇帝に出す手紙なので、必ず正確','数が多すぎるので、まったくのうそ'], ans:0,
+    hint:'目的は、高い称号をもらうこと。自分をどう見せたい？',
+    naru:'目的が「位をもらう」なら、<b>大きく見せている</b>かもしれない。だから<b>ほかの史料とくらべる</b>。'},
+  {sec:'3. くらべて確かめる（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n12_4', q:'『後漢書』の「57年、奴国の王が皇帝から印を受けた」という記事。これと合う「もの」は？', opts:['志賀島で見つかった金印','稲荷山古墳の鉄剣','三内丸山遺跡の柱の穴'], ans:0,
+    hint:'印に刻まれた文字は「漢委奴国王」。',
+    naru:'<b>金印</b>（1784年、志賀島）。文字の史料と、ものが<b>ぴったり合う</b> → 確かさが増す。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n12_7', q:'2つの史料の内容が、食いちがっていた。どうする？', opts:['なぜちがうのか（立場・目的・書いた時期）を考える','新しいほうを正しいと決める','どちらも使わない'], ans:0,
+    hint:'4つの問いが、ここで役に立つ。',
+    naru:'食いちがいは、<b>なぜ？</b>を考えるチャンス。立場・目的・時期がヒント。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n12_3', q:'絵巻・屏風・古い地図は、史料のどの種類？', opts:['絵・地図など','文字の史料（文献）','もの（遺物・遺跡）'], ans:0,
+    hint:'動画 p.3 の表の3つめ。',
+    naru:'<b>絵・地図など</b>も史料。文字・もの・絵や地図、の3種類。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n12_4', q:'金印が見つかったのは、いつ・どこ？', opts:['1784年・福岡の志賀島','57年・中国の都','1949年・群馬の岩宿'], ans:0,
+    hint:'江戸時代に、博多湾の島で。',
+    naru:'<b>1784年、志賀島</b>（福岡市の解説による）。発見のいきさつには、いまも議論がある。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n12_7', q:'史料から歴史を説明する手順を、順に並べよう。', words:['史料を見つける','4つの問いで読む','ほかの史料とくらべる','確かめられたことで説明する'], sep:'→',
+    hint:'読む → くらべる → 説明する。',
+    naru:'見つける → 読む → くらべる → 説明する。歴史は<b>史料をもとにした説明</b>。'},
+  {type:'why', q:'なんで？　「歴史書に書いてある」のに、そのまま事実とは言えないのは、なぜ？',
+    a:'歴史書にも<b>書いた人</b>がいて、その人の<b>立場と目的</b>がある。たとえば、倭のことを書いた『魏志』倭人伝は中国の歴史書なので、中国から見た倭が書かれている。だから、ほかの史料や「もの」とくらべて確かめる。'}
+  ]
+});
+
+Object.assign(VMAP,{n101_2:'p.2 ふり返り「幕府の収入は年貢米」',n101_3:'p.3 見る「幕府のお金が苦しくなる」',n101_4:'p.4 かたち「享保の改革」',n101_5:'p.5 かたち「田沼の政治」',n101_6:'p.6 かたち「寛政の改革」',n101_7:'p.7 かたち「3つの政治をくらべる」',n101_8:'p.8 例題',n101_9:'p.9 つまずき注意',
+n102_3:'p.3 見る「そのころ、世界では」',n102_4:'p.4 見る「北から、南から、船が来る」',n102_5:'p.5 かたち「守りを固め、批判はおさえる」',n102_6:'p.6 かたち「アヘン戦争の衝撃」',n102_7:'p.7 例題',n102_8:'p.8 つまずき注意',
+n103_3:'p.3 見る「天保の飢饉と、大坂の反乱」',n103_4:'p.4 かたち「天保の改革」',n103_5:'p.5 かたち「上知令で、つまずく」',n103_6:'p.6 かたち「藩は、立て直しに成功した」',n103_7:'p.7 例題',n103_8:'p.8 つまずき注意',
+n104_3:'p.3 見る「化政文化」',n104_4:'p.4 かたち「蘭学」',n104_5:'p.5 かたち「国学」',n104_6:'p.6 かたち「学問が、次の時代を準備する」',n104_7:'p.7 例題',n104_8:'p.8 つまずき注意'});
+LESSONS.push({
+  no: 1001, field: 10, label: '分野10 第1回', title: 'こめか、商業か　ゆれる幕府の立て直し', sub: '享保・田沼・寛政・天保の改革と雄藩を、原因 → 結果で説明する', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野10 第1章「享保・田沼・寛政の改革」', len:'約8分', src:'kiso_n10_01.mp4',yt:'4FTkp_hfLcw'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 日本史 分野10 第3章「天保の改革と雄藩」', len:'約8分', src:'kiso_n10_03.mp4',yt:'z2SxphjLyrw'}},
+  goal: '<b>今日のゴール</b><br>① 年貢米にたよる幕府のお金が、苦しくなったわけを言える<br>② 享保・田沼・寛政・天保の改革の「お金のもと」のちがいを言える<br>③ 天保の改革の失敗と、雄藩の成功を、くらべて説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野10 第1章 享保・田沼・寛政の改革」と「第3章 天保の改革と雄藩」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 幕府のお金のなやみ</td><td>第1章 p.2・p.3</td></tr>
+    <tr><td>2. 3つの改革</td><td>第1章 p.4〜p.9</td></tr>
+    <tr><td>3. 天保の改革と雄藩</td><td>第3章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る（約8分）</button>`},
+  {sec:'1. 幕府のお金のなやみ（5分）'},
+  {type:'info', tag:'see', q:'幕府のお金のしくみ', html:`
+    幕府や藩の収入は、農民から取る<b>年貢米</b>。米を<b>売ってお金にかえ</b>、武士の給料などにあてる。
+    <div class="naru">収入は「米」、暮らしは「お金」。ここにずれがある。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'n101_3', q:'米がたくさんとれて、米の値段が下がった。幕府の収入はどうなる？', opts:['米を売って得るお金が減る','お金がふえる','変わらない'], ans:0,
+    hint:'幕府は、米を売ってお金にかえている。',
+    naru:'米の値段が下がると、<b>売って得るお金が減る</b>。豊作でも、幕府は苦しくなることがある。'},
+  {sec:'2. 3つの改革（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n101_4', q:'徳川吉宗の「上げ米」は、どんな決まり？', opts:['大名に1万石につき100石の米を出させ、かわりに江戸にいる期間を半年にする','大名に米を配る','米の売り買いを禁止する'], ans:0,
+    hint:'「上げる」＝幕府に差し出す。かわりに、参勤交代が…？',
+    naru:'1万石につき100石。かわりに<b>参勤交代で江戸にいる期間を半年</b>に。吉宗の答えは「米で立て直す」。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n101_5', q:'田沼意次は、どこからお金を取ろうとした？', opts:['商業（株仲間・長崎貿易）','年貢米をふやすことだけ','大名からの借金'], ans:0,
+    hint:'商人に何をつくらせた？',
+    naru:'商人に<b>株仲間</b>をつくらせ営業の特権を与え、長崎貿易で<b>俵物</b>を輸出。米ではなく<b>商業</b>に目を向けた新しい発想。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n101_6', q:'松平定信が老中になる前、天明の飢饉のなかで江戸でも起きたことは？', opts:['打ちこわし','ペリーの来航','大塩平八郎の乱'], ans:0,
+    hint:'天明の飢饉のさなか、江戸で何が起きた？',
+    naru:'江戸でも<b>打ちこわし</b>。1787年に老中となった定信は、米をたくわえさせ、農村を立て直そうとした。'},
+  {type:'order', id:'o1', tag:'do', vid:'n101_8', q:'原因から結果の順に並べよう。', words:['田沼が商業の力を使う','天明の飢饉と打ちこわし','田沼が老中をやめさせられる','松平定信が米をたくわえさせる'], sep:'→',
+    hint:'飢饉で社会が不安に → 政治が変わる → 次の人は「飢饉にそなえる」。',
+    naru:'商業 → 飢饉・打ちこわし → 失脚 → 米と農村へ。<b>ふりこのようにゆれる</b>。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n101_7', q:'3つの改革（享保・田沼・寛政）で、ずっと変わらなかったことは？', opts:['幕府の収入が年貢米にたよるしくみ','老中がだれか','江戸が中心の都市であること（これは関係ない）'], ans:0,
+    hint:'米 → 商業 → 米。ゆれても、もとになっているのは？',
+    naru:'改革がゆれても、<b>米にたよるしくみ</b>は変わらない。だから改革はくり返される。'},
+  {sec:'3. 天保の改革と雄藩（10分）'},
+  {type:'order', id:'o2', tag:'do', vid:'n103_7', q:'原因から結果の順に並べよう。', words:['天保の飢饉','大塩平八郎の乱','水野忠邦が改革を始める','上知令を出す','忠邦が老中をやめる'], sep:'→',
+    hint:'飢饉 → 反乱 → 立て直し → 強い反対。',
+    naru:'飢饉 → 反乱 → 改革 → 上知令に強い反対 → 失脚。<b>幕府の力の弱さ</b>が見えた。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n103_4', q:'天保の改革は、どのくらい続いた？', opts:['2年余りで終わった','30年以上続いた','明治維新まで続いた'], ans:0,
+    hint:'つまずき注意を思い出そう。',
+    naru:'上知令への強い反対の中で水野忠邦が失脚し、改革は<b>2年余り</b>で終わった。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n103_5', q:'上知令に強い反対が起こり、水野忠邦が失脚したことから分かることは？', opts:['幕府が、自分の命令を最後まで通せないほど弱っていた','幕府の力がとても強かった','大名が幕府をたおした'], ans:0,
+    hint:'幕府は、自分の命令を通せた？',
+    naru:'強い反対で<b>改革はつまずいた</b>。幕府の力の弱さがはっきりした。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n103_6', q:'「雄藩」とは、どんな藩？', opts:['改革に成功し、お金と洋式の軍事力で力をつけた藩','いちばん面積の大きい藩','幕府がつくった新しい藩'], ans:0,
+    hint:'薩摩の調所広郷、肥前の反射炉…。',
+    naru:'<b>改革に成功して力をつけた藩</b>（薩摩・長州・肥前など）。大きさではない。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n103_6', q:'肥前藩（佐賀）が、大砲を鋳造するためにつくったものは？', opts:['反射炉','蒸気機関車','銀行'], ans:0,
+    hint:'鉄をとかす、特別な炉。',
+    naru:'<b>反射炉</b>で大砲を鋳造。雄藩は<b>洋式の軍事力</b>まで身につけた。'},
+  {type:'why', q:'なんで？　幕府は改革に失敗したのに、薩摩や長州は立て直しに成功したのはなぜ？',
+    a:'幕府は、全国の米の年貢にたより、上知令のように新しいことをしようとすると反対にあった。藩は、借金を整理し、特産品の専売や商業（薩摩の砂糖の専売、長州の越荷方）で、<b>商業からお金をかせぐしくみ</b>をつくった。くわしくは基礎講座 分野10 第3章で。'}
+  ]
+});
+LESSONS.push({
+  no: 1002, field: 10, label: '分野10 第2回', title: '外国船と、新しい学問', sub: '打ち払いから薪水給与へ、そして蘭学・国学が育つ', kamoku: '日本史探究',
+  video: {ch:'第2章', title:'基礎講座 日本史 分野10 第2章「外国船の接近」', len:'約7分', src:'kiso_n10_02.mp4',yt:'sKUqFoS7b2E'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 日本史 分野10 第4章「化政文化と新しい学問」', len:'約7分', src:'kiso_n10_04.mp4',yt:'reKkohQqcDw'}},
+  goal: '<b>今日のゴール</b><br>① 外国船が日本に来たわけを、世界の動きで言える<br>② 打ち払いから薪水給与へ、方針が変わったわけを説明できる<br>③ 蘭学・国学が、幕末の動きとどうつながるかを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野10 第2章 外国船の接近」と「第4章 化政文化と新しい学問」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 外国船が来る</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>2. 方針が変わる</td><td>第2章 p.6〜p.8</td></tr>
+    <tr><td>3. 新しい学問</td><td>第4章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る（約7分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約7分）</button>`},
+  {sec:'1. 外国船が来る（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n102_3', q:'イギリスが、アジアに市場を求めた大きなわけは？', opts:['産業革命で工業が進み、製品を売る先がほしかった','食べ物が足りなかった','日本の文化を学びたかった'], ans:0,
+    hint:'機械で、ものを大量につくるようになると…？',
+    naru:'<b>産業革命</b>で製品がふえ、<b>売る市場</b>が必要に。日本の近くの海は、アジアへ広がる道の上にあった。'},
+  {type:'order', id:'o1', tag:'do', vid:'n102_4', q:'年の順に並べよう。', words:['ラクスマンが根室に来る（1792）','レザノフが長崎に来る（1804）','フェートン号事件（1808）','異国船打払令（1825）','モリソン号事件（1837）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'北からロシア、南からイギリス・アメリカ。幕府は<b>打ち払い</b>で答えた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n102_5', q:'モリソン号への砲撃を批判して、1839年に処罰された蘭学者は？', opts:['渡辺崋山・高野長英','杉田玄白・前野良沢','本居宣長'], ans:0,
+    hint:'この事件を「蛮社の獄」という。',
+    naru:'<b>渡辺崋山・高野長英</b>。幕府は、外国について考える声をおさえた。'},
+  {sec:'2. 方針が変わる（7分）'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n102_6', q:'1842年、幕府が打ち払いをやめて薪水給与令を出した、いちばん大きなきっかけは？', opts:['アヘン戦争で、アジアの大国の清がイギリスに負けた','ペリーが来た','外国船が来なくなった'], ans:0,
+    hint:'となりの大国に、何が起きた？',
+    naru:'清が負けた知らせ。打ち払えば戦争の口実になり、<b>清と同じ目にあうかもしれない</b>。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n102_7', q:'原因から結果の順に並べよう。', words:['ロシア・イギリスの船が近づく','異国船打払令を出す','アヘン戦争で清が負ける','薪水給与令を出す'], sep:'→',
+    hint:'方針を変えたのは、となりの大国の敗北という知らせ。',
+    naru:'近づく → 打ち払い → 清の敗北 → 薪水給与。<b>世界の動きで方針が変わった</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n102_8', q:'薪水給与令について、正しいのは？', opts:['船にまき・水・食料を与えて帰すだけで、貿易は認めていない','これで日本は開国した','新しい港を5つ開いた'], ans:0,
+    hint:'つまずき注意。「薪水給与令＝開国」ではない。',
+    naru:'助けて<b>帰すだけ</b>。開国（貿易）は、分野11で見る通商条約（1858年）から。'},
+  {sec:'3. 新しい学問（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n104_3', q:'化政文化の中心となった都市と、にない手は？', opts:['江戸・ふつうの町人','京都・大坂（上方）・豊かな町人','長崎・オランダ人'], ans:0,
+    hint:'元禄文化は上方。化政文化は…？',
+    naru:'中心は<b>江戸</b>、にない手は江戸の<b>ふつうの町人</b>。浮世絵・旅の読み物・寺子屋。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n104_4', q:'「蘭学」とは？', opts:['オランダ語を通じて西洋の学問（医学・天文学など）を学ぶこと','オランダの芸術を楽しむこと','日本の古い書物を研究すること'], ans:0,
+    hint:'1774年の『解体新書』は、オランダ語の何の本を訳した？',
+    naru:'オランダ語で<b>西洋の学問</b>を学ぶ。『解体新書』（1774年）が大きなきっかけ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n104_5', q:'本居宣長が『古事記伝』を書いた学問は？', opts:['国学','蘭学','朱子学'], ans:0,
+    hint:'日本の古い書物から、日本人の古い考え方を明らかにする学問。',
+    naru:'<b>国学</b>。日本の古い姿を重んじ、<b>尊王</b>の考えにつながる。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'n104_6', q:'蘭学を学んだ人が、幕末に考えるようになったことは？', opts:['外国の強さを知り、海の守りや開国を考える','外国を何も知らずに打ち払う','学問をやめる'], ans:0,
+    hint:'蘭学 → 外国を知る → …？',
+    naru:'蘭学 → <b>海の守り・開国</b>、国学 → <b>尊王</b>。学問が次の時代を準備した。'},
+  {type:'why', q:'なんで？　1853年にペリーが来たとき、蘭学を学んだ人と国学を学んだ人は、同じ意見だったと思う？',
+    a:'同じとは限らない。蘭学を学んだ人は外国の強さを知り「開国して学ぶべき」と考えやすく、国学の流れの人は天皇を尊び「外国を追い払え（尊王攘夷）」と考えやすかった。この意見のちがいが、幕末の争いになる。くわしくは基礎講座 分野11 第1章・第2章で。'}
+  ]
+});
+
+Object.assign(VMAP,{n111_2:'p.2 ふり返り「打ち払いから、薪水給与へ」',n111_3:'p.3 見る「そのころ、世界では」',n111_4:'p.4 見る「ペリー来航から、貿易の始まりまで」',n111_5:'p.5 かたち「和親条約と通商条約のちがい」',n111_6:'p.6 かたち「貿易が始まると、暮らしは？」',n111_7:'p.7 例題',n111_8:'p.8 つまずき注意',
+n112_3:'p.3 見る「そのころ、世界の国々は」',n112_4:'p.4 見る「安政の大獄から、大政奉還まで」',n112_5:'p.5 かたち「攘夷から、倒幕へ」',n112_6:'p.6 かたち「なぜ、薩摩と長州が手を結んだ？」',n112_7:'p.7 かたち「大政奉還から戊辰戦争へ」',n112_8:'p.8 例題',n112_9:'p.9 つまずき注意',
+n113_3:'p.3 見る「そのころ、欧米の国々は」',n113_4:'p.4 見る「新しい国づくりの順番」',n113_5:'p.5 かたち「版籍奉還から、廃藩置県へ」',n113_6:'p.6 かたち「地租改正」',n113_7:'p.7 かたち「徴兵令」',n113_8:'p.8 かたち「3つの改革をまとめる」',n113_9:'p.9 例題',n113_10:'p.10 つまずき注意',
+n114_3:'p.3 見る「そのころ、世界では」',n114_4:'p.4 見る「建白書から、帝国議会まで」',n114_5:'p.5 かたち「武力から、ことばへ」',n114_6:'p.6 かたち「大日本帝国憲法のしくみ」',n114_7:'p.7 かたち「だれが選挙できた？」',n114_8:'p.8 例題',n114_9:'p.9 つまずき注意'});
+LESSONS.push({
+  no: 1101, field: 11, label: '分野11 第1回', title: '開国から、幕府がほろびるまで', sub: '条約・貿易・攘夷・倒幕を、原因 → 結果でつなぐ', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野11 第1章「結び付く世界と開国」', len:'約8分', src:'kiso_n11_01.mp4',yt:'n92I25oQ0hQ'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 日本史 分野11 第2章「幕府の滅亡」', len:'約8分', src:'kiso_n11_02.mp4',yt:'8n2_cI9-sfo'}},
+  goal: '<b>今日のゴール</b><br>① 和親条約と通商条約のちがいを言える<br>② 貿易が始まって暮らしがどう変わり、攘夷の声が高まったかを説明できる<br>③ 攘夷から倒幕へ、そして幕府がほろびるまでを順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野11 第1章 結び付く世界と開国」と「第2章 幕府の滅亡」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 開国と2つの条約</td><td>第1章 p.3〜p.5</td></tr>
+    <tr><td>2. 貿易と暮らし</td><td>第1章 p.6〜p.8</td></tr>
+    <tr><td>3. 攘夷から倒幕へ</td><td>第2章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約8分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る（約8分）</button>`},
+  {sec:'1. 開国と2つの条約（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n111_3', q:'アメリカが日本に港を開かせたかった大きなわけは？', opts:['清との貿易の航路で、蒸気船が石炭を積む港がほしかった','日本の米を買いたかった','日本を植民地にするため、すぐに軍隊を送った'], ans:0,
+    hint:'太平洋の、どこへ行く途中？',
+    naru:'太平洋を渡る清との貿易の航路で、蒸気船が<b>石炭を積む港</b>がほしかった。世界が船と貿易で結び付いていく。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n111_5', q:'日米和親条約（1854年）で決まったことは？', opts:['下田・箱館を開き、船に燃料・水・食料を与える','横浜で貿易を始める','領事裁判権を認める'], ans:0,
+    hint:'「和親」＝仲良くする。貿易はまだ。',
+    naru:'下田・箱館を開き、船を助ける。<b>貿易は通商条約（1858年）から</b>。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n111_5', q:'日米修好通商条約の「領事裁判権を認める」とは、どういうこと？', opts:['日本で罪をおかした外国人を、日本の法で裁けない','日本人が外国で裁判をする','関税を日本が自由に決める'], ans:0,
+    hint:'裁判をするのは、外国の領事。',
+    naru:'外国人を<b>日本の法で裁けない</b>。さらに<b>関税自主権もない</b>。のちに明治政府が直していく。'},
+  {type:'choice', id:'c3b', tag:'think', vid:'n111_4', q:'1858年、天皇の許しのないまま日米修好通商条約を結んだのは？', opts:['大老 井伊直弼','老中 水野忠邦','15代将軍 徳川慶喜'], ans:0,
+    hint:'このあと、安政の大獄・桜田門外の変へ。',
+    naru:'<b>井伊直弼</b>。天皇の許しなしに結んだことが、尊王攘夷の人々の怒りを呼ぶ。'},
+  {sec:'2. 貿易と暮らし（7分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n111_6', q:'貿易が始まって、日本からの輸出の第1位になった品物は？', opts:['生糸','綿織物','鉄砲'], ans:0,
+    hint:'輸入は、機械でつくった綿織物・毛織物。',
+    naru:'<b>生糸</b>。横浜港では、このあと長いあいだ輸出の第1位が続く。'},
+  {type:'order', id:'o1', tag:'do', vid:'n111_7', q:'原因から結果の順に並べよう。', words:['日米修好通商条約を結ぶ','貿易が始まり、生糸がたくさん売れる','物価が上がる','「外国を追い払え」の声が高まる'], sep:'→',
+    hint:'条約 → 貿易 → 暮らし → 人々の気持ち。',
+    naru:'世界の動きが、<b>暮らしにまで届き</b>、攘夷の声になった。'},
+  {sec:'3. 攘夷から倒幕へ（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n112_4', q:'1860年、条約を結んだ大老 井伊直弼が殺された事件は？', opts:['桜田門外の変','安政の大獄','大塩平八郎の乱'], ans:0,
+    hint:'江戸城の、ある門の外で。',
+    naru:'<b>桜田門外の変</b>。幕府の力は大きくゆらいだ。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n112_5', q:'薩摩・長州が「攘夷」から「倒幕」へと目標を変えたのは、なぜ？', opts:['外国と戦って力の差を知り、攘夷は無理だと分かったから','幕府が攘夷を成功させたから','外国が日本から引きあげたから'], ans:0,
+    hint:'薩英戦争（1863年）、4か国艦隊の下関砲撃（1864年）。',
+    naru:'力の差を知り、<b>外国から学んで強い国を</b>。そのために幕府をたおす。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n112_8', q:'原因から結果の順に並べよう。', words:['尊王攘夷の運動が高まる','外国と戦い、力の差を知る','薩長同盟','大政奉還','王政復古の大号令'], sep:'→',
+    hint:'「攘夷は無理」が曲がり角。',
+    naru:'攘夷 → 力の差 → 同盟 → 大政奉還 → 王政復古。<b>つながりで説明できた！</b>'},
+  {type:'choice', id:'c7', tag:'think', vid:'n112_9', q:'大政奉還（1867年）のあと、正しいのは？', opts:['王政復古の大号令が出され、1868年から戊辰戦争が起こった','戦いはなく、すぐに明治時代が平和に始まった','幕府がふたたび政権をとった'], ans:0,
+    hint:'つまずき注意。「大政奉還＝戦いなし」ではない。',
+    naru:'王政復古 → <b>戊辰戦争</b>（1868〜69年）。1869年、箱館の五稜郭の降伏で終わる。'},
+  {type:'why', q:'なんで？　攘夷をさけんでいた人たちが、明治になると外国の技術や制度を進んで取り入れたのは、なぜ？',
+    a:'外国と戦って、軍艦や大砲の力の差を思い知ったから。追い払えないなら、外国から学び、同じくらい強い国をつくるしかない。だから新政府は、欧米の国のしくみを手本に国づくりを進める。くわしくは基礎講座 分野11 第3章で。'}
+  ]
+});
+LESSONS.push({
+  no: 1102, field: 11, label: '分野11 第2回', title: '明治維新から、憲法と議会へ', sub: '土地・お金・人を国がにぎり、憲法と議会をつくるまで', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野11 第3章「明治維新」', len:'約9分', src:'kiso_n11_03.mp4',yt:'jtdhv5hGsz8'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 日本史 分野11 第4章「立憲国家への道」', len:'約8分', src:'kiso_n11_04.mp4',yt:'J0BCGhUwIMA'}},
+  goal: '<b>今日のゴール</b><br>① 廃藩置県・地租改正・徴兵令で、何が変わったかを言える<br>② 江戸時代のしくみとくらべて説明できる<br>③ 建白書から帝国議会までを、順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野11 第3章 明治維新」と「第4章 立憲国家への道」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 藩をなくす</td><td>第3章 p.3〜p.5</td></tr>
+    <tr><td>2. お金と兵</td><td>第3章 p.6〜p.10</td></tr>
+    <tr><td>3. 憲法と議会</td><td>第4章 p.3〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る（約9分）</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る（約8分）</button>`},
+  {sec:'1. 藩をなくす（7分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n113_9', q:'年の順に並べよう。', words:['五箇条の誓文（1868）','版籍奉還（1869）','廃藩置県（1871）','徴兵令・地租改正（1873）'], sep:'→',
+    hint:'年が書いてある。藩をなくしてから、全国いっせいに税と兵を変える。',
+    naru:'<b>順番には意味がある</b>。藩をなくしたから、全国で同じ税・同じ兵のしくみにできた。'},
+  {type:'choice', id:'c1', tag:'think', vid:'n113_5', q:'版籍奉還（1869年）のあと、藩はどうなっていた？', opts:['もとの大名が知藩事として、そのままおさめていた','藩はすべてなくなっていた','外国の領地になった'], ans:0,
+    hint:'つまずき注意。藩をなくしたのは何年の何？',
+    naru:'実際は<b>あまり変わらない</b>。藩をなくしたのは<b>廃藩置県</b>（1871年）。'},
+  {sec:'2. お金と兵（8分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n113_6', q:'地租改正（1873年〜）で、税はどう変わった？', opts:['米で納める年貢 → 地価の3%をお金で納める','お金 → 米で納める','税がなくなった'], ans:0,
+    hint:'分野10の「米にたよるしくみ」を変えた。',
+    naru:'<b>米 → お金</b>、収穫ではなく<b>地価の3%</b>。国の収入が安定した。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n113_6', q:'地租改正で、国にとって何がよくなった？', opts:['豊作・不作に左右されず、収入が安定した','農民の負担が大きく軽くなった','米がたくさんとれるようになった'], ans:0,
+    hint:'地価は、毎年の収穫で変わらない。',
+    naru:'国の収入が<b>安定</b>。でも農民の負担は軽くならず、1877年に2.5%へ下げられた。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n113_7', q:'徴兵令（1873年）で、兵になるのはだれになった？', opts:['20歳以上の男子（身分に関係なく）','武士だけ','希望した人だけ'], ans:0,
+    hint:'「国民皆兵」。',
+    naru:'<b>20歳以上の男子</b>に、3年の兵役。武士だけが戦う時代は終わった。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n113_8', q:'廃藩置県・地租改正・徴兵令に共通する、いちばん大きな変化は？', opts:['政府が土地・お金・人を直接にぎる、一つの国になった','藩の力が強くなった','江戸時代のしくみにもどった'], ans:0,
+    hint:'国が直接、何をにぎったか。',
+    naru:'ばらばらの国 → <b>政府が直接おさめる一つの国</b>。手本は欧米の国民国家。'},
+  {sec:'3. 憲法と議会（10分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n114_8', q:'原因から結果の順に並べよう。', words:['民撰議院設立建白書','西南戦争','国会開設の勅諭','大日本帝国憲法の発布','第1回帝国議会'], sep:'→',
+    hint:'「議会を」の声 → 武力は無理 → ことばの運動 → 約束 → 憲法 → 議会。',
+    naru:'1874 → 1877 → 1881 → 1889 → 1890。<b>一本の流れでつながった！</b>'},
+  {type:'choice', id:'c6', tag:'think', vid:'n114_5', q:'西南戦争（1877年）のあと、政府を変えようとする人たちはどうした？', opts:['演説会・新聞などの「ことば」で国会開設を求めた（自由民権運動）','もう一度、大きな武力反乱を起こした','政治に関わるのをやめた'], ans:0,
+    hint:'徴兵の軍隊が勝った。武力では無理。',
+    naru:'武力から<b>ことば</b>へ。自由民権運動が広がり、政府も憲法と国会をつくる方向へ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n114_6', q:'大日本帝国憲法（1889年）について、正しいのは？', opts:['天皇が国民に与える形の憲法（欽定憲法）で、主権は天皇','国民の代表がつくった憲法','議会は衆議院だけ'], ans:0,
+    hint:'つまずき注意。だれがつくった？',
+    naru:'<b>欽定憲法・天皇主権</b>。議会は貴族院と衆議院。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n114_7', q:'1890年の第1回の選挙で、選挙権をもっていたのは人口のおよそ何%？', opts:['約1.1%','約50%','約25%'], ans:0,
+    hint:'直接国税15円以上を納める、25歳以上の男子だけ。',
+    naru:'<b>約1.1%</b>。政治に加わる入り口はできたが、まだごく一部。'},
+  {type:'why', q:'なんで？　政府は、なぜ憲法と議会をつくることを急いだ？',
+    a:'自由民権運動の求めに答えるためだけでなく、欧米の国々に「憲法と議会のある国」として認めさせ、不平等な条約（領事裁判権・関税自主権がない）を直すためでもあった。条約改正の話は、基礎講座 分野12 第1章で。'}
+  ]
+});
+
+Object.assign(VMAP,{n121_4:'p.4 かたち「何が不平等だったのか」',n121_5:'p.5 見る「うまくいかない交渉」',n121_6:'p.6 かたち「なぜ進まなかった？」',n121_7:'p.7 かたち「1894年」',n121_8:'p.8 かたち「1911年」',n121_10:'p.10 つまずき注意',
+n122_3:'p.3 見る「そのころ、東アジアでは」',n122_4:'p.4 見る「日清戦争と下関条約」',n122_5:'p.5 かたち「三国干渉」',n122_6:'p.6 見る「日露戦争へ」',n122_7:'p.7 かたち「勝ったのに、なぜ怒った？」',n122_8:'p.8 かたち「2つの戦争をくらべる」',n122_9:'p.9 例題',n122_10:'p.10 つまずき注意',
+n123_4:'p.4 見る「富岡製糸場」',n123_5:'p.5 かたち「最初は糸の産業革命」',n123_6:'p.6 かたち「八幡製鉄所」',n123_7:'p.7 かたち「工場で働く人と、工場法」',n123_8:'p.8 かたち「足尾銅山鉱毒事件」',n123_9:'p.9 例題',n123_10:'p.10 つまずき注意'});
+LESSONS.push({
+  no: 1201, field: 12, label: '分野12 第1回', title: '対等な国をめざして', sub: '条約改正から日清・日露戦争へ、つながりで説明する', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野12 第1章「条約改正」', len:'約8分', src:'kiso_n12_01.mp4',yt:'nKFqg814fnE'},
+  videos: {'第1章': {ch:'第1章', title:'基礎講座 日本史 分野12 第1章「条約改正」', len:'約8分', src:'kiso_n12_01.mp4',yt:'nKFqg814fnE'},
+           '第2章': {ch:'第2章', title:'基礎講座 日本史 分野12 第2章「日清戦争・日露戦争」', len:'約8分', src:'kiso_n12_02.mp4',yt:'ntHJ1LT3-eM'}},
+  goal: '<b>今日のゴール</b><br>① 不平等条約の2つの問題を言える<br>② 改正が進んだわけを、世界の動きとあわせて説明できる<br>③ 日清戦争から日露戦争までを、原因 → 結果の順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野12 第1章 条約改正」「第2章 日清戦争・日露戦争」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 何が不平等？</td><td>第1章 p.4</td></tr>
+    <tr><td>2. 改正までの道のり</td><td>第1章 p.5〜p.8・p.10</td></tr>
+    <tr><td>3. 日清戦争と三国干渉</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>4. 日露戦争と国民の怒り</td><td>第2章 p.6〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 何が不平等？（5分）'},
+  {type:'info', tag:'see', q:'幕末に結んだ通商条約の、2つの問題', html:`
+    <b>領事裁判権</b>を認める：日本で罪をおかした外国人を、その国の領事が裁く。<br>
+    <b>関税自主権</b>がない：輸入品にかける税（関税）を、日本だけで決められない。
+    <div class="naru">取り戻したいもの ＝ ① 裁く力　② 税を決める力</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'n121_4', vch:'第1章', q:'「関税自主権がない」と、どんなことに困る？', opts:['安い外国製品から国内の産業を守りにくい','外国人を日本の法律で裁けない','外国に行けない'], ans:0,
+    hint:'関税＝輸入品にかける税。自分で高くできないと…？',
+    naru:'税を自分で決められないので、<b>国内の産業を守りにくく</b>、税収も増やせない。外国人を裁けないのは<b>領事裁判権</b>のほう。'},
+  {sec:'2. 改正までの道のり（8分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n121_5', vch:'第1章', q:'井上馨や大隈重信の交渉が、国内で強く反対されたのはなぜ？', opts:['改正の条件に「外国人の裁判官を置く」があったから','条約改正をやめようとしたから','鹿鳴館を取りこわしたから'], ans:0,
+    hint:'「それでは対等でない」と世論が怒った条件は？',
+    naru:'外国人の裁判官を置く条件は、<b>対等とはいえない</b>。外の列強と内の世論の<b>板ばさみ</b>だった。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n121_7', vch:'第1章', q:'1894年、イギリスが条約改正に応じたのは、世界のどんな動きがあったから？', opts:['ロシアがシベリア鉄道を造り、東アジアへの進出をイギリスが警戒したから','イギリスが日本の植民地になったから','鹿鳴館の舞踏会がイギリスで評判になったから'], ans:0,
+    hint:'1891年、ロシアが造り始めたものは？',
+    naru:'ロシアを警戒する<b>イギリス</b>が日本に好意的に → 日英通商航海条約。<b>世界の動き</b>が改正を後押しした。'},
+  {type:'order', id:'o1', tag:'do', vid:'n121_8', vch:'第1章', q:'起こった順に並べよう。', words:['不平等な通商条約を結ぶ（幕末）','井上馨の交渉が中止になる','憲法を定め、議会を開く','領事裁判権の撤廃（陸奥宗光）','関税自主権の完全回復（小村寿太郎）'], sep:'→',
+    hint:'裁く力（1894年）と、税を決める力（1911年）。どちらが先？',
+    naru:'しくみが整い、世界の関係が変わって改正が進んだ。開国からおよそ<b>半世紀</b>。'},
+  {sec:'3. 日清戦争と三国干渉（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n122_3', vch:'第2章', q:'日清戦争は、日本と清が何をめぐって争った戦争？', opts:['朝鮮への影響力','台湾の鉄道','ロシアとの貿易'], ans:0,
+    hint:'戦いが始まった場所は？ 甲午農民戦争が起こった国は？',
+    naru:'朝鮮は清を宗主国としてきた。日本は朝鮮への<b>影響力</b>を強めようとして、清とぶつかった。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n122_5', vch:'第2章', q:'三国干渉で、日本が清に返したのはどこ？', opts:['遼東半島','台湾','澎湖諸島'], ans:0,
+    hint:'ロシア・ドイツ・フランスが「返せ」と言った半島。',
+    naru:'返したのは<b>遼東半島</b>だけ。台湾は1945年まで日本が統治した。ロシアへの反感が強まる。'},
+  {sec:'4. 日露戦争と国民の怒り（8分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n122_9', vch:'第2章', q:'原因から結果の順に並べよう。', words:['下関条約を結ぶ','三国干渉で遼東半島を返す','ロシアが満州に軍を残す','日英同盟を結ぶ','日露戦争が始まる'], sep:'→',
+    hint:'ロシアとの対立が深まって、イギリスと組んで…',
+    naru:'三国干渉 → ロシアと対立 → イギリスと組む → 日露戦争。<b>ロシアを警戒するイギリス</b>は、条約改正のときと同じ。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n122_7', vch:'第2章', q:'ポーツマス条約（1905年）で、日本が得られなかったものは？', opts:['賠償金','南樺太','韓国での優越権'], ans:0,
+    hint:'日比谷焼打ち事件で、人々が怒ったのはなぜ？',
+    naru:'賠償金は<b>なし</b>。数万の命と十数億の費用を使ったのに、と人々が怒った。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n122_10', vch:'第2章', q:'「賠償金2億両」を得たのは、どちらの戦争？', opts:['日清戦争','日露戦争','どちらも'], ans:0,
+    hint:'両は清のお金の単位。',
+    naru:'2億両は<b>日清戦争</b>（下関条約）。日露戦争は賠償金なし。2つを混ぜない。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'n122_8', vch:'第2章', q:'日清戦争と日露戦争をつなぐ「1本の線」は？', opts:['朝鮮半島をめぐる対立','生糸の輸出','鹿鳴館の外交'], ans:0,
+    hint:'日露戦争のあと、1910年に日本は何をした？',
+    naru:'どちらも<b>朝鮮半島</b>をめぐる戦い。日露戦争のあと、1910年に韓国併合。'},
+  {type:'why', q:'なんで？　条約改正と2つの戦争。どちらにも「イギリス」が出てくるのはなぜ？',
+    a:'イギリスは、ロシアが東アジアへ進んでくることを警戒していた。だから、ロシアと向き合う日本に近づき、1894年に条約改正に応じ、1902年には日英同盟を結んだ。日本の外交は、<b>列強どうしの関係</b>の中で動いていた。'}
+  ]
+});
+LESSONS.push({
+  no: 1202, field: 12, label: '分野12 第2回', title: '工場が変えた日本', sub: '糸から鉄へ、そのかげの社会問題まで説明する', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野12 第3章「産業革命と社会問題」', len:'約7分', src:'kiso_n12_03.mp4',yt:'L-f8-KoLoIw'},
+  goal: '<b>今日のゴール</b><br>① 日本の産業革命が「糸」から始まったわけを言える<br>② 戦争と重工業のつながりを説明できる<br>③ 産業の発展のかげの社会問題と対策を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野12 第3章 産業革命と社会問題」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 糸から始まる</td><td>p.4・p.5</td></tr>
+    <tr><td>2. 戦争と鉄</td><td>p.6・p.9</td></tr>
+    <tr><td>3. かげの社会問題</td><td>p.7・p.8・p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 糸から始まる（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n123_4', q:'1872年、政府が富岡製糸場を建てて、生糸づくりに力を入れたのはなぜ？', opts:['生糸がいちばん大事な輸出品だったから','国内で着物がたりなかったから','戦争で使う糸がほしかったから'], ans:0,
+    hint:'品質を上げて、どこに売りたかった？',
+    naru:'生糸は<b>最大の輸出品</b>。品質を上げて外国に売り、外貨をかせぐ。明治の末には世界最大の生糸輸出国に。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n123_5', q:'綿花から綿糸を作る産業は？', opts:['紡績業','製糸業','製鉄業'], ans:0,
+    hint:'製糸＝まゆから生糸。では綿花からは？',
+    naru:'綿花 → 綿糸は<b>紡績業</b>。まゆ → 生糸は<b>製糸業</b>。どちらも<b>軽工業</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n123_10', q:'日本の産業革命は、どちらから始まった？', opts:['糸づくりなどの軽工業','製鉄などの重工業','同時に始まった'], ans:0,
+    hint:'富岡製糸場は1872年。八幡製鉄所は？',
+    naru:'まず<b>軽工業</b>で外貨をかせぎ、その力で<b>重工業</b>へ。'},
+  {sec:'2. 戦争と鉄（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n123_6', q:'八幡製鉄所の建設費に使われたお金は？', opts:['日清戦争の賠償金','日露戦争の賠償金','生糸の税'], ans:0,
+    hint:'日露戦争では賠償金をもらえた？',
+    naru:'<b>日清戦争の賠償金</b>。日露戦争は賠償金なし（分野12 第2章）。'},
+  {type:'order', id:'o1', tag:'boss', vid:'n123_6', q:'つながりの順に並べよう。', words:['日清戦争に勝つ','賠償金を得る','八幡製鉄所を建てる','鉄道・船・兵器を作る','次の戦争を支える'], sep:'→',
+    hint:'お金 → 工場 → 作るもの → …',
+    naru:'戦争と重工業は、おたがいを<b>押し上げる</b>関係になっていった。'},
+  {type:'order', id:'o2', tag:'do', vid:'n123_9', q:'起こった順に並べよう。', words:['富岡製糸場ができる（1872）','日清戦争で賠償金を得る（1895）','八幡製鉄所が操業を始める（1901）','工場法を定める（1911）'], sep:'→',
+    hint:'年が書いてある。',
+    naru:'糸（軽工業）→ 賠償金 → 鉄（重工業）→ 働く人を守る法律。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n123_6', q:'八幡製鉄所が操業を始めたのは、どの戦争のあと？', opts:['日清戦争のあと（1901年）','日露戦争のあと（1910年）','第一次世界大戦のあと（1920年）'], ans:0,
+    hint:'建設費は、どの戦争の賠償金？',
+    naru:'日清戦争の賠償金で建て、<b>1901年</b>に操業。日露戦争（1904年）の前に鉄を作りはじめていた。'},
+  {sec:'3. かげの社会問題（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n123_7', q:'糸づくりの工場で働いた女工たちを苦しめたのは？', opts:['長い時間・夜おそくまでの仕事','仕事がなく、ひまだったこと','給料が高すぎたこと'], ans:0,
+    hint:'結核などの病気にかかる人が多かった。なぜ？',
+    naru:'長時間・深夜の労働で<b>結核</b>などにかかる人が多かった → 工場法へ。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n123_10', q:'工場法（1911年）は、すぐに女工の働き方をよくした？', opts:['いいえ。施行は1916年で、小さな工場には当てはまらず例外も多かった','はい。すぐにすべての工場で8時間労働になった','はい。女性は工場で働けなくなった'], ans:0,
+    hint:'紡績業界の反対などで、施行が遅れた。',
+    naru:'定めたのは1911年、施行は<b>1916年</b>。15人未満の小さな工場には当てはまらなかった。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n123_8', q:'足尾銅山鉱毒事件で、鉱毒が流れこんだ川と、議会で訴えた人の組み合わせは？', opts:['渡良瀬川・田中正造','利根川・吉野作造','多摩川・原敬'], ans:0,
+    hint:'「日本の公害事件の第1号」。栃木県の足尾。',
+    naru:'<b>渡良瀬川</b>の流域の田畑に被害。衆議院議員<b>田中正造</b>が操業停止を求めた。'},
+  {type:'why', q:'なんで？　「産業が発展した」とき、得をした人と、苦しんだ人がいたのはなぜ？',
+    a:'工場や鉱山は国を豊かにし、戦争も支えた。でも、もうけを優先すると、働く人の時間や健康、まわりの村の田畑が後回しになる。だから<b>工場法</b>や鉱毒への対策のように、社会が「守るしくみ」を作る必要が出てきた。'}
+  ]
+});
+
+Object.assign(VMAP,{n131_3:'p.3 見る「そのころ、ヨーロッパでは」',n131_4:'p.4 見る「日本の参戦」',n131_5:'p.5 かたち「大戦景気」',n131_6:'p.6 かたち「米騒動」',n131_7:'p.7 見る「戦争のあと」',n131_8:'p.8 例題',n131_9:'p.9 つまずき注意',
+n132_4:'p.4 見る「大正デモクラシーの始まり」',n132_5:'p.5 かたち「政党内閣の時代へ」',n132_6:'p.6 かたち「同じ年にできた、2つの法律」',n132_7:'p.7 かたち「声をあげる人々」',n132_8:'p.8 かたち「大衆社会の誕生」',n132_10:'p.10 つまずき注意',
+n133_3:'p.3 見る「そのころ、世界では」',n133_4:'p.4 かたち「昭和恐慌」',n133_5:'p.5 見る「満州事変」',n133_6:'p.6 かたち「政党内閣の終わり」',n133_7:'p.7 見る「国際連盟からの脱退」',n133_8:'p.8 かたち「二・二六事件と軍部の力」',n133_9:'p.9 例題',n133_10:'p.10 つまずき注意',
+n134_3:'p.3 見る「日中戦争が始まる」',n134_4:'p.4 かたち「国じゅうが戦争へ」',n134_5:'p.5 見る「世界の戦争と、日本の南進」',n134_6:'p.6 かたち「なぜ、アメリカと戦うことに？」',n134_7:'p.7 見る「太平洋戦争」',n134_8:'p.8 見る「戦争の終わり」',n134_9:'p.9 例題',n134_10:'p.10 つまずき注意'});
+LESSONS.push({
+  no: 1301, field: 13, label: '分野13 第1回', title: 'くらしの声が政治を動かす', sub: '大戦景気から米騒動、普通選挙まで', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野13 第1章「第一次世界大戦と日本」', len:'約6分', src:'kiso_n13_01.mp4',yt:'whu0GOtrABE'},
+  videos: {'第1章': {ch:'第1章', title:'基礎講座 日本史 分野13 第1章「第一次世界大戦と日本」', len:'約6分', src:'kiso_n13_01.mp4',yt:'whu0GOtrABE'},
+           '第2章': {ch:'第2章', title:'基礎講座 日本史 分野13 第2章「大正デモクラシーと大衆社会」', len:'約7分', src:'kiso_n13_02.mp4',yt:'vYqRzZ0gy08'}},
+  goal: '<b>今日のゴール</b><br>① 日本が第一次世界大戦に加わった理由と、したことを言える<br>② 大戦景気から米騒動、政党内閣までを、原因 → 結果で並べられる<br>③ 普通選挙法と治安維持法がセットだったことを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野13 第1章 第一次世界大戦と日本」「第2章 大正デモクラシーと大衆社会」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 大戦と日本</td><td>第1章 p.3・p.4・p.9</td></tr>
+    <tr><td>2. 景気と米騒動</td><td>第1章 p.5〜p.8</td></tr>
+    <tr><td>3. 政党内閣と普通選挙</td><td>第2章 p.4〜p.6・p.10</td></tr>
+    <tr><td>4. 大衆の時代</td><td>第2章 p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 大戦と日本（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n131_4', vch:'第1章', q:'1914年、日本は何を理由に第一次世界大戦に加わった？', opts:['日英同盟','日独伊三国同盟','国際連盟の決定'], ans:0,
+    hint:'1902年に結んだ同盟。相手の国は？',
+    naru:'<b>日英同盟</b>を理由に、イギリスの側で参戦。ドイツの拠点・青島を占領した。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n131_4', vch:'第1章', q:'1915年、日本が中国に出した「二十一か条の要求」の中身の一つは？', opts:['ドイツが山東省にもっていた権益を日本が受けつぐ','日本の領事裁判権をなくす','中国の関税自主権をみとめる'], ans:0,
+    hint:'日本が占領した青島は、山東半島にある。',
+    naru:'ドイツの<b>山東省の権益</b>を受けつぐことなど。中国では日本への<b>反発</b>が強まった。'},
+  {sec:'2. 景気と米騒動（8分）'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n131_5', vch:'第1章', q:'大戦景気が起こったのはなぜ？', opts:['ヨーロッパの国々が戦争で手いっぱいになり、アジアへ売れなくなったから','日本が戦争に負けたから','アメリカが日本に石油を売らなくなったから'], ans:0,
+    hint:'アジアに「すき間」ができると、日本の品物は…？',
+    naru:'ヨーロッパの「すき間」で、日本の綿糸・綿布や船が売れた。急にお金持ちになった<b>成金</b>も。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n131_9', vch:'第1章', q:'大戦景気のとき、多くの人のくらしはどうなった？', opts:['米などの値段が上がり、苦しくなった','みんな給料が大きく上がり、豊かになった','何も変わらなかった'], ans:0,
+    hint:'もうけたのは一部。ものの値段は？',
+    naru:'物価、とくに<b>米の値段</b>が上がり、くらしが苦しくなる人が多い → 米騒動へ。'},
+  {type:'order', id:'o1', tag:'boss', vid:'n131_8', vch:'第1章', q:'原因から結果の順に並べよう。', words:['シベリア出兵を見こして米を買いしめる','米の値段がはね上がる','富山県から米騒動が全国に広がる','寺内内閣がやめる','原敬の政党内閣ができる'], sep:'→',
+    hint:'くらしの苦しさ → 人々の行動 → 内閣は…',
+    naru:'ふつうの人々の<b>行動</b>が内閣を動かし、初めての本格的な<b>政党内閣</b>へ。'},
+  {sec:'3. 政党内閣と普通選挙（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n132_4', vch:'第2章', q:'吉野作造の「民本主義」は、どんな考え？', opts:['政治は民衆の幸せのために、民衆の意見で行うべき','天皇をなくして共和国にするべき','軍人が政治を行うべき'], ans:0,
+    hint:'天皇の国のままでも、政治の目的は…？',
+    naru:'天皇の国のままでも、政治は<b>民衆の幸せ</b>のために行う。大正デモクラシーを支えた考え。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n132_6', vch:'第2章', q:'1925年の普通選挙法で選挙権をもったのは？', opts:['満25歳以上の男性','満20歳以上の男女','税金を一定以上おさめる男性'], ans:0,
+    hint:'納税の条件はなくなった。でも、女性は？',
+    naru:'納税の条件をなくし、<b>満25歳以上の男性</b>すべてに。女性の選挙権はまだない。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n132_6', vch:'第2章', q:'普通選挙法と同じ1925年に成立した治安維持法。2つを「セット」と見ると、どういうこと？', opts:['選挙権を広げると同時に、社会主義などの運動をおさえた','選挙権を広げたので、取りしまりをやめた','選挙をやめるかわりに、自由を広げた'], ans:0,
+    hint:'アメとムチ。',
+    naru:'選挙権を<b>広げる</b>と同時に、運動を<b>おさえる</b>。のちに取りしまりはきびしくなっていく。'},
+  {sec:'4. 大衆の時代（5分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'n132_7', vch:'第2章', q:'1922年、被差別部落の人々が、自分たちの力で差別をなくそうとつくった団体は？', opts:['全国水平社','新婦人協会','大政翼賛会'], ans:0,
+    hint:'新婦人協会は女性の政治参加を求めた団体。',
+    naru:'<b>全国水平社</b>。女性・部落の人々・労働者などが「声をあげれば変えられる」と動いた時代。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n132_8', vch:'第2章', q:'1925年に始まり、同じ声を全国で同時に聞けるようにしたものは？', opts:['ラジオ放送','テレビ放送','インターネット'], ans:0,
+    hint:'テレビは戦後。',
+    naru:'<b>ラジオ</b>。新聞・雑誌とあわせて、<b>大衆</b>が文化と政治の主役になりはじめた。'},
+  {type:'why', q:'なんで？　米騒動のような「ふつうの人の行動」が、なぜこの時代に政治を動かせた？',
+    a:'大戦は国じゅうの力を使う<b>総力戦</b>で、国民が支える力が大きくなった。新聞が全国に同じニュースを届け、人々が同時に動けた。そして議会と政党が力をもちはじめていたので、民衆の声が内閣の交代や選挙権の拡大につながった。'}
+  ]
+});
+LESSONS.push({
+  no: 1302, field: 13, label: '分野13 第2回', title: '恐慌から孤立へ', sub: '世界恐慌から満州事変、国際連盟脱退まで', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野13 第3章「世界恐慌と満州事変」', len:'約7分', src:'kiso_n13_03.mp4',yt:'UMZ2PnAjjFc'},
+  goal: '<b>今日のゴール</b><br>① 世界恐慌が日本の都市と農村を苦しめたわけを言える<br>② 満州事変がだれによって始まったかを言える<br>③ 恐慌から孤立までを、原因 → 結果で並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野13 第3章 世界恐慌と満州事変」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 恐慌がおそう</td><td>p.3・p.4</td></tr>
+    <tr><td>2. 満州事変</td><td>p.5・p.6・p.10</td></tr>
+    <tr><td>3. 孤立と軍部</td><td>p.7〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 恐慌がおそう（7分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n133_3', q:'1929年、世界恐慌のきっかけになった出来事は？', opts:['ニューヨークで株価が大暴落した','ロンドンで大火事が起きた','ドイツが戦争を始めた'], ans:0,
+    hint:'アメリカの…？',
+    naru:'アメリカの<b>株価大暴落</b> → 会社や銀行がつぶれ、不景気が世界じゅうへ。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'n133_4', q:'世界恐慌で、日本の農村がとくに苦しくなったのはなぜ？', opts:['アメリカに生糸が売れず、まゆの値段が大きく下がったから','農村の人口が急にふえたから','米が外国から入らなくなったから'], ans:0,
+    hint:'日本の最大の輸出品は？ そのいちばんのお客は？',
+    naru:'生糸のお客<b>アメリカ</b>が不景気 → まゆ・米の値段が下がり、農家の収入が激減（昭和恐慌）。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n133_3', q:'イギリスやフランスが、植民地との結びつきを強めて外の品物をしめ出したやり方は？', opts:['ブロック経済','国際協調','大戦景気'], ans:0,
+    hint:'「自分の国さえ助かれば」。',
+    naru:'<b>ブロック経済</b>。各国が自分を守りに入り、国際協調がくずれていく。'},
+  {sec:'2. 満州事変（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n133_10', q:'1931年、柳条湖で線路を爆破し、満州事変を始めたのは？', opts:['関東軍','日本の政府','中国軍'], ans:0,
+    hint:'「中国軍のしわざ」として攻撃を始めたのは、だれ？',
+    naru:'始めたのは<b>関東軍</b>。政府は広げない方針だったが、<b>止められなかった</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n133_6', q:'1932年の五・一五事件のあと、どうなった？', opts:['政党の党首が首相になる内閣が、戦後まで生まれなくなった','普通選挙法ができた','日本は国際連盟に入った'], ans:0,
+    hint:'犬養毅首相が暗殺された。',
+    naru:'1918年の原敬から続いた<b>政党内閣の時代が終わる</b>。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n133_5', q:'1932年、関東軍がつくった国は？', opts:['満州国','韓国','台湾総督府'], ans:0,
+    hint:'清の最後の皇帝・溥儀を元首にした。',
+    naru:'<b>満州国</b>。国際連盟はこれを認めなかった。'},
+  {sec:'3. 孤立と軍部（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n133_7', q:'日本が国際連盟から抜けたのは？', opts:['満州の主権は中国にあるとする勧告に反対し、自分から脱退を通告した','連盟から追い出された','連盟がなくなった'], ans:0,
+    hint:'反対したのは日本だけ。そのあと日本は…',
+    naru:'国際協調の中にいた日本が、<b>自分から</b>その場を出た → 孤立へ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n133_8', q:'二・二六事件（1936年）のあと、軍部大臣現役武官制が復活した。何が起こるようになった？', opts:['軍が大臣を出さなければ、内閣がつくれない','軍人は大臣になれなくなった','議会が軍を指揮するようになった'], ans:0,
+    hint:'陸軍・海軍の大臣は、現役の軍人だけ。',
+    naru:'軍が大臣を出さないと<b>内閣がつくれない</b> → 軍部の発言力がさらに強まる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n133_7', q:'満州事変を調べるために国際連盟が送ったのは？', opts:['リットン調査団','岩倉使節団','パリ講和会議'], ans:0,
+    hint:'イギリスのリットンを長とする…',
+    naru:'<b>リットン調査団</b>は、満州事変を日本の自衛とは認められない、と報告した。'},
+  {type:'order', id:'o1', tag:'boss', vid:'n133_9', q:'原因から結果の順に並べよう。', words:['世界恐慌で生糸が売れなくなる','「満州をおさえれば助かる」という声','関東軍が満州事変を起こす','満州の主権は中国にあるとする勧告','国際連盟を脱退する'], sep:'→',
+    hint:'不景気 → 不満 → 軍の行動 → 世界は…',
+    naru:'不景気 → 不満 → 軍の行動 → 世界の反対 → <b>孤立</b>。つながりで説明できた！'},
+  {type:'why', q:'なんで？　政府が「広げない」と言ったのに、満州事変が止まらなかったのはなぜ？',
+    a:'恐慌で苦しむ人々の中に「満州をおさえれば助かる」という期待があり、新聞も軍の行動を伝えて人気が集まった。政党への不信も広がっていて、政府は軍をおさえる力をもてなかった。そのうえ五・一五事件のようなテロが、政党政治そのものを終わらせた。'}
+  ]
+});
+LESSONS.push({
+  no: 1303, field: 13, label: '分野13 第3回', title: '終わらない戦争から、より大きな戦争へ', sub: '日中戦争から太平洋戦争、敗戦まで', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第4章', title:'基礎講座 日本史 分野13 第4章「日中戦争・太平洋戦争」', len:'約7分', src:'kiso_n13_04.mp4',yt:'eNxg12V4umo'},
+  goal: '<b>今日のゴール</b><br>① 日中戦争が長引き、国じゅうが戦争に向かったことを言える<br>② アメリカ・イギリスとの戦争へ進んだ流れを、原因 → 結果で並べられる<br>③ 1945年8月の出来事を順に言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野13 第4章 日中戦争・太平洋戦争」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 日中戦争と戦時体制</td><td>p.3・p.4</td></tr>
+    <tr><td>2. なぜアメリカと？</td><td>p.5・p.6・p.9・p.10</td></tr>
+    <tr><td>3. 戦争の終わり</td><td>p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 日中戦争と戦時体制（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n134_3', q:'1937年7月7日、日中戦争のきっかけになった事件は？', opts:['盧溝橋事件','柳条湖事件','日比谷焼打ち事件'], ans:0,
+    hint:'北京の近く。柳条湖は満州事変（1931年）。',
+    naru:'<b>盧溝橋事件</b> → 8月に上海でも戦闘 → 全面的な戦争へ。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n134_3', q:'12月に首都の南京を占領したのに、戦争が終わらなかったのはなぜ？', opts:['中国の政府が奥地の重慶へ移って、戦いを続けたから','日本が戦いをやめたから','アメリカが仲立ちしたから'], ans:0,
+    hint:'首都を取られても、政府は…？',
+    naru:'中国の政府は<b>重慶</b>へ移って戦いを続けた → 戦争は<b>泥沼化</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n134_4', q:'1938年の国家総動員法で、できるようになったことは？', opts:['議会にはからずに、政府が人や物資を戦争に使える','国民が選挙で首相を選べる','軍人が大臣になれなくなる'], ans:0,
+    hint:'国じゅうを戦争のために動かす法律。',
+    naru:'議会にはからずに人や物資を動かせる。1940年には<b>大政翼賛会</b>。総力戦の体制へ。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n134_4', q:'戦争中のくらしで、米など生活に必要なものはどう手に入れるようになった？', opts:['配給','自由に買い放題','外国から輸入'], ans:0,
+    hint:'「ぜいたくは敵だ」の時代。',
+    naru:'<b>配給</b>になった。言論の取りしまりもきびしくなった。'},
+  {sec:'2. なぜアメリカと？（10分）'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n134_6', q:'日本が東南アジアへ軍を進めた（南進）いちばんのわけは？', opts:['日中戦争を続けるための石油やゴムなどの資源がほしかった','東南アジアの国々に頼まれたから','アメリカと仲よくするため'], ans:0,
+    hint:'戦争が終わらない。足りないものは？',
+    naru:'戦争を続けるための<b>資源</b>。だが南進はアメリカとの対立を深めた。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n134_5', q:'1940年9月、日本がドイツ・イタリアと結んだ同盟は？', opts:['日独伊三国同盟','日英同盟','国際連盟'], ans:0,
+    hint:'日英同盟は1902年。',
+    naru:'<b>日独伊三国同盟</b>。ヨーロッパの戦争とアジアの戦争がつながっていく。'},
+  {type:'order', id:'o1', tag:'boss', vid:'n134_9', q:'原因から結果の順に並べよう。', words:['日中戦争が長引く','東南アジアへ軍を進める','アメリカが石油の輸出を止める','日米交渉が決裂する','真珠湾・マレー半島を攻撃する'], sep:'→',
+    hint:'「資源が足りない」がカギ。',
+    naru:'中国との戦争を続けるために、さらに大きな戦争へ。<b>つながりで説明できた！</b>'},
+  {type:'choice', id:'c6', tag:'think', vid:'n134_10', q:'1941年12月8日、日本が攻撃した（上陸した）のはどこ？', opts:['ハワイの真珠湾と、イギリス領のマレー半島','ハワイの真珠湾だけ','中国の上海だけ'], ans:0,
+    hint:'相手はアメリカと、もう1か国。',
+    naru:'同じ日に<b>マレー半島</b>にも上陸。相手はアメリカと<b>イギリス</b>。'},
+  {sec:'3. 戦争の終わり（7分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n134_7', q:'1942年6月、日本が敗れて形勢が逆転した戦いは？', opts:['ミッドウェー海戦','日本海海戦','マレー沖海戦'], ans:0,
+    hint:'太平洋のまんなかの島の名前。',
+    naru:'<b>ミッドウェー海戦</b>の敗北から、形勢が逆転していく。'},
+  {type:'order', id:'o2', tag:'do', vid:'n134_8', q:'1945年の出来事を、起こった順に並べよう。', words:['アメリカ軍が沖縄本島に上陸（4月）','広島に原子爆弾（8月6日）','ソ連が日本に宣戦（8月8日）','長崎に原子爆弾（8月9日）','ポツダム宣言の受け入れを決める（8月14日）'], sep:'→',
+    hint:'日付が書いてある。',
+    naru:'8月15日、天皇がラジオで戦争の終わりを国民に伝えた。'},
+  {type:'why', q:'なんで？　「日中戦争」と「太平洋戦争」を、別々の戦争と考えると、何が見えなくなる？',
+    a:'太平洋戦争は、終わらない日中戦争を続けるための資源を求めて南へ進んだことから始まった。中国での戦いも1945年まで続いた。別々にすると、「なぜアメリカと戦うことになったのか」という<b>原因のつながり</b>が見えなくなる。'}
+  ]
+});
+
+Object.assign(VMAP,{n141_4:'p.4 見る「占領のしくみ」',n141_5:'p.5 かたち「民主化の改革」',n141_6:'p.6 かたち「選挙が変わった」',n141_7:'p.7 かたち「農地改革」',n141_8:'p.8 かたち「日本国憲法」',n141_10:'p.10 つまずき注意',
+ n142_3:'p.3 見る「冷戦」',n142_4:'p.4 かたち「占領の方針が変わった」',n142_5:'p.5 見る「平和条約と日米安全保障条約」',n142_6:'p.6 かたち「残った宿題」',n142_7:'p.7 かたち「国際社会へ」',n142_8:'p.8 例題',
+ n143_4:'p.4 見る「グラフで見る」',n143_5:'p.5 かたち「成長を動かした、しくみ」',n143_6:'p.6 かたち「暮らしが変わった」',n143_7:'p.7 かたち「公害」',n143_8:'p.8 かたち「石油危機」',n143_9:'p.9 例題',
+ n144_3:'p.3 見る「冷戦が終わった」',n144_4:'p.4 かたち「世界の中で、何をする？」',n144_5:'p.5 かたち「バブル経済」',n144_6:'p.6 かたち「政治の形」',n144_7:'p.7 かたち「いまの課題」',n144_8:'p.8 例題'});
+LESSONS.push({
+  no: 1401, field: 14, label: '分野14 第1回', title: '占領から独立へ', sub: '民主化のねらいと、冷戦で変わった方針を、順に説明する', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野14 第1章「占領と民主化」', len:'約8分', src:'kiso_n14_01.mp4',yt:'f0DkNaF4-JE'},
+  videos: {'第1章': {ch:'第1章', title:'基礎講座 日本史 分野14 第1章「占領と民主化」', len:'約8分', src:'kiso_n14_01.mp4',yt:'f0DkNaF4-JE'},
+           '第2章': {ch:'第2章', title:'基礎講座 日本史 分野14 第2章「冷戦と独立回復」', len:'約7分', src:'kiso_n14_02.mp4',yt:'1yahsQac6aY'}},
+  goal: '<b>今日のゴール</b><br>① 民主化の改革を「何のために」とセットで言える<br>② 冷戦がアメリカの方針を変えたことを説明できる<br>③ 占領から国連加盟までを、原因 → 結果の順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野14 第1章 占領と民主化」「第2章 冷戦と独立回復」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 占領と民主化</td><td>第1章 p.4〜p.8・p.10</td></tr>
+    <tr><td>2. 冷戦で変わる</td><td>第2章 p.3〜p.4</td></tr>
+    <tr><td>3. 独立と国際社会へ</td><td>第2章 p.5〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 占領と民主化（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n141_4', vch:'第1章', q:'占領のしくみ「間接統治」とは、どんなしくみ？', opts:['GHQが指示し、日本政府が案をつくって実行する','GHQが日本政府をなくして、直接おさめる','日本政府が、GHQに命令を出す'], ans:0,
+    hint:'GHQ → 日本政府 → 国民。矢印の向きは？',
+    naru:'GHQは<b>指示</b>、日本政府が<b>実行</b>。だから「間接」統治。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n141_5', vch:'第1章', q:'民主化の改革（女性参政権・財閥解体・農地改革など）に共通するねらいは？', opts:['戦争を支えたしくみをこわし、国民が主人公の国にする','アメリカの会社を日本に呼ぶ','天皇の力を強くする'], ans:0,
+    hint:'第1章のスライド p.5 の、いちばん上の箱。',
+    naru:'ばらばらに見える改革も、ねらいは一つ。<b>戦争を支えたしくみをこわす</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n141_6', vch:'第1章', q:'1946年4月の総選挙で、はじめて起きたことは？', opts:['女性が投票し、女性議員39人が当選した','18歳以上が投票した','選挙がなくなった'], ans:0,
+    hint:'1945年12月、選挙法が改正されて、20歳以上の「男女」に選挙権。',
+    naru:'女性39人が当選（当選者の約8％）。国民の半分の声が、はじめて政治に届いた。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n141_7', vch:'第1章', q:'農地改革で、国が地主の小作地を買い上げたのは、何のため？', opts:['小作人に売り渡し、自分の土地を耕す農家を増やすため','国の土地にして、国が農業をするため','工場を建てるため'], ans:0,
+    hint:'小作地の割合は 46％（1941）→ 9％（1955）。小作地はどこへ行った？',
+    naru:'<b>小作人に売り渡した</b>。耕す人が、持つ人になった（自作農が増えた）。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n141_8', vch:'第1章', q:'日本国憲法の3つの原則に入らないものは？', opts:['天皇主権','国民主権','基本的人権の尊重','平和主義'], ans:0,
+    hint:'政治を最後に決めるのはだれ？　天皇は「象徴」になった。',
+    naru:'主権は<b>国民</b>。3つの原則は 国民主権・基本的人権の尊重・平和主義。'},
+  {sec:'2. 冷戦で変わる（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n142_3', vch:'第2章', q:'年の順に並べよう。', words:['ポツダム宣言を受け入れる（1945）','日本国憲法の施行（1947）','中華人民共和国の成立（1949）','朝鮮戦争がはじまる（1950）','警察予備隊ができる（1950年8月）'], sep:'→',
+    hint:'年が書いてある。1950年の2つは、朝鮮戦争が先。',
+    naru:'民主化 → 冷戦がアジアにも広がる → 守りの組織。<b>世界の動きが、日本の方針を変えた</b>。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n142_4', vch:'第2章', q:'アメリカが、日本を「西側の味方として立ち直らせる」方へ考えを変えたのは、なぜ？', opts:['冷戦が深まり、アジアでも東側が広がったから','日本が戦争を始めそうだったから','ソ連が日本を占領したから'], ans:0,
+    hint:'1949年 中華人民共和国、1950年 朝鮮戦争。',
+    naru:'冷戦の中で、日本は<b>西側の大事な拠点</b>になった。だから方針が変わった。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n142_4', vch:'第2章', q:'朝鮮戦争のとき、日本の経済が立ち直るきっかけになったのは？', opts:['アメリカ軍の物資の注文が集まった（特需）','日本が朝鮮半島の土地を得た','石油の値段が下がった'], ans:0,
+    hint:'戦争に必要な物を、近くの日本で作った。',
+    naru:'<b>特需</b>。経済が立ち直るきっかけになった。'},
+  {sec:'3. 独立と国際社会へ（10分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'n142_5', vch:'第2章', q:'1951年9月8日、平和条約と同じ日に結んだ条約は？', opts:['日米安全保障条約','日ソ共同宣言','日韓基本条約'], ans:0,
+    hint:'独立したあとも、アメリカ軍が日本にとどまる条約。',
+    naru:'平和条約と<b>日米安全保障条約</b>はセット。日本は西側の一員として独立した。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n142_6', vch:'第2章', q:'1952年4月28日に独立したとき、アメリカが治めるまま残されたのは？', opts:['沖縄・奄美・小笠原','北海道','九州'], ans:0,
+    hint:'沖縄が日本にもどるのは 1972年5月15日。',
+    naru:'独立しても<b>宿題</b>が残った。沖縄の返還は1972年。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n142_8', vch:'第2章', q:'原因から結果の順に並べよう。', words:['冷戦がはじまる','占領の方針が変わる','平和条約を結び独立','日ソ共同宣言','国連に加盟する'], sep:'→',
+    hint:'国連に入るには、ソ連との国交回復が先。',
+    naru:'冷戦 → 方針転換 → 独立 → ソ連と国交 → 国連。<b>つながりで説明できた！</b>'},
+  {type:'why', q:'なんで？　独立したのに、すぐに国際連合に入れなかったのは、なぜ？',
+    a:'日本は1952年に加盟を申しこんだが、安全保障理事会で<b>ソ連が拒否権</b>を使い、すぐには入れなかった。1956年の<b>日ソ共同宣言</b>でソ連と国交を回復し、同じ年の12月に加盟が認められた（国際連合広報センター「国連と日本」による）。'}
+  ]
+});
+LESSONS.push({
+  no: 1402, field: 14, label: '分野14 第2回', title: '高度成長から、いまの課題へ', sub: '成長の輪と、その終わり・冷戦後の変化を説明する', kamoku: '日本史探究・歴史総合',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野14 第3章「高度経済成長」', len:'約8分', src:'kiso_n14_03.mp4',yt:'UbqCvz1gV84'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 日本史 分野14 第3章「高度経済成長」', len:'約8分', src:'kiso_n14_03.mp4',yt:'UbqCvz1gV84'},
+           '第4章': {ch:'第4章', title:'基礎講座 日本史 分野14 第4章「冷戦後の日本と課題」', len:'約8分', src:'kiso_n14_04.mp4',yt:'BMbn-QH306I'}},
+  goal: '<b>今日のゴール</b><br>① 高度経済成長を、グラフの数字で言える<br>② 成長を動かした「輪」と、成長のかげ・終わりを説明できる<br>③ 冷戦の終わりとバブル崩壊で、何が変わったか言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野14 第3章 高度経済成長」「第4章 冷戦後の日本と課題」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 高度経済成長</td><td>第3章 p.4〜p.6</td></tr>
+    <tr><td>2. かげと終わり</td><td>第3章 p.7〜p.9</td></tr>
+    <tr><td>3. 冷戦後</td><td>第4章 p.3〜p.8</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る</button> <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 高度経済成長（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n143_4', vch:'第3章', q:'グラフで、1956〜73年の実質経済成長率は、毎年およそ何％前後？', opts:['10％前後','1％前後','30％前後'], ans:0,
+    hint:'棒の高さは、だいたい 6〜13 のあいだ。',
+    naru:'毎年およそ<b>10％前後</b>（平均 約9％）。10％の成長が7年続くと、経済の大きさはおよそ2倍。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'n143_5', vch:'第3章', q:'成長を動かした「輪」として、正しい順は？', opts:['会社が設備に投資 → 人が都市で働く → 給料が上がり、みんなが買う → また投資','給料が下がる → 買わなくなる → 投資が増える','農村に人がもどる → 工場が減る → 成長する'], ans:0,
+    hint:'作る → 働く → 買う → また作る。',
+    naru:'投資・働く・買う がぐるぐる回る<b>輪</b>が、成長を支えた。'},
+  {type:'order', id:'o1', tag:'do', vid:'n143_9', vch:'第3章', q:'年の順に並べよう。', words:['「もはや戦後ではない」（1956）','国民所得倍増計画（1960）','東京オリンピック（1964）','GNPがアメリカについで第2位（1968）','石油危機（1973）'], sep:'→',
+    hint:'年が書いてある。',
+    naru:'立ち直り → 計画 → 世界に見せる → 2位 → 石油で止まる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n143_6', vch:'第3章', q:'1960年代後半、人々のあこがれ「3C」は？', opts:['カラーテレビ・クーラー・自動車','白黒テレビ・洗濯機・冷蔵庫','電話・ラジオ・自転車'], ans:0,
+    hint:'白黒テレビ・洗濯機・冷蔵庫は、その前の「三種の神器」。',
+    naru:'三種の神器 → <b>3C</b>。暮らしが大きく変わった。'},
+  {sec:'2. かげと終わり（8分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n143_7', vch:'第3章', q:'四大公害のあと、1971年につくられた役所は？', opts:['環境庁','警察予備隊','日本銀行'], ans:0,
+    hint:'1967年 公害対策基本法 → 1971年 ○○庁。',
+    naru:'<b>環境庁</b>。住民の声と裁判が、国を動かした。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n143_8', vch:'第3章', q:'1973年の石油危機が、日本に大打撃だったのは、なぜ？', opts:['工場が、輸入した安い石油にたよって動いていたから','日本は石油を外国に売っていたから','石油が安くなりすぎたから'], ans:0,
+    hint:'石油の値段が大きく上がった。日本の工場の燃料は？',
+    naru:'安い輸入石油にたよっていた → 1974年 <b>マイナス成長（−1.2％）</b>。高度経済成長が終わる。'},
+  {sec:'3. 冷戦後（10分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n144_4', vch:'第4章', q:'冷戦が終わったあと、1992年に日本でできた法律は？', opts:['国際平和協力法（PKO協力法）','公害対策基本法','新貨条例'], ans:0,
+    hint:'カンボジアで、国連の平和維持活動に参加した。',
+    naru:'冷戦後、日本は<b>世界の中で何をするか</b>を問われた。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n144_5', vch:'第4章', q:'「バブル経済」とは、どんな状態？', opts:['株や土地の値段が、実際の価値以上にふくらんだ状態','物の値段が毎年下がり続ける状態','お金がなくなった状態'], ans:0,
+    hint:'泡（バブル）のように、ふくらむ。',
+    naru:'1989年末に株価が最高（38,915円）→ 1990年から下落、1991年から地価も下落 → 長い不景気へ。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n144_5', vch:'第4章', q:'原因から結果の順に並べよう。', words:['株や土地の値段がふくらむ','株価・地価が下がりはじめる','借りたお金が返せなくなる','銀行が苦しむ','長い不景気に入る'], sep:'→',
+    hint:'ふくらむ → しぼむ → 返せない → …',
+    naru:'バブル → 崩壊 → 返せない → 銀行 → 不景気。<b>つながりで説明できた！</b>'},
+  {type:'choice', id:'c8', tag:'think', vid:'n144_7', vch:'第4章', q:'2024年9月の推計で、65歳以上の人が人口にしめる割合は？', opts:['29.3％','9.3％','59.3％'], ans:0,
+    hint:'およそ「10人に3人」。',
+    naru:'<b>29.3％</b>で過去最高（総務省統計局）。高度成長のころの前提が変わってきている。'},
+  {type:'why', q:'なんで？　戦後の日本をささえた「2つの柱」は何で、どうなった？',
+    a:'1つは<b>冷戦</b>の中で西側の一員であること、もう1つは<b>経済の成長</b>。冷戦は1989年〜91年に終わり、成長は石油危機とバブル崩壊で止まった。だから日本は、世界の中での役割や、少子高齢化など、新しい課題に向き合っている。'}
+  ]
+});
+
+Object.assign(VMAP,{n21_2:'p.2 ふり返り「文字のない時代は、もので読む」',n21_3:'p.3 見る「日本列島の誕生」',n21_4:'p.4 見る「赤土の中から、石器が出た」',n21_5:'p.5 かたち「暖かくなると、暮らしが変わる」',n21_6:'p.6 かたち「三内丸山遺跡が語ること」',n21_7:'p.7 かたち「縄文のむらに、まだ無いもの」',n21_8:'p.8 例題',n21_9:'p.9 つまずき注意',n21_10:'p.10 練習',
+n22_3:'p.3 見る「海をこえて来たもの」',n22_4:'p.4 見る「米づくりは、少しずつ広がる」',n22_5:'p.5 かたち「たくわえが、差を生む」',n22_6:'p.6 かたち「争いから、クニへ」',n22_7:'p.7 例題',n22_8:'p.8 つまずき注意',n22_9:'p.9 練習',
+n23_3:'p.3 見る「そのころの東アジア」',n23_4:'p.4 見る「中国の歴史書に見える倭」',n23_5:'p.5 かたち「なぜ、海をこえて使いを送った？」',n23_6:'p.6 かたち「しだいに、まとまっていく」',n23_7:'p.7 例題',n23_8:'p.8 つまずき注意',n23_9:'p.9 練習'});
+LESSONS.push({
+  no: 201, field: 2, label: '分野2 第1回', title: '縄文から弥生へ、暮らしの変化', sub: '気候 → 食べ物 → 道具 → むら → クニ', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野2 第1章「日本列島の誕生と旧石器・縄文」', len:'6分', src:'kiso_n2_01.mp4',yt:'9Y37kqdkTWo'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 日本史 分野2 第2章「稲作と弥生のクニ」', len:'6分', src:'kiso_n2_02.mp4',yt:'UCOj_xkty54'}},
+  goal: '<b>今日のゴール</b><br>① 氷河期が終わって暮らしがどう変わったか、原因 → 結果で並べられる<br>② 米をたくわえると、差・争い・クニが生まれる流れを説明できる<br>③ 縄文と弥生のちがいを「たくわえ」で言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野2 第1章・第2章」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 旧石器と列島</td><td>第1章 p.3・p.4 見る</td></tr>
+    <tr><td>2. 縄文の暮らし</td><td>第1章 p.5〜p.8</td></tr>
+    <tr><td>3. 弥生：たくわえからクニへ</td><td>第2章 p.3〜p.7</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 旧石器と列島（5分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n21_4', q:'1949年、群馬県の岩宿遺跡で、関東ローム層から石器が見つかった。何が分かった？', opts:['日本にも旧石器時代があった','日本で米づくりが始まった','日本に文字があった'], ans:0,
+    hint:'火山灰の層の時代＝土器より前。',
+    naru:'土器より前の、<b>打製石器だけの時代＝旧石器時代</b>が日本にもあった。ひとつの「もの」が歴史を書きかえた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n21_3', q:'氷河期、日本列島が大陸と陸続き（またはごく近い）になったのはなぜ？', opts:['海の水が氷になり、海面が低かったから','地震で陸が持ち上がったから','人が土を運んでうめたから'], ans:0,
+    hint:'寒いと、水はどうなる？',
+    naru:'寒い → 海の水が氷に → <b>海面が下がる</b>。暖かくなると海面が上がり、今の列島に近いすがたに。'},
+  {sec:'2. 縄文の暮らし（8分）'},
+  {type:'order', id:'o1', tag:'boss', vid:'n21_8', q:'原因から結果の順に並べよう。', words:['氷河期が終わる','森が広がり、木の実がとれる','土器で煮る・たくわえる','竪穴住居に定住する'], sep:'→',
+    hint:'気候 → 食べ物 → 道具 → 住み方。',
+    naru:'気候が変わり → 食べ物が変わり → 道具が変わり → <b>住み方が変わる</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n21_5', q:'縄文時代に弓矢を使い始めたのは、なぜ？', opts:['すばやい小型の動物（しか・いのしし）がふえたから','大型の動物がふえたから','ほかのむらと戦うため'], ans:0,
+    hint:'大型の動物は減った。かわりに…？',
+    naru:'すばやい<b>小型の動物</b>を、遠くから狩るため。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n21_6', q:'三内丸山遺跡で、新潟・糸魚川のひすいや、北海道の黒曜石が見つかった。ここから分かることは？', opts:['遠くの人びとと交流していた','縄文の人びとは毎日、北海道まで歩いた','ひすいは青森でとれた'], ans:0,
+    hint:'青森ではとれないものが、青森で見つかった。',
+    naru:'<b>遠くと交流</b>していた。大きなむらで、長く住み、ものを交換した。'},
+  {sec:'3. 弥生：たくわえからクニへ（10分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'n21_5', q:'食べたあとの貝がらなどが積もった所を、何という？', opts:['貝塚','古墳','環濠'], ans:0,
+    hint:'海面が上がって入り江がふえ、魚や貝をとった。',
+    naru:'<b>貝塚</b>。ごみ捨て場は、当時の食べ物を教えてくれる「もの」の史料。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n22_3', vch:'第2章', q:'弥生時代、米をたくわえた建物は？', opts:['高床倉庫','竪穴住居','古墳'], ans:0,
+    hint:'ねずみや湿気をふせぐため、床を高くした。',
+    naru:'<b>高床倉庫</b>。米は、たくわえられる食べ物。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n22_3', vch:'第2章', q:'銅鐸などの青銅器は、おもに何に使われた？', opts:['祭り','戦いの武器','田を耕す道具'], ans:0,
+    hint:'武器や道具として広がったのは、もう1つの金属器。',
+    naru:'青銅器＝おもに<b>祭り</b>。鉄器＝道具・武器。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n22_7', vch:'第2章', q:'原因から結果の順に並べよう。', words:['水田稲作が伝わる','米をたくわえる','貧富・身分の差が生まれる','土地や水をめぐって争う','環濠集落・クニができる'], sep:'→',
+    hint:'たくわえ → 差 → 争い → まとまり。',
+    naru:'稲作 → たくわえ → 差 → 争い → <b>クニ</b>。つながりで説明できた！'},
+  {type:'choice', id:'c7', tag:'think', vid:'n22_6', vch:'第2章', q:'吉野ヶ里遺跡のように、むらのまわりを堀で囲んだのは、なぜ？', opts:['むらどうしの争いから守るため','田に水を引くためだけ','動物を飼うため'], ans:0,
+    hint:'土地や水をめぐって、むらどうしが…？',
+    naru:'<b>争いから守る</b>ため（環濠集落）。強いむらが周りをまとめ、クニと王が生まれる。'},
+  {type:'why', q:'なんで？　縄文のむらでは大きな身分の差が見えにくいのに、弥生では差が生まれた。なぜ？',
+    a:'弥生では、米を<b>大量にたくわえられる</b>ようになった。たくわえが多い人と少ない人が出て<b>貧富の差</b>が生まれ、田の工事や水の管理でみんなをまとめる<b>指導者</b>も現れた。縄文には、そうした大量のたくわえのしくみがまだなかった。'}
+  ]
+});
+LESSONS.push({
+  no: 202, field: 2, label: '分野2 第2回', title: '中国の歴史書で、倭を読む', sub: '王はなぜ、皇帝に使いを送った？', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野2 第3章「中国の歴史書に見える倭」', len:'6分', src:'kiso_n2_03.mp4',yt:'BVe8LxVhR1k'},
+  goal: '<b>今日のゴール</b><br>① 中国の歴史書に見える倭の出来事を、年の順に並べられる<br>② 王が中国の皇帝に使いを送ったわけを説明できる<br>③ 百あまり → 30あまり → 大王と、まとまっていく流れを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野2 第3章 中国の歴史書に見える倭」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 皇帝と王</td><td>p.3 見る</td></tr>
+    <tr><td>2. 歴史書に見える倭</td><td>p.4 見る・p.7 例題</td></tr>
+    <tr><td>3. なぜ使いを送った？</td><td>p.5・p.6 かたち・p.8 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 皇帝と王（5分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n23_3', q:'まわりの国の王が使いを送ると、中国の皇帝は何を与えた？', opts:['王と認めるしるし（印・称号）と品物','広い土地','たくさんの兵士'], ans:0,
+    hint:'志賀島の金印も、そのしるし。',
+    naru:'<b>王と認めるしるし</b>（印・称号）と品物。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n23_8', q:'『魏志』倭人伝を書いたのは？', opts:['中国の人（中国の歴史書）','倭の人','朝鮮半島の人'], ans:0,
+    hint:'「魏」は中国の王朝。',
+    naru:'<b>中国の歴史書</b>。だから「中国から見た倭」として読む（分野1 第2章）。'},
+  {sec:'2. 歴史書に見える倭（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n23_7', q:'年の順に並べよう。', words:['奴国の王が印を受ける（57）','帥升らが生口160人を献上（107）','卑弥呼が魏に使い（239）','倭王 武が宋に手紙（478）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'中国の王朝も 後漢 → 魏 → 宋 と変わる。倭の王たちは、<b>そのたびに使いを送った</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n23_4', q:'卑弥呼が魏から受けた称号は？', opts:['親魏倭王','漢委奴国王','安東大将軍'], ans:0,
+    hint:'「魏と親しい、倭の王」。',
+    naru:'<b>親魏倭王</b>。銅鏡100枚も受けとった（「世界史の窓」の解説による）。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n23_4', q:'107年、倭国王 帥升らが皇帝に献上した「生口」とは？', opts:['奴隷（人）','米','銅鏡'], ans:0,
+    hint:'160人、と数えている。',
+    naru:'<b>生口＝奴隷</b>。160人を献上した（『後漢書』東夷伝）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n23_6', q:'卑弥呼が従えていた国の数は？', opts:['30あまり','百あまり','3つ'], ans:0,
+    hint:'『漢書』地理志の「百あまり」より、まとまってきた。',
+    naru:'<b>30あまり</b>。百あまり → 30あまり → 倭王 武。<b>しだいにまとまる</b>。'},
+  {sec:'3. なぜ使いを送った？（10分）'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n23_5', q:'クニの王が、海をこえて中国の皇帝に使いを送った、いちばん大きなわけは？', opts:['皇帝に王と認められ、国内のライバルより上に立つため','中国に住むため','中国と戦うため'], ans:0,
+    hint:'外とのつながりが、国内での…？',
+    naru:'皇帝のお墨つきが、<b>国内での力</b>になる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n23_5', q:'478年、倭王 武が宋の皇帝に高い称号を求めた、もう1つのねらいは？', opts:['朝鮮半島南部での立場を認めてもらうこと','中国の皇帝になること','仏教を伝えてもらうこと'], ans:0,
+    hint:'倭は、朝鮮半島の鉄や技術を求めていた。',
+    naru:'<b>朝鮮半島南部での立場</b>（「世界史の窓」の解説による）。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n23_5', q:'銅鏡など、大陸のめずらしい品を手に入れた王は、それをどう使ったと考えられる？', opts:['従う者に配って、仲間をふやした','すべて海にすてた','中国に送り返した'], ans:0,
+    hint:'めずらしい品をもらった豪族は、だれに従う？',
+    naru:'配って、<b>従う者をふやした</b>と考えられる。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n23_5', q:'原因から結果の順に並べよう。', words:['クニどうしが争う','王が中国の皇帝に使いを送る','皇帝に王と認められ、品物を得る','国内で上に立ち、まとまりが大きくなる'], sep:'→',
+    hint:'争い → 外の力を借りる → 国内での力。',
+    naru:'争い → 使い → 認められる → <b>まとまりが大きくなる</b>。外とのつながりが、国内を動かした。'},
+  {type:'why', q:'なんで？　邪馬台国がどこにあったかは、いまも九州説・近畿説などに分かれている。なぜ決まらない？',
+    a:'場所を書いた史料が『魏志』倭人伝など<b>ごく少なく</b>、その道のりの書き方の<b>読み方</b>によって、たどり着く場所が変わるから。「もの」（遺跡や鏡）とくらべる研究も続いている。'}
+  ]
+});
+
+Object.assign(VMAP,{n31_2:'p.2 ふり返り「クニが、まとまっていった」',n31_3:'p.3 見る「日本でいちばん大きな墓」',n31_4:'p.4 見る「古墳の形と、中にあるもの」',n31_5:'p.5 かたち「大きさは、力の大きさ」',n31_6:'p.6 かたち「同じ形の墓が、各地に広がる」',n31_7:'p.7 かたち「鉄剣が語ること」',n31_8:'p.8 例題',n31_9:'p.9 つまずき注意',n31_10:'p.10 練習',
+n32_3:'p.3 見る「そのころの東アジア」',n32_4:'p.4 かたち「豪族をまとめるしくみ」',n32_5:'p.5 かたち「渡来人が伝えたもの」',n32_6:'p.6 かたち「仏教が伝わる」',n32_7:'p.7 例題',n32_8:'p.8 つまずき注意',n32_9:'p.9 練習'});
+LESSONS.push({
+  no: 301, field: 3, label: '分野3 第1回', title: '古墳から、大王の力を読む', sub: '大きさ・形・鉄剣が語ること', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野3 第1章「古墳が語るもの」', len:'6分', src:'kiso_n3_01.mp4',yt:'kE5a13zvNd4'},
+  goal: '<b>今日のゴール</b><br>① 古墳の大きさが、人とたくわえを動かす力を示すと説明できる<br>② 前方後円墳が各地に広がったわけを言える<br>③ 稲荷山古墳の鉄剣から分かることを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野3 第1章 古墳が語るもの」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. 古墳ってなに？</td><td>p.3・p.4 見る・p.9 注意</td></tr>
+    <tr><td>2. 大きさと形</td><td>p.5・p.6 かたち・p.8 例題</td></tr>
+    <tr><td>3. 鉄剣が語ること</td><td>p.7 かたち</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>`},
+  {sec:'1. 古墳ってなに？（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n31_3', q:'堺市の仁徳天皇陵古墳（大仙陵古墳）の、墳丘の長さは？', opts:['486m','48.6m','4860m'], ans:0,
+    hint:'濠をふくめた全長は 840m。',
+    naru:'墳丘だけで <b>486m</b>（堺市の資料による）。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n31_9', q:'前方後円墳の「前方」は、どちら？', opts:['四角いほう','丸いほう'], ans:0,
+    hint:'名前のとおり。「方」は四角。',
+    naru:'前が<b>方（四角）</b>、後ろが<b>円</b>。ひつぎは丸い部分に納めた。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n31_4', q:'古墳に納められたもののうち、のちの時代にふえていったのは？', opts:['鉄の武器・馬具','土偶','石包丁'], ans:0,
+    hint:'はじめは鏡・玉・剣が中心。',
+    naru:'のちには<b>鉄の武器・馬具</b>がふえる。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n31_4', q:'古墳のまわりにならべた、土で作った焼き物は？', opts:['埴輪','土偶','須恵器'], ans:0,
+    hint:'土偶は縄文の祈りの道具。',
+    naru:'<b>埴輪</b>。'},
+  {sec:'2. 大きさと形（10分）'},
+  {type:'order', id:'o1', tag:'boss', vid:'n31_5', q:'大きな古墳が造られるまでを、原因から結果の順に並べよう。', words:['米をたくわえ、差が生まれる','強い王が、人とたくわえを動かす','何年も、大ぜいの人を働かせる','大きな古墳ができる'], sep:'→',
+    hint:'弥生の「たくわえ → 差」の続き。',
+    naru:'たくわえ → 力 → 大ぜいを働かせる → <b>大きな古墳</b>。大きさ＝力の大きさ。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n31_6', q:'前方後円墳が、ヤマトだけでなく各地に造られた。ここから分かることは？', opts:['各地の豪族が大王に従い、つながっていた','各地の豪族が大王と戦っていた','大王が全国の墓を自分で造った'], ans:0,
+    hint:'大王と「同じ形」の墓を造るのは、何のしるし？',
+    naru:'大王との<b>つながりのしるし</b>。同じ形の広がり＝つながりの広がり。'},
+  {type:'order', id:'o2', tag:'do', vid:'n31_8', q:'原因から結果の順に並べよう。', words:['ヤマトの大王が力を強める','各地の豪族が大王に従う','各地に前方後円墳が造られる'], sep:'→',
+    hint:'墓はしるし。つながりが先。',
+    naru:'力 → 従う → <b>同じ形の墓</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n31_9', q:'「古墳は、どれも大王（天皇）の墓」は正しい？', opts:['正しくない。各地の豪族の墓も多い','正しい'], ans:0,
+    hint:'全国に 20万基以上あるといわれる。',
+    naru:'<b>豪族の墓</b>も多い。大きさで力のちがいが分かる。'},
+  {sec:'3. 鉄剣が語ること（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n31_7', q:'埼玉県の稲荷山古墳の鉄剣に刻まれていた大王の名は？', opts:['ワカタケル大王','卑弥呼','聖明王'], ans:0,
+    hint:'1978年、X線写真で115字が見つかった。',
+    naru:'<b>獲加多支鹵（ワカタケル）大王</b>。雄略天皇と考えられている。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n31_7', q:'同じ大王の名が、埼玉の鉄剣と熊本の鉄刀にあった。ここから分かることは？', opts:['大王の力が、九州から関東まで及んでいた','大王が埼玉と熊本を行き来していた','刀を作る場所が2つしかなかった'], ans:0,
+    hint:'埼玉と熊本、地図でどれだけ離れている？',
+    naru:'大王の力は<b>九州から関東まで</b>。文字の入った「もの」が、つながりの広さを語る。'},
+  {type:'why', q:'なんで？　鉄剣の持ち主ヲワケは、8代の祖先の名と、大王に「仕えた」ことを、わざわざ剣に刻んだ。なぜだと思う？',
+    a:'大王に仕えることが、その一族の<b>地位と名誉</b>だったから。大王とのつながりを示すことが、地元での力にもなった。前方後円墳と同じく、<b>大王を中心にしたつながり</b>のしるし。どんなしくみで仕えたかは、第2章「ヤマト政権と渡来人」で。'}
+  ]
+});
+LESSONS.push({
+  no: 302, field: 3, label: '分野3 第2回', title: 'ヤマト政権を支えたもの', sub: '氏姓制度と渡来人', kamoku: '日本史探究',
+  video: {ch:'第2章', title:'基礎講座 日本史 分野3 第2章「ヤマト政権と渡来人」', len:'6分', src:'kiso_n3_02.mp4',yt:'oYTjJ93Ua_c'},
+  goal: '<b>今日のゴール</b><br>① 氏姓制度（氏・姓）のしくみを説明できる<br>② 渡来人が伝えたもの（須恵器・漢字・仏教など）を言える<br>③ 東アジアの動きが、ヤマト政権の力につながる流れを並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野3 第2章 ヤマト政権と渡来人」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第2章（PDF のページ）</th></tr>
+    <tr><td>1. 氏姓制度</td><td>p.4 かたち</td></tr>
+    <tr><td>2. 東アジアと渡来人</td><td>p.3 見る・p.5 かたち・p.7 例題</td></tr>
+    <tr><td>3. 仏教が伝わる</td><td>p.6 かたち・p.8 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 氏姓制度（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n32_4', q:'豪族の一族のまとまりを、何という？', opts:['氏（うじ）','姓（かばね）','国（くに）'], ans:0,
+    hint:'大王が与える「位」のほうではない。',
+    naru:'一族のまとまり＝<b>氏</b>。氏ごとに決まった仕事で大王に仕えた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n32_4', q:'大王が氏に与えた、家がらの高さを示す位は？', opts:['姓（かばね）','氏（うじ）','称号「親魏倭王」'], ans:0,
+    hint:'臣（おみ）・連（むらじ）など。',
+    naru:'<b>姓</b>。仕事も位も<b>親から子へ</b>受けつぐ＝代々仕える。'},
+  {type:'order', id:'o1', tag:'do', vid:'n32_4', q:'氏姓制度のしくみを、順に並べよう。', words:['豪族が一族（氏）でまとまる','大王が氏に位（姓）と仕事を与える','豪族が仕事で大王に仕える','仕事と位を子が受けつぐ'], sep:'→',
+    hint:'まとまる → 与える → 仕える → 受けつぐ。',
+    naru:'これが<b>氏姓制度</b>。大王を中心にしたしくみ＝ヤマト政権。'},
+  {sec:'2. 東アジアと渡来人（8分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n32_7', q:'原因から結果の順に並べよう。', words:['朝鮮半島で国どうしが争う','多くの人が海をわたって来る','須恵器・機織り・漢字が広まる','大王が渡来人をまとめ、力を強める'], sep:'→',
+    hint:'外の動き → 人が来る → 技術 → 政権の力。',
+    naru:'東アジアの動き（外）が、<b>ヤマト政権の力（内）</b>につながった。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n32_5', q:'1000℃以上の高温の窯で焼いた、かたい灰色の土器は？', opts:['須恵器','縄文土器','埴輪'], ans:0,
+    hint:'渡来人が伝えた技術。',
+    naru:'<b>須恵器</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n32_5', q:'渡来人が伝えた漢字で、できるようになったことは？', opts:['記録や外交の手紙を書くこと','米をたくわえること','古墳を造ること'], ans:0,
+    hint:'稲荷山の鉄剣の115字も漢字。',
+    naru:'<b>記録・外交の手紙</b>が書ける。政権の大きな力になった。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n32_3', q:'倭が朝鮮半島と関係を深めた、大きなねらいは？', opts:['鉄や進んだ技術を手に入れること','米を輸出すること','古墳の形を伝えること'], ans:0,
+    hint:'農具や武器の材料。',
+    naru:'<b>鉄と技術</b>。倭は百済と結んだ。'},
+  {sec:'3. 仏教が伝わる（6分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'n32_4', q:'「代々、仕える」とは、どういうこと？', opts:['仕事と位を、親から子へ受けつぐ','毎年ちがう大王に仕える','一代かぎりで仕える'], ans:0,
+    hint:'稲荷山の鉄剣にも、ヲワケが8代の祖先の名を記し、大王に仕えたとある。',
+    naru:'仕事と位を<b>親から子へ</b>。氏姓制度のしくみ。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n32_8', q:'仏教を倭に送ってきたのは、どこの国の王？', opts:['百済（聖明王）','中国の皇帝','新羅'], ans:0,
+    hint:'倭が結んでいた国。',
+    naru:'<b>百済</b>の聖明王（欽明天皇のころ）。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n32_6', q:'仏教が伝わった年は、538年とも552年ともいわれる。なぜ2つある？', opts:['もとにした史料がちがうから','2回伝わったから','どちらかの年号がまちがいと決まったから'], ans:0,
+    hint:'538年＝『上宮聖徳法王帝説』など、552年＝『日本書紀』。',
+    naru:'<b>史料がちがう</b>から。どちらの史料か、を言えることが大切（分野1 第2章）。'},
+  {type:'why', q:'なんで？　ヤマト政権は、なぜ渡来人を大切にしたの？',
+    a:'渡来人は、鉄の道具・機織り・土木・<b>漢字</b>などの進んだ技術をもっていた。大王はそれを<b>技術の集団</b>としてまとめ、記録・外交・生産の力にした。技術をにぎることが、豪族たちの上に立つ力になった。'}
+  ]
+});
+
+Object.assign(VMAP,{
+ n41_2:'第1章 p.2 ふり返り「豪族の連合」',n41_3:'第1章 p.3 見る「中国に、巨大な統一国家」',n41_5:'第1章 p.5 かたち「冠位十二階」',n41_6:'第1章 p.6 かたち「憲法十七条」',n41_7:'第1章 p.7 かたち「遣隋使」',n41_8:'第1章 p.8 かたち「学んで、持ち帰る」',n41_9:'第1章 p.9 例題',
+ n42_3:'第2章 p.3 見る「乙巳の変と改新の詔」',n42_4:'第2章 p.4 見る「白村江の戦い」',n42_5:'第2章 p.5 かたち「外の危機が、国づくりを急がせた」',n42_6:'第2章 p.6 見る「壬申の乱」',n42_7:'第2章 p.7 かたち「天武・持統天皇」',n42_8:'第2章 p.8 例題',
+ n43_3:'第3章 p.3 見る「大宝律令」',n43_5:'第3章 p.5 かたち「戸籍と班田収授」',n43_6:'第3章 p.6 かたち「租・調・庸」',n43_7:'第3章 p.7 かたち「1つの輪」',n43_8:'第3章 p.8 かたち「民衆から見た律令」',n43_10:'第3章 p.10 つまずき注意',
+ n44_6:'第4章 p.6 かたち「仏教の力で国を守る」',
+ n45_3:'第5章 p.3 見る「田が足りない」',n45_5:'第5章 p.5 かたち「三世一身法」',n45_6:'第5章 p.6 かたち「墾田永年私財法」',n45_7:'第5章 p.7 かたち「何が変わった？」',n45_8:'第5章 p.8 かたち「初期荘園」',n45_9:'第5章 p.9 例題',n45_10:'第5章 p.10 つまずき注意'});
+LESSONS.push({
+  no: 401, field: 4, label: '分野4 第1回', title: '天皇中心の国ができるまで', sub: '隋の統一から大宝律令へ、原因 → 結果で並べる', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野4 第1章「隋・唐の登場と推古朝」', len:'約7分', src:'kiso_n4_01.mp4',yt:'lZ6h7GgAG5g'},
+  videos: {'第1章':{ch:'第1章', title:'基礎講座 日本史 分野4 第1章「隋・唐の登場と推古朝」', len:'約7分', src:'kiso_n4_01.mp4',yt:'lZ6h7GgAG5g'},
+           '第2章':{ch:'第2章', title:'基礎講座 日本史 分野4 第2章「大化の改新から壬申の乱へ」', len:'約7分', src:'kiso_n4_02.mp4',yt:'IL4JRuWABzM'}},
+  goal: '<b>今日のゴール</b><br>① 隋・唐という強い国が、倭の国づくりのきっかけになったことを言える<br>② 白村江の敗北が、国づくりを急がせたわけを説明できる<br>③ 589年から701年までを、原因 → 結果の順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野4 第1章・第2章」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 強い国が、となりに</td><td>第1章 p.2〜p.8</td></tr>
+    <tr><td>2. 外の危機と、内の戦い</td><td>第2章 p.3〜p.7</td></tr>
+    <tr><td>3. 流れで説明する</td><td>第1章 p.9・第2章 p.8 例題</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 強い国が、となりに（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n41_3', vch:'第1章', q:'589年、分かれていた中国を統一した国は？', opts:['隋','唐','漢'], ans:0,
+    hint:'618年にほろび、唐に代わる国。',
+    naru:'589年に<b>隋</b>が統一。となりに強い統一国家ができると、まわりの国は国のしくみを固める必要にせまられる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n41_5', vch:'第1章', q:'冠位十二階（603年）は、それまでとくらべて、何が新しかった？', opts:['一族ではなく、個人の能力や手柄で冠位を与えた','生まれた家で、地位を決めた','豪族に土地を配った'], ans:0,
+    hint:'「氏（一族）ごと」から「○○ごと」へ。',
+    naru:'家がらではなく<b>個人の能力・手柄</b>。役に立つ人を選んで使うしくみの第一歩。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n41_6', vch:'第1章', q:'憲法十七条（604年）は、だれに向けたもの？', opts:['国の仕事をする豪族・役人','すべての農民','中国の皇帝'], ans:0,
+    hint:'今の憲法とはちがう。「心がまえ」を示した相手は？',
+    naru:'<b>豪族・役人</b>への心がまえ。豪族を、天皇に仕える役人として働かせるねらい。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n41_7', vch:'第1章', q:'607年、小野妹子がもっていった国書は「日出づる処の天子…」で始まる。倭がめざした中国との関係は？', opts:['家来ではなく、対等に近い形','隋の家来になる形','中国とのつきあいをやめる形'], ans:0,
+    hint:'隋の皇帝 煬帝は、これを読んで不快に思った。なぜ？',
+    naru:'「天子」と「天子」。<b>対等に近い形</b>をめざしたので、煬帝は不快に思った。'},
+  {sec:'2. 外の危機と、内の戦い（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n42_3', vch:'第2章', q:'645年の乙巳の変で、中大兄皇子・中臣鎌足らがほろぼしたのは？', opts:['蘇我氏の本家','物部氏','藤原氏'], ans:0,
+    hint:'推古朝のころから、いちばん力をもっていた一族。',
+    naru:'<b>蘇我氏の本家</b>をほろぼし、翌646年、改新の詔で方針を示した。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n42_4', vch:'第2章', q:'663年の白村江の戦いで、倭が兵を送ったわけは？', opts:['百済を立て直すのを助けるため','唐を攻めとるため','新羅と手を結ぶため'], ans:0,
+    hint:'唐・新羅にほろぼされた国は？',
+    naru:'<b>百済</b>を助けるため。でも唐・新羅の連合軍に<b>大敗</b>した。'},
+  {type:'order', id:'o1', tag:'do', vid:'n42_5', vch:'第2章', q:'白村江のあとを、原因 → 結果の順に並べよう。', words:['唐・新羅の連合軍に大敗','攻められるかもしれない','守りを固め、国の中を急いでまとめる','最初の戸籍（庚午年籍）をつくる'], sep:'→',
+    hint:'負けた → こわい → だから…',
+    naru:'外の危機が、<b>国づくりを急がせた</b>。戸籍は、兵・税・土地配りのスタート。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n42_6', vch:'第2章', q:'672年の壬申の乱に勝ち、天武天皇になったのは？', opts:['大海人皇子','大友皇子','中臣鎌足'], ans:0,
+    hint:'天智天皇の弟。',
+    naru:'<b>大海人皇子</b>が勝って天武天皇に。大きな戦いに勝った天皇は、豪族をおさえる強い力をもてた。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n42_7', vch:'第2章', q:'694年に持統天皇が移った、初めての本格的な都は？', opts:['藤原京','平城京','難波宮'], ans:0,
+    hint:'平城京（710年）より前。',
+    naru:'<b>藤原京</b>。決まり（飛鳥浄御原令）・戸籍・都がそろってきた。'},
+  {sec:'3. 流れで説明する（8分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n42_8', vch:'第2章', q:'年の順に並べよう。', words:['隋が中国を統一（589）','冠位十二階（603）','乙巳の変（645）','白村江の戦い（663）','壬申の乱（672）','大宝律令（701）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'強い国がとなりに → 改革 → 外の危機と内の戦い → <b>律令国家</b>へ。約110年の流れ。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'n42_8', vch:'第2章', q:'「大化の改新で、すぐに天皇中心の国が完成した」。正しい？', opts:['正しくない。白村江・壬申の乱をへて、約50年かけて形になった','正しい。646年にすべて完成した'], ans:0,
+    hint:'藤原京は何年？　大宝律令は何年？',
+    naru:'改新の詔は<b>方針</b>。外の危機と内の戦いをへて、<b>少しずつ</b>形になった。'},
+  {type:'why', q:'なんで？　倭（日本）が「天皇を中心にした国のしくみ」を急いだのは、なぜ？',
+    a:'となりに隋・唐という強い統一国家ができ、663年には白村江で唐・新羅に大敗した。攻められるかもしれない中で、豪族の連合のままではなく、天皇のもとに人・土地・兵をまとめる必要があったから。くわしくは基礎講座 分野4 第1章・第2章で。'}
+  ]
+});
+LESSONS.push({
+  no: 402, field: 4, label: '分野4 第2回', title: '律令の「輪」と、そのゆらぎ', sub: '戸籍・口分田・税のつながりと、墾田永年私財法', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野4 第3章「律令のしくみ」', len:'約6分', src:'kiso_n4_03.mp4',yt:'_bwYH_K-IvY'},
+  videos: {'第3章':{ch:'第3章', title:'基礎講座 日本史 分野4 第3章「律令のしくみ」', len:'約6分', src:'kiso_n4_03.mp4',yt:'_bwYH_K-IvY'},
+           '第4章':{ch:'第4章', title:'基礎講座 日本史 分野4 第4章「平城京と天平文化」', len:'約7分', src:'kiso_n4_04.mp4',yt:'d6uGFbpU4is'},
+           '第5章':{ch:'第5章', title:'基礎講座 日本史 分野4 第5章「墾田永年私財法」', len:'約6分', src:'kiso_n4_05.mp4',yt:'AECFWLTZrA8'}},
+  goal: '<b>今日のゴール</b><br>① 戸籍 → 口分田 → 税が、1つの輪になっていることを説明できる<br>② 三世一身法から墾田永年私財法へ変わったわけを言える<br>③「土地は国のもの」という原則がどう変わったかを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野4 第3章・第5章」と同じことを扱います（第4章の大仏も1問）。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 律令の輪</td><td>第3章 p.3〜p.8</td></tr>
+    <tr><td>2. 輪がきしむ</td><td>第3章 p.8・第5章 p.3〜p.4</td></tr>
+    <tr><td>3. 原則が変わる</td><td>第5章 p.5〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る</button> <button class="vbtn" data-vid="all" data-vch="第5章">▶ 動画 第5章を見る</button>`},
+  {sec:'1. 律令の輪（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n43_3', vch:'第3章', q:'701年に完成し、律令国家のしくみを決めた法は？', opts:['大宝律令','飛鳥浄御原令','墾田永年私財法'], ans:0,
+    hint:'刑部親王・藤原不比等らがまとめた。',
+    naru:'<b>大宝律令</b>。律＝罪と罰、令＝政治のしくみ・税など。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n43_5', vch:'第3章', q:'班田収授法で、口分田を与えられたのは？', opts:['6歳以上の男女','成人の男子だけ','豪族だけ'], ans:0,
+    hint:'男子2段、女子はその3分の2。',
+    naru:'<b>6歳以上の男女</b>。死ぬと国に返す。土地は国のもの。'},
+  {type:'order', id:'o1', tag:'do', vid:'n43_7', vch:'第3章', q:'律令の「輪」を、順に並べよう。', words:['戸籍で人を数える','口分田を配る','税（租・調・庸）を納める','国の力になる'], sep:'→',
+    hint:'まず、だれが何人いるかを知る。',
+    naru:'人を数え → 土地を配り → 税をとる。<b>どれか1つが崩れると、輪が止まる</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n43_6', vch:'第3章', q:'稲（収穫の約3％）を納める税は？', opts:['租','調','庸'], ans:0,
+    hint:'調は布や特産物、庸は都での労働のかわりの布。',
+    naru:'<b>租</b>。調・庸は成人の男子にかかり、都まで運ぶのも自分たちだった。'},
+  {sec:'2. 輪がきしむ（8分）'},
+  {type:'order', id:'o2', tag:'do', vid:'n43_8', vch:'第3章', q:'輪が止まる流れを、原因 → 結果の順に並べよう。', words:['負担が重い','口分田を捨ててにげる（浮浪・逃亡）','荒れた田がふえる','税が入らなくなる'], sep:'→',
+    hint:'「人」が欠けると、「土地」は？',
+    naru:'人が欠けると、土地も税も崩れる。<b>輪はつながっている</b>。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n45_3', vch:'第5章', q:'8世紀の前半、口分田が足りなくなったわけとして、正しいものは？', opts:['人口がふえた','田がすべて寺のものになった','戸籍をやめた'], ans:0,
+    hint:'配る相手がふえると…？',
+    naru:'<b>人口がふえ</b>、配る田が足りない。新しく田を開かないと輪が回らない。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n44_6', vch:'第4章', q:'同じころ、病気（天然痘）や反乱で国が不安になった。聖武天皇がたよったのは？', opts:['仏教の力（国分寺・大仏）','中国の軍隊','新しい法律だけ'], ans:0,
+    hint:'「鎮護国家」という考え。',
+    naru:'<b>仏教の力で国を守る</b>（鎮護国家）。741年 国分寺、743年 大仏造立の詔。'},
+  {sec:'3. 原則が変わる（10分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n45_5', vch:'第5章', q:'三世一身法（723年）のあと、期限が近づくと田はどうなった？', opts:['どうせ国に返すので、また荒れた','ますます広がった','すべて寺のものになった'], ans:0,
+    hint:'743年の詔に「開ける地また荒る」とある。',
+    naru:'期限つきでは、守る気になれない。→ 743年 <b>墾田永年私財法</b>へ。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n45_7', vch:'第5章', q:'墾田永年私財法（743年）で、何が変わった？', opts:['開いた田は、いつまでも開いた人のものになった','口分田を配るのをすぐにやめた','すべての土地が農民のものになった'], ans:0,
+    hint:'「土地は国のもの」という原則に…？',
+    naru:'開いた田は<b>開いた人のもの</b>。「土地は国のもの」に<b>切れ目</b>が入った。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n45_10', vch:'第5章', q:'この法で、いちばん得をしたのは？', opts:['人と道具を集めて大きく開墾できる貴族・寺社','口分田をもらう農民','国司'], ans:0,
+    hint:'広く開くには、人手と道具が要る。',
+    naru:'<b>貴族・寺社</b>が開いた私有地 ＝ <b>初期荘園</b>。'},
+  {type:'order', id:'o3', tag:'boss', vid:'n45_9', vch:'第5章', q:'原因 → 結果の順に並べよう。', words:['人口がふえ口分田が足りない','三世一身法（723）','期限が近づくと田が荒れる','墾田永年私財法（743）','初期荘園が生まれる'], sep:'→',
+    hint:'田をふやす工夫 → うまくいかない → 次の工夫 → その結果は？',
+    naru:'田をふやすための工夫が、結果として「<b>国のものでない土地</b>」をふやした。'},
+  {type:'why', q:'なんで？　「田をふやしたい」国の工夫が、なぜ律令の原則をゆるがすことになったの？',
+    a:'期限つき（三世一身法）では田が荒れたので、国はいつまでも持てる（墾田永年私財法）ことにした。すると、人と道具を集められる貴族・寺社が大きく開墾して私有地（初期荘園）をふやし、「土地は国のもの」という律令の原則に切れ目が入った。くわしくは基礎講座 分野4 第5章で。'}
+  ]
+});
+
+Object.assign(VMAP,{
+ n51_3:'第1章 p.3 見る「平安京へ」',n51_4:'第1章 p.4 かたち「外戚」',n51_5:'第1章 p.5 かたち「摂政と関白」',n51_6:'第1章 p.6 見る「道長と頼通」',n51_7:'第1章 p.7 かたち「何が変わった？」',n51_8:'第1章 p.8 例題',n51_9:'第1章 p.9 つまずき注意',
+ n52_3:'第2章 p.3 見る「遣唐使の停止」',n52_4:'第2章 p.4 かたち「国風文化とは」',n52_5:'第2章 p.5 かたち「かな文字」',n52_8:'第2章 p.8 例題',n52_9:'第2章 p.9 つまずき注意',
+ n53_3:'第3章 p.3 見る「地方の田を開いた人の悩み」',n53_4:'第3章 p.4 かたち「寄進」',n53_5:'第3章 p.5 かたち「不輸・不入」',n53_6:'第3章 p.6 かたち「武士が生まれる」',n53_7:'第3章 p.7 見る「承平・天慶の乱」',n53_8:'第3章 p.8 見る「東北の戦いと荘園整理」',n53_9:'第3章 p.9 例題',n53_10:'第3章 p.10 つまずき注意',
+ n54_3:'第4章 p.3 見る「院政の始まり」',n54_4:'第4章 p.4 かたち「摂関政治と院政をくらべる」',n54_5:'第4章 p.5 見る「保元の乱・平治の乱」',n54_6:'第4章 p.6 かたち「平清盛の政権」',n54_7:'第4章 p.7 かたち「海に目を向けた清盛」',n54_8:'第4章 p.8 見る「平氏の終わり」',n54_9:'第4章 p.9 例題',n54_10:'第4章 p.10 つまずき注意'});
+LESSONS.push({
+  no: 501, field: 5, label: '分野5 第1回', title: 'だれが政治を動かした？（平安）', sub: '摂関政治 → 院政 → 平氏、天皇の「家族」が動かす', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野5 第1章「平安遷都と摂関政治」', len:'約6分', src:'kiso_n5_01.mp4',yt:'2-ScT6859c8'},
+  videos: {'第1章':{ch:'第1章', title:'基礎講座 日本史 分野5 第1章「平安遷都と摂関政治」', len:'約6分', src:'kiso_n5_01.mp4',yt:'2-ScT6859c8'},
+           '第4章':{ch:'第4章', title:'基礎講座 日本史 分野5 第4章「院政と平氏政権」', len:'約7分', src:'kiso_n5_04.mp4',yt:'469D9NPR7Dc'}},
+  goal: '<b>今日のゴール</b><br>① 藤原氏が外戚になって力をもつしくみを、順に説明できる<br>② 摂関政治と院政のちがいを言える<br>③ 院政から平氏政権・壇ノ浦までを、年の順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野5 第1章・第4章」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 藤原氏と外戚</td><td>第1章 p.4〜p.9</td></tr>
+    <tr><td>2. 母方から父方へ</td><td>第4章 p.3〜p.4</td></tr>
+    <tr><td>3. 武士が都の争いを決める</td><td>第4章 p.5〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 藤原氏と外戚（10分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n51_3', vch:'第1章', q:'794年、桓武天皇が移った都は？', opts:['平安京','長岡京','平城京'], ans:0,
+    hint:'今の京都。ここから約400年が「平安時代」。',
+    naru:'<b>平安京</b>。天皇が先頭に立って、立て直しをはかった。'},
+  {type:'order', id:'o1', tag:'do', vid:'n51_8', vch:'第1章', q:'藤原氏が力をもつまでを、順に並べよう。', words:['娘を天皇の后にする','后に男の子が生まれる','生まれた子が天皇になる','外戚として摂政・関白になる'], sep:'→',
+    hint:'まず、娘を…',
+    naru:'天皇の<b>母方の祖父（外戚）</b>として、天皇のそばで政治を動かす。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n51_5', vch:'第1章', q:'天皇が幼いとき、天皇にかわって政治を行う役は？', opts:['摂政','関白','太政大臣'], ans:0,
+    hint:'関白は、天皇が大人になってから助ける役。',
+    naru:'<b>摂政</b>＝幼いとき代わる。<b>関白</b>＝大人になってから助ける。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n51_6', vch:'第1章', q:'摂関政治の全盛は、だれのころ？', opts:['藤原道長・頼通','藤原不比等','平清盛'], ans:0,
+    hint:'1053年、宇治に平等院鳳凰堂。',
+    naru:'<b>道長・頼通</b>のころ。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n51_9', vch:'第1章', q:'「藤原氏は天皇をやめさせて、自分が王になった」。正しい？', opts:['正しくない。天皇は続き、藤原氏は外戚としてそばで動かした','正しい'], ans:0,
+    hint:'摂政・関白は、だれの「かわり」や「助け」？',
+    naru:'天皇は<b>続いている</b>。律令のしくみも残したまま、<b>動かす人と力のもと</b>が変わった。'},
+  {sec:'2. 母方から父方へ（7分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n54_3', vch:'第4章', q:'1086年、位をゆずったあとも上皇として政治を続けた人は？', opts:['白河上皇','後白河法皇','桓武天皇'], ans:0,
+    hint:'8歳の堀河天皇に位をゆずった。',
+    naru:'<b>白河上皇</b>。これが<b>院政</b>の始まり。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n54_4', vch:'第4章', q:'摂関政治と院政。政治を動かす人と、天皇との関係の組み合わせとして正しいのは？', opts:['摂関＝天皇の母方の祖父、院政＝天皇の父・祖父','摂関＝天皇の父、院政＝天皇の母方の祖父','どちらも天皇の兄'], ans:0,
+    hint:'藤原氏は娘を后にした。上皇は位をゆずった天皇。',
+    naru:'家族として天皇のそばの人が動かすのは同じ。<b>母方から父方へ</b>。'},
+  {sec:'3. 武士が都の争いを決める（10分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n54_5', vch:'第4章', q:'保元の乱（1156年）・平治の乱（1159年）で、都の争いを決めたのは？', opts:['武士の力','遣唐使','荘園整理令'], ans:0,
+    hint:'源氏・平氏が戦った。',
+    naru:'<b>武士の力</b>。平治の乱で平清盛が源義朝をおさえる。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n54_6', vch:'第4章', q:'平清盛のやり方として、正しいものは？', opts:['太政大臣になり、娘を后にして外戚になった','朝廷とは関係なく、武士だけの政府をつくった','遣唐使を復活させた'], ans:0,
+    hint:'藤原氏と同じやり方。',
+    naru:'1167年 <b>太政大臣</b>、娘の徳子を后に → 安徳天皇。やり方は<b>貴族と同じ</b>。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n54_7', vch:'第4章', q:'清盛が修築し、宋との貿易に使った港（今の神戸港）は？', opts:['大輪田泊','博多','堺'], ans:0,
+    hint:'「〇〇〇〇泊（とまり）」。',
+    naru:'<b>大輪田泊</b>。宋銭も入ってきて、鎌倉時代のお金の暮らしにつながる。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n54_9', vch:'第4章', q:'年の順に並べよう。', words:['院政が始まる（1086）','保元の乱（1156）','平治の乱（1159）','清盛が太政大臣に（1167）','壇ノ浦で平氏がほろびる（1185）'], sep:'→',
+    hint:'年が書いてある。',
+    naru:'上皇が武士を使う → 武士が争いを決める → <b>武士が政治の中心へ</b>。'},
+  {type:'why', q:'なんで？　平氏は、なぜ長く続かなかったの？',
+    a:'平氏の一門が高い位やたくさんの荘園・国をひとりじめし、貴族・寺社・地方の武士の不満が高まった。1180年、以仁王の呼びかけで源頼朝らが兵をあげ、1185年、壇ノ浦で平氏はほろびた。くわしくは基礎講座 分野5 第4章で。'}
+  ]
+});
+LESSONS.push({
+  no: 502, field: 5, label: '分野5 第2回', title: '荘園と武士が育つまで', sub: '国司の取り立て → 寄進 → 武士。地方から見た平安時代', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野5 第3章「荘園と武士の登場」', len:'約6分', src:'kiso_n5_03.mp4',yt:'O3K8h8E39ug'},
+  videos: {'第2章':{ch:'第2章', title:'基礎講座 日本史 分野5 第2章「遣唐使の停止と国風文化」', len:'約6分', src:'kiso_n5_02.mp4',yt:'Y_lJaN3IuWU'},
+           '第3章':{ch:'第3章', title:'基礎講座 日本史 分野5 第3章「荘園と武士の登場」', len:'約6分', src:'kiso_n5_03.mp4',yt:'O3K8h8E39ug'}},
+  goal: '<b>今日のゴール</b><br>① 寄進地系荘園が広がったわけを、原因 → 結果で並べられる<br>② 不輸・不入の意味を言える<br>③ 武士が生まれ、朝廷が武士の力を借りるようになったことを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野5 第3章」と同じことを扱います（最初に第2章の国風文化を2問）。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 都では：国風文化</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>2. 地方では：寄進</td><td>第3章 p.3〜p.5</td></tr>
+    <tr><td>3. 武士が生まれる</td><td>第3章 p.6〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button> <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 都では：国風文化（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n52_8', vch:'第2章', q:'原因 → 結果の順に並べよう。', words:['唐がおとろえ、海の旅が危険','遣唐使を停止する（894）','唐の文化の影響が弱まる','かな文字で文学が花開く'], sep:'→',
+    hint:'外とのつながりの変化が、文化を変えた。',
+    naru:'唐の文化を<b>土台</b>に、にほん風に作りかえた ＝ <b>国風文化</b>。'},
+  {type:'choice', id:'c1', tag:'think', vid:'n52_9', vch:'第2章', q:'遣唐使の停止と、唐の滅亡。正しい順は？', opts:['停止（894）→ 唐の滅亡（907）','唐の滅亡（907）→ 停止（894）'], ans:0,
+    hint:'年をくらべよう。',
+    naru:'停止が<b>先</b>。「唐がほろびたから停止」ではない。'},
+  {sec:'2. 地方では：寄進（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n53_3', vch:'第3章', q:'地方で、自分で田を開いた有力な農民・豪族を何という？', opts:['開発領主','国司','郡司'], ans:0,
+    hint:'「開発」した「領主」。',
+    naru:'<b>開発領主</b>。こわい相手は、税をきびしく取り立てる<b>国司</b>。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n53_9', vch:'第3章', q:'原因 → 結果の順に並べよう。', words:['国司が税をきびしく取り立てる','開発領主が田を都の有力者に寄進する','寄進地系荘園がふえる','国に入る税が減る'], sep:'→',
+    hint:'取り立てがこわい → 名前を借りて守る → …',
+    naru:'国司の取り立てが、<b>かえって国の税を減らした</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n53_5', vch:'第3章', q:'「不入」の意味は？', opts:['国司の役人を荘園に入れない','国に税を納めなくてよい','荘園に人を住ませない'], ans:0,
+    hint:'税を納めなくてよいのは「不輸」。',
+    naru:'<b>不輸</b>＝税を納めなくてよい。<b>不入</b>＝国司の役人を入れない。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n53_10', vch:'第3章', q:'寄進したあと、開発領主はどうした？', opts:['現地で田を管理し続け、作物の一部を都の有力者に納めた','土地を失い、都へ移った','武士をやめた'], ans:0,
+    hint:'寄進は「手放す」ではなく「名前を借りて守る」。',
+    naru:'現地で<b>管理し続ける</b>。都の有力者の名前を借りて、国司から田を守るしくみ。'},
+  {sec:'3. 武士が生まれる（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n53_6', vch:'第3章', q:'武士が生まれたわけとして、正しいものは？', opts:['自分の土地を自分で守るために武装した','朝廷をたおすために集まった','中国から来た兵士だった'], ans:0,
+    hint:'国司の取り立て・土地の争い…',
+    naru:'土地を<b>守る</b>ために武装し、一族・家来をまとめて<b>武士団</b>に。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n53_7', vch:'第3章', q:'939年、関東で国府を攻め取り「新皇」と名のった人は？', opts:['平将門','藤原純友','源義朝'], ans:0,
+    hint:'西で反乱を起こしたのは藤原純友。',
+    naru:'<b>平将門</b>。これをしずめたのも、藤原秀郷・平貞盛など地方の<b>武士</b>だった。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n53_7', vch:'第3章', q:'承平・天慶の乱から分かる、朝廷と武士の関係は？', opts:['朝廷は、武士の力を借りないと反乱をしずめられなくなっていた','朝廷は、武士をまったく使わなかった','武士が朝廷をほろぼした'], ans:0,
+    hint:'反乱をしずめたのはだれ？',
+    naru:'朝廷は<b>武士の力を借りる</b>。武士が都にも認められていく。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n53_8', vch:'第3章', q:'1069年、証拠のない荘園などを整理しようとした法令は？', opts:['延久の荘園整理令','墾田永年私財法','永仁の徳政令'], ans:0,
+    hint:'記録荘園券契所という役所を置いた。',
+    naru:'<b>延久の荘園整理令</b>。後三条天皇が荘園の整理に乗り出し、やがて院政へ。'},
+  {type:'why', q:'なんで？　国司がきびしく税を取り立てたのに、国（朝廷）に入る税は減っていったのはなぜ？',
+    a:'取り立てをおそれた開発領主が、田を都の貴族・寺社に寄進して荘園にし、不輸（税を納めない）・不入（役人を入れない）の特権で守ったから。荘園がふえるほど、国に税を納める田が減った。くわしくは基礎講座 分野5 第3章で。'}
+  ]
+});
+
+Object.assign(VMAP,{n63_2:'p.2 ふり返り「御恩と奉公」',n63_3:'p.3 見る「そのころ、ユーラシアでは」',n63_4:'p.4 見る「国書から、2度の戦いへ」',n63_5:'p.5 かたち「勝ったのに、なぜ不満？」',n63_6:'p.6 かたち「歯車が止まりかける」',n63_7:'p.7 かたち「御家人は、なぜ苦しくなった？」',n63_8:'p.8 かたち「永仁の徳政令」',n63_9:'p.9 例題',n63_10:'p.10 つまずき注意',n63_11:'p.11 練習'});
+LESSONS.push({
+  no: 601, field: 6, label: '分野6 第1回', title: '御恩と奉公が崩れるまで', sub: 'モンゴル襲来から徳政令へ、順に説明する', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野6 第3章「モンゴル襲来と幕府のゆらぎ」', len:'約9分', src:'kiso_n6_03.mp4',yt:'ITf_USDnwrE'},
+  goal: '<b>今日のゴール</b><br>① 御恩と奉公が「土地」で動いていたことを言える<br>② 勝ったのに御家人が不満をもったわけを説明できる<br>③ モンゴル襲来から徳政令までを、原因 → 結果の順に並べられる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野6 第3章 モンゴル襲来と幕府のゆらぎ」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 御恩と奉公</td><td>p.2 ふり返り</td></tr>
+    <tr><td>2. 世界から来た戦い</td><td>p.3 見る・p.4 見る</td></tr>
+    <tr><td>3. 勝ったのに不満</td><td>p.5・p.6 かたち・p.10 注意</td></tr>
+    <tr><td>4. 苦しさと徳政令</td><td>p.7・p.8 かたち・p.9 例題</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 御恩と奉公（5分）'},
+  {type:'info', tag:'see', q:'鎌倉幕府を動かしていたしくみ', html:`
+    <b>御恩</b>：将軍（幕府）が、御家人の領地を守り、手柄があれば新しい領地を与える。<br>
+    <b>奉公</b>：御家人が、そのお返しに、戦いに出たり警備をしたりする。
+    <div class="naru">この関係を動かしている「燃料」は<b>土地</b>。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'n63_2', q:'将軍が御家人に与える「御恩」は、どれ？', opts:['領地を守り、新しい領地を与える','戦いに出る','京都や鎌倉を警備する'], ans:0,
+    hint:'「御恩」は将軍 → 御家人。「奉公」は御家人 → 将軍。',
+    naru:'御恩は<b>土地（領地）</b>。戦いや警備は御家人がする<b>奉公</b>。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n63_5', q:'承久の乱（1221年）で勝った幕府は、御家人に恩賞を与えられた。その土地はどこから来た？', opts:['負けた朝廷方から取った土地','モンゴルから取った土地','新しく海をうめ立てた土地'], ans:0,
+    hint:'国内の戦いで勝つと、負けた側の…？',
+    naru:'国内の戦いなら、<b>負けた側の土地</b>を取って恩賞にできる。ここが、あとで効いてくる。'},
+  {sec:'2. 世界から来た戦い（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n63_3', q:'年の順に並べよう。', words:['モンゴル帝国ができる（1206）','フビライが皇帝になる（1260）','国の名を「元」とする（1271）','文永の役（1274）','弘安の役（1281）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'ユーラシアの大帝国ができ → フビライ → 元 → 日本へ2度。日本の出来事は<b>世界の動きの続き</b>。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n63_4', q:'1268年にフビライの国書が届いたとき、幕府（執権 北条時宗）はどうした？', opts:['応じずに、九州の守りを固めた','すぐに元の家来になった','朝鮮半島へ攻めこんだ'], ans:0,
+    hint:'このあと、九州で何を築いた？',
+    naru:'幕府は<b>応じず</b>、九州の守りを固めた。→ 1274年 文永の役。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n63_4', q:'文永の役のあと、幕府が博多湾ぞいに築かせたものは？', opts:['石の防塁（約20km）','大きな城','運河'], ans:0,
+    hint:'弘安の役で、上陸をはばんだもの。',
+    naru:'博多湾ぞいの<b>石の防塁</b>。九州の御家人には<b>異国警固番役</b>（警備の当番）も。'},
+  {sec:'3. 勝ったのに不満（7分）'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n63_5', q:'モンゴル襲来に勝ったのに、御家人に恩賞の土地をほとんど与えられなかった。いちばん大きなわけは？', opts:['外から来た敵を守る戦いで、取れる土地がなかったから','幕府がお金をためておきたかったから','御家人が戦いに出なかったから'], ans:0,
+    hint:'承久の乱とくらべよう。国内の戦いと、守る戦いのちがいは？',
+    naru:'<b>守る戦い</b>では、敵の土地を取れない。だから恩賞の土地がない。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n63_6', q:'モンゴル襲来のあと、「御恩」と「奉公」はどうなった？', opts:['奉公（警備）は続くのに、御恩の土地が足りない','御恩は増えたが、奉公はなくなった','どちらも前と同じ'], ans:0,
+    hint:'異国警固番役は、戦いのあとも続いた。',
+    naru:'奉公は続く。でも御恩の土地がない。<b>御恩と奉公の歯車が止まりかける</b>。'},
+  {sec:'4. 苦しさと徳政令（8分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n63_7', q:'「分割相続」が続くと、御家人の土地はどうなる？', opts:['代をへるごとに、1人の土地が小さくなる','代をへるごとに、1人の土地が大きくなる','変わらない'], ans:0,
+    hint:'土地を、子どもたちに分けて相続する。',
+    naru:'分けるたびに<b>小さくなる</b>。恩賞不足・お金の暮らしと重なって、御家人は苦しくなった。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n63_8', q:'永仁の徳政令（1297年）のあと、お金を貸す人はどうした？', opts:['取り戻されるのをおそれて、御家人に貸さなくなった','前よりたくさん貸すようになった','幕府に土地を寄付した'], ans:0,
+    hint:'貸す側の気持ちになろう。売った土地が、ただで取り戻されるとしたら？',
+    naru:'貸す人が<b>貸さなくなり</b>、御家人はかえって困った。徳政令は<b>その場しのぎ</b>。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n63_9', q:'原因から結果の順に並べよう。', words:['モンゴルが攻めてくる','守る戦いで勝つ','恩賞の土地がない','御家人が土地を手放す','徳政令が出る','幕府への不満が広がる'], sep:'→',
+    hint:'「守る戦い」だから「土地がない」。そこから御家人は…？',
+    naru:'襲来 → 守って勝つ → 土地がない → 手放す → 徳政令 → 不満。<b>つながりで説明できた！</b>'},
+  {type:'why', q:'なんで？　御恩と奉公が崩れかけた武士たちは、このあと、だれについていく？',
+    a:'幕府にたよれなくなった武士の中から、幕府をたおそうとする<b>後醍醐天皇</b>や、<b>足利尊氏</b>らについていく者が出てくる。1333年、鎌倉幕府はほろびる。くわしくは基礎講座 分野7 第1章「建武の新政と南北朝」で。'}
+  ]
+});
+
+Object.assign(VMAP,{n61_2:'p.2 ふり返り「武士は、朝廷の中で力をにぎった」',n61_3:'p.3 見る「源頼朝、鎌倉に政権をつくる」',n61_4:'p.4 かたち「幕府のしくみ」',n61_5:'p.5 かたち「御恩と奉公」',n61_6:'p.6 かたち「関係を動かす「燃料」は土地」',n61_7:'p.7 かたち「朝廷も、なくなったわけではない」',n61_8:'p.8 例題',n61_9:'p.9 つまずき注意「守護と地頭、幕府と朝廷」',n61_10:'p.10 練習「鎌倉幕府のしくみを言おう」', n62_2:'p.2 ふり返り「幕府は「将軍と御家人」で動いていた」',n62_3:'p.3 見る「源氏の将軍が、とだえる」',n62_4:'p.4 見る「後鳥羽上皇、兵をあげる」',n62_5:'p.5 かたち「承久の乱で、何が変わった？」',n62_6:'p.6 かたち「朝廷と幕府の力関係が、ひっくり返る」',n62_7:'p.7 かたち「話し合いと、裁判の物さし」',n62_8:'p.8 例題',n62_9:'p.9 つまずき注意「執権は将軍ではない」',n62_10:'p.10 練習「承久の乱と執権政治を言おう」', n64_2:'p.2 ふり返り「土地とお金の話を、思い出そう」',n64_3:'p.3 見る「田畑が、よく実るようになる」',n64_4:'p.4 見る「市が開かれ、お金が回る」',n64_5:'p.5 かたち「地頭と荘園領主の争い」',n64_6:'p.6 かたち「新しい仏教は、なぜ生まれた？」',n64_7:'p.7 かたち「念仏・題目・座禅」',n64_8:'p.8 例題',n64_9:'p.9 つまずき注意「「生まれた」と「広まった」はちがう」',n64_10:'p.10 練習「鎌倉の社会と仏教を言おう」'});
+LESSONS.push({
+  no: 602, field: 6, label: '分野6 第2回', title: '鎌倉幕府のしくみと承久の乱', sub: '御恩と奉公、そして朝廷との力関係を説明する', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野6 第1章「鎌倉幕府のしくみ（御恩と奉公）」', len:'約7分', src:'kiso_n6_01.mp4',yt:'xvUmFDLTrfw'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 日本史 分野6 第2章「承久の乱と執権政治」', len:'約7分', src:'kiso_n6_02.mp4',yt:'OWFbx-p9RnM'}},
+  goal: '<b>今日のゴール</b><br>① 守護・地頭と、侍所・政所・問注所の役目を言える<br>② 御恩と奉公を「土地」で説明できる<br>③ 承久の乱の前と後で、朝廷と幕府の力関係がどう変わったか説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野6 第1章・第2章」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 幕府のしくみ</td><td>第1章 p.3・p.4・p.7</td></tr>
+    <tr><td>2. 御恩と奉公</td><td>第1章 p.5・p.6・p.8</td></tr>
+    <tr><td>3. 承久の乱</td><td>第2章 p.3〜p.6</td></tr>
+    <tr><td>4. 執権政治</td><td>第2章 p.7〜p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 幕府のしくみ（7分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n61_3', q:'起こった順に並べよう。', words:['源頼朝が東国の武士を集めて兵をあげる','平氏がほろびる（1185）','守護・地頭を置くことを認めさせる（1185）','頼朝が征夷大将軍になる（1192）'], sep:'→',
+    hint:'兵をあげる → 平氏をたおす → 全国に人を置く → 将軍の位。',
+    naru:'武士が<b>朝廷の外（鎌倉）</b>に、武士をまとめる政権をつくった。'},
+  {type:'choice', id:'c1', tag:'think', vid:'n61_4', q:'国ごとに1人置かれ、軍事・警察をうけもったのは？', opts:['守護','地頭','問注所'], ans:0,
+    hint:'「国ごと」なのはどっち？　地頭は荘園・公領ごと。',
+    naru:'<b>守護</b>＝国ごとの軍事・警察。<b>地頭</b>＝荘園・公領ごとの土地の管理と年貢。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n61_4', q:'土地の争いなどの裁判をあつかった、鎌倉の役所は？', opts:['問注所','侍所','政所'], ans:0,
+    hint:'「注」は書きとめる。うったえを聞いて書きとめる所。',
+    naru:'<b>問注所</b>＝裁判。侍所＝御家人をまとめる・軍事。政所＝お金・一般の政治。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n61_7', q:'幕府ができたあと、朝廷や荘園領主はどうなった？', opts:['なくならず残り、同じ土地に荘園領主と地頭がいた','すべて幕府に土地を取りあげられた','朝廷は鎌倉に引っこした'], ans:0,
+    hint:'朝廷の力は西日本に、幕府の力は東日本に…',
+    naru:'朝廷も荘園領主も<b>残る</b>。同じ土地に二人 → 年貢をめぐる争いのもと。'},
+  {sec:'2. 御恩と奉公（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n61_5', q:'「本領安堵」とは、どんな御恩？', opts:['先祖からの領地を、将軍が認めて守ること','手柄に応じて、新しい領地を与えること','京都や鎌倉を警備すること'], ans:0,
+    hint:'「本領」はもとからの領地。「安堵」は安心させる。',
+    naru:'本領安堵＝もとの領地を守る。<b>新恩給与</b>＝新しい領地を与える。どちらも<b>土地</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n61_8', q:'次のうち「奉公」にあたるものは？', opts:['京都大番役（京都の警備）','新恩給与','本領安堵'], ans:0,
+    hint:'奉公は、御家人 → 将軍。御家人が「働く」ほう。',
+    naru:'奉公＝御家人が<b>戦う・警備する</b>。御恩＝将軍が<b>土地</b>をくれる。'},
+  {sec:'3. 承久の乱（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n62_4', vch:'第2章', q:'後鳥羽上皇が「いまなら幕府をおさえられる」と考えたのは、なぜ？', opts:['源氏の将軍がとだえ、幕府の中心が家来だった北条氏になったから','モンゴルが攻めてきて、幕府が弱っていたから','御家人がみな朝廷の味方だったから'], ans:0,
+    hint:'1219年、3代将軍に何が起こった？',
+    naru:'<b>源実朝</b>が殺され、源氏の将軍がとだえた。そのすきを上皇がねらった。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n62_5', vch:'第2章', q:'原因から結果の順に並べよう。', words:['源氏の将軍がとだえる（1219）','後鳥羽上皇が兵をあげる（1221）','北条政子が御家人をまとめる','幕府方が勝つ','京都に六波羅探題を置く'], sep:'→',
+    hint:'将軍がとだえる → 朝廷が動く → 幕府がまとまる → 勝つ → 見張る。',
+    naru:'将軍がとだえたすきに朝廷が動き、幕府が勝って<b>朝廷を見張る</b>側にまわった。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n62_6', vch:'第2章', q:'承久の乱のあと、朝廷と幕府の力関係はどうなった？', opts:['幕府が朝廷を見張り、西日本にも幕府の力が広がった','朝廷がなくなった','朝廷が幕府を見張るようになった'], ans:0,
+    hint:'六波羅探題は何のための役所？　上皇方の土地には、だれが送りこまれた？',
+    naru:'六波羅探題で朝廷を<b>見張り</b>、上皇方の土地に<b>新しい地頭</b>。朝廷は残るが、幕府が優位に。'},
+  {sec:'4. 執権政治（6分）'},
+  {type:'choice', id:'c8', tag:'think', vid:'n62_9', vch:'第2章', q:'「執権」とは、どんな役？', opts:['将軍を助ける役。北条氏が代々つき、実際の政治を動かした','将軍の別の呼び名','朝廷を見張る京都の役所'], ans:0,
+    hint:'将軍は形だけで残っている。',
+    naru:'執権＝<b>将軍を助ける役</b>。でも実際に幕府を動かしたのは執権の北条氏（執権政治）。'},
+  {type:'choice', id:'c9', tag:'boss', vid:'n62_7', vch:'第2章', q:'北条泰時が1232年に御成敗式目を定めたのは、なぜ？', opts:['新しい地頭が増え、荘園領主との土地の争いを公平に裁く物さしが要ったから','朝廷の法律をそのまま使うため','御家人の数を減らすため'], ans:0,
+    hint:'承久の乱のあと、西日本に何が増えた？',
+    naru:'地頭が増え → 土地の争いが増え → <b>武士の慣習・先例</b>をもとにした裁判の基準が必要に。'},
+  {type:'why', q:'なんで？　国内の戦い（承久の乱）では、勝った幕府は御家人に恩賞をたくさん与えられた。それはなぜ？　そして、海の外から敵が来たら、どうなりそう？',
+    a:'国内の戦いなら、負けた側（上皇方）の<b>土地を取って</b>恩賞にできた。でも、外から来た敵を守る戦いでは、取れる土地がない。御恩の土地がなくなると、御恩と奉公の歯車が止まりかける。くわしくは基礎講座 分野6 第3章「モンゴル襲来と幕府のゆらぎ」と、なっとく 分野6 第1回で。'}
+  ]
+});
+LESSONS.push({
+  no: 603, field: 6, label: '分野6 第3回', title: '鎌倉の暮らしと新しい仏教', sub: '村・市・お金の変化と、念仏・題目・座禅を説明する', kamoku: '日本史探究',
+  video: {ch:'第4章', title:'基礎講座 日本史 分野6 第4章「鎌倉の社会と新しい仏教」', len:'約6分', src:'kiso_n6_04.mp4',yt:'rojc_MLpmeI'},
+  goal: '<b>今日のゴール</b><br>① 二毛作・定期市・宋銭で、暮らしがどう変わったか言える<br>② 地頭と荘園領主の争いの解決のしかたを言える<br>③ 新しい仏教を「打ちこむ行い」で分けて言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野6 第4章 鎌倉の社会と新しい仏教」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 田畑と市</td><td>p.3・p.4 見る</td></tr>
+    <tr><td>2. 地頭と荘園領主</td><td>p.5 かたち</td></tr>
+    <tr><td>3. 新しい仏教</td><td>p.6・p.7 かたち・p.8 例題・p.9 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 田畑と市（8分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n64_3', q:'「二毛作」とは？', opts:['同じ田で、米を作ったあとに麦を作る','米を2回つくる','田と畑を交代で使う'], ans:0,
+    hint:'「毛」は作物のこと。1年に2種類。',
+    naru:'米のあとに<b>麦</b>。西日本を中心に広がった。'},
+  {type:'order', id:'o1', tag:'do', vid:'n64_4', q:'原因から結果の順に並べよう。', words:['二毛作や鉄の農具が広がる','とれる作物が増える','売るための品物が生まれる','定期市で宋銭を使って売り買いする'], sep:'→',
+    hint:'作物が増えると、自分で食べる分のほかに…？',
+    naru:'作物が増える → 売る → <b>市とお金</b>が広がる。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n64_4', q:'鎌倉時代の売り買いで使われたお金は？', opts:['中国（宋）から入ってきた宋銭','幕府が作った小判','明から入ってきた明銭'], ans:0,
+    hint:'このころの中国の王朝は？',
+    naru:'<b>宋銭</b>。明銭は、このあとの室町時代。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n64_4', q:'鎌倉時代、各地で開かれるようになった定期市（三斎市）は、月に何回？', opts:['3回','6回','毎日'], ans:0,
+    hint:'第4章 p.4。「三斎市」の「三」。',
+    naru:'<b>月に3回</b>。市では宋銭が使われ、お金を使う暮らしが広がった。借金をする御家人も増えた（→ 永仁の徳政令）。'},
+  {sec:'2. 地頭と荘園領主（6分）'},
+  {type:'choice', id:'c4', tag:'think', vid:'n64_5', q:'「下地中分」とは？', opts:['荘園の土地そのものを、荘園領主と地頭で半分ずつに分ける','荘園の管理を地頭にまかせ、決まった年貢を納めさせる','地頭をやめさせる'], ans:0,
+    hint:'「中分」＝まん中で分ける。',
+    naru:'下地中分＝<b>土地を分ける</b>。地頭請＝<b>管理をまかせる</b>。どちらも土地が武士のものになっていく流れ。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n64_5', q:'原因から結果の順に並べよう。', words:['同じ土地に荘園領主と地頭がいる','地頭が年貢を納めない','荘園領主がうったえる','地頭請・下地中分で解決','土地が少しずつ武士のものになる'], sep:'→',
+    hint:'二人いる → 争い → うったえ → 解決 → その結果。',
+    naru:'争いの解決が、結果として<b>土地を武士のもの</b>にしていった。'},
+  {sec:'3. 新しい仏教（10分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n64_6', q:'新しい仏教が、武士やふつうの人々に届いたわけとして、正しいものは？', opts:['わかりやすく、だれでもできる1つの行いに打ちこめばよいと教えたから','お金のかかる儀式をたくさん行ったから','朝廷だけのための教えだったから'], ans:0,
+    hint:'それまでの仏教は、むずかしい学問やお金のかかる儀式。',
+    naru:'<b>わかりやすい・1つを選ぶ・だれでもできる</b>。戦乱・ききんの苦しい世に合った。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n64_7', q:'「南無阿弥陀仏」ととなえる念仏の宗派を開いた人の組み合わせは？', opts:['法然・親鸞・一遍','栄西・道元','日蓮'], ans:0,
+    hint:'念仏＝浄土宗・浄土真宗・時宗。',
+    naru:'念仏＝<b>法然・親鸞・一遍</b>。題目＝日蓮。座禅＝栄西・道元。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n64_7', q:'座禅で心をきたえ、武士に好まれた禅宗を伝えた人は？', opts:['栄西（臨済宗）と道元（曹洞宗）','日蓮（日蓮宗）','親鸞（浄土真宗）'], ans:0,
+    hint:'すわるのが禅。',
+    naru:'<b>栄西・道元</b>。北条氏は宋から禅の僧をまねいて、鎌倉に寺を建てた。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n64_9', q:'新しい仏教が、ふつうの人々に広く広まったのは、いつごろ？', opts:['室町時代になってから','鎌倉時代のはじめにすぐ','江戸時代になってから'], ans:0,
+    hint:'「生まれた」と「広まった」はちがう。',
+    naru:'生まれたのは鎌倉時代。広く広まるのは<b>室町時代</b>から（→ 分野7 加賀の一向一揆）。'},
+  {type:'why', q:'なんで？　戦乱やききんが続いた鎌倉時代に、新しい仏教が生まれたのはなぜ？　自分のことばで説明してみよう。',
+    a:'苦しい世の中で「どうすれば救われるか」を求める人が増えた。それまでの仏教は、むずかしい学問やお金のかかる儀式が中心で、朝廷や貴族のためのものだった。そこで、<b>わかりやすく、だれでもできる1つの行い</b>（念仏・題目・座禅）を説く仏教が生まれ、武士やふつうの人々にも届いた。'}
+  ]
+});
+
+Object.assign(VMAP,{n71_2:'p.2 ふり返り「御恩と奉公の歯車が、止まりかけた」',n71_3:'p.3 見る「鎌倉幕府が、ほろびる」',n71_4:'p.4 かたち「建武の新政は、なぜ失敗した？」',n71_5:'p.5 かたち「朝廷が、二つに分かれる」',n71_6:'p.6 かたち「なぜ、60年も続いた？」',n71_7:'p.7 かたち「争いの中で、守護が強くなる」',n71_8:'p.8 かたち「足利義満、南北朝をまとめる」',n71_9:'p.9 例題',n71_10:'p.10 つまずき注意「「南北」に分かれたのは何？」',n71_11:'p.11 練習「南北朝の動きを言おう」', n72_2:'p.2 ふり返り「義満が、国内をまとめた」',n72_3:'p.3 かたち「室町幕府のしくみ」',n72_4:'p.4 見る「そのころ、東アジアでは」',n72_5:'p.5 かたち「勘合を使った貿易」',n72_6:'p.6 かたち「何を売り、何を買った？」',n72_7:'p.7 かたち「朝鮮・琉球・蝦夷地」',n72_8:'p.8 かたち「貿易は、だれの手に？」',n72_9:'p.9 例題',n72_10:'p.10 つまずき注意「「対等な貿易」ではない」',n72_11:'p.11 練習「室町幕府と東アジアを言おう」', n73_2:'p.2 ふり返り「お金が広がり、争いが続いた」',n73_3:'p.3 見る「村と町が、ゆたかになる」',n73_4:'p.4 かたち「自分たちで治める村」',n73_5:'p.5 かたち「一揆って、何？」',n73_6:'p.6 かたち「民衆が、立ち上がる」',n73_7:'p.7 かたち「鎌倉の徳政令と、くらべる」',n73_8:'p.8 かたち「国を治める一揆」',n73_9:'p.9 例題',n73_10:'p.10 つまずき注意「一揆は「暴動」ではない」',n73_11:'p.11 練習「惣村と一揆を言おう」', n74_2:'p.2 ふり返り「幕府は「連合」、村は「団結」」',n74_3:'p.3 見る「応仁の乱が起こる」',n74_4:'p.4 かたち「応仁の乱で、何が変わった？」',n74_5:'p.5 かたち「下剋上の世の中」',n74_6:'p.6 かたち「戦国大名とは」',n74_7:'p.7 かたち「戦国大名の国づくり」',n74_8:'p.8 例題',n74_9:'p.9 つまずき注意「幕府は、まだある」',n74_10:'p.10 練習「戦国の始まりを言おう」', n75_2:'p.2 ふり返り「京都に、いろいろな人が集まった」',n75_3:'p.3 見る「北山文化と金閣」',n75_4:'p.4 かたち「能と狂言」',n75_5:'p.5 見る「東山文化と銀閣」',n75_6:'p.6 かたち「書院造と、今の和室」',n75_7:'p.7 かたち「禅とつながる文化」',n75_8:'p.8 かたち「文化が、民衆と地方へ」',n75_9:'p.9 例題',n75_10:'p.10 つまずき注意「金閣と銀閣は、別の将軍」',n75_11:'p.11 練習「室町の文化を言おう」'});
+LESSONS.push({
+  no: 701, field: 7, label: '分野7 第1回', title: '南北朝から室町幕府、明との貿易へ', sub: '武士がだれについたか、なぜ勘合が要ったかを説明する', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野7 第1章「建武の新政と南北朝」', len:'約7分', src:'kiso_n7_01.mp4',yt:'UYlOZu-pAyY'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 日本史 分野7 第2章「室町幕府と日明貿易」', len:'約7分', src:'kiso_n7_02.mp4',yt:'GHcQjA_49-U'}},
+  goal: '<b>今日のゴール</b><br>① 鎌倉幕府の滅亡から南北朝の合一までを、順に並べられる<br>② 建武の新政が失敗したわけ、南北朝が長引いたわけを説明できる<br>③ 勘合貿易のしくみと、輸入品・輸出品を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野7 第1章・第2章」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 幕府がほろび、新政が失敗</td><td>第1章 p.3・p.4</td></tr>
+    <tr><td>2. 南北朝と守護大名</td><td>第1章 p.5〜p.9</td></tr>
+    <tr><td>3. 室町幕府と明</td><td>第2章 p.3〜p.6・p.9・p.10</td></tr>
+    <tr><td>4. 東アジアの交易の輪</td><td>第2章 p.7・p.8</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 幕府がほろび、新政が失敗（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n71_3', q:'足利尊氏など、幕府の御家人だった武士まで、後醍醐天皇の側についたのは、なぜ？', opts:['御恩の土地をくれない幕府に、不満をもっていたから','天皇に新しい領地をもらう約束を、すでに全員がもらっていたから','モンゴルがまた攻めてきたから'], ans:0,
+    hint:'分野6 第3章。モンゴル襲来のあと、御恩と奉公はどうなった？',
+    naru:'武士は「<b>土地を守ってくれる人</b>」につく。御恩をくれない幕府から離れた → 1333年 滅亡。'},
+  {type:'choice', id:'c2', tag:'boss', vid:'n71_4', q:'建武の新政が、長く続かずに失敗したいちばんのわけは？', opts:['公家を重んじ、武士への恩賞が少なく不公平で、武士の不満が高まったから','武士ばかりを重んじて、公家が反乱を起こしたから','明との戦争に負けたから'], ans:0,
+    hint:'幕府をたおすのに力を貸した武士は、何を期待していた？',
+    naru:'天皇中心の政治で、<b>武士の恩賞が少ない</b> → 武士が離れる。'},
+  {sec:'2. 南北朝と守護大名（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n71_9', q:'起こった順に並べよう。', words:['鎌倉幕府がほろびる（1333）','建武の新政','尊氏が京都をおさえ、後醍醐天皇は吉野へ（1336）','尊氏が征夷大将軍になる（1338）','義満が南北朝をまとめる（1392）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'1333 → 新政 → 1336 → 1338 → 1392。<b>武士の不満</b>が、時代を動かした。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n71_10', q:'「南北朝」で南と北に分かれたのは、何？', opts:['朝廷（天皇）','日本の国土','幕府'], ans:0,
+    hint:'北朝は京都、南朝は吉野。',
+    naru:'分かれたのは<b>朝廷</b>。全国の武士が、どちらかについて争った。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n71_6', q:'南北朝の争いが約60年も続いたわけとして、正しいものは？', opts:['武士の家のあとつぎ争いが重なり、一方が北朝なら他方が南朝につき、勝てば土地が手に入ったから','天皇どうしが仲直りしたくなかっただけだから','外国が争いを長引かせたから'], ans:0,
+    hint:'分割相続が行きづまると、武士の家の中で何が起こる？',
+    naru:'天皇の争い＋<b>武士どうしの土地の争い</b>。だから終わらなかった。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n71_7', q:'1352年の半済令で、守護に認められたことは？', opts:['荘園の年貢の半分を、兵糧として集めること','将軍を選ぶこと','明と貿易すること'], ans:0,
+    hint:'「半」済＝半分。',
+    naru:'年貢の<b>半分</b>。守護は国の武士を家来にし、<b>守護大名</b>へ。'},
+  {sec:'3. 室町幕府と明（9分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n72_3', vch:'第2章', q:'室町幕府で、将軍を助ける最高の役は？', opts:['管領','執権','六波羅探題'], ans:0,
+    hint:'鎌倉は執権（北条氏）。室町は有力な守護大名が交代でつく役。',
+    naru:'<b>管領</b>。室町幕府は、将軍と有力な守護大名の連合のような政権。'},
+  {type:'choice', id:'c7', tag:'boss', vid:'n72_5', vch:'第2章', q:'日明貿易で「勘合」が必要だったのは、なぜ？', opts:['倭寇と区別し、明が認めた正式な（朝貢の）船だと示すため','船の重さを量るため','日本と明が対等だと示すため'], ans:0,
+    hint:'そのころ海をおそっていたのは？　明はどんな国とだけ貿易した？',
+    naru:'<b>倭寇</b>と区別し、<b>朝貢</b>の正式な船だと示す。この2語で説明できればOK。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n72_6', vch:'第2章', q:'日明貿易で、日本が明から大量に輸入したものは？', opts:['銅銭（明銭）・陶磁器','刀剣・硫黄','金・銀の小判'], ans:0,
+    hint:'刀剣や硫黄は、日本から明へ。',
+    naru:'輸入＝<b>明銭・陶磁器・織物</b>。輸出＝刀剣・銅・硫黄。明銭が日本中の市で使われた。'},
+  {sec:'4. 東アジアの交易の輪（5分）'},
+  {type:'choice', id:'c9', tag:'think', vid:'n72_7', vch:'第2章', q:'1429年に尚巴志がまとめた琉球王国は、どうやってさかえた？', opts:['中国・日本・東南アジアを結ぶ中継貿易','金山の開発','日本への出かせぎ'], ans:0,
+    hint:'まん中で「中継ぎ」する。',
+    naru:'<b>中継貿易</b>。海を通して、日本列島は東アジアの交易の輪の中にあった。'},
+  {type:'why', q:'なんで？　日明貿易は「朝貢」という、明に頭を下げる形だった。それでも義満が貿易を始めたのは、なぜだろう？',
+    a:'朝貢の形でも、<b>貿易の利益がとても大きかった</b>から。明銭や陶磁器などが手に入り、幕府の財政をうるおした。また、倭寇の取りしまりを求める明と、正式な関係を結ぶことにもなった。のちに幕府の力が弱まると、貿易の利益は大内氏・細川氏や堺・博多の商人へ移っていく。'}
+  ]
+});
+LESSONS.push({
+  no: 702, field: 7, label: '分野7 第2回', title: '村の力と、戦国の始まり', sub: '惣村・一揆から応仁の乱、戦国大名へ、順に説明する', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野7 第3章「惣村と一揆」', len:'約7分', src:'kiso_n7_03.mp4',yt:'eoVgB9M7ows'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 日本史 分野7 第4章「応仁の乱と戦国大名」', len:'約6分', src:'kiso_n7_04.mp4',yt:'Sc0loqCwv-A'}},
+  goal: '<b>今日のゴール</b><br>① 惣村のしくみと、一揆が起こるまでを、原因 → 結果で並べられる<br>② 土一揆・国一揆・一向一揆のちがいを言える<br>③ 応仁の乱から戦国大名までを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野7 第3章・第4章」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 自分たちで治める村</td><td>第3章 p.3・p.4</td></tr>
+    <tr><td>2. 一揆</td><td>第3章 p.5〜p.10</td></tr>
+    <tr><td>3. 応仁の乱と下剋上</td><td>第4章 p.3〜p.5・p.8</td></tr>
+    <tr><td>4. 戦国大名</td><td>第4章 p.6・p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>
+    <button class="vbtn" data-vid="all" data-vch="第4章">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 自分たちで治める村（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n73_4', q:'惣村で、村の人々が集まって話し合い、物事を決める会は？', opts:['寄合','評定衆','管領'], ans:0,
+    hint:'「寄り合う」＝集まる。',
+    naru:'<b>寄合</b>。村のおきてを作り、用水や山野を共同で管理し、年貢もまとめて納めた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n73_3', q:'室町時代、お金を貸す仕事をしていたのは？', opts:['土倉・酒屋','馬借','守護'], ans:0,
+    hint:'馬借は、馬で荷物を運ぶ人。',
+    naru:'<b>土倉・酒屋</b>＝金貸し。正長の土一揆でおそわれた相手。'},
+  {sec:'2. 一揆（9分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'n73_5', q:'「一揆」の、もとの意味は？', opts:['心を一つにして、まとまること','ただの暴動','一つの国の決まり'], ans:0,
+    hint:'「一」の字に注目。',
+    naru:'一揆＝<b>心を一つにしてまとまる</b>こと。話し合い、約束して、力を合わせた。'},
+  {type:'order', id:'o1', tag:'boss', vid:'n73_9', q:'原因から結果の順に並べよう。', words:['寄合で村がまとまる','借金に苦しむ人が増える','徳政を求めて一揆を起こす','幕府が徳政令を出す（嘉吉 1441）'], sep:'→',
+    hint:'まとまる力 ＋ 困りごと → 行動 → 幕府が動く。',
+    naru:'<b>下からの力</b>で幕府が動かされた。鎌倉の永仁の徳政令（幕府が上から）とのちがい。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n73_7', q:'永仁の徳政令（1297）と、嘉吉の徳政令（1441）のちがいとして正しいものは？', opts:['永仁は幕府が御家人を救うため、嘉吉は民衆が一揆で求めて出させた','どちらも民衆が一揆で求めた','永仁は室町幕府、嘉吉は鎌倉幕府が出した'], ans:0,
+    hint:'それぞれ、だれのため？　だれが求めた？',
+    naru:'同じ「徳政令」でも、<b>動かした力</b>がちがう。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n73_8', q:'浄土真宗（一向宗）の信者の武士と農民が守護をたおし、約100年国を治めた一揆は？', opts:['加賀の一向一揆','山城の国一揆','正長の土一揆'], ans:0,
+    hint:'「一向宗」＝浄土真宗。',
+    naru:'<b>加賀の一向一揆</b>（1488〜）。山城の国一揆（1485）は8年間。正長の土一揆（1428）は徳政を求めた。'},
+  {sec:'3. 応仁の乱と下剋上（7分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n74_8', vch:'第4章', q:'原因から結果の順に並べよう。', words:['将軍家・守護大名家のあとつぎ争い','応仁の乱（1467〜1477）','将軍の力が地に落ちる','戦国大名が各地に現れる'], sep:'→',
+    hint:'争い → 戦乱 → 命令が届かない → 実力の時代。',
+    naru:'あとつぎ争い → 11年の戦乱 → <b>下剋上</b> → 戦国大名。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n74_4', vch:'第4章', q:'応仁の乱のあと、室町幕府はどうなった？', opts:['残ったが、力が弱まり、全国に命令が届かなくなった','すぐにほろびた','前より強くなった'], ans:0,
+    hint:'「ほろびた」と「弱まった」はちがう。',
+    naru:'幕府も将軍も<b>残る</b>。でも力は地に落ち、戦国時代へ。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n74_5', vch:'第4章', q:'「下剋上」の例として、ふさわしいものは？', opts:['守護大名の家来が、主人の守護大名をたおす','将軍が、守護大名を任命する','幕府が、徳政令を出す'], ans:0,
+    hint:'下の者が、実力で上の者をたおす。',
+    naru:'家来が主人をたおす・国一揆が守護大名の軍を追い出す。<b>実力</b>がものをいう。'},
+  {sec:'4. 戦国大名（5分）'},
+  {type:'choice', id:'c8', tag:'boss', vid:'n74_6', vch:'第4章', q:'守護大名と戦国大名の、いちばん大きなちがいは？', opts:['力のもとが、守護大名は幕府の任命、戦国大名は自分の実力','戦国大名は京都に住んでいた','守護大名は分国法を作った'], ans:0,
+    hint:'第4章 p.6 の表。',
+    naru:'戦国大名は<b>自分の実力</b>で、領国に住み、幕府にたよらず治めた。'},
+  {type:'choice', id:'c9', tag:'think', vid:'n74_7', vch:'第4章', q:'戦国大名が、自分の領国だけに定めた決まりを何という？', opts:['分国法（例：今川仮名目録）','御成敗式目','半済令'], ans:0,
+    hint:'「分国」＝大名が治める国。',
+    naru:'<b>分国法</b>。城下町づくり・用水や鉱山の開発で、国を豊かにしてまとめた。'},
+  {type:'why', q:'なんで？　室町時代には、村の民衆が一揆で幕府を動かし、家来が主人をたおした。鎌倉時代とくらべて、「下の力」が強くなったのはなぜだろう？',
+    a:'農業や商業が発達して村や民衆が<b>豊かになり</b>、寄合で<b>まとまる力</b>をつけた。一方で、将軍や守護大名は、あとつぎ争いや応仁の乱で力を失った。上がたよりにならず、下がまとまる力をもったので、実力がものをいう下剋上の世の中になった。'}
+  ]
+});
+LESSONS.push({
+  no: 703, field: 7, label: '分野7 第3回', title: '室町の文化', sub: '北山文化と東山文化を分け、今の暮らしとのつながりを言う', kamoku: '日本史探究',
+  video: {ch:'第5章', title:'基礎講座 日本史 分野7 第5章「室町の文化」', len:'約7分', src:'kiso_n7_05.mp4',yt:'DZstE4Ufmpg'},
+  goal: '<b>今日のゴール</b><br>① 北山文化（義満）と東山文化（義政）を分けられる<br>② 書院造が今の和室につながることを説明できる<br>③ 文化が民衆と地方へ広がったわけを言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野7 第5章 室町の文化」と同じことを扱います。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第5章（PDF のページ）</th></tr>
+    <tr><td>1. 北山文化</td><td>p.3・p.4</td></tr>
+    <tr><td>2. 東山文化と書院造</td><td>p.5〜p.7</td></tr>
+    <tr><td>3. 民衆と地方へ</td><td>p.8〜p.10</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第5章を見る</button>`},
+  {sec:'1. 北山文化（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n75_3', q:'京都の北山に金閣を建てた将軍は？', opts:['足利義満','足利義政','足利尊氏'], ans:0,
+    hint:'南北朝をまとめた3代将軍。',
+    naru:'<b>足利義満</b>（北山文化）。1397年に北山の地を手に入れた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n75_3', q:'金閣のつくりから読みとれる、北山文化の特色は？', opts:['武家・公家・禅が混ざり合った、はなやかな文化','民衆だけの、素朴な文化','ヨーロッパの影響を受けた文化'], ans:0,
+    hint:'いちばん下の階は公家の屋敷風、いちばん上の階は禅宗の寺の様式。',
+    naru:'<b>混ざり合い</b>。将軍が公家の上にも立つほどの力をもった時代。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n75_4', q:'義満の保護を受けて、能を完成させた親子は？', opts:['観阿弥・世阿弥','雪舟・栄西','法然・親鸞'], ans:0,
+    hint:'名前に「阿弥」がつく。',
+    naru:'<b>観阿弥・世阿弥</b>。もとは民衆の芸能（猿楽・田楽）。'},
+  {sec:'2. 東山文化と書院造（8分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n75_5', q:'起こった順に並べよう。', words:['金閣が建てられる（北山殿）','応仁の乱（1467〜1477）','東山殿をつくり始める（1482）','銀閣が建つ（1489）'], sep:'→',
+    hint:'金閣と銀閣の間に、大きな戦乱がある。',
+    naru:'金閣（義満）と銀閣（義政）は<b>約90年</b>はなれている。間に応仁の乱。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n75_6', q:'書院造の特徴として、今の和室にもつながるものは？', opts:['たたみ・床の間・ふすま・障子','石の床とだんろ','土間とかまど'], ans:0,
+    hint:'東求堂の「同仁斎」がはじまりといわれる。',
+    naru:'<b>たたみ・床の間・違い棚・ふすま・障子</b>。今の和室のもと。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n75_7', q:'水を使わず、石と砂で山や水の流れを表す庭は？', opts:['枯山水','書院造','水墨画'], ans:0,
+    hint:'「枯」れた「山水」。',
+    naru:'<b>枯山水</b>。水墨画（雪舟）とともに、むだをそぎ落とす<b>禅</b>の考え方とつながる。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n75_9', q:'次のうち、東山文化に入るものの組み合わせは？', opts:['銀閣・書院造・雪舟の水墨画','金閣・能','金閣・銀閣'], ans:0,
+    hint:'北山＝義満、東山＝義政。',
+    naru:'東山＝<b>銀閣・書院造・水墨画・枯山水</b>。北山＝金閣・能。'},
+  {sec:'3. 民衆と地方へ（6分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n75_8', q:'応仁の乱でとだえた祇園祭を復活させたのは？', opts:['京都の町衆（町の人々）','将軍','明の使い'], ans:0,
+    hint:'京都の町に住む、商人や職人たち。',
+    naru:'<b>町衆</b>。御伽草子・連歌など、民衆の文化も育った。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n75_8', q:'一寸法師や浦島太郎など、民衆の間で読まれた物語を何という？', opts:['御伽草子','分国法','連歌'], ans:0,
+    hint:'「おとぎ話」の「おとぎ」。',
+    naru:'<b>御伽草子</b>。みんなで歌をつなぐ<b>連歌</b>も楽しまれた。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n75_8', q:'原因から結果の順に並べよう。', words:['応仁の乱が起こる','京都が焼ける','公家や僧が地方の大名のもとへ移る','文化が地方に広がる'], sep:'→',
+    hint:'京都にいられなくなった人は、どこへ行く？',
+    naru:'戦乱が、文化を<b>地方</b>へ運んだ。'},
+  {type:'why', q:'なんで？　能のもとは村祭りの芸能、祇園祭を復活させたのは町衆。室町の文化に「民衆」が大きくかかわるようになったのはなぜだろう？',
+    a:'室町時代には、農業や商業が発達して<b>村や町の人々が豊かになり</b>、惣村や町衆として<b>まとまる力</b>をもった（第3章）。豊かさとまとまりが、芸能や祭りを支える力になった。さらに応仁の乱で京都が焼け、文化が地方にも広がった。'}
+  ]
+});
+
+Object.assign(VMAP,{n81_2:'p.2 ふり返り「戦国大名が争う時代」',n81_3:'p.3 見る「そのころ、ヨーロッパでは」',n81_4:'p.4 見る「1543年、種子島に鉄砲が来た」',n81_5:'p.5 かたち「鉄砲が、戦いを変えた」',n81_6:'p.6 見る「1549年、キリスト教が来た」',n81_7:'p.7 かたち「宣教師と貿易の船は、いっしょに来る」',n81_8:'p.8 例題',n81_9:'p.9 つまずき注意',
+n82_3:'p.3 見る「織田信長の歩み」',n82_4:'p.4 かたち「楽市・楽座」',n82_5:'p.5 見る「豊臣秀吉の歩み」',n82_6:'p.6 かたち「太閤検地」',n82_7:'p.7 かたち「刀狩」',n82_8:'p.8 かたち「社会のかたちが、変わった」',n82_9:'p.9 例題',n82_10:'p.10 つまずき注意',
+n83_3:'p.3 見る「明をめざして、朝鮮へ」',n83_4:'p.4 かたち「7年の戦いが、残したもの」',n83_5:'p.5 かたち「分野6とくらべる」',n83_6:'p.6 見る「桃山文化（1）豪華な顔」',n83_7:'p.7 見る「桃山文化（2）わびの顔」',n83_8:'p.8 例題'});
+LESSONS.push({
+  no: 801, field: 8, label: '分野8 第1回', title: '鉄砲とキリスト教がやって来た', sub: '世界の動きから、戦国の戦いの変化までを順に説明する', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野8 第1章「ヨーロッパ人の来航」', len:'約7分', src:'kiso_n8_01.mp4',yt:'fmArq4U_mHw'},
+  goal: '<b>今日のゴール</b><br>① ヨーロッパ人がアジアへ来たわけを言える<br>② 鉄砲で、戦いがどう変わったかを説明できる<br>③ キリスト教と南蛮貿易がセットで広がったわけを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野8 第1章 ヨーロッパ人の来航」と同じことを扱います。<br>
+    <b>動画</b>は「見て、わかる」ため、<b>アプリ</b>は「自分で答えて、できるようになる」ためのものです。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第1章（PDF のページ）</th></tr>
+    <tr><td>1. ヨーロッパの目的</td><td>p.3 見る</td></tr>
+    <tr><td>2. 鉄砲が来た</td><td>p.4 見る・p.5 かたち</td></tr>
+    <tr><td>3. キリスト教と貿易</td><td>p.6 見る・p.7 かたち・p.9 注意</td></tr>
+    <tr><td>4. 流れで説明する</td><td>p.8 例題</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第1章を見る</button>`},
+  {sec:'1. ヨーロッパの目的（6分）'},
+  {type:'info', tag:'see', q:'そのころ、ヨーロッパでは', html:`
+    ほしかったのは <b>香辛料</b>（こしょうなど）。そして <b>キリスト教（カトリック）を世界に広めたい</b>。<br>
+    1492年 コロンブスがアメリカ大陸へ。1498年 バスコ・ダ・ガマがインドへ。
+    <div class="naru">ポルトガルはインドから東南アジア・中国へ。その先に日本があった。</div>`},
+  {type:'choice', id:'c1', tag:'think', vid:'n81_3', q:'ヨーロッパの人々がアジアへ向かった目的に、あてはまるものは？', opts:['香辛料を手に入れることと、キリスト教を広めること','日本の米を買うこと','日本と戦争をすること'], ans:0,
+    hint:'こしょうは、アジアから運ぶととても高かった。',
+    naru:'目的は<b>香辛料（貿易）</b>と<b>布教</b>。日本はその道の<b>先</b>にあった。'},
+  {type:'order', id:'o1', tag:'do', vid:'n81_3', q:'年の順に並べよう。', words:['コロンブスがアメリカ大陸に着く（1492）','バスコ・ダ・ガマがインドに着く（1498）','種子島に鉄砲が伝わる（1543）','ザビエルが鹿児島に来る（1549）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'ヨーロッパの航海 → アジアの海 → 日本。<b>世界の動きの続き</b>で日本に来た。'},
+  {sec:'2. 鉄砲が来た（8分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n81_4', q:'1543年、鉄砲が伝わった場所は？', opts:['種子島','長崎','堺'], ans:0,
+    hint:'いまの鹿児島県の島。',
+    naru:'<b>種子島</b>。中国の船に乗っていたポルトガル人が持っていた。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n81_4', q:'種子島の領主 種子島時堯は、手に入れた鉄砲をどうした？', opts:['同じものを作らせた','すぐに捨てた','ポルトガルへ送り返した'], ans:0,
+    hint:'このあと、鉄砲づくりは各地に広がる。',
+    naru:'2丁買って<b>同じものを作らせた</b>。鉄砲づくりは各地へ広がる。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n81_5', q:'鉄砲が広まると、戦いに勝つために、とくに大事になったものは？', opts:['鉄砲と火薬を買えるお金と、それが手に入る港','長く訓練した騎馬武者だけ','大きなお寺'], ans:0,
+    hint:'足軽でも、数をそろえれば強い。では数をそろえるには？',
+    naru:'<b>お金と港</b>をおさえた大名が、天下に近づく。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n81_5', q:'1575年、織田信長と徳川家康が、鉄砲を使って武田の軍を破った戦いは？', opts:['長篠の戦い','桶狭間の戦い','関ヶ原の戦い'], ans:0,
+    hint:'1575年。',
+    naru:'<b>長篠の戦い</b>。鉄砲が戦いを変えた例。'},
+  {sec:'3. キリスト教と貿易（8分）'},
+  {type:'choice', id:'c6', tag:'think', vid:'n81_6', q:'1549年、鹿児島に来てキリスト教を伝えた宣教師は？', opts:['ザビエル','コロンブス','フビライ'], ans:0,
+    hint:'イエズス会の宣教師。',
+    naru:'イエズス会の<b>ザビエル</b>。大名 島津貴久の許しを得て布教を始めた。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n81_7', q:'南蛮貿易で、ポルトガルの船が持ってきて、日本の銀と取りかえた品は？', opts:['中国の生糸や、鉄砲・火薬','日本の米','朝鮮の陶器だけ'], ans:0,
+    hint:'中国の品物と、戦いの道具。',
+    naru:'<b>生糸・鉄砲・火薬</b> ⇄ 日本の<b>銀</b>。'},
+  {type:'choice', id:'c8', tag:'boss', vid:'n81_7', q:'九州の大名の中に、キリスト教を受け入れる大名（キリシタン大名）が出たわけとして、いちばん合うものは？', opts:['南蛮船は宣教師のいる港に来るので、貿易のもうけも得られたから','幕府に命じられたから','鉄砲が禁止されていたから'], ans:0,
+    hint:'宣教師と貿易の船は、いっしょに来る。',
+    naru:'信仰も、もうけも。<b>キリスト教と貿易はセット</b>。'},
+  {sec:'4. 流れで説明する（5分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n81_8', q:'原因から結果の順に並べよう。', words:['ヨーロッパが香辛料と布教を求めてアジアへ','種子島に鉄砲が伝わる','鉄砲が各地で作られる','お金と港をおさえた大名が強くなる'], sep:'→',
+    hint:'世界の動きが先。',
+    naru:'世界の動き → 鉄砲 → 広まる → お金と港。<b>つながりで説明できた！</b>'},
+  {type:'why', q:'なんで？　鉄砲とお金を手にした大名のうち、だれが天下に近づいた？',
+    a:'港や商業の町をおさえ、鉄砲を使いこなした<b>織田信長</b>が天下に近づく。古い特権をこわすやり方（楽市・楽座）は、基礎講座 分野8 第2章「信長・秀吉の統一」で。'}
+  ]
+});
+LESSONS.push({
+  no: 802, field: 8, label: '分野8 第2回', title: '検地と刀狩で、何が決まった？', sub: '統一のしくみから朝鮮出兵まで、原因 → 結果で説明する', kamoku: '日本史探究',
+  video: {ch:'第2章', title:'基礎講座 日本史 分野8 第2章「信長・秀吉の統一」', len:'約8分', src:'kiso_n8_02.mp4',yt:'A1cREhVds_4'},
+  videos: {'第2章':{ch:'第2章', title:'基礎講座 日本史 分野8 第2章「信長・秀吉の統一」', len:'約8分', src:'kiso_n8_02.mp4',yt:'A1cREhVds_4'},
+           '第3章':{ch:'第3章', title:'基礎講座 日本史 分野8 第3章「朝鮮出兵と桃山文化」', len:'約6分', src:'kiso_n8_03.mp4',yt:'Cw8ECOoFyhw'}},
+  goal: '<b>今日のゴール</b><br>① 太閤検地と刀狩で決まったことを言える<br>② 検地と刀狩が兵農分離につながったわけを説明できる<br>③ 朝鮮出兵が豊臣政権をゆらしたわけを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野8 第2章 信長・秀吉の統一」と「第3章 朝鮮出兵と桃山文化」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 信長と秀吉</td><td>第2章 p.3〜p.5</td></tr>
+    <tr><td>2. 検地と刀狩</td><td>第2章 p.6〜p.8・p.10</td></tr>
+    <tr><td>3. 朝鮮出兵</td><td>第3章 p.3〜p.5</td></tr>
+    <tr><td>4. 桃山文化</td><td>第3章 p.6・p.7</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button> <button class="vbtn" data-vid="all" data-vch="第3章">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 信長と秀吉（6分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n82_9', vch:'第2章', q:'年の順に並べよう。', words:['室町幕府がほろぶ（1573）','本能寺の変（1582）','秀吉が関白になる（1585）','刀狩令（1588）','全国を統一する（1590）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'信長が古い力をこわし、秀吉が新しいしくみを作る。'},
+  {type:'choice', id:'c1', tag:'think', vid:'n82_4', vch:'第2章', q:'信長が安土の城下町で、座の特権をなくし、だれでも商売できるようにした政策は？', opts:['楽市・楽座','刀狩','参勤交代'], ans:0,
+    hint:'「楽」は自由、という意味。',
+    naru:'<b>楽市・楽座</b>。商人を城下町に集め、町を栄えさせた。'},
+  {sec:'2. 検地と刀狩（10分）'},
+  {type:'choice', id:'c2', tag:'think', vid:'n82_6', vch:'第2章', q:'太閤検地で、田畑からとれる米の量で表した土地の価値を何という？', opts:['石高','年貢','座'], ans:0,
+    hint:'大名の大きさも、これではかる。',
+    naru:'<b>石高</b>。大名の力も石高ではかる。'},
+  {type:'choice', id:'c3', tag:'boss', vid:'n82_6', vch:'第2章', q:'太閤検地で、検地帳に書かれたのはだれ？ それで何が決まった？', opts:['実際に耕す百姓。耕す権利と、年貢を納める義務が決まった','武士。戦いに出る順番が決まった','商人。売る品物が決まった'], ans:0,
+    hint:'「1つの土地に、耕す人1人」。',
+    naru:'耕す百姓を登録 → <b>だれが耕し、だれが年貢を納めるか</b>がはっきりした（一地一作人）。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n82_7', vch:'第2章', q:'1588年の刀狩令で、武器を取り上げられたのは？', opts:['百姓','武士','大名'], ans:0,
+    hint:'武器を持つのを、ある身分だけにしたい。',
+    naru:'<b>百姓</b>から。ねらいは一揆を防ぎ、農業に専念させること。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n82_8', vch:'第2章', q:'原因から結果の順に並べよう。', words:['検地で、耕す百姓を検地帳に書く','刀狩で、百姓から武器を取り上げる','武士と百姓がはっきり分かれる（兵農分離）','武士は城下町に、百姓は村に住む'], sep:'→',
+    hint:'土地 → 武器 → 身分 → 住む所。',
+    naru:'検地 → 刀狩 → <b>兵農分離</b> → 住む所も分かれる。このしくみは江戸幕府へ。'},
+  {sec:'3. 朝鮮出兵（8分）'},
+  {type:'choice', id:'c5', tag:'think', vid:'n83_3', vch:'第3章', q:'秀吉が朝鮮へ兵を送った、もともとのねらいは？', opts:['中国の明を征服すること','朝鮮の陶工を集めること','キリスト教を広めること'], ans:0,
+    hint:'「唐入り」と呼ばれた。',
+    naru:'ねらいは<b>明の征服</b>。そのためにまず朝鮮へ。'},
+  {type:'order', id:'o3', tag:'do', vid:'n83_8', vch:'第3章', q:'原因から結果の順に並べよう。', words:['全国を統一する','明をめざして朝鮮に出兵する','義兵と明の援軍で戦いが長引く','秀吉が死に、朝鮮から引きあげる','豊臣氏を支える大名にひびが入る'], sep:'→',
+    hint:'土地が手に入らない戦い → 大名がつかれる。',
+    naru:'統一 → 出兵 → 長引く → 引きあげ → <b>政権がゆらぐ</b>。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n83_5', vch:'第3章', q:'朝鮮出兵と、分野6のモンゴル襲来に共通することは？', opts:['どちらも新しい土地が手に入らず、武士の不満がたまった','どちらも日本が攻めこんだ戦いだった','どちらも領土が大きく広がった'], ans:0,
+    hint:'守る戦いと、攻める戦い。向きは反対だけど…',
+    naru:'どちらも<b>土地が手に入らない</b> → ほうびの土地がない → 政権がゆらぐ。'},
+  {sec:'4. 桃山文化（4分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n83_7', vch:'第3章', q:'静かで飾らない「わび茶」を大成した人は？', opts:['千利休','狩野永徳','ザビエル'], ans:0,
+    hint:'信長・秀吉の茶の湯の師。',
+    naru:'<b>千利休</b>。豪華な城・障壁画（狩野永徳）と、わび茶。桃山文化の2つの顔。'},
+  {type:'why', q:'なんで？　秀吉が死んだあと、天下をにぎったのはだれ？ どうやって？',
+    a:'朝鮮出兵で大名どうしにひびが入る中、<b>徳川家康</b>が1600年の<b>関ヶ原の戦い</b>で勝ち、1603年に江戸幕府を開く。くわしくは基礎講座 分野9 第1章「幕藩体制」で。'}
+  ]
+});
+
+Object.assign(VMAP,{n91_3:'p.3 見る「関ヶ原から、江戸幕府へ」',n91_4:'p.4 かたち「幕府と藩で、全国を分けて治める」',n91_5:'p.5 かたち「大名を3つに分けて、配置する」',n91_6:'p.6 かたち「きまりで、大名をしばる」',n91_7:'p.7 かたち「3つの手で、戦いを起こさせない」',n91_8:'p.8 例題',n91_9:'p.9 つまずき注意',
+n92_3:'p.3 見る「窓口が、しぼられていく（1）」',n92_4:'p.4 見る「窓口が、しぼられていく（2）」',n92_5:'p.5 かたち「なぜ、窓口をしぼった？」',n92_6:'p.6 かたち「外への窓は、四つあった」',n92_7:'p.7 見る「「鎖国」ということば」',n92_8:'p.8 例題',n92_9:'p.9 つまずき注意',
+n93_3:'p.3 見る「身分と、住む場所」',n93_4:'p.4 かたち「村を動かす、村役人」',n93_5:'p.5 かたち「年貢は、村ごとに納める」',n93_6:'p.6 かたち「なぜ、村ごとなのか」',n93_7:'p.7 かたち「村と、町をくらべる」',n93_8:'p.8 例題',n93_9:'p.9 つまずき注意',
+n94_3:'p.3 見る「農業が、のびた」',n94_4:'p.4 見る「陸の道：五街道」',n94_5:'p.5 見る「海の道：東廻り・西廻り」',n94_6:'p.6 かたち「米が、お金にかわる」',n94_7:'p.7 見る「元禄文化」',n94_8:'p.8 例題',n94_9:'p.9 つまずき注意'});
+LESSONS.push({
+  no: 901, field: 9, label: '分野9 第1回', title: '大名がそむかないしくみ', sub: '幕藩体制と「鎖国」を、原因 → 結果で説明する', kamoku: '日本史探究',
+  video: {ch:'第1章', title:'基礎講座 日本史 分野9 第1章「幕藩体制」', len:'約6分', src:'kiso_n9_01.mp4',yt:'caFxIWgpe6Y'},
+  videos: {'第1章':{ch:'第1章', title:'基礎講座 日本史 分野9 第1章「幕藩体制」', len:'約6分', src:'kiso_n9_01.mp4',yt:'caFxIWgpe6Y'},
+           '第2章':{ch:'第2章', title:'基礎講座 日本史 分野9 第2章「「鎖国」と四つの口」', len:'約6分', src:'kiso_n9_02.mp4',yt:'maYfzvMoRHI'}},
+  goal: '<b>今日のゴール</b><br>① 幕府が大名をおさえた3つの手を言える<br>② 禁教から「鎖国」への流れを並べられる<br>③ 幕府が窓口をしぼったわけと、四つの口を説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野9 第1章 幕藩体制」と「第2章 「鎖国」と四つの口」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画（PDF のページ）</th></tr>
+    <tr><td>1. 江戸幕府ができるまで</td><td>第1章 p.3・p.8</td></tr>
+    <tr><td>2. 大名をおさえる</td><td>第1章 p.4〜p.7・p.9</td></tr>
+    <tr><td>3. 窓口をしぼる</td><td>第2章 p.3〜p.5・p.8</td></tr>
+    <tr><td>4. 四つの口</td><td>第2章 p.6・p.7・p.9</td></tr></table>
+    <button class="vbtn" data-vid="all" data-vch="第1章">▶ 動画 第1章を見る</button> <button class="vbtn" data-vid="all" data-vch="第2章">▶ 動画 第2章を見る</button>`},
+  {sec:'1. 江戸幕府ができるまで（5分）'},
+  {type:'order', id:'o1', tag:'do', vid:'n91_8', vch:'第1章', q:'年の順に並べよう。', words:['関ヶ原の戦い（1600）','家康が征夷大将軍になる（1603）','大坂の陣で豊臣氏がほろぶ（1615）','参勤交代がきまりになる（1635）'], sep:'→',
+    hint:'年が書いてある。小さい順に。',
+    naru:'将軍になったあとも、豊臣氏は<b>1615年</b>まで残っていた。'},
+  {sec:'2. 大名をおさえる（9分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n91_4', vch:'第1章', q:'幕府と藩が、全国を分けて治めるしくみを何という？', opts:['幕藩体制','兵農分離','村請制'], ans:0,
+    hint:'「幕」府と「藩」。',
+    naru:'<b>幕藩体制</b>。幕府は重要な港・都市・鉱山などを直接治め、ほかは大名が藩として治めた。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n91_5', vch:'第1章', q:'幕府がとくに警戒した、関ヶ原のころに従った大名などを何という？', opts:['外様','譜代','親藩'], ans:0,
+    hint:'親藩＝徳川の一族、譜代＝もとから家康の家臣。それ以外は？',
+    naru:'<b>外様</b>。領地の場所を工夫して、大名どうしを見張らせた。'},
+  {type:'choice', id:'c3', tag:'think', vid:'n91_6', vch:'第1章', q:'1635年に3代将軍 徳川家光がきまりにした、大名が1年ごとに江戸と領地を行き来する制度は？', opts:['参勤交代','武家諸法度','刀狩'], ans:0,
+    hint:'大名行列で江戸へ。',
+    naru:'<b>参勤交代</b>。大名行列や江戸での暮らしに大きな費用がかかった。'},
+  {type:'choice', id:'c4', tag:'boss', vid:'n91_7', vch:'第1章', q:'幕府が大名をおさえた「3つの手」の組み合わせとして正しいものは？', opts:['配置・武家諸法度・参勤交代','楽市楽座・刀狩・検地','南蛮貿易・禁教・出島'], ans:0,
+    hint:'場所・きまり・往復。',
+    naru:'<b>配置・きまり・往復</b>。大名がそむく力もきっかけも持ちにくい。'},
+  {sec:'3. 窓口をしぼる（9分）'},
+  {type:'order', id:'o2', tag:'boss', vid:'n92_8', vch:'第2章', q:'原因から結果の順に並べよう。', words:['禁教令を全国に出す（1613）','島原・天草一揆が起こる（1637）','ポルトガル船の来航を禁じる（1639）','オランダ商館を出島へ移す（1641）'], sep:'→',
+    hint:'一揆がきっかけで、取りしまりが強まる。',
+    naru:'禁教 → 一揆 → ポルトガル船禁止 → 出島。<b>一揆がきっかけ</b>。'},
+  {type:'choice', id:'c5', tag:'boss', vid:'n92_5', vch:'第2章', q:'幕府が外への窓口をしぼったねらいとして、正しい組み合わせは？', opts:['キリスト教を広げないこと と、貿易を幕府がにぎること','米の値段を上げること と、大名を豊かにすること','外国語を禁じること と、港をふやすこと'], ans:0,
+    hint:'出島の貿易はだれが独占した？',
+    naru:'<b>禁教</b>と<b>貿易の独占</b>。国を閉じるというより、窓口を幕府の手の中にしぼった。'},
+  {type:'choice', id:'c6', tag:'think', vid:'n92_9', vch:'第2章', q:'ヨーロッパの国で、オランダだけが受け入れられたわけは？', opts:['宗教より貿易を優先したから','キリスト教の国ではなかったから','日本に近かったから'], ans:0,
+    hint:'オランダもキリスト教の国。',
+    naru:'宗教より<b>貿易を優先</b>した。場所は出島に限られた。'},
+  {sec:'4. 四つの口（5分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n92_6', vch:'第2章', q:'対馬の宗氏が窓口となって付き合った相手は？', opts:['朝鮮','琉球','アイヌの人々'], ans:0,
+    hint:'対馬は九州と朝鮮半島の間。',
+    naru:'対馬＝<b>朝鮮</b>。薩摩＝琉球、松前＝アイヌ、長崎＝オランダ・中国。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n92_7', q:'「鎖国」ということばについて、正しいものは？', opts:['1801年に志筑忠雄が作ったことばで、1630年代の人は使っていなかった','家光が1639年に命令の中で使った','ザビエルが名づけた'], ans:0, vch:'第2章',
+    hint:'だから教科書ではかぎかっこをつける。',
+    naru:'1801年『鎖国論』。だから<b>「鎖国」</b>とかぎかっこつきで書く。'},
+  {type:'why', q:'なんで？　外への窓をしぼった国の中で、幕府は何百万人もの百姓から、どうやって年貢を集めた？',
+    a:'百姓一人ひとりではなく、<b>村ごと</b>に年貢をかけ、村全体に責任を負わせた（<b>村請制</b>）。くわしくは基礎講座 分野9 第3章「村と町、身分のしくみ」と、なっとく 分野9 第2回で。'}
+  ]
+});
+LESSONS.push({
+  no: 902, field: 9, label: '分野9 第2回', title: '年貢は、村ごとに', sub: '身分と村のしくみを、年貢の流れで説明する', kamoku: '日本史探究',
+  video: {ch:'第3章', title:'基礎講座 日本史 分野9 第3章「村と町、身分のしくみ」', len:'約6分', src:'kiso_n9_03.mp4',yt:'O6AIdGpwinM'},
+  goal: '<b>今日のゴール</b><br>① 身分と住む場所のつながりを言える<br>② 年貢が納められるまでを順に並べられる<br>③ 武士が「村をつかまえて」治めたわけを説明できる',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野9 第3章 村と町、身分のしくみ」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第3章（PDF のページ）</th></tr>
+    <tr><td>1. 身分と住む場所</td><td>p.3 見る</td></tr>
+    <tr><td>2. 村役人</td><td>p.4 かたち</td></tr>
+    <tr><td>3. 年貢の流れ</td><td>p.5・p.6 かたち・p.8 例題</td></tr>
+    <tr><td>4. 村と町</td><td>p.7 かたち・p.9 注意</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第3章を見る</button>`},
+  {sec:'1. 身分と住む場所（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n93_3', q:'城下町などの町に住み、商業や手工業をした身分は？', opts:['町人','百姓','武士'], ans:0,
+    hint:'商人と職人。',
+    naru:'<b>町人</b>。武士は城下町、百姓は村、町人は町。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n93_3', q:'江戸時代の身分について、正しいものは？', opts:['原則として変えられず、身分ごとに住む場所も分かれていた','だれでも自由に変えられた','住む場所はみんな同じだった'], ans:0,
+    hint:'兵農分離のあと、どうなった？',
+    naru:'原則として<b>変えられない</b>。差別を受けた身分の人々もおかれた。'},
+  {sec:'2. 村役人（5分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'n93_4', q:'庄屋（名主）・組頭・百姓代をまとめて何という？', opts:['村役人','町人','老中'], ans:0,
+    hint:'村をまとめる百姓たち。',
+    naru:'<b>村役人</b>。命令を村に伝え、年貢を百姓に割り当てる。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n93_4', q:'村役人の仕事にあてはまらないものは？', opts:['城を築いて、戦いの指揮をとる','領主からの命令を村に伝える','年貢を百姓一人ひとりに割り当てる'], ans:0,
+    hint:'村役人は百姓。武器は持たない。',
+    naru:'戦いは武士の仕事。村役人は<b>命令を伝え、年貢を割り当てる</b>。'},
+  {sec:'3. 年貢の流れ（10分）'},
+  {type:'order', id:'o1', tag:'boss', vid:'n93_8', q:'年貢が納められるまでを、順に並べよう。', words:['領主が村ごとに年貢の額を決める','村役人が百姓一人ひとりに割り当てる','百姓が納める','村がまとめて領主に納める'], sep:'→',
+    hint:'まん中にいるのは「村」。',
+    naru:'領主 → 村 → 百姓 → 村 → 領主。<b>村が領主と百姓をつなぐ</b>。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n93_5', q:'納めきれない家があったら、村全体で責任を負うしくみは？', opts:['村請制','参勤交代','楽市・楽座'], ans:0,
+    hint:'村が「請け負う」。',
+    naru:'<b>村請制</b>。年貢は村ごとに確実に集まる。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n93_6', q:'領主が、百姓一人ひとりではなく「村ごと」に年貢をかけたわけは？', opts:['城下町の武士が、たくさんの百姓を一人ひとり見張るのはむずかしいから','百姓が武器を持っていたから','村には百姓が一人しかいなかったから'], ans:0,
+    hint:'武士は城下町に住んでいる。',
+    naru:'武士は<b>「村」をつかまえて</b>治めた。村役人に任せれば確実に集まる。'},
+  {type:'choice', id:'c7', tag:'think', vid:'n93_6', q:'5戸前後を組にして、年貢や治安に連帯責任を負わせたしくみは？', opts:['五人組','座','四つの口'], ans:0,
+    hint:'数字が入る。',
+    naru:'<b>五人組</b>。村請制とあわせて、村の中でも責任を分け合わせた。'},
+  {sec:'4. 村と町（5分）'},
+  {type:'order', id:'o2', tag:'do', vid:'n93_3', q:'原因から結果の順に並べよう。', words:['太閤検地で耕す百姓が決まる','刀狩で百姓が武器を失う','兵農分離で武士は城下町へ','武士は村ごとに年貢を集める'], sep:'→',
+    hint:'分野8から続く流れ。',
+    naru:'検地 → 刀狩 → 兵農分離 → <b>村請制</b>。分野8のしくみの続き。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n93_9', q:'「百姓は一人ひとりが領主に直接、年貢を納めた」。正しい？', opts:['正しくない。村ごとに割り当てられ、村がまとめて納めた','正しい','百姓は年貢を納めなかった'], ans:0,
+    hint:'つまずき注意のページ。',
+    naru:'<b>村ごと</b>。ここがいちばんのつまずき。'},
+  {type:'why', q:'なんで？　戦いのない世が続くと、村ではとれる米や作物はどうなっていく？',
+    a:'新田開発や農具・肥料のくふうで、田畑が広がり、とれる米が<b>増えていく</b>。それが街道や航路で運ばれ、町人が豊かになる。基礎講座 分野9 第4章と、なっとく 分野9 第3回で。'}
+  ]
+});
+LESSONS.push({
+  no: 903, field: 9, label: '分野9 第3回', title: '平和が生んだ、ものとお金の流れ', sub: '産業・交通から元禄文化までを、つながりで説明する', kamoku: '日本史探究',
+  video: {ch:'第4章', title:'基礎講座 日本史 分野9 第4章「産業・交通の発達と元禄文化」', len:'約6分', src:'kiso_n9_04.mp4',yt:'GPZlUE32zyY'},
+  goal: '<b>今日のゴール</b><br>① 農業がのびたわけを言える<br>② 年貢の米がお金にかわる流れを説明できる<br>③ 元禄文化の担い手と代表的な人を言える',
+  steps: [
+  {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
+    <div class="small">この回は、動画「日本史 分野9 第4章 産業・交通の発達と元禄文化」と同じことを扱います。迷ったら、まずアプリから。</div>
+    <table class="vmap"><tr><th>アプリ</th><th>動画 第4章（PDF のページ）</th></tr>
+    <tr><td>1. 農業がのびた</td><td>p.3 見る</td></tr>
+    <tr><td>2. 陸の道・海の道</td><td>p.4・p.5 見る</td></tr>
+    <tr><td>3. 米がお金にかわる</td><td>p.6 かたち・p.9 注意</td></tr>
+    <tr><td>4. 元禄文化</td><td>p.7 見る・p.8 例題</td></tr></table>
+    <button class="vbtn" data-vid="all">▶ 動画 第4章を見る</button>`},
+  {sec:'1. 農業がのびた（6分）'},
+  {type:'choice', id:'c1', tag:'think', vid:'n94_3', q:'人口がふえる中、幕府や大名が耕す土地を積極的に広げたことを何という？', opts:['新田開発','検地','楽市'], ans:0,
+    hint:'新しい田。',
+    naru:'<b>新田開発</b>。人口は約100年で約1200万人から3000万人以上に。'},
+  {type:'choice', id:'c2', tag:'think', vid:'n94_3', q:'脱穀の作業を、それまでの2〜3倍速くした農具は？', opts:['千歯こき','備中ぐわ','干鰯'], ans:0,
+    hint:'備中ぐわは、深く耕す道具。',
+    naru:'<b>千歯こき</b>。備中ぐわ・干鰯などの肥料とあわせて、米の生産が大きく増えた。'},
+  {sec:'2. 陸の道・海の道（8分）'},
+  {type:'choice', id:'c3', tag:'think', vid:'n94_4', q:'江戸の日本橋から京都の三条大橋まで、53の宿場があった街道は？', opts:['東海道','中山道','奥州道中'], ans:0,
+    hint:'海ぞいの道。',
+    naru:'<b>東海道</b>。五街道は江戸を起点に整えられた。'},
+  {type:'choice', id:'c4', tag:'think', vid:'n94_4', q:'宿場に人と馬を用意させ、幕府の公用の荷物や手紙を宿から宿へ運ぶしくみは？', opts:['伝馬制','参勤交代','村請制'], ans:0,
+    hint:'「馬」の字が入る。',
+    naru:'<b>伝馬制</b>。東海道では1601年に置かれた。'},
+  {type:'choice', id:'c5', tag:'think', vid:'n94_5', q:'1672年、出羽の米を日本海 → 瀬戸内海 → 大坂・江戸へ運ぶ航路を整えた商人は？', opts:['河村瑞賢','井原西鶴','千利休'], ans:0,
+    hint:'東廻り航路（1671年）も整えた人。',
+    naru:'<b>河村瑞賢</b>。重い米は船で運ぶ。'},
+  {sec:'3. 米がお金にかわる（8分）'},
+  {type:'order', id:'o1', tag:'boss', vid:'n94_6', q:'年貢の米が、武士の暮らしの費用になるまでを並べよう。', words:['村から年貢の米が大名のもとへ集まる','米を船で大坂などへ運ぶ','米を売ってお金にかえる','お金で江戸の暮らしや参勤交代の費用をまかなう'], sep:'→',
+    hint:'米 → 船 → 売る → 使う。',
+    naru:'米を動かし、お金にかえる<b>商人の力</b>が大きくなる。'},
+  {type:'choice', id:'c6', tag:'boss', vid:'n94_9', q:'「年貢は米だから、武士はお金を使わなかった」。正しい？', opts:['正しくない。米を売ってお金にかえ、暮らしや参勤交代にあてた','正しい','武士は米も使わなかった'], ans:0,
+    hint:'参勤交代の費用は何で払う？',
+    naru:'米 → <b>お金</b>。ここで町人・商人が力をもつ。'},
+  {sec:'4. 元禄文化（6分）'},
+  {type:'choice', id:'c7', tag:'think', vid:'n94_7', q:'元禄文化の担い手は？', opts:['豊かになった町人','鎌倉の御家人','平安の貴族'], ans:0,
+    hint:'町人の暮らしや気持ちが作品のテーマ。',
+    naru:'<b>町人</b>。西鶴・近松・芭蕉・菱川師宣。'},
+  {type:'choice', id:'c8', tag:'think', vid:'n94_7', q:'人形浄瑠璃『曾根崎心中』の脚本を書いた人は？', opts:['近松門左衛門','井原西鶴','松尾芭蕉'], ans:0,
+    hint:'西鶴＝浮世草子、芭蕉＝俳諧。',
+    naru:'<b>近松門左衛門</b>。町人の悲しみを情感ゆたかに。'},
+  {type:'order', id:'o2', tag:'boss', vid:'n94_8', q:'原因から結果の順に並べよう。', words:['平和な世が続く','田畑が広がり、作物が増える','街道や航路で、米や品物が運ばれる','町人が豊かになる','元禄文化が生まれる'], sep:'→',
+    hint:'平和 → 生産 → 流通 → 豊かさ → 文化。',
+    naru:'<b>ぜんぶ、つながっている</b>。説明できた！'},
+  {type:'why', q:'なんで？　町人は豊かになった。では、年貢の米にたよる幕府や武士の暮らしはどうなる？',
+    a:'物の値段が上がり、お金を使う暮らしが広がる一方、年貢の米の収入はそれほど増えない。幕府も武士も<b>お金に困り</b>、幕府は立て直しの改革を始める。基礎講座 分野10「ゆらぐ幕府」第1章 享保・田沼・寛政の改革 へ。'}
+  ]
+});
+
+</script>
+
+<script>
+LESSONS.sort((a,b)=>a.no-b.no);
+
+// ===== 状態 =====
+const S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return {v:1,dev:rid(),nick:'',lessons:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rid(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function LSof(n){const k='L'+n;if(!S.lessons[k])S.lessons[k]={u:{},w:{},t0:0,ms:0};return S.lessons[k]}
+let L=null, streak=0;
+const LS=()=>LSof(L.no);
+
+// ===== 読み上げ =====
+let voice=null,sayOK=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aaron|Nicky/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate){return;
+  if(!('speechSynthesis' in window)){toast('この画面では読み上げが使えません。Safari か Chrome で開いてください');return}
+  const ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voice)pickVoice();
+  const WD={a:'uh',A:'uh'};const u=new SpeechSynthesisUtterance(WD[String(t).trim()]||t);u.lang='en-US';u.rate=rate||0.9;u.volume=1;if(voice)u.voice=voice;
+  u.onstart=()=>{sayOK=true};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('音が出せませんでした（'+e.error+'）')};
+  ss.resume();ss.speak(u);
+  setTimeout(()=>{if(!sayOK&&!ss.speaking)toast('音が出ないときは、消音スイッチを切る／Safari で開く')},2500);
+}
+function soundTest(){
+  const el=document.getElementById('sndst'),has='speechSynthesis' in window,n=has?speechSynthesis.getVoices().length:0;
+  sayOK=false;say('Hello. Can you hear me?',0.9);
+  el.textContent=has?`読み上げ：あり／英語の声：${voice?voice.name:'未取得（初回は少し待って、もう一度）'}（声の数 ${n}）`:'読み上げ：なし（この画面では使えません）';
+  setTimeout(()=>{if(has)el.textContent+=sayOK?' → 再生できました':' → 再生が始まりませんでした'},2500);
+}
+
+// ===== 文字の整形 =====
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [s:..] [v:..] [o:..] [c:..] [w:..] は色の箱、[e:..] は英語の字体
+function fmt(s){if(!s)return '';return String(s).replace(/\[(s|v|o|c|w|e):([^\]]+)\]/g,(m,k,t)=>k==='e'?`<span class="en">${t}</span>`:`<span class="box b${k}">${t}</span>`)}
+const isEn=o=>/^[A-Za-z"'(]/.test(o);
+const TAG={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss'],why:['なんで？','t-why'],ear:['聞く','t-ear'],say:['声に出す','t-say']};
+function tag(t){const a=TAG[t];return a?`<span class="tag ${a[1]}">${a[0]}</span>`:''}
+const units=l=>l.steps.filter(s=>s.type==='order'||s.type==='choice'||s.type==='num');
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%233280;return h}
+function perm(n,seed){const r=[...Array(n).keys()];let x=seed;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function shuffled(n,seed){const r=perm(n,seed);if(n>1&&r.every((v,i)=>v===i))[r[0],r[1]]=[r[1],r[0]];return r}
+
+// ===== もくじ =====
+function lname(l){return l.label||('第'+l.no+'回')}
+function stat(l){const ls=LSof(l.no),us=units(l);let solved=0,first=0,shown=0,tries=0;
+  us.forEach(s=>{const u=ls.u[s.id];if(!u)return;tries+=u.tries||0;if(u.ok||u.shown)solved++;if(u.ok&&u.first)first++;if(u.shown)shown++});
+  const all=us.length,ok=solved-shown,star=solved<all?0:(first/all>=0.8?3:ok/all>=0.6?2:1);
+  return {all,solved,first,shown,tries,star}}
+const FIELDS=[
+  {n:1,layer:'入口',t:'歴史の入口',s:'時代の区切り方・史料を読む'},
+  {n:2,layer:'原始・古代',t:'列島のはじまり',s:'旧石器・縄文・弥生・中国の歴史書に見える倭'},
+  {n:3,layer:'原始・古代',t:'古墳とヤマト政権',s:'古墳・ヤマト政権・渡来人'},
+  {n:4,layer:'原始・古代',t:'律令国家',s:'推古朝・大化の改新・律令・平城京・墾田永年私財法'},
+  {n:5,layer:'原始・古代',t:'貴族の世',s:'摂関政治・国風文化・荘園と武士・院政と平氏'},
+  {n:6,layer:'中世',t:'武士の政権',s:'鎌倉幕府・承久の乱・モンゴル襲来・鎌倉の仏教'},
+  {n:7,layer:'中世',t:'室町と戦国',s:'南北朝・室町幕府・惣村と一揆・戦国大名'},
+  {n:8,layer:'近世',t:'天下統一',s:'ヨーロッパ人の来航・信長と秀吉・桃山文化'},
+  {n:9,layer:'近世',t:'江戸幕府のしくみ',s:'幕藩体制・「鎖国」・身分・元禄文化'},
+  {n:10,layer:'近世',t:'ゆらぐ幕府',s:'三大改革・外国船・雄藩・化政文化'},
+  {n:11,layer:'近現代',t:'開国と明治維新',s:'開国・幕府の滅亡・明治維新・立憲国家'},
+  {n:12,layer:'近現代',t:'近代国家日本と世界',s:'条約改正・日清日露戦争・産業革命'},
+  {n:13,layer:'近現代',t:'大衆の時代と世界大戦',s:'第一次大戦・大正デモクラシー・恐慌・戦争'},
+  {n:14,layer:'近現代',t:'戦後の日本と世界',s:'占領と民主化・冷戦・高度成長・現代の課題'},
+  {n:15,layer:'付録',t:'串刺し（テーマでつなぐ）',s:'土地・外交・権力・お金・宗教を時代を通して'}];
+const KISO="歴史総合";
+let FIELD=null;
+let KMODE=(()=>{try{return localStorage.getItem(KEY+'.kmode')||'all'}catch(e){return 'all'}})();
+const isKiso=l=>String(l.kamoku||'').includes('基礎')||String(l.kamoku||'').includes(KISO);
+const visible=l=>KMODE==='all'||isKiso(l);
+function kmk(l){return String(l.kamoku||'').split('・').filter(Boolean).map(k=>`<span class="kmk ${(k.includes('基礎')||k.includes('総合'))?'kb':'kh'}">${esc(k)}</span>`).join('')}
+function mathHTML(l){if(!l||!l.math||!l.math.length)return '';return `<div class="mathbox"><b>数学のたすけ</b>　この回で使う数学は、数学の基礎講座にあります：`+l.math.map(m=>`<a href="${m.u}" target="_blank" rel="noopener">▶ ${esc(m.t)}</a>`).join(' ')+`</div>`}
+function menu(){
+  L=null;streak=0;
+  document.getElementById('htitle').textContent=FIELD?`分野${FIELD}　${FIELDS[FIELD-1].t}`:'なっとく日本史';
+  document.getElementById('tomenu').hidden=!FIELD;
+  document.getElementById('hbar').style.visibility='hidden';
+  document.getElementById('cnt').textContent='';document.getElementById('streak').textContent='';
+  const row=l=>{const st=stat(l),done=st.solved===st.all;
+    return `<button class="lesson" data-go="${l.no}"><span class="no">${esc(l.label.replace(/^分野\d+ /,''))}</span><span class="tt">${esc(l.title)} ${kmk(l)}<small>${esc(l.sub||'')}</small></span>
+      <span class="st">${done?'★'.repeat(st.star)+'☆'.repeat(3-st.star):st.solved?`${st.solved}/${st.all}`:''}</span></button>`};
+  let h='';
+  if(FIELD){
+    const f=FIELDS[FIELD-1],ls=LESSONS.filter(l=>l.field===FIELD&&visible(l));
+    h=`<div class="card"><div class="small">分野${f.n}（${f.layer}）</div><div class="q" style="font-size:20px">${esc(f.t)}</div><div class="small">${esc(f.s)}</div>
+      </div>`+ls.map(row).join('')+
+      `<div style="margin-top:12px"><button class="btn sub" data-home="1">◀ 分野をえらぶ</button></div>`;
+  }else{
+    h=`<div class="card"><div class="q" style="font-size:20px">なっとく日本史</div>
+    <div class="small">高校の日本史を、1回30分で「なっとく」する。<br>科目（歴史総合／日本史）ではなく、考え方のまとまり（分野）で並べています。各回には科目のラベルが付いています。</div><div class="kmode">表示：<button class="kmb ${KMODE==='all'?'on':''}" data-kmode="all">すべて</button><button class="kmb ${KMODE==='kiso'?'on':''}" data-kmode="kiso">${KISO}だけ</button></div>
+    <div class="small" style="margin-top:6px">進め方は2通り：アプリ → わからなければ動画／動画 → アプリで確認。迷ったら、まずアプリから。</div>
+</div>`;
+    let last='';
+    FIELDS.forEach(f=>{const ls=LESSONS.filter(l=>l.field===f.n&&visible(l)),all=LESSONS.filter(l=>l.field===f.n);
+      if(f.layer!==last){h+=`<div class="layer">${f.layer}</div>`;last=f.layer}
+      h+=ls.length?`<button class="fcard" data-field="${f.n}"><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div><div class="fs">${ls.length}回${ls.length<all.length?`（${KISO}以外 ${all.length-ls.length}回はかくしています）`:''}</div></button>`
+        :`<div class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.n}</div><div class="ft">${esc(f.t)}</div><div class="fs">${esc(f.s)}</div></div>`});
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+  document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
+  document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
+  const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
+  const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
+  const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
+  if(e.target.closest('[data-home]')){FIELD=null;menu()}});
+
+// ===== 1回分 =====
+function open(n){
+  L=LESSONS.find(l=>l.no===n);if(!L){menu();return}
+  streak=0;Object.keys(ORD).forEach(k=>delete ORD[k]);
+  const ls=LS();if(!ls.t0){ls.t0=Date.now();save()}
+  document.getElementById('htitle').textContent=`${lname(L)}　${L.title}`;
+  document.getElementById('tomenu').hidden=false;
+  document.getElementById('hbar').style.visibility='visible';
+  let h=`<div class="card"><div class="tag t-solve">${lname(L)}</div> ${kmk(L)}<div class="q" style="font-size:20px">${esc(L.title)}${L.sub?` ＝「${esc(L.sub)}」`:''}</div><div class="goal">${fmt(L.goal)}</div>
+    <p class="small">1回まちがえるとヒント、2回で「答えを見る」が出ます。数値は半角でも全角でも入れられます。</p>${mathHTML(L)}</div>`;
+  L.steps.forEach((s,i)=>{h+=stepHTML(s,i,ls)});
+  h+=endHTML(ls);
+  app.innerHTML=h;
+  L.steps.filter(s=>s.type==='order').forEach(drawOrder);
+  progress();window.scrollTo(0,0);
+}
+
+function stepHTML(s,i,ls){
+  if(s.sec)return `<div class="sec">${esc(s.sec)}</div>`;
+  if(s.type==='info')return `<div class="card">${tag(s.tag)}${s.q?`<div class="q">${fmt(s.q)}</div>`:''}${fmt(s.html)}</div>`;
+  if(s.type==='morph'){
+    const p=s.parts.map(x=>{const t=x.c?`<span class="box b${x.c}">${esc(x.t)}</span>`:esc(x.t);const sp=x.ns?'':'&nbsp;';return x.out?`<span class="out">${t}${sp}</span>`:x.in?`<span class="in">${x.lead?'&nbsp;':''}${t}${sp}</span>`:`<span>${t}${sp}</span>`}).join('');
+    const b=s.btn||['ちぢめる ▶','◀ もどす'];
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${fmt(s.q)}</div>${fmt(s.lead||'')}
+      <div class="morph" id="mo-${i}">${p}</div><button class="btn sub" data-morph="${i}" data-b0="${esc(b[0])}" data-b1="${esc(b[1])}">${esc(b[0])}</button>
+      ${s.say?`<button class="say" data-say="${esc(s.say)}">🔊</button>`:''}
+      ${s.note?`<div class="naru"><b>ポイント</b>　${fmt(s.note)}</div>`:''}</div>`}
+  if(s.type==='words')return `<div class="card">${tag(s.tag||'see')}<div class="q">先に、出てくる単語</div><div class="vocab">${s.items.map(w=>`<button class="say" data-say="${esc(w[0])}">🔊</button><div><span class="en">${esc(w[0])}</span>　<span class="small">${esc(w[1])}</span></div>`).join('')}</div></div>`;
+  if(s.type==='read'){
+    const plain=p=>p.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
+    const ps=s.paras.map(p=>`<p class="en">${esc(p).replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="g" data-g="$2">$1</span>')} <button class="say" data-say="${esc(plain(p))}">🔊</button></p>`).join('');
+    const all=s.paras.map(plain).join(' ');
+    return `<div class="card">${tag(s.tag||'see')}<div class="q">${esc(s.title)}</div>
+      <button class="say" data-say="${esc(all)}">🔊 ぜんぶ聞く</button><button class="say" data-say="${esc(all)}" data-rate="0.65">🐢 おそく</button>
+      <div class="passage">${ps}</div><div class="gloss" id="gloss-${i}">点線の語をタップすると意味が出ます。</div>
+      ${s.find?`<div class="small">${fmt(s.find)}</div>`:''}</div>`}
+  if(s.type==='write'){
+    const v=ls.w[s.id]||'';
+    return `<div class="card">${tag(s.tag||'boss')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.example)}</div>
+      <input type="text" id="in-${s.id}" value="${esc(v)}" autocomplete="off" autocapitalize="sentences" placeholder="${esc(s.placeholder||'')}">
+      <div style="margin-top:8px"><button class="btn" data-write="${s.id}">できた</button> <button class="say" data-sayin="${s.id}">🔊 自分の文を聞く</button></div>
+      <div id="fb-${s.id}">${v&&chk(s,v)?okWrite:''}</div></div>`}
+  if(s.type==='speak'){
+    const sp=ls.sp||{};
+    return `<div class="card">${tag('say')}<div class="q">${fmt(s.q)}</div><div class="small">${fmt(s.lead||'')}</div>
+      ${s.items.map((it,k)=>{const r=sp[s.id+'_'+k];return `<div class="sp" id="sp-${s.id}-${k}">
+        <div class="en">${it.en.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</div><div class="small">${esc(it.ja)}</div>
+        <button class="say" data-say="${esc(it.en)}">🔊 お手本</button><button class="say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button>
+        <button class="mic" data-mic="${s.id}" data-k="${k}">🎤 言ってみる</button>
+        <div class="spres">${r?'<div class="fb ok">前回：通じた！</div>':''}</div></div>`}).join('')}</div>`}
+  if(s.type==='why')return `<div class="card">${tag('why')}<details><summary>${fmt(s.q)}</summary><div class="small" style="margin:6px 0">30秒考えてから、開こう。</div><div>${fmt(s.a)}</div></details></div>`;
+  if(s.type==='more')return `<div class="card two">${tag('see')}<div class="q">${fmt(s.q)}</div>${s.rows.map(r=>`<div class="row en">${esc(r.en)}</div><div class="lab">${fmt(r.label)}${r.today?' ← 今日はこっち':''}</div>`).join('')}${s.note?`<div class="small">${fmt(s.note)}</div>`:''}</div>`;
+  // 判定ユニット
+  const u=ls.u[s.id]||{},done=u.ok||u.shown;
+  let h=`<div class="card" id="card-${s.id}">${tag(s.tag)}<div class="q">${fmt(s.q)}</div>`;
+  if(s.listen)h+=`<button class="say" data-say="${esc(s.listen)}">🔊 聞く</button><button class="say" data-say="${esc(s.listen)}" data-rate="0.6">🐢 おそく</button>`;
+  if(s.say)h+=`<button class="say" data-say="${esc(s.say)}">🔊</button>`;
+  if(s.type==='num'){
+    h+=`<div class="numrow">${s.pre?`<span>${fmt(s.pre)}</span>`:''}<input type="text" inputmode="decimal" class="numin" id="nin-${s.id}" ${done?`value="${esc(s.ans)}" disabled`:''} autocomplete="off"><span class="nunit">${fmt(s.unit||'')}</span>
+      <button class="btn" data-num="${s.id}" ${done?'disabled':''}>答え合わせ</button></div>`;
+  }else if(s.type==='choice'){
+    const ord=shuffled(s.opts.length,hash(L.no+s.id));
+    h+=ord.map(k=>`<button class="opt ${done&&k===s.ans?'sel-ok':''}" data-opt="${s.id}" data-k="${k}" ${done?'disabled':''}>${fmt(s.opts[k])}</button>`).join('');
+  }else{
+    h+=`${s.legend?`<div class="small">${fmt(s.legend)}</div>`:''}
+      <div class="chips line" id="line-${s.id}"></div><div class="chips pool" id="pool-${s.id}"></div>
+      <div style="margin-top:8px"><button class="btn" data-check="${s.id}" ${done?'disabled':''}>答え合わせ</button> <button class="btn sub" data-reset="${s.id}" ${done?'disabled':''}>やりなおす</button></div>`;
+  }
+  return h+`<div id="fb-${s.id}">${fbDone(s,u)}</div></div>`;
+}
+const okWrite='<div class="fb ok">いいね！ 自分のことを英語で言えました。🔊 で自分の文を聞いて、まねして言ってみよう。</div>';
+function chk(s,v){try{return new RegExp(s.pattern,'i').test(v)}catch(e){return v.length>3}}
+function sentence(s){return s.words.join(s.sep||'')+(s.end||'')}
+function fbDone(s,u){
+  if(u.ok)return `<div class="fb ok">${u.first?'1回で正解！':'正解！'}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  if(u.shown)return `<div class="fb hint">答え：${s.type==='num'?esc(s.ans)+' '+fmt(s.unit||''):s.type==='order'?`<span>${esc(sentence(s))}</span>`:fmt(s.opts[s.ans])}</div><div class="naru"><b>なるほど</b>　${fmt(s.naru)}</div>`;
+  return '';
+}
+function endHTML(ls){
+  return `<div class="sec">おわりに</div><div class="card">
+    <div class="q">今日のふりかえり</div><div class="stars" id="stars"></div><div id="endtxt" class="small"></div>
+    <div style="margin-top:10px">今日わかったことを一言（日本語でOK）</div>
+    <textarea id="refl" rows="2">${esc(ls.refl||'')}</textarea>
+    <div style="margin-top:10px">ニックネーム</div><input type="text" id="nick" value="${esc(S.nick)}" placeholder="本名は書かないでね">
+    <div style="margin-top:10px"><button class="btn" id="send">記録を送る</button> <button class="btn sub" data-tomenu="1">もくじへ</button></div>
+    <div id="sendmsg" class="small" style="margin-top:6px"></div></div>`;
+}
+
+// ===== 並べかえ =====
+const ORD={};
+function numval(x){x=String(x).trim().replace(/[０-９．－ー−，]/g,c=>({'．':'.','－':'-','ー':'-','−':'-','，':''}[c]||String.fromCharCode(c.charCodeAt(0)-0xFEE0))).replace(/,/g,'').replace(/\s/g,'');
+  const m=x.match(/^(-?\d*\.?\d+)(?:[x×*]10\^?(-?\d+)|e(-?\d+))?$/i);if(!m)return null;return parseFloat(m[1])*Math.pow(10,+(m[2]||m[3]||0))}
+function drawOrder(s){
+  const u=LS().u[s.id]||{};
+  if(!ORD[s.id])ORD[s.id]={pool:shuffled(s.words.length,hash(L.no+s.id)),line:[]};
+  if(u.ok||u.shown)ORD[s.id]={pool:[],line:s.words.map((w,i)=>i)};
+  const o=ORD[s.id],dis=(u.ok||u.shown)?'disabled':'',col=s.colors||[];
+  const chip=(i,w)=>`<button class="chip ${col[i]?'c-'+col[i]:''}" data-chip="${s.id}" data-i="${i}" data-w="${w}" ${dis}>${esc(s.words[i])}</button>`;
+  document.getElementById('line-'+s.id).innerHTML=o.line.map(i=>chip(i,'line')).join('');
+  document.getElementById('pool-'+s.id).innerHTML=o.pool.map(i=>chip(i,'pool')).join('');
+}
+
+// ===== 判定 =====
+const byId=id=>L.steps.find(s=>s.id===id);
+function judge(s,ok){
+  const ls=LS(),u=ls.u[s.id]||(ls.u[s.id]={tries:0});
+  u.tries++;
+  const fb=document.getElementById('fb-'+s.id);
+  if(ok){u.ok=true;u.first=(u.tries===1);streak++;save();
+    fb.innerHTML=fbDone(s,u)+(streak>=3?`<div class="small">🔥 ${streak}問連続正解</div>`:'');lock(s);progress();return}
+  streak=0;save();
+  fb.innerHTML=`<div class="fb ng">もう一度。</div><div class="fb hint">ヒント：${fmt(s.hint)}</div>`+(s.vid?`<button class="vbtn" data-vid="${s.vid}" data-vch="${s.vch||''}">▶ わからなければ 動画 ${s.vch||L.video.ch||'この章'}を見る<small>（PDF ${VMAP[s.vid]}）</small></button>`:'')+(u.tries>=2?`<button class="btn sub" style="margin-top:8px" data-show="${s.id}">答えを見る</button>`:'');
+  progress();
+}
+function lock(s){
+  if(s.type==='num'){const el=document.getElementById('nin-'+s.id);if(el){el.value=s.ans;el.disabled=true}document.querySelectorAll(`[data-num="${s.id}"]`).forEach(b=>b.disabled=true)}
+  else if(s.type==='choice')document.querySelectorAll(`[data-opt="${s.id}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===s.ans)b.classList.add('sel-ok')});
+  else{drawOrder(s);document.querySelectorAll(`[data-check="${s.id}"],[data-reset="${s.id}"]`).forEach(b=>b.disabled=true)}
+}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,.g');if(!t)return;
+  if(t.dataset.go){location.hash='L'+t.dataset.go;return}
+  if(t.dataset.tomenu){location.hash='';return}
+  if(t.id==='sndtest'){soundTest();return}
+  if(t.dataset.say){say(t.dataset.say,+t.dataset.rate||0.9);return}
+  if(t.classList.contains('g')){const gl=t.closest('.card').querySelector('.gloss');if(gl)gl.textContent=t.textContent+'：'+t.dataset.g;say(t.textContent,0.8);return}
+  if(t.dataset.morph){const el=document.getElementById('mo-'+t.dataset.morph);el.classList.toggle('on');t.textContent=el.classList.contains('on')?t.dataset.b1:t.dataset.b0;return}
+  if(t.dataset.num){const s=byId(t.dataset.num),el=document.getElementById('nin-'+s.id),v=numval(el.value);
+    if(v===null){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">数を入れてね（例：12、-5.0、0.25）。</div>';return}
+    const a=+s.ans,tol=s.tol!=null?s.tol:0.02;judge(s,Math.abs(v-a)<=Math.max(Math.abs(a)*tol,1e-9));return}
+  if(t.dataset.opt){const s=byId(t.dataset.opt),k=+t.dataset.k;
+    if(k!==s.ans){t.classList.add('sel-ng');setTimeout(()=>t.classList.remove('sel-ng'),900)}
+    judge(s,k===s.ans);return}
+  if(t.dataset.chip){const s=byId(t.dataset.chip),o=ORD[s.id],i=+t.dataset.i;
+    if(t.dataset.w==='pool'){o.pool=o.pool.filter(x=>x!==i);o.line.push(i);say(s.words[i],0.9)}else{o.line=o.line.filter(x=>x!==i);o.pool.push(i)}
+    drawOrder(s);return}
+  if(t.dataset.reset){const o=ORD[t.dataset.reset];o.pool=o.pool.concat(o.line);o.line=[];drawOrder(byId(t.dataset.reset));return}
+  if(t.dataset.check){const s=byId(t.dataset.check),o=ORD[s.id];
+    if(o.pool.length){document.getElementById('fb-'+s.id).innerHTML='<div class="fb hint">ぜんぶの語を使おう。</div>';return}
+    const ok=o.line.map(i=>s.words[i]).join('|')===s.words.join('|');
+    judge(s,ok);if(ok)say(sentence(s),0.9);return}
+  if(t.dataset.show){const s=byId(t.dataset.show),u=LS().u[s.id];u.shown=true;streak=0;save();
+    document.getElementById('fb-'+s.id).innerHTML=fbDone(s,u);lock(s);progress();if(s.type==='order')say(sentence(s),0.9);return}
+  if(t.dataset.write){const s=byId(t.dataset.write),v=document.getElementById('in-'+s.id).value.trim();
+    LS().w[s.id]=v;save();document.getElementById('fb-'+s.id).innerHTML=chk(s,v)?okWrite:`<div class="fb hint">${fmt(s.need)}</div>`;return}
+  if(t.dataset.mic){listen(byId(t.dataset.mic),+t.dataset.k,t);return}
+  if(t.dataset.sayin){const v=document.getElementById('in-'+t.dataset.sayin).value.trim();if(v)say(v,0.85);return}
+  if(t.id==='send'){send();return}
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('numin')){const b=document.querySelector(`[data-num="${e.target.id.slice(4)}"]`);if(b)b.click()}});
+app.addEventListener('input',e=>{if(!L)return;if(e.target.id==='refl'){LS().refl=e.target.value;save()}if(e.target.id==='nick'){S.nick=e.target.value.trim();save()}});
+document.getElementById('tomenu').onclick=()=>{location.hash=''};
+
+// ===== 進み具合 =====
+function progress(){
+  const st=stat(L);
+  document.getElementById('bar').style.width=(st.solved/st.all*100)+'%';
+  document.getElementById('cnt').textContent=`${st.solved} / ${st.all} 問`;
+  document.getElementById('streak').textContent=streak>=2?`🔥 ${streak}連続`:'';
+  const se=document.getElementById('stars');
+  if(se){se.textContent=st.solved<st.all?'☆☆☆':'★'.repeat(st.star)+'☆'.repeat(3-st.star);
+    document.getElementById('endtxt').textContent=st.solved<st.all?`あと ${st.all-st.solved} 問で星がつきます。`:`クリア！ 1回で正解 ${st.first}問／答えを見た ${st.shown}問`}
+  const ls=LS();if(st.solved===st.all&&!ls.clearToast){ls.clearToast=1;ls.ms=Date.now()-ls.t0;save();toast('クリア！ 下の「記録を送る」を押そう')}
+}
+
+// ===== 送信 =====
+function send(){
+  const st=stat(L),ls=LS(),msg=document.getElementById('sendmsg');
+  if(!S.nick){msg.textContent='ニックネームを入れてね。';return}
+  const p={app:APP,ver:APP_VER,dev:S.dev,nick:S.nick,lesson:L.no,solved:st.solved,all:st.all,first:st.first,shown:st.shown,tries:st.tries,
+    min:Math.round((ls.ms||Date.now()-ls.t0)/60000),refl:ls.refl||'',speak:Object.keys(ls.sp||{}).length,write:Object.values(ls.w).join(' / ')};
+  const q=Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  if(!GAS_URL){msg.innerHTML='記録先はまだつないでいません。<br>送る内容：'+esc(decodeURIComponent(q.replace(/&/g,' ／ ')));return}
+  fetch(GAS_URL+'?'+q,{mode:'no-cors'}).then(()=>{msg.textContent='送りました。おつかれさま！'}).catch(()=>{msg.textContent='送れませんでした。電波のよいところで、もう一度押してね。'});
+}
+// ===== 発音（音声認識） =====
+let REC=null;
+const norm=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function align(target,heard){ // 目標の各語が、聞こえた語の中に順に見つかるか（LCS）
+  const n=target.length,m=heard.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=target[i]===heard[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const hit=Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(target[i]===heard[j]){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return hit;
+}
+function listen(s,k,btn){
+  const box=document.getElementById(`sp-${s.id}-${k}`),res=box.querySelector('.spres');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){res.innerHTML='<div class="fb hint">この画面では、声の聞き取りが使えません。Safari か Chrome で開いてください。</div>';return}
+  if(REC){try{REC.stop()}catch(e){}return}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const rec=new SR();REC=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='🎙 聞いています…';res.innerHTML='';
+  const done=()=>{REC=null;btn.classList.remove('on');btn.textContent='🎤 言ってみる'};
+  const timer=setTimeout(()=>{try{rec.stop()}catch(e){}},7000);
+  let got=false;
+  rec.onresult=e=>{got=true;
+    const target=norm(s.items[k].en),alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;alts.forEach(a=>{const h=align(target,norm(a)),c=h.filter(Boolean).length;if(!best||c>best.c)best={a,h,c}});
+    box.querySelectorAll('.wd').forEach((w,i)=>{w.classList.remove('hit','miss');w.classList.add(best.h[i]?'hit':'miss')});
+    const miss=target.filter((w,i)=>!best.h[i]);
+    let h=`<div class="small" style="margin-top:6px">聞こえた英語：<span class="en" style="font-size:16px">${esc(best.a)}</span></div>`;
+    if(!miss.length){h+='<div class="fb ok">通じた！ 🎉</div>';const ls=LS();ls.sp=ls.sp||{};ls.sp[s.id+'_'+k]=1;save()}
+    else{const tips=[...new Set(miss)].slice(0,2).map(w=>s.tips&&s.tips[w]?`<b class="en" style="font-size:16px">${esc(w)}</b>：${fmt(s.tips[w])}`:null).filter(Boolean);
+      h+=`<div class="fb hint">赤い語が、うまく伝わりませんでした。${tips.length?'<br>'+tips.join('<br>'):''}<br>🐢 でゆっくり聞いて、まねしてから、もう一度。</div>`}
+    res.innerHTML=h;
+  };
+  rec.onerror=e=>{const m={'not-allowed':'マイクの使用を「許可」してください。','service-not-allowed':'この端末では声の聞き取りが使えない設定です（音声入力をオンにすると使えることがあります）。','no-speech':'声が聞こえませんでした。もう一度、はっきり言ってみよう。','audio-capture':'マイクが見つかりません。'};
+    res.innerHTML=`<div class="fb hint">${m[e.error]||'うまく聞き取れませんでした（'+esc(e.error)+'）。もう一度。'}</div>`};
+  rec.onend=()=>{clearTimeout(timer);done();if(!got&&!res.innerHTML)res.innerHTML='<div class="fb hint">声が聞こえませんでした。もう一度。</div>'};
+  try{rec.start()}catch(e){done();res.innerHTML='<div class="fb hint">開始できませんでした。もう一度押してください。</div>'}
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+
+function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else menu()}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
