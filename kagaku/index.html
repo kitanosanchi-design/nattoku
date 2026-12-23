@@ -2157,5 +2157,18 @@ function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else 
 window.addEventListener('hashchange',route);
 route();
 </script>
+<!--NAVI--><script>
+/* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
+(()=>{
+  const T='nattokuNavi.touch',rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},t0=(rd(T)||{}).t||0;
+  const m=location.hash.match(/^#go=(\w+)$/);
+  if(m){history.replaceState(null,'',location.pathname+location.search);const l=LESSONS.find(x=>String(x.id)===m[1]);if(l)(typeof openL==='function'?openL:open)(l.id)}
+  const s=rd('nattokuNavi.v1'),a=document.querySelector('a.hyoshi');
+  if(a&&s&&s.plans&&s.plans.length){a.href=a.href.split('#')[0]+'#navi';a.textContent='← 勉強ナビへ';a.setAttribute('aria-label','勉強ナビ（今日の予定）へ戻る')}
+  /* ナビで解き直しを始めたら、開いたままの古い画面を読み直す（古い記録で上書きしないため） */
+  const chk=()=>{const x=rd(T);if(x&&x.key===KEY&&x.t>t0)location.reload()};
+  addEventListener('storage',e=>{if(e.key===T)chk()});addEventListener('pageshow',e=>{if(e.persisted)chk()});
+})();
+</script><!--:NAVI-->
 </body>
 </html>
