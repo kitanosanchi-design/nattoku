@@ -391,8 +391,15 @@ table.tsk tr.sum td{border-top:1.5px solid var(--line);font-size:16px}
   --c1:#7fb0ff; --c2:#ef8a4f; --c3:#5fc48a; --c4:#e18bad;
   --gx:#7fb0ff; --gy:#5fc48a; --gl:#f29a5a; --gr:#c39be8; --gp:#e18bad}}
 :root[data-theme="dark"]{--fc:#f0a46a;--fct:#f0a46a;--c1:#7fb0ff; --c2:#ef8a4f; --c3:#5fc48a; --c4:#e18bad;--gx:#7fb0ff; --gy:#5fc48a; --gl:#f29a5a; --gr:#c39be8; --gp:#e18bad}
+/* 全教科の表紙へ戻る帯（どの画面でも上に出る） */
+.hyoshibar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hyoshi{display:block;max-width:560px;margin:0 auto;padding:0 16px;font-size:14px;line-height:36px;font-weight:700;color:var(--ink);text-decoration:none}
+.bar{top:calc(env(safe-area-inset-top,0px) + 37px)}
+.toast{top:107px}
+@media print{.hyoshibar{display:none}}
 </style>
 </head><body>
+<div class="hyoshibar"><a class="hyoshi" href="https://kitanosanchi-design.github.io/nattoku/" aria-label="なっとく基礎講座の表紙（全教科）へ戻る">← 全教科の表紙へ</a></div>
 <div class="wrap" id="app"></div>
 <script>
 /* ===== ミニ数式記法 → HTML =====
