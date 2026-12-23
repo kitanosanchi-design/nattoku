@@ -42,8 +42,10 @@ table.vmap{border-collapse:collapse;font-size:14px;margin:8px 0}table.vmap td,ta
 .vwrap{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:9}.vwrap.on{display:flex}
 .vbox{background:#fff;border-radius:14px;padding:12px;width:min(900px,96vw)}.vbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 @media (max-width:700px){.lay{flex-direction:column}.tt{max-width:100%;width:100%;height:20em}}
+header{flex-wrap:wrap;row-gap:0}
+.hyoshi{flex:0 0 100%;font-size:14px;line-height:32px;font-weight:700;color:var(--ink);text-decoration:none}
 </style></head><body>
-<header><h1 onclick="home()">なっとく現代文</h1><span class="sp"></span><span id="hd" class="small"></span></header>
+<header><a class="hyoshi" href="https://kitanosanchi-design.github.io/nattoku/" aria-label="なっとく基礎講座の表紙（全教科）へ戻る">← 全教科の表紙へ</a><h1 onclick="home()">なっとく現代文</h1><span class="sp"></span><span id="hd" class="small"></span></header>
 <main id="m"></main>
 <div class="vwrap" id="vw" onclick="if(event.target===this)closeV()"><div class="vbox"><div id="vt" class="small"></div><div id="vf"></div><div style="text-align:right;margin-top:6px"><button onclick="closeV()">とじる</button></div></div></div>
 <script>
