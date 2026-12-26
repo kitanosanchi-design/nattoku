@@ -3084,6 +3084,49 @@ try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ 
 save(); home();
 
 </script>
+<!--MODORU--><style>
+.mdc{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px;font-size:14px}
+.mdc .mdl{flex:0 0 100%;color:var(--muted,var(--sub));font-weight:700;font-size:13px;line-height:1.5}
+.mdc a{display:block;border:1.5px dashed currentColor;background:var(--surface,var(--card));color:var(--orange,#a8480f);border-radius:12px;padding:5px 12px;min-height:44px;font-weight:700;font-size:13px;line-height:1.45;text-decoration:none}
+.mdc a small{display:block;font-weight:400;font-size:12px}
+@media print{.mdc{display:none}}
+</style>
+<script>
+/* 高校の回から、関係する中学の回へもどる道。対応表は MD_MAP。もとの回の場所は sessionStorage に置き、中学のアプリの上の帯から帰れる */
+(()=>{
+  const MD={"app":"b","name":"数B","to":"../chu/#go=","map":{"Q0":[["文字で表す・数を入れる","M1","中学数学「文字と式」第1回"],["累乗","P2","中学数学「正の数・負の数」第2回"]],"Q1":[["文字で表す・数を入れる","M1","中学数学「文字と式」第1回"],["一次方程式","H1","中学数学「方程式」第1回"]],"Q2":[["いつも同じだけ増える（一次関数）","I1","中学数学「一次関数」第1回"],["連立方程式","H3","中学数学「方程式」第3回"]],"Q3":[["式に数を入れる（式の値）","M1","中学数学「文字と式」第1回"],["因数分解で解く二次方程式","N2","中学数学「二次方程式」第2回"]],"Q4":[["累乗と符号","P2","中学数学「正の数・負の数」第2回"]],"Q5":[["累乗と符号","P2","中学数学「正の数・負の数」第2回"]],"Q6":[["展開","T1","中学数学「式の展開と因数分解」第1回"],["因数分解","T2","中学数学「式の展開と因数分解」第2回"]],"Q7":[["展開","T1","中学数学「式の展開と因数分解」第1回"],["因数分解","T2","中学数学「式の展開と因数分解」第2回"]],"Q8":[["一次方程式","H1","中学数学「方程式」第1回"],["累乗と符号","P2","中学数学「正の数・負の数」第2回"]],"Q9":[["文字を使った説明","T3","中学数学「式の展開と因数分解」第3回"],["因数分解","T2","中学数学「式の展開と因数分解」第2回"]],"T0":[["確率の求め方","Q1","中学数学「確率」第1回"],["平均値","D1","中学数学「データの活用」第1回"]],"T1":[["確率の求め方","Q1","中学数学「確率」第1回"],["平均値","D1","中学数学「データの活用」第1回"]],"T2":[["平均値","D1","中学数学「データの活用」第1回"],["平方根の意味","R1","中学数学「平方根」第1回"]],"T3":[["平均値","D1","中学数学「データの活用」第1回"]],"T4":[["樹形図と確率","Q1","中学数学「確率」第1回"],["累乗","P2","中学数学「正の数・負の数」第2回"]],"T5":[["式に数を入れる（式の値）","M1","中学数学「文字と式」第1回"]],"T6":[["√ の中を小さくする","R2","中学数学「平方根」第2回"],["式に数を入れる（式の値）","M1","中学数学「文字と式」第1回"]],"T7":[["標本調査","D3","中学数学「データの活用」第3回"]],"T8":[["標本調査","D3","中学数学「データの活用」第3回"],["平方根の意味","R1","中学数学「平方根」第1回"]],"T9":[["確率の意味","Q1","中学数学「確率」第1回"],["標本調査","D3","中学数学「データの活用」第3回"]]}},S='nattoku.modoru',B='nattoku.modoru.kaeri',math=MD.app!=='eigo';
+  const ss=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  ss(S,null);
+  const now=()=>math?cur:L,idOf=l=>String(math?l.id:l.no);
+  const label=l=>math?`${MD.name} 第${l.no}回`:`${MD.name} ${l.label}`;
+  function links(l){
+    const t=MD.map[idOf(l)];if(!t)return null;
+    const d=document.createElement('div');d.className='mdc';
+    d.innerHTML='<span class="mdl">↩ 中学にもどって確かめる（この回に帰れます）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
+    d.addEventListener('click',e=>{if(!e.target.closest('a'))return;
+      ss(S,{url:'../'+MD.app+'/'+(math?'#go=':'#L')+idOf(l),name:label(l)});ss(B,{id:idOf(l),y:Math.round(scrollY)});
+      if(math)history.replaceState(null,'','#go='+idOf(l)); /* ブラウザの「戻る」でも、この回が開くように */
+    });
+    return d;
+  }
+  /* 回の上：中学の回へのリンク */
+  function top(){
+    const l=now();if(!l)return;const d=links(l);
+    if(d)(math?document.getElementById('vr'):app.querySelector('.card')).appendChild(d);
+    const b=ss(B);if(b&&b.id===idOf(l)){ss(B,null);if(b.y>0)setTimeout(()=>scrollTo(0,b.y),60)}
+  }
+  const open0=open;open=function(id){open0(id);top()};
+  /* 2回まちがえた問題の下：押すと、同じリンクが出る */
+  function help(box){
+    if(!box||!now()||!MD.map[idOf(now())]||box.querySelector('.mdb'))return;
+    const b=document.createElement('button');b.type='button';b.className=(math?'vbtn back':'btn sub')+' mdb';b.textContent='↩ 中学にもどる';if(!math)b.style.margin='8px 0 0 8px';
+    b.onclick=()=>b.replaceWith(links(now()));box.appendChild(b);
+  }
+  if(math){const h0=helpRow;helpRow=function(card,it){h0(card,it);help(card.querySelector('.helprow'))}}
+  else{const j0=judge;judge=function(s,ok){j0(s,ok);if(!ok&&LS().u[s.id].tries>=2)help(document.getElementById('fb-'+s.id))}}
+  top();
+})();
+</script><!--:MODORU-->
 <!--NAVI--><script>
 /* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
 (()=>{

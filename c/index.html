@@ -3632,6 +3632,49 @@ try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ 
 save(); home();
 
 </script>
+<!--MODORU--><style>
+.mdc{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px;font-size:14px}
+.mdc .mdl{flex:0 0 100%;color:var(--muted,var(--sub));font-weight:700;font-size:13px;line-height:1.5}
+.mdc a{display:block;border:1.5px dashed currentColor;background:var(--surface,var(--card));color:var(--orange,#a8480f);border-radius:12px;padding:5px 12px;min-height:44px;font-weight:700;font-size:13px;line-height:1.45;text-decoration:none}
+.mdc a small{display:block;font-weight:400;font-size:12px}
+@media print{.mdc{display:none}}
+</style>
+<script>
+/* 高校の回から、関係する中学の回へもどる道。対応表は MD_MAP。もとの回の場所は sessionStorage に置き、中学のアプリの上の帯から帰れる */
+(()=>{
+  const MD={"app":"c","name":"数C","to":"../chu/#go=","map":{"Z0":[["展開と乗法公式","T1","中学数学「式の展開と因数分解」第1回"],["√ のかけ算","R2","中学数学「平方根」第2回"]],"Z1":[["座標と、対称な点","B1","中学数学「比例と反比例」第1回"]],"Z2":[["平行四辺形","G4","中学数学「平行と合同・証明」第4回"],["図形をずらす（平行移動）","Z1","中学数学「平面図形」第1回"]],"Z3":[["三平方の定理","E2","中学数学「円と三平方の定理」第2回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"Z4":[["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"],["座標","B1","中学数学「比例と反比例」第1回"]],"Z5":[["図形を回す（回転移動）","Z1","中学数学「平面図形」第1回"],["展開","T1","中学数学「式の展開と因数分解」第1回"]],"Z6":[["図形を回す（回転移動）","Z1","中学数学「平面図形」第1回"],["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"]],"Z7":[["累乗","P2","中学数学「正の数・負の数」第2回"],["多角形の角","G1","中学数学「平行と合同・証明」第1回"]],"Z8":[["2点間の距離","E3","中学数学「円と三平方の定理」第3回"],["二等辺三角形","G3","中学数学「平行と合同・証明」第3回"]],"K0":[["2点間の距離","E3","中学数学「円と三平方の定理」第3回"],["かっこの2乗を作る","N3","中学数学「二次方程式」第3回"]],"K1":[["放物線 y＝ax²","J2","中学数学「関数 y＝ax²」第2回"],["2点間の距離","E3","中学数学「円と三平方の定理」第3回"]],"K2":[["2点間の距離","E3","中学数学「円と三平方の定理」第3回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"K3":[["反比例のグラフ（双曲線）","B3","中学数学「比例と反比例」第3回"],["直線の傾き","I2","中学数学「一次関数」第2回"]],"K4":[["かっこの2乗を作る","N3","中学数学「二次方程式」第3回"],["因数分解","T2","中学数学「式の展開と因数分解」第2回"]],"K5":[["放物線と直線の交点","J4","中学数学「関数 y＝ax²」第4回"],["解の公式","N3","中学数学「二次方程式」第3回"]],"K6":[["文字を1つ消す（代入法）","H3","中学数学「方程式」第3回"]],"K7":[["座標","B1","中学数学「比例と反比例」第1回"],["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"]],"K8":[["座標","B1","中学数学「比例と反比例」第1回"],["三平方の定理","E2","中学数学「円と三平方の定理」第2回"]],"V0":[["三平方の定理","E2","中学数学「円と三平方の定理」第2回"],["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"],["平行線と比","S3","中学数学「相似」第3回"]],"V1":[["図形をずらす（平行移動）","Z1","中学数学「平面図形」第1回"],["平行四辺形","G4","中学数学「平行と合同・証明」第4回"]],"V2":[["2点間の距離","E3","中学数学「円と三平方の定理」第3回"],["連立方程式","H3","中学数学「方程式」第3回"]],"V3":[["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"],["負の数の計算","P2","中学数学「正の数・負の数」第2回"]],"V4":[["展開と乗法公式","T1","中学数学「式の展開と因数分解」第1回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"V5":[["平行線と比","S3","中学数学「相似」第3回"]],"V6":[["連立方程式","H3","中学数学「方程式」第3回"],["平行線と比","S3","中学数学「相似」第3回"]],"V7":[["傾きと1点から直線の式","I3","中学数学「一次関数」第3回"],["2点間の距離","E3","中学数学「円と三平方の定理」第3回"]],"V8":[["直方体の対角線","E4","中学数学「円と三平方の定理」第4回"],["立体と、辺どうしの関係","K1","中学数学「空間図形」第1回"]]}},S='nattoku.modoru',B='nattoku.modoru.kaeri',math=MD.app!=='eigo';
+  const ss=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  ss(S,null);
+  const now=()=>math?cur:L,idOf=l=>String(math?l.id:l.no);
+  const label=l=>math?`${MD.name} 第${l.no}回`:`${MD.name} ${l.label}`;
+  function links(l){
+    const t=MD.map[idOf(l)];if(!t)return null;
+    const d=document.createElement('div');d.className='mdc';
+    d.innerHTML='<span class="mdl">↩ 中学にもどって確かめる（この回に帰れます）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
+    d.addEventListener('click',e=>{if(!e.target.closest('a'))return;
+      ss(S,{url:'../'+MD.app+'/'+(math?'#go=':'#L')+idOf(l),name:label(l)});ss(B,{id:idOf(l),y:Math.round(scrollY)});
+      if(math)history.replaceState(null,'','#go='+idOf(l)); /* ブラウザの「戻る」でも、この回が開くように */
+    });
+    return d;
+  }
+  /* 回の上：中学の回へのリンク */
+  function top(){
+    const l=now();if(!l)return;const d=links(l);
+    if(d)(math?document.getElementById('vr'):app.querySelector('.card')).appendChild(d);
+    const b=ss(B);if(b&&b.id===idOf(l)){ss(B,null);if(b.y>0)setTimeout(()=>scrollTo(0,b.y),60)}
+  }
+  const open0=open;open=function(id){open0(id);top()};
+  /* 2回まちがえた問題の下：押すと、同じリンクが出る */
+  function help(box){
+    if(!box||!now()||!MD.map[idOf(now())]||box.querySelector('.mdb'))return;
+    const b=document.createElement('button');b.type='button';b.className=(math?'vbtn back':'btn sub')+' mdb';b.textContent='↩ 中学にもどる';if(!math)b.style.margin='8px 0 0 8px';
+    b.onclick=()=>b.replaceWith(links(now()));box.appendChild(b);
+  }
+  if(math){const h0=helpRow;helpRow=function(card,it){h0(card,it);help(card.querySelector('.helprow'))}}
+  else{const j0=judge;judge=function(s,ok){j0(s,ok);if(!ok&&LS().u[s.id].tries>=2)help(document.getElementById('fb-'+s.id))}}
+  top();
+})();
+</script><!--:MODORU-->
 <!--NAVI--><script>
 /* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
 (()=>{

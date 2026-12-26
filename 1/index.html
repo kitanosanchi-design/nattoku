@@ -4358,6 +4358,49 @@ try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ 
 save(); home();
 
 </script>
+<!--MODORU--><style>
+.mdc{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px;font-size:14px}
+.mdc .mdl{flex:0 0 100%;color:var(--muted,var(--sub));font-weight:700;font-size:13px;line-height:1.5}
+.mdc a{display:block;border:1.5px dashed currentColor;background:var(--surface,var(--card));color:var(--orange,#a8480f);border-radius:12px;padding:5px 12px;min-height:44px;font-weight:700;font-size:13px;line-height:1.45;text-decoration:none}
+.mdc a small{display:block;font-weight:400;font-size:12px}
+@media print{.mdc{display:none}}
+</style>
+<script>
+/* 高校の回から、関係する中学の回へもどる道。対応表は MD_MAP。もとの回の場所は sessionStorage に置き、中学のアプリの上の帯から帰れる */
+(()=>{
+  const MD={"app":"1","name":"数Ⅰ","to":"../chu/#go=","map":{"L0":[["一次関数と変化の割合","I1","中学数学「一次関数」第1回"],["傾きと切片","I2","中学数学「一次関数」第2回"],["座標","B1","中学数学「比例と反比例」第1回"]],"L1":[["2乗に比例する関数","J1","中学数学「関数 y＝ax²」第1回"],["y＝ax² のグラフ","J2","中学数学「関数 y＝ax²」第2回"]],"L2":[["y＝ax² のグラフ","J2","中学数学「関数 y＝ax²」第2回"],["グラフの切片","I2","中学数学「一次関数」第2回"]],"L3":[["2乗の展開（乗法公式）","T1","中学数学「式の展開と因数分解」第1回"],["かっこの2乗を作る","N3","中学数学「二次方程式」第3回"]],"L4":[["変域の読み方","J3","中学数学「関数 y＝ax²」第3回"]],"L5":[["連立方程式","H3","中学数学「方程式」第3回"],["y＝ax² の式を求める","J1","中学数学「関数 y＝ax²」第1回"]],"L6":[["因数分解で解く二次方程式","N2","中学数学「二次方程式」第2回"],["解の公式","N3","中学数学「二次方程式」第3回"]],"L7":[["解の公式","N3","中学数学「二次方程式」第3回"],["平方根の意味","R1","中学数学「平方根」第1回"]],"L8":[["二次方程式を解く","N2","中学数学「二次方程式」第2回"],["y＝ax² のグラフ","J2","中学数学「関数 y＝ax²」第2回"]],"S0":[["負の数のたし算・ひき算","P1","中学数学「正の数・負の数」第1回"],["符号と累乗","P2","中学数学「正の数・負の数」第2回"],["文字式と代入","M1","中学数学「文字と式」第1回"]],"S1":[["同じ文字の項をまとめる","M2","中学数学「文字と式」第2回"],["単項式の計算","M3","中学数学「文字と式」第3回"],["累乗","P2","中学数学「正の数・負の数」第2回"]],"S2":[["展開と乗法公式","T1","中学数学「式の展開と因数分解」第1回"],["単項式のかけ算","M3","中学数学「文字と式」第3回"]],"S3":[["中学の因数分解","T2","中学数学「式の展開と因数分解」第2回"],["展開","T1","中学数学「式の展開と因数分解」第1回"]],"S4":[["中学の因数分解","T2","中学数学「式の展開と因数分解」第2回"],["展開","T1","中学数学「式の展開と因数分解」第1回"]],"S5":[["平方根と、有理数・無理数","R1","中学数学「平方根」第1回"],["絶対値と数の大小","P1","中学数学「正の数・負の数」第1回"]],"S6":[["√ の中を小さくする","R2","中学数学「平方根」第2回"],["√ のたし算と有理化","R3","中学数学「平方根」第3回"],["平方根の意味","R1","中学数学「平方根」第1回"]],"S7":[["一次方程式と移項","H1","中学数学「方程式」第1回"],["かっこ・分数のある方程式","H2","中学数学「方程式」第2回"]],"S8":[["一次方程式と移項","H1","中学数学「方程式」第1回"],["絶対値と数の大小","P1","中学数学「正の数・負の数」第1回"]],"K0":[["三平方の定理","E2","中学数学「円と三平方の定理」第2回"],["相似","S1","中学数学「相似」第1回"]],"K1":[["相似","S1","中学数学「相似」第1回"],["三平方の定理","E2","中学数学「円と三平方の定理」第2回"]],"K2":[["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"],["分母の有理化","R3","中学数学「平方根」第3回"]],"K3":[["三平方の定理","E2","中学数学「円と三平方の定理」第2回"],["分母の有理化","R3","中学数学「平方根」第3回"]],"K4":[["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"],["座標と、対称な点","B1","中学数学「比例と反比例」第1回"]],"K5":[["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"]],"K6":[["円周角","E1","中学数学「円と三平方の定理」第1回"],["30°・45°・60° の直角三角形","E3","中学数学「円と三平方の定理」第3回"]],"K7":[["三平方の定理","E2","中学数学「円と三平方の定理」第2回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"K8":[["図の中に直角三角形を見つける","E3","中学数学「円と三平方の定理」第3回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"D0":[["度数分布表と代表値","D1","中学数学「データの活用」第1回"]],"D1":[["度数分布表と代表値","D1","中学数学「データの活用」第1回"]],"D2":[["箱ひげ図と四分位数","D2","中学数学「データの活用」第2回"]],"D3":[["箱ひげ図と四分位数","D2","中学数学「データの活用」第2回"]],"D4":[["平均値などの代表値","D1","中学数学「データの活用」第1回"],["√ の中を小さくする","R2","中学数学「平方根」第2回"]],"D5":[["座標の読み方","B1","中学数学「比例と反比例」第1回"]],"D6":[["負の数のかけ算","P2","中学数学「正の数・負の数」第2回"],["√ のかけ算","R2","中学数学「平方根」第2回"]],"D7":[["確率の意味","Q1","中学数学「確率」第1回"]],"D8":[["平均値などの代表値","D1","中学数学「データの活用」第1回"]],"G0":[["素数と素因数分解","P3","中学数学「正の数・負の数」第3回"],["有理数と無理数","R1","中学数学「平方根」第1回"]],"G1":[["素数と素因数分解","P3","中学数学「正の数・負の数」第3回"]],"G4":[["逆と反例","G3","中学数学「平行と合同・証明」第3回"]],"G5":[["逆と反例","G3","中学数学「平行と合同・証明」第3回"]],"G7":[["逆と反例","G3","中学数学「平行と合同・証明」第3回"]],"G8":[["証明のしくみ","G2","中学数学「平行と合同・証明」第2回"],["偶数・奇数を文字で説明","T3","中学数学「式の展開と因数分解」第3回"],["有理数と無理数","R1","中学数学「平方根」第1回"]]}},S='nattoku.modoru',B='nattoku.modoru.kaeri',math=MD.app!=='eigo';
+  const ss=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  ss(S,null);
+  const now=()=>math?cur:L,idOf=l=>String(math?l.id:l.no);
+  const label=l=>math?`${MD.name} 第${l.no}回`:`${MD.name} ${l.label}`;
+  function links(l){
+    const t=MD.map[idOf(l)];if(!t)return null;
+    const d=document.createElement('div');d.className='mdc';
+    d.innerHTML='<span class="mdl">↩ 中学にもどって確かめる（この回に帰れます）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
+    d.addEventListener('click',e=>{if(!e.target.closest('a'))return;
+      ss(S,{url:'../'+MD.app+'/'+(math?'#go=':'#L')+idOf(l),name:label(l)});ss(B,{id:idOf(l),y:Math.round(scrollY)});
+      if(math)history.replaceState(null,'','#go='+idOf(l)); /* ブラウザの「戻る」でも、この回が開くように */
+    });
+    return d;
+  }
+  /* 回の上：中学の回へのリンク */
+  function top(){
+    const l=now();if(!l)return;const d=links(l);
+    if(d)(math?document.getElementById('vr'):app.querySelector('.card')).appendChild(d);
+    const b=ss(B);if(b&&b.id===idOf(l)){ss(B,null);if(b.y>0)setTimeout(()=>scrollTo(0,b.y),60)}
+  }
+  const open0=open;open=function(id){open0(id);top()};
+  /* 2回まちがえた問題の下：押すと、同じリンクが出る */
+  function help(box){
+    if(!box||!now()||!MD.map[idOf(now())]||box.querySelector('.mdb'))return;
+    const b=document.createElement('button');b.type='button';b.className=(math?'vbtn back':'btn sub')+' mdb';b.textContent='↩ 中学にもどる';if(!math)b.style.margin='8px 0 0 8px';
+    b.onclick=()=>b.replaceWith(links(now()));box.appendChild(b);
+  }
+  if(math){const h0=helpRow;helpRow=function(card,it){h0(card,it);help(card.querySelector('.helprow'))}}
+  else{const j0=judge;judge=function(s,ok){j0(s,ok);if(!ok&&LS().u[s.id].tries>=2)help(document.getElementById('fb-'+s.id))}}
+  top();
+})();
+</script><!--:MODORU-->
 <!--NAVI--><script>
 /* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
 (()=>{
