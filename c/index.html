@@ -3650,7 +3650,7 @@ save(); home();
   function links(l){
     const t=MD.map[idOf(l)];if(!t)return null;
     const d=document.createElement('div');d.className='mdc';
-    d.innerHTML='<span class="mdl">↩ 中学の内容にもどって確かめる（あとで、この回に帰れる）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
+    d.innerHTML='<span class="mdl">↩ 中学にもどって確かめる（この回に帰れます）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
     d.addEventListener('click',e=>{if(!e.target.closest('a'))return;
       ss(S,{url:'../'+MD.app+'/'+(math?'#go=':'#L')+idOf(l),name:label(l)});ss(B,{id:idOf(l),y:Math.round(scrollY)});
       if(math)history.replaceState(null,'','#go='+idOf(l)); /* ブラウザの「戻る」でも、この回が開くように */
