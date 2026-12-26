@@ -2536,8 +2536,8 @@ const VIDEO = (() => {
   return {ENTRY, open, entry, row, forSec, label, page, backToL0, zeroOf};
 })();
 
-/* ===== 質問メモ：「次のスクーリングで聞くことリスト」（質問の設定が (b) のとき） =====
-   わからない問題や「なんで？」を、この端末の中のリストにためる。スクーリングの日に先生に見せる。
+/* ===== 質問メモ：「先生に聞くことリスト」（質問の設定が (b) のとき） =====
+   わからない問題や「なんで？」を、この端末の中のリストにためる。先生に聞く日に先生に見せる。
    どこにも送らない。 */
 const KIKU = (() => {
   function list(){ ST.kiku=ST.kiku||[]; return ST.kiku; }
@@ -2548,12 +2548,12 @@ const KIKU = (() => {
   function daysTo(){ if(!ST.schoolDate) return null; const d=new Date(ST.schoolDate+"T00:00:00"), t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
   function banner(){
     const n=count(), d=daysTo(); if(!n || d===null || d<0 || d>1) return "";
-    return `<div class="kiku-banner">🙋 ${d===0?"今日":"あした"}はスクーリング。聞くことが <b>${n}</b> 件あります（もくじの「スクーリングで聞くこと」）</div>`;
+    return `<div class="kiku-banner">🙋 ${d===0?"今日":"あした"}は先生に聞く日。聞くことが <b>${n}</b> 件あります（もくじの「先生に聞くこと」）</div>`;
   }
   /* 問題カードの「🙋 あとで聞く」ボタン */
   function button(card, info){
     const k0=list().find(k=>k.src===info.src && !k.done);
-    const b=el("button","vbtn kiku"+(k0?" done":""), k0?"✓ 聞くことリストに入れた":"🙋 スクーリングで聞く"); b.type="button";
+    const b=el("button","vbtn kiku"+(k0?" done":""), k0?"✓ 聞くことリストに入れた":"🙋 先生に聞く"); b.type="button";
     const memo=el("div","kmemo");
     const showMemo=(k)=>{ memo.innerHTML=`<small class="lscope">どこがわからない？（一言。書かなくてもよい）</small>`; const ta=el("textarea"); ta.value=k.memo||""; ta.maxLength=200; ta.placeholder="例：なんで右に動くのかわからない"; ta.addEventListener("input",()=>{ k.memo=ta.value; save(); }); memo.appendChild(ta); };
     if(k0) showMemo(k0);
@@ -2563,15 +2563,15 @@ const KIKU = (() => {
   function page(){
     hideKP(); MEMO.leave(); cur=null;
     const L=list();
-    app.innerHTML=`<div class="bar"><button class="back" id="bk">← もくじ</button><span class="ttl">🙋 スクーリングで聞くこと</span><span class="sc">${count()} 件</span></div>
-      <div class="kdate"><label for="sd">次のスクーリングの日</label><input type="date" id="sd" value="${ST.schoolDate||""}"><small class="lscope">前の日から、もくじにお知らせが出る</small></div>
-      <p class="note" style="margin-top:10px">スクーリングの日に、この画面を先生に見せよう。聞けたら「聞けた ✓」を押す。どこにも送られない（このスマホの中だけ）。</p>
+    app.innerHTML=`<div class="bar"><button class="back" id="bk">← もくじ</button><span class="ttl">🙋 先生に聞くこと</span><span class="sc">${count()} 件</span></div>
+      <div class="kdate"><label for="sd">次に先生に聞く日</label><input type="date" id="sd" value="${ST.schoolDate||""}"><small class="lscope">前の日から、もくじにお知らせが出る</small></div>
+      <p class="note" style="margin-top:10px">先生に聞く日に、この画面を見せよう。聞けたら「聞けた ✓」を押す。どこにも送られない（このスマホの中だけ）。</p>
       <div id="kl"></div>`;
     document.getElementById("bk").addEventListener("click",home);
     const sd=document.getElementById("sd"); sd.addEventListener("change",()=>{ ST.schoolDate=sd.value; save(); });
     const box=document.getElementById("kl");
     const rows=L.slice().sort((a,b)=>(a.done-b.done)||(a.no-b.no)||(a.t-b.t));
-    if(!rows.length) box.appendChild(el("p","note","まだない。問題で2回まちがえたときや、「なんで？」を書いたときに、「🙋 スクーリングで聞く」で入れられる。"));
+    if(!rows.length) box.appendChild(el("p","note","まだない。問題で2回まちがえたときや、「なんで？」を書いたときに、「🙋 先生に聞く」で入れられる。"));
     rows.forEach(k=>{
       const c=el("div","kcard"+(k.done?" done":""));
       c.innerHTML=`<div class="km">${k.f?k.f+"　":""}第${k.no}回　${R(k.title||"")}${k.kind?"　・"+k.kind:""}</div><div class="kq">${R(k.q)}</div>${k.memo?`<div class="km">わたしのメモ：${esc(k.memo)}</div>`:""}`;
@@ -2679,7 +2679,7 @@ const MEMO = (() => {
 /* ===== 「なんで？」：問いを立てて、自分で調べる（＋設定によって先生へ） =====
    質問の設定（app.js の QMODE）：
    (a) 質問機能なし … 問いを書く → Google の AI モードで自分で調べる → わかったことを書きとめる（この端末の中だけ）
-   (b) 質問メモ     … (a) に加えて「🙋 スクーリングで聞く」で、聞くことリスト（kiku.js）に入れられる
+   (b) 質問メモ     … (a) に加えて「🙋 先生に聞く」で、聞くことリスト（kiku.js）に入れられる
    (c) 先生が返事   … 問いが記録先（GAS）に届き、学校の先生の返事がアプリに出る（なっとく数Ⅱ の仕組み）
    問いは回ごとに LS(id).qa に残す。 */
 const ASK = (() => {
@@ -2744,7 +2744,7 @@ const ASK = (() => {
     const les=cur, st=LS(les.id); st.qa=st.qa||[];
     const c=el("div","card askcard");
     c.innerHTML=`<div class="q">🤔 「なんで？」と思ったことを1文で</div>
-      <small class="asknote">モヤモヤを「問い」にしてみよう。${remote()?`問いは${TEACHER}に届く。`:""}Google の AI モードで、自分で調べられる。${QMODE==="b"?"スクーリングで先生に聞くこともできる。":""}名前や住所は書かないでね。</small>
+      <small class="asknote">モヤモヤを「問い」にしてみよう。${remote()?`問いは${TEACHER}に届く。`:""}Google の AI モードで、自分で調べられる。${QMODE==="b"?"先生に聞くこともできる。":""}名前や住所は書かないでね。</small>
       <div class="qtypes"></div>`;
     const ty=c.querySelector(".qtypes");
     const ta=el("textarea"); ta.id="askta"; ta.maxLength=300; ta.placeholder="例：なんで x−3 なのに右に動くの？"; ta.value=st.texts.askdraft||"";
@@ -5134,7 +5134,7 @@ LESSONS.forEach(l=>{ l.field=ZONES[l.zone].f; });
 const APP_NAME = "なっとく中学数学";
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxGz-pzHDdiL2A2Y1ub2_3ZOIZP2xeTvJsZw7eq5t9iS4kK9J8d6W6LRu4zrs91j8R2/exec";      /* 記録先（学校ごとの Apps Script の URL）。空なら送らない */
 const DEMO_SEND = false;     /* 見本：「記録を送る」ボタンは見せるが、送らない */
-const QMODE = "b";          /* 質問の設定 "a"：なし ／ "b"：質問メモ（スクーリングで聞くこと）／ "c"：先生が返事（SUBMIT_URL が要る） */
+const QMODE = "b";          /* 質問の設定 "a"：なし ／ "b"：質問メモ（先生に聞くこと）／ "c"：先生が返事（SUBMIT_URL が要る） */
 const PDF_URL = "";         /* 基礎講座のスライドPDF（しおり付き）。空のあいだは「準備中」 */
 const CREDIT = "制作：至學舎";
 const MIHON = null;         /* 見本版：メニューに出す回の id の配列（例 ["L1","L4"]）。null なら全9回（build.py --mihon で入る） */
@@ -5227,7 +5227,7 @@ function home(){
       <span class="fp">全${s.n}回　クリア ${s.cl} / ${s.n}　★${s.st}</span><span class="track"><span style="width:${p}%"></span></span>
       ${f.note?`<span class="fnote">↩ ${f.note}</span>`:""}<span class="fgo">▸ タップで開く</span></button>`; }).join("")}</div>
   <div class="links">
-    ${QMODE==="b"?`<a href="#" id="kiku">🙋 スクーリングで聞くこと ${kc}件</a>`:""}
+    ${QMODE==="b"?`<a href="#" id="kiku">🙋 先生に聞くこと ${kc}件</a>`:""}
     ${(()=>{ const c=ASK.count(); return `<a href="#" id="myq">🤔 わたしの問い ${c.n}こ${c.unread?` <span class="pill warn">返事 ${c.unread}</span>`:""}</a>`; })()}
   </div>
   <div class="who">
