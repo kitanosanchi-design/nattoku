@@ -5650,6 +5650,22 @@ try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ 
 save(); home();
 
 </script>
+<!--MODORU--><style>
+.hyoshibar{display:flex;justify-content:center}
+.hyoshibar .hyoshi{flex:0 1 auto;margin:0;white-space:nowrap}
+.hyoshibar.has{justify-content:space-between;max-width:560px;margin:0 auto}
+.kaeri{font-size:13px;line-height:36px;font-weight:700;color:var(--orange,#fff);text-decoration:none;padding:0 16px 0 0;white-space:nowrap}
+</style>
+<script>
+/* 高校のアプリから来た生徒には、上の帯に「もとの回へもどる」を出す（modoru.html と組） */
+(()=>{
+  let m=null;try{m=JSON.parse(sessionStorage.getItem('nattoku.modoru'))}catch(e){}
+  if(!m||!/^\.\.\/(1|2|a|b|c|eigo)\/#(go=|L)\w+$/.test(m.url))return;
+  const h=document.querySelector('a.hyoshi');if(!h)return;
+  const a=document.createElement('a');a.className='kaeri';a.href=m.url;a.textContent='↩ '+m.name+'へもどる';
+  h.after(a);if(h.parentNode.classList.contains('hyoshibar'))h.parentNode.classList.add('has');
+})();
+</script><!--:MODORU-->
 <!--NAVI--><script>
 /* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
 (()=>{
