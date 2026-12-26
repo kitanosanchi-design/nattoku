@@ -5099,6 +5099,49 @@ function route(){const m=location.hash.match(/^#L(\d+)$/);if(m)open(+m[1]);else 
 window.addEventListener('hashchange',route);
 route();
 </script>
+<!--MODORU--><style>
+.mdc{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px;font-size:14px}
+.mdc .mdl{flex:0 0 100%;color:var(--muted,var(--sub));font-weight:700;font-size:13px;line-height:1.5}
+.mdc a{display:block;border:1.5px dashed currentColor;background:var(--surface,var(--card));color:var(--orange,#a8480f);border-radius:12px;padding:5px 12px;min-height:44px;font-weight:700;font-size:13px;line-height:1.45;text-decoration:none}
+.mdc a small{display:block;font-weight:400;font-size:12px}
+@media print{.mdc{display:none}}
+</style>
+<script>
+/* 高校の回から、関係する中学の回へもどる道。対応表は MD_MAP。もとの回の場所は sessionStorage に置き、中学のアプリの上の帯から帰れる */
+(()=>{
+  const MD={"app":"eigo","name":"英語","to":"../chueigo/#L","map":{"101":[["英語の語順","201","中学英語 分野2 第1回"],["「する」の文","301","中学英語 分野3 第1回"],["説明のことばの置き場所","404","中学英語 分野4 第4回"]],"102":[["be動詞の疑問文・否定文","202","中学英語 分野2 第2回"],["do の疑問文・否定文","301","中学英語 分野3 第1回"],["疑問詞","501","中学英語 分野5 第1回"]],"103":[["look・become の文（SVC）","802","中学英語 分野8 第2回"],["give 人 もの（SVOO）","803","中学英語 分野8 第3回"],["call・make の文（SVOC）","804","中学英語 分野8 第4回"]],"104":[["There is・命令文・感嘆文","801","中学英語 分野8 第1回"]],"201":[["現在進行形","601","中学英語 分野6 第1回"],["過去形","602","中学英語 分野6 第2回"],["will・be going to","702","中学英語 分野7 第2回"]],"202":[["現在完了（経験・完了）","1202","中学英語 分野12 第2回"],["現在完了（継続）と過去形","1203","中学英語 分野12 第3回"]],"203":[["can","701","中学英語 分野7 第1回"],["must と have to","703","中学英語 分野7 第3回"],["should・may","704","中学英語 分野7 第4回"]],"204":[["受け身","1201","中学英語 分野12 第1回"]],"301":[["to不定詞「〜すること」","1001","中学英語 分野10 第1回"],["動名詞","1003","中学英語 分野10 第3回"]],"302":[["It is … to 〜","1004","中学英語 分野10 第4回"],["to不定詞「〜すること」","1001","中学英語 分野10 第1回"]],"303":[["間接疑問文","1401","中学英語 分野14 第1回"],["疑問詞","501","中学英語 分野5 第1回"]],"304":[["if「もし〜なら」","902","中学英語 分野9 第2回"],["文の中に文を入れる","1401","中学英語 分野14 第1回"]],"305":[["「私が買った本」の形","1304","中学英語 分野13 第4回"],["疑問詞 what","501","中学英語 分野5 第1回"]],"306":[["that「〜だと思う」","903","中学英語 分野9 第3回"],["how to 〜","1004","中学英語 分野10 第4回"]],"401":[["to不定詞「〜するための」","1002","中学英語 分野10 第2回"],["to不定詞「〜すること」","1001","中学英語 分野10 第1回"]],"402":[["-ing のかたまりで説明","1301","中学英語 分野13 第1回"],["過去分詞で説明","1302","中学英語 分野13 第2回"]],"403":[["関係代名詞 who・which・that","1303","中学英語 分野13 第3回"],["うしろから説明する","1301","中学英語 分野13 第1回"]],"404":[["「私が買った本」の形と省略","1304","中学英語 分野13 第4回"],["関係代名詞 who・which・that","1303","中学英語 分野13 第3回"]],"405":[["関係代名詞 who・which・that","1303","中学英語 分野13 第3回"],["場所・時の at・on・in","901","中学英語 分野9 第1回"]],"406":[["関係代名詞 who・which・that","1303","中学英語 分野13 第3回"],["疑問詞 why","503","中学英語 分野5 第3回"],["疑問詞 how","502","中学英語 分野5 第2回"]],"407":[["関係代名詞 who・which・that","1303","中学英語 分野13 第3回"],["my・his など「〜の」","403","中学英語 分野4 第3回"]],"501":[["when・if・because","902","中学英語 分野9 第2回"]],"502":[["to不定詞「〜するために」","1002","中学英語 分野10 第2回"]],"503":[["when・because のかたまり","902","中学英語 分野9 第2回"],["現在分詞と過去分詞","1302","中学英語 分野13 第2回"]],"504":[["with などの前置詞","901","中学英語 分野9 第1回"],["現在分詞と過去分詞","1302","中学英語 分野13 第2回"]],"601":[["give 人 もの","803","中学英語 分野8 第3回"],["want 人 to 〜","1402","中学英語 分野14 第2回"]],"602":[["let・make 人 〜","1402","中学英語 分野14 第2回"],["make の文（SVOC）","804","中学英語 分野8 第4回"]],"603":[["うしろにかくれた「＝」（SVOC）","804","中学英語 分野8 第4回"],["-ing のかたまり","1301","中学英語 分野13 第1回"]],"604":[["help 人 〜","1402","中学英語 分野14 第2回"],["過去分詞","1302","中学英語 分野13 第2回"]],"701":[["比較級と最上級","1101","中学英語 分野11 第1回"],["as 〜 as","1103","中学英語 分野11 第3回"]],"702":[["more・better など特別な形","1102","中学英語 分野11 第2回"],["比較級と最上級","1101","中学英語 分野11 第1回"]],"703":[["as 〜 as","1103","中学英語 分野11 第3回"],["more・better など特別な形","1102","中学英語 分野11 第2回"]],"704":[["比較級と最上級","1101","中学英語 分野11 第1回"],["more・better など特別な形","1102","中学英語 分野11 第2回"]],"801":[["仮定法の入口","1403","中学英語 分野14 第3回"],["if「もし〜なら」","902","中学英語 分野9 第2回"]],"802":[["仮定法の入口","1403","中学英語 分野14 第3回"],["have ＋ 過去分詞","1202","中学英語 分野12 第2回"]],"803":[["I wish … の文","1403","中学英語 分野14 第3回"]],"804":[["仮定法の入口","1403","中学英語 分野14 第3回"]],"901":[["英語の語順","201","中学英語 分野2 第1回"],["that のかたまり","903","中学英語 分野9 第3回"]],"902":[["do・does の疑問文の語順","303","中学英語 分野3 第3回"],["did の疑問文の語順","603","中学英語 分野6 第3回"]],"903":[["that「〜だと思う」","903","中学英語 分野9 第3回"],["tell・ask 人 to 〜","1402","中学英語 分野14 第2回"]],"904":[["make・let 人 〜","1402","中学英語 分野14 第2回"],["英語の語順","201","中学英語 分野2 第1回"]],"905":[["do・does の否定文","301","中学英語 分野3 第1回"],["some と any","402","中学英語 分野4 第2回"]]}},S='nattoku.modoru',B='nattoku.modoru.kaeri',math=MD.app!=='eigo';
+  const ss=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  ss(S,null);
+  const now=()=>math?cur:L,idOf=l=>String(math?l.id:l.no);
+  const label=l=>math?`${MD.name} 第${l.no}回`:`${MD.name} ${l.label}`;
+  function links(l){
+    const t=MD.map[idOf(l)];if(!t)return null;
+    const d=document.createElement('div');d.className='mdc';
+    d.innerHTML='<span class="mdl">↩ 中学にもどって確かめる（この回に帰れます）</span>'+t.map(x=>`<a href="${MD.to+x[1]}"><span>${x[0]}</span><small>${x[2]}</small></a>`).join('');
+    d.addEventListener('click',e=>{if(!e.target.closest('a'))return;
+      ss(S,{url:'../'+MD.app+'/'+(math?'#go=':'#L')+idOf(l),name:label(l)});ss(B,{id:idOf(l),y:Math.round(scrollY)});
+      if(math)history.replaceState(null,'','#go='+idOf(l)); /* ブラウザの「戻る」でも、この回が開くように */
+    });
+    return d;
+  }
+  /* 回の上：中学の回へのリンク */
+  function top(){
+    const l=now();if(!l)return;const d=links(l);
+    if(d)(math?document.getElementById('vr'):app.querySelector('.card')).appendChild(d);
+    const b=ss(B);if(b&&b.id===idOf(l)){ss(B,null);if(b.y>0)setTimeout(()=>scrollTo(0,b.y),60)}
+  }
+  const open0=open;open=function(id){open0(id);top()};
+  /* 2回まちがえた問題の下：押すと、同じリンクが出る */
+  function help(box){
+    if(!box||!now()||!MD.map[idOf(now())]||box.querySelector('.mdb'))return;
+    const b=document.createElement('button');b.type='button';b.className=(math?'vbtn back':'btn sub')+' mdb';b.textContent='↩ 中学にもどる';if(!math)b.style.margin='8px 0 0 8px';
+    b.onclick=()=>b.replaceWith(links(now()));box.appendChild(b);
+  }
+  if(math){const h0=helpRow;helpRow=function(card,it){h0(card,it);help(card.querySelector('.helprow'))}}
+  else{const j0=judge;judge=function(s,ok){j0(s,ok);if(!ok&&LS().u[s.id].tries>=2)help(document.getElementById('fb-'+s.id))}}
+  top();
+})();
+</script><!--:MODORU-->
 <!--NAVI--><script>
 /* 勉強ナビ（全教科の表紙 #navi）とのつなぎ。#go=回のID でその回を開く。計画がある生徒には、上の帯を「勉強ナビへ」にする */
 (()=>{
