@@ -1012,17 +1012,17 @@ LESSONS.push({
   {type:'info', tag:'see', q:'Q ＝ mcΔT', html:`
     <div class="fml"><span class="ce"><i>Q</i></span> ＝ <i>m</i><i>c</i>Δ<i>T</i>　（<i>m</i>〔g〕、<i>c</i>〔J/(g·K)〕）</div>
     比熱：水 4.2、アルミニウム 0.90、鉄 0.45、銅 0.38。熱容量 <i>C</i> ＝ <i>mc</i>。<br>混ぜるとき：<b>失った熱量 ＝ 得た熱量</b>。`},
-  {type:'choice', id:'c3', tag:'think', vid:'p62_8', q:'比熱が大きい物質の性質は？', opts:['温まりにくく、冷めにくい','温まりやすく、冷めやすい','温まりやすく、冷めにくい'], ans:0,
+  {type:'choice', id:'c3', tag:'think', vid:'p62_8', vch:'第2章', q:'比熱が大きい物質の性質は？', opts:['温まりにくく、冷めにくい','温まりやすく、冷めやすい','温まりやすく、冷めにくい'], ans:0,
     hint:'1 K 上げるのに必要な熱が多い、ということ。', naru:'比熱が大きい ＝ たくさん熱が要る ＝ <b>温まりにくく冷めにくい</b>。水がその代表。'},
-  {type:'num', id:'n4', tag:'do', vid:'p62_6', q:'20℃ の水 200 g を 70℃ にする熱量は？（水 4.2 J/(g·K)）<br><small>入力の例：42000 または 4.2×10^4</small>', ans:42000, unit:'J',
+  {type:'num', id:'n4', tag:'do', vid:'p62_6', vch:'第2章', q:'20℃ の水 200 g を 70℃ にする熱量は？（水 4.2 J/(g·K)）<br><small>入力の例：42000 または 4.2×10^4</small>', ans:42000, unit:'J',
     hint:'Q ＝ 200 × 4.2 × 50', naru:'<b>4.2×10⁴ J</b>。'},
-  {type:'num', id:'n5', tag:'do', vid:'p62_9', q:'鉄 100 g の温度を 20 K 上げる熱量は？（鉄 0.45 J/(g·K)）', ans:900, unit:'J',
+  {type:'num', id:'n5', tag:'do', vid:'p62_9', vch:'第2章', q:'鉄 100 g の温度を 20 K 上げる熱量は？（鉄 0.45 J/(g·K)）', ans:900, unit:'J',
     hint:'Q ＝ mcΔT', naru:'100 × 0.45 × 20 ＝ <b>900 J</b>。'},
-  {type:'num', id:'n6', tag:'solve', vid:'p62_9', q:'銅 50 g に 380 J の熱を加えた。温度は何 K 上がる？（銅 0.38 J/(g·K)）', ans:20, unit:'K',
+  {type:'num', id:'n6', tag:'solve', vid:'p62_9', vch:'第2章', q:'銅 50 g に 380 J の熱を加えた。温度は何 K 上がる？（銅 0.38 J/(g·K)）', ans:20, unit:'K',
     hint:'ΔT ＝ Q ÷ (mc)', naru:'380 ÷ (50 × 0.38) ＝ 380 ÷ 19 ＝ <b>20 K</b>。'},
-  {type:'num', id:'n7', tag:'solve', vid:'p62_7', q:'80℃ の水 100 g と 20℃ の水 200 g を混ぜた。全体の温度は？（熱はにげない）', ans:40, unit:'℃',
+  {type:'num', id:'n7', tag:'solve', vid:'p62_7', vch:'第2章', q:'80℃ の水 100 g と 20℃ の水 200 g を混ぜた。全体の温度は？（熱はにげない）', ans:40, unit:'℃',
     hint:'100 × 4.2 × (80 − t) ＝ 200 × 4.2 × (t − 20)', naru:'80 − <i>t</i> ＝ 2<i>t</i> − 40 → <b>40℃</b>。'},
-  {type:'num', id:'n8', tag:'boss', vid:'p62_9', q:'100℃ の鉄 100 g を、20℃ の水 100 g に入れた。全体の温度は？（鉄 0.45、水 4.2）', ans:27.7, unit:'℃', tol:0.03,
+  {type:'num', id:'n8', tag:'boss', vid:'p62_9', vch:'第2章', q:'100℃ の鉄 100 g を、20℃ の水 100 g に入れた。全体の温度は？（鉄 0.45、水 4.2）', ans:27.7, unit:'℃', tol:0.03,
     hint:'鉄が失った熱 100 × 0.45 × (100 − t) ＝ 水が得た熱 100 × 4.2 × (t − 20)', naru:'45(100 − <i>t</i>) ＝ 420(<i>t</i> − 20) → <i>t</i> ≒ <b>28℃</b>。比熱の大きい水は、あまり温まらない。'},
   {type:'why', q:'なんで？　海の近くは、夏すずしく冬あたたかいのは？',
     a:'水は<b>比熱が大きい</b>（温まりにくく冷めにくい）。夏は海があまり温まらず、冬は海があまり冷えないので、近くの気温の変化がおだやかになる。'}
@@ -1789,7 +1789,7 @@ function menu(){
   }
   app.innerHTML=h;window.scrollTo(0,0);
 }
-function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=((v==='ap'||vch==='付録')&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
   document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
   const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}

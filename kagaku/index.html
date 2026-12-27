@@ -215,9 +215,9 @@ LESSONS.push({
     気体 →（<b>凝縮</b>）→ 液体 →（<b>凝固</b>）→ 固体<br>
     固体 ⇄ 気体：<b>昇華</b>（気体 → 固体を<b>凝華</b>とよぶ教科書もある）<br>
     <div class="naru">温度＝粒子の<b>熱運動</b>のはげしさ。状態変化の間は、加えた熱が「粒子を引きはなす」ことに使われ、温度は上がらない。</div>`},
-  {type:'choice', id:'c8', tag:'do', vid:'c13_4', q:'冷たいコップの外側に、水てきがつく。この状態変化は？', opts:['凝縮','蒸発','昇華'], ans:0,
+  {type:'choice', id:'c8', tag:'do', vid:'c13_4', vch:'第3章', q:'冷たいコップの外側に、水てきがつく。この状態変化は？', opts:['凝縮','蒸発','昇華'], ans:0,
     hint:'空気中の水蒸気（気体）が、何になった？', naru:'気体 → 液体＝<b>凝縮</b>。'},
-  {type:'choice', id:'c9', tag:'do', vid:'c13_4', q:'ドライアイスが、液体にならずに小さくなっていく。', opts:['昇華','融解','蒸発'], ans:0,
+  {type:'choice', id:'c9', tag:'do', vid:'c13_4', vch:'第3章', q:'ドライアイスが、液体にならずに小さくなっていく。', opts:['昇華','融解','蒸発'], ans:0,
     hint:'固体から、直接気体になっている。', naru:'固体 → 気体＝<b>昇華</b>。'},
   {type:'order', id:'o1', tag:'do', vid:'c13_5', vch:'第3章', q:'−30 ℃ の氷に熱を加え続けた。起こる順に並べよう。', words:['氷の温度が上がる','0 ℃ で融解','水の温度が上がる','100 ℃ で沸騰','水蒸気の温度が上がる'], sep:' → ',
     hint:'温度が止まる所が2か所。', naru:'氷が温まる → <b>0 ℃ で融解（温度一定）</b> → 水が温まる → <b>100 ℃ で沸騰（温度一定）</b> → 水蒸気が温まる。'},
@@ -354,7 +354,7 @@ LESSONS.push({
   ]
 });
 
-Object.assign(VMAP,{ap:'付録（全体）',
+Object.assign(VMAP,{c3ap:'付録（全体）',
  c31_2:'p.2 見る「ナトリウムと塩素」',c31_3:'p.3 かたち「イオン結合」',c31_4:'p.4 かたち「組成式のつくり方」',c31_5:'p.5 かたち「イオン結晶の性質」',c31_6:'p.6 例題1',c31_7:'p.7 例題2（多原子イオン）',c31_8:'p.8 つまずき注意',
  c32_2:'p.2 見る「水素原子どうし」',c32_3:'p.3 かたち「電子式」',c32_4:'p.4 かたち「電子式と構造式」',c32_5:'p.5 かたち「原子価・二重結合」',c32_6:'p.6 かたち「配位結合」',c32_7:'p.7 例題1',c32_8:'p.8 例題2',c32_9:'p.9 つまずき注意',
  c33_3:'p.3 かたち「電気陰性度」',c33_4:'p.4 かたち「分子の形と極性」',c33_5:'p.5 かたち「分子間力と沸点」',c33_6:'p.6 例題1',c33_7:'p.7 例題2',c33_8:'p.8 つまずき注意',
@@ -458,7 +458,7 @@ LESSONS.push({
     hint:'どちらも無極性分子で、水素結合はない。', naru:'分子量が大きい <b>SiH₄</b> のほうが、ファンデルワールス力が強く、沸点が高い。'},
   {type:'choice', id:'c5', tag:'think', vid:'c33_8', q:'水が沸騰するとき、切れているのは？', opts:['水分子どうしの間の水素結合','水分子の中の O−H 結合','水素原子の中の結合'], ans:0,
     hint:'水蒸気になっても、H₂O のまま。', naru:'切れるのは<b>分子と分子の間</b>の引き合い。O−H の共有結合は切れない（水蒸気も H₂O）。'},
-  {type:'choice', id:'c6', tag:'think', vid:'ap', q:'氷が水に浮くのはなぜ？', opts:['水素結合の向きが決まっていて、氷はすき間の多い形になるから','氷の中に空気が入っているから','氷の分子は水の分子より軽いから'], ans:0,
+  {type:'choice', id:'c6', tag:'think', vid:'c3ap', vch:'付録', q:'氷が水に浮くのはなぜ？', opts:['水素結合の向きが決まっていて、氷はすき間の多い形になるから','氷の中に空気が入っているから','氷の分子は水の分子より軽いから'], ans:0,
     hint:'付録の「かご」の図を思い出そう。', naru:'1 つの水分子が 4 方向に水素結合し、<b>すき間の多いかご</b>になる。だから氷は水より密度が小さい。'},
   {sec:'3. 金属結合（5分）'},
   {type:'info', tag:'see', q:'価電子が、みんなのものになる', html:`
@@ -541,7 +541,7 @@ LESSONS.push({
   ]
 });
 
-Object.assign(VMAP,{ap:'付録（全体）',
+Object.assign(VMAP,{c4ap:'付録（全体）',
  c41_4:'p.4 かたち「相対質量」',c41_5:'p.5 かたち「原子量：同位体の平均」',c41_6:'p.6 かたち「分子量と式量」',c41_7:'p.7 例題1（銅の原子量）',c41_9:'p.9 つまずき注意',
  c42_3:'p.3 かたち「粒子の数 ⇔ 物質量」',c42_4:'p.4 かたち「質量 ⇔ 物質量」',c42_5:'p.5 かたち「気体の体積」',c42_6:'p.6 かたち「mol が3つの量をつなぐ」',c42_7:'p.7 例題1',c42_8:'p.8 例題2',c42_9:'p.9 つまずき注意',
  c4ap_3:'付録 p.3「反応は個数で進む」',c4ap_5:'付録 p.5「なぜ 6.0×10²³」',
@@ -584,7 +584,7 @@ LESSONS.push({
   {type:'info', tag:'see', q:'1 mol ＝ 6.0×10²³ 個', html:`
     原子・分子は小さすぎて数えられない。そこで <b>6.0×10²³ 個</b>をひとまとまり（<b>1 mol</b>）として数える。<br>
     <div class="naru">この数にすると、<b>1 mol の質量 ＝ 原子量・分子量に g を付けた値</b>（モル質量）になる。C なら 12 g、H₂O なら 18 g。</div>`},
-  {type:'choice', id:'c2', tag:'think', vid:'ap', q:'水素 1 g と塩素 1 g を反応させる（H₂ ＋ Cl₂ → 2HCl）。どうなる？', opts:['水素がたくさん余る','ちょうど過不足なく反応する','塩素がたくさん余る'], ans:0,
+  {type:'choice', id:'c2', tag:'think', vid:'c4ap', vch:'付録', q:'水素 1 g と塩素 1 g を反応させる（H₂ ＋ Cl₂ → 2HCl）。どうなる？', opts:['水素がたくさん余る','ちょうど過不足なく反応する','塩素がたくさん余る'], ans:0,
     hint:'反応は分子「1個と1個」で進む。1 g の中の分子の数は、軽い水素のほうが多い？少ない？', naru:'H₂（2.0）は Cl₂（71）よりずっと軽いので、1 g の中の分子の数は水素が約35倍。<b>水素が余る</b>。だから「個数（mol）」をそろえる必要がある。'},
   {type:'choice', id:'c3', tag:'think', vid:'c42_3', vch:'第2章', q:'水 H₂O 1 mol の中に、水素原子 H は何 mol ある？', opts:['2 mol','1 mol','3 mol'], ans:0,
     hint:'水分子1個に H は何個？', naru:'水分子1個に H が2個。だから 1 mol の中に H は <b>2 mol</b>（O は 1 mol）。'},
@@ -1252,7 +1252,7 @@ Object.assign(VMAP,{
 });
 
 LESSONS.push({
-  no: 801, field: 8, label: '分野8 第1回', title: '反応エンタルピーとヘスの法則', sub: '熱の出入りを Δ<i>H</i> で表し、足し引きで求める', kamoku: '化学',
+  no: 801, field: 8, label: '分野8 第1回', title: '反応エンタルピーとヘスの法則', sub: '熱の出入りを ΔH で表し、足し引きで求める', kamoku: '化学',
   video: {ch:'第1章', title:'基礎講座 化学 分野8 第1章「反応エンタルピー」', len:'7分', src:'kiso_c8_01.mp4', yt:'6Cu2Ct0t_SY'},
   videos: {'第2章': {ch:'第2章', title:'基礎講座 化学 分野8 第2章「ヘスの法則」', len:'8分', src:'kiso_c8_02.mp4', yt:'Ymj2f40a3Jg'}},
   goal: '<b>今日のゴール</b><br>① 発熱は Δ<i>H</i> ＜ 0、吸熱は Δ<i>H</i> ＞ 0<br>② 物質量から熱の量を計算できる<br>③ 反応式の足し引き（ヘスの法則）で Δ<i>H</i> を求められる',
@@ -1265,7 +1265,7 @@ LESSONS.push({
     <tr><td>2. 熱の量の計算</td><td>第1章 p.6・p.7・p.9</td></tr>
     <tr><td>3. ヘスの法則</td><td>第2章 p.3〜p.7</td></tr></table>
     <button class="vbtn" data-vid="all">▶ 動画 第1章を見る（約7分）</button>`},
-  {sec:'1. Δ<i>H</i> の符号（7分）'},
+  {sec:'1. ΔH の符号（7分）'},
   {type:'info', tag:'see', q:'Δ<i>H</i> ＝（後のエンタルピー）−（前のエンタルピー）', html:`
     <div class="fml">CH₄（気）＋ 2O₂（気）→ CO₂（気）＋ 2H₂O（液）　Δ<i>H</i> ＝ −891 kJ</div>
     物質が持つエネルギー（エンタルピー）が<b>下がった分</b>が、熱としてまわりに出る。
@@ -1480,11 +1480,11 @@ LESSONS.push({
   {type:'choice', id:'c3', tag:'think', vid:'c91_6', q:'フッ化水素について、正しいのは？', opts:['水溶液は弱酸で、ガラスをとかす','水溶液は強酸','AgF は水にとけない白い沈殿'], ans:0,
     hint:'H と F の結びつきが強い。', naru:'HF は<b>弱酸</b>でガラス（SiO₂）をとかす。AgF は水にとける。'},
   {sec:'2. 気体の性質と集め方（10分）'},
-  {type:'choice', id:'c4', tag:'think', vid:'c92_3', q:'<b>赤褐色</b>の気体は？', opts:['NO₂','NO','SO₂'], ans:0,
+  {type:'choice', id:'c4', tag:'think', vid:'c92_3', vch:'第2章', q:'<b>赤褐色</b>の気体は？', opts:['NO₂','NO','SO₂'], ans:0,
     hint:'NO は無色。空気にふれると…', naru:'<b>NO₂</b>（二酸化窒素）。NO は無色で、空気中で NO₂ に変わる。'},
-  {type:'choice', id:'c5', tag:'think', vid:'c92_8', q:'アンモニアの乾燥剤として正しいのは？', opts:['ソーダ石灰','濃硫酸','塩化カルシウム'], ans:0,
+  {type:'choice', id:'c5', tag:'think', vid:'c92_8', vch:'第2章', q:'アンモニアの乾燥剤として正しいのは？', opts:['ソーダ石灰','濃硫酸','塩化カルシウム'], ans:0,
     hint:'NH₃ は塩基性。酸と中和する。CaCl₂ とは結びつく。', naru:'塩基性の<b>ソーダ石灰</b>。濃硫酸は中和、CaCl₂ は CaCl₂·8NH₃ をつくってしまう。'},
-  {type:'choice', id:'c6', tag:'think', vid:'c92_2', q:'アンモニアの集め方は？', opts:['上方置換','下方置換','水上置換'], ans:0,
+  {type:'choice', id:'c6', tag:'think', vid:'c92_2', vch:'第2章', q:'アンモニアの集め方は？', opts:['上方置換','下方置換','水上置換'], ans:0,
     hint:'水にとけやすい。分子量 17 と空気 29 をくらべる。', naru:'水にとけやすく空気より軽い → <b>上方置換</b>。'},
   {sec:'3. 硫酸・硝酸の製法（10分）'},
   {type:'order', id:'o2', tag:'do', vid:'c92_5', vch:'第2章', q:'接触法で硫酸ができるまでを並べよう。', words:['S','SO₂','SO₃','発煙硫酸','濃硫酸'], sep:'　→　',
@@ -1928,7 +1928,7 @@ function menu(){
   }
   app.innerHTML=h;window.scrollTo(0,0);
 }
-function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
+function openVideo(v,vch){const L0=L||LESSONS[0],VV=((v==='ap'||vch==='付録')&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
   document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
   const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
