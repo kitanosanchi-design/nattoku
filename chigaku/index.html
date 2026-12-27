@@ -97,11 +97,11 @@ details summary{cursor:pointer;font-weight:700;color:var(--main)}
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
-<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div class="small" id="vnote"></div></div></div>
+<div id="vmodal" hidden><div class="vbox"><div class="vhd"><b id="vtitle"></b><button id="vclose">✕ とじて問題にもどる</button></div><video id="vplayer" controls playsinline preload="none"></video><div id="vyt" hidden></div><div class="small" id="vnote"></div></div></div>
 
 <script>
 // ===== 設定 =====
-const APP='rika_chigaku', APP_VER='v1';
+const APP='rika_chigaku', APP_VER='v2';
 const GAS_URL=''; // 記録先（未接続）
 const KEY='nattokuRika_chigaku.v1';
 const LESSONS=[];
@@ -118,7 +118,7 @@ e13_2:'第3章 p.2 見る「重力は、場所によってちがう」',e13_3:'�
 // ===== 第1回：地球の形と大きさ（第1章・地学基礎）=====
 LESSONS.push({
   no: 101, field: 1, label: '分野1 第1回', title: '地球の形と大きさ', sub: 'エラトステネス・緯度と中心角・回転楕円体', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野1 第1章「地球の形と大きさ」', len:'7分', src:'kiso_e1_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野1 第1章「地球の形と大きさ」', len:'7分', src:'kiso_e1_01.mp4', yt:'ZM15LgZLTj0'},
   math: [{t:'数Ⅰ 図形と計量', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
   goal: '<b>今日のゴール</b><br>① 2地点の角度の差と距離から、地球一周の長さを出せる<br>② 緯度の差＝中心角だとわかる<br>③ 地球が南北につぶれた形だと、根拠をつけて言える',
   steps: [
@@ -171,8 +171,8 @@ LESSONS.push({
 // ===== 第2回：地球の内部構造（第2章＋付録・地学基礎）=====
 LESSONS.push({
   no: 102, field: 1, label: '分野1 第2回', title: '地球の内部構造', sub: '地殻・マントル・核、リソスフェアとアセノスフェア', kamoku: '地学基礎',
-  video: {ch:'第2章', title:'基礎講座 地学 分野1 第2章「地球の内部構造」', len:'7分', src:'kiso_e1_02.mp4'},
-  apvideo: {ch:'第2章 付録', title:'基礎講座 地学 分野1 第2章 付録「地球の中を、どうやって見たのか」', len:'4分', src:'kiso_e1_02ap.mp4'},
+  video: {ch:'第2章', title:'基礎講座 地学 分野1 第2章「地球の内部構造」', len:'7分', src:'kiso_e1_02.mp4', yt:'UlQtDWtehAQ'},
+  apvideo: {ch:'第2章 付録', title:'基礎講座 地学 分野1 第2章 付録「地球の中を、どうやって見たのか」', len:'4分', src:'kiso_e1_02ap.mp4', yt:'gtKTZAoVVFU'},
   goal: '<b>今日のゴール</b><br>① 地球の中の層を、深さ・物質・状態で言える<br>② 模型の計算で、層の厚さの感じをつかむ<br>③ 外核が液体だとわかる理由を、S波で説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -227,7 +227,7 @@ LESSONS.push({
 // ===== 第3回：重力と地磁気（第3章・地学）=====
 LESSONS.push({
   no: 103, field: 1, label: '分野1 第3回', title: '重力と地磁気', sub: '重力＝万有引力＋遠心力・重力異常・地磁気の三要素', kamoku: '地学',
-  video: {ch:'第3章', title:'基礎講座 地学 分野1 第3章「重力と地磁気」', len:'8分', src:'kiso_e1_03.mp4'},
+  video: {ch:'第3章', title:'基礎講座 地学 分野1 第3章「重力と地磁気」', len:'8分', src:'kiso_e1_03.mp4', yt:'fk4kAoNhP-M'},
   math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'}],
   goal: '<b>今日のゴール</b><br>① 重力が緯度で変わるわけを言える<br>② 重力異常のグラフから、地下の重い岩を見つけられる<br>③ 伏角と三角比で、水平分力を出せる',
   steps: [
@@ -287,8 +287,8 @@ e24_2:'第4章 p.2 見る「石灰岩が、大理石に変わる」',e24_3:'第4
 // ===== 第1回：プレートテクトニクス（第1章＋付録・地学基礎）=====
 LESSONS.push({
   no: 201, field: 2, label: '分野2 第1回', title: 'プレートテクトニクス', sub: '3種類の境界・海底の年齢・プレートの速さ', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野2 第1章「プレートテクトニクス」', len:'7分', src:'kiso_e2_01.mp4'},
-  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野2 第1章 付録「プレートを動かす力」', len:'4分', src:'kiso_e2_01ap.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野2 第1章「プレートテクトニクス」', len:'7分', src:'kiso_e2_01.mp4', yt:'kuFX3u8yd5g'},
+  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野2 第1章 付録「プレートを動かす力」', len:'4分', src:'kiso_e2_01ap.mp4', yt:'m6i-iWdtLaY'},
   goal: '<b>今日のゴール</b><br>① プレートの境界を3種類に分け、例を言える<br>② 距離と年代から、プレートの速さ（cm/年）を出せる<br>③ プレートを動かすおもな力を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -342,7 +342,7 @@ LESSONS.push({
 // ===== 第2回：地震（第2章・地学基礎）=====
 LESSONS.push({
   no: 202, field: 2, label: '分野2 第2回', title: '地震', sub: '初期微動と大森公式・マグニチュードと震度・断層', kamoku: '地学基礎',
-  video: {ch:'第2章', title:'基礎講座 地学 分野2 第2章「地震」', len:'7分', src:'kiso_e2_02.mp4'},
+  video: {ch:'第2章', title:'基礎講座 地学 分野2 第2章「地震」', len:'7分', src:'kiso_e2_02.mp4', yt:'NYolI6IhDiA'},
   goal: '<b>今日のゴール</b><br>① 大森公式 D ＝ kT で震源距離を出せる<br>② マグニチュードと震度のちがいを言える<br>③ M の差からエネルギーの比を出せる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -394,7 +394,7 @@ LESSONS.push({
 // ===== 第3回：火山と火成岩（第3章・地学基礎）=====
 LESSONS.push({
   no: 203, field: 2, label: '分野2 第3回', title: '火山と火成岩', sub: 'ねばりけ・火山の形・火成岩の分類表', kamoku: '地学基礎',
-  video: {ch:'第3章', title:'基礎講座 地学 分野2 第3章「火山と火成岩」', len:'7分', src:'kiso_e2_03.mp4'},
+  video: {ch:'第3章', title:'基礎講座 地学 分野2 第3章「火山と火成岩」', len:'7分', src:'kiso_e2_03.mp4', yt:'COVhHsrvSno'},
   goal: '<b>今日のゴール</b><br>① SiO₂・温度・ねばりけ・火山の形をつなげて言える<br>② 組織（斑状・等粒状）から、火山岩か深成岩かを決められる<br>③ 分類表で、火成岩の名前を決められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -449,7 +449,7 @@ LESSONS.push({
 // ===== 第4回：変成作用と造山帯（第4章・地学）=====
 LESSONS.push({
   no: 204, field: 2, label: '分野2 第4回', title: '変成作用と造山帯', sub: '接触変成・広域変成・付加体', kamoku: '地学',
-  video: {ch:'第4章', title:'基礎講座 地学 分野2 第4章「変成作用と造山帯」', len:'6分', src:'kiso_e2_04.mp4'},
+  video: {ch:'第4章', title:'基礎講座 地学 分野2 第4章「変成作用と造山帯」', len:'6分', src:'kiso_e2_04.mp4', yt:'IhzRGIjq7Ws'},
   goal: '<b>今日のゴール</b><br>① 火成岩・堆積岩・変成岩のでき方のちがいを言える<br>② 接触変成と広域変成を、範囲と岩石で区別できる<br>③ 付加体の岩石が重なる順を説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -504,7 +504,7 @@ e34_2:'第4章 p.2 見る「46億年を、1年のカレンダーに」',e34_3:'�
 // ===== 第1回：地層と堆積岩（第1章・地学基礎）=====
 LESSONS.push({
   no: 301, field: 3, label: '分野3 第1回', title: '地層と堆積岩', sub: '地層累重・堆積岩の見分け方・不整合', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野3 第1章「地層と堆積岩」', len:'7分', src:'kiso_e3_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野3 第1章「地層と堆積岩」', len:'7分', src:'kiso_e3_01.mp4', yt:'d0IEgQAXzlk'},
   goal: '<b>今日のゴール</b><br>① 地層の上下と新旧を決められる<br>② 粒の大きさや塩酸で、堆積岩の名前を決められる<br>③ 不整合から、隆起・侵食・沈降の歴史を読める',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -554,8 +554,8 @@ LESSONS.push({
 // ===== 第2回：化石と地球の歴史（第3章・第4章・地学基礎）=====
 LESSONS.push({
   no: 302, field: 3, label: '分野3 第2回', title: '化石と地球の歴史', sub: '示準化石・示相化石・地質年代・生命の歴史', kamoku: '地学基礎',
-  video: {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4', yt:'CDQ6qcjETCQ'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4', yt:'yFOjN6pNRWs'}},
   goal: '<b>今日のゴール</b><br>① 示準化石と示相化石を区別して使える<br>② 化石から、地層を古い順にならべられる<br>③ 地球と生命のできごとを、順にならべられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -610,8 +610,8 @@ LESSONS.push({
 // ===== 第3回：地質図と年代の求め方（第2章＋発展・地学）=====
 LESSONS.push({
   no: 303, field: 3, label: '分野3 第3回', title: '地質図と年代の求め方', sub: '走向と傾斜・走向線・半減期・紀の名前', kamoku: '地学',
-  video: {ch:'第2章', title:'基礎講座 地学 分野3 第2章「地質図の読み方」', len:'6分', src:'kiso_e3_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4'}, '第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 地学 分野3 第2章「地質図の読み方」', len:'6分', src:'kiso_e3_02.mp4', yt:'2io5Fk5kz20'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野3 第3章「化石と地質年代」', len:'6分', src:'kiso_e3_03.mp4', yt:'CDQ6qcjETCQ'}, '第4章': {ch:'第4章', title:'基礎講座 地学 分野3 第4章「地球と生命の歴史」', len:'8分', src:'kiso_e3_04.mp4', yt:'yFOjN6pNRWs'}},
   math: [{t:'数Ⅰ 図形と計量（三角比）', u:'https://www.youtube.com/playlist?list=PLcY0P24TzWg8'},{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① 走向線を引いて、走向と傾く向きを読める<br>② 高さの差と水平距離から、傾斜の角度を出せる<br>③ 半減期から、年代を数値で出せる',
   steps: [
@@ -675,8 +675,8 @@ e45_3:'第5章 p.3 見る「冬の雪と晴れ」',e45_4:'第5章 p.4 かたち�
 });
 LESSONS.push({
   no: 401, field: 4, label: '分野4 第1回', title: '大気の層と、地球のエネルギー', sub: '何が大気を温めているか', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野4 第1章「大気の構造」', len:'8分', src:'kiso_e4_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野4 第2章「地球の熱収支」', len:'8分', src:'kiso_e4_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 地学 分野4 第1章「大気の構造」', len:'8分', src:'kiso_e4_01.mp4', yt:'gtNzQwTIhMc'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野4 第2章「地球の熱収支」', len:'8分', src:'kiso_e4_02.mp4', yt:'tXXwOJpLb44'}},
   goal: '<b>今日のゴール</b><br>① 気圧は上空ほど下がり、気温の変わり方で大気を4つの層に分けられる<br>② 層ごとに「何が温めているか」を言える<br>③ 地球が受け取る量と出す量のつり合いを、数字で追える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -725,9 +725,9 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 402, field: 4, label: '分野4 第2回', title: '大気の大循環と、雲のでき方', sub: '風は曲がり、上がる空気は冷える', kamoku: '地学基礎',
-  video: {ch:'第3章', title:'基礎講座 地学 分野4 第3章「大気の大循環」', len:'7分', src:'kiso_e4_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野4 第4章「雲と降水」', len:'7分', src:'kiso_e4_04.mp4'}},
-  apvideo: {ch:'第4章付録', title:'基礎講座 地学 分野4 第4章付録「なぜ、ふくらむと冷える？」', len:'4分', src:'kiso_e4_04ap.mp4'},
+  video: {ch:'第3章', title:'基礎講座 地学 分野4 第3章「大気の大循環」', len:'7分', src:'kiso_e4_03.mp4', yt:'JFQ40AlsMFU'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野4 第4章「雲と降水」', len:'7分', src:'kiso_e4_04.mp4', yt:'MWM-Nc6am4Y'}},
+  apvideo: {ch:'第4章付録', title:'基礎講座 地学 分野4 第4章付録「なぜ、ふくらむと冷える？」', len:'4分', src:'kiso_e4_04ap.mp4', yt:'5KgcX2wsrAk'},
   goal: '<b>今日のゴール</b><br>① 北半球では風が右へ曲がることから、貿易風・偏西風を説明できる<br>② 湿度・露点・雲ができる高さを計算できる<br>③ フェーン現象の気温を、順を追って求められる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -781,7 +781,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 403, field: 4, label: '分野4 第3回', title: '日本の四季の天気と台風', sub: '高気圧の組み合わせで読む', kamoku: '地学基礎',
-  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4'},
+  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4', yt:'snAzxHy1dRA'},
   goal: '<b>今日のゴール</b><br>① 冬・つゆ・夏の天気を、高気圧（気団）の組み合わせで説明できる<br>② 育った場所から、気団の性質を言える<br>③ 台風のエネルギー源と進み方を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -824,7 +824,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 404, field: 4, label: '分野4 第4回', title: '前線と地衡風', sub: '寒気と暖気、力のつり合い', kamoku: '地学',
-  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4'},
+  video: {ch:'第5章', title:'基礎講座 地学 分野4 第5章「日本の天気」', len:'8分', src:'kiso_e4_05.mp4', yt:'snAzxHy1dRA'},
   goal: '<b>今日のゴール</b>（地学）<br>① 寒冷前線・温暖前線のしくみと、通過による変化を言える<br>② 地衡風が等圧線に平行に吹く理由を、2つの力で説明できる<br>③ 高気圧・低気圧の風の回り方を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -874,8 +874,8 @@ e53_3:'第3章 p.3 見る「ペルー沖」',e53_4:'第3章 p.4 かたち「平�
 });
 LESSONS.push({
   no: 501, field: 5, label: '分野5 第1回', title: '海の層と海流', sub: '重い水は沈み、風は海を動かす', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野5 第1章「海水の構造」', len:'7分', src:'kiso_e5_01.mp4'},
-  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野5 第2章「海流」', len:'7分', src:'kiso_e5_02.mp4'}},
+  video: {ch:'第1章', title:'基礎講座 地学 分野5 第1章「海水の構造」', len:'7分', src:'kiso_e5_01.mp4', yt:'vNLsKU2uhQE'},
+  videos: {'第2章': {ch:'第2章', title:'基礎講座 地学 分野5 第2章「海流」', len:'7分', src:'kiso_e5_02.mp4', yt:'lSPBOX3X1MU'}},
   goal: '<b>今日のゴール</b><br>① 塩分から、とけている塩類の量を計算できる<br>② 水温で海を3つの層に分け、深層が冷たい理由を言える<br>③ 表層の海流（風）と深層循環（密度）のちがいを言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -924,7 +924,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 502, field: 5, label: '分野5 第2回', title: 'エルニーニョとラニーニャ', sub: '風が海を変え、海が風を変える', kamoku: '地学',
-  video: {ch:'第3章', title:'基礎講座 地学 分野5 第3章「大気と海洋の相互作用」', len:'7分', src:'kiso_e5_03.mp4'},
+  video: {ch:'第3章', title:'基礎講座 地学 分野5 第3章「大気と海洋の相互作用」', len:'7分', src:'kiso_e5_03.mp4', yt:'J8upXYNHfNk'},
   goal: '<b>今日のゴール</b>（地学）<br>① 平常時の太平洋赤道域（西に暖水・東で湧昇）を説明できる<br>② エルニーニョ・ラニーニャのしくみを、貿易風の変化から説明できる<br>③ 大気と海洋の相互作用と、日本への影響（傾向）を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -972,7 +972,7 @@ e62_3:'第2章 p.3 見る「世界の約2割」',e62_4:'第2章 p.4 かたち「
 });
 LESSONS.push({
   no: 601, field: 6, label: '分野6 第1回', title: '地球温暖化とオゾン層', sub: '赤外線の話と、紫外線の話', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野6 第1章「地球環境の変化」', len:'8分', src:'kiso_e6_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野6 第1章「地球環境の変化」', len:'8分', src:'kiso_e6_01.mp4', yt:'pGOJKXYyfS4'},
   goal: '<b>今日のゴール</b><br>① 地球温暖化のしくみを、温室効果と結びつけて説明できる<br>② 温暖化がもたらす変化を言える<br>③ オゾン層の破壊のしくみを、温暖化と区別して説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1018,7 +1018,7 @@ LESSONS.push({
 });
 LESSONS.push({
   no: 602, field: 6, label: '分野6 第2回', title: '自然災害と防災', sub: 'しくみを知って、備える', kamoku: '地学基礎',
-  video: {ch:'第2章', title:'基礎講座 地学 分野6 第2章「自然災害と防災」', len:'7分', src:'kiso_e6_02.mp4'},
+  video: {ch:'第2章', title:'基礎講座 地学 分野6 第2章「自然災害と防災」', len:'7分', src:'kiso_e6_02.mp4', yt:'Sg7NRgNDpnA'},
   goal: '<b>今日のゴール</b><br>① 日本で自然災害が多い理由を言える<br>② 地震・火山・気象による災害を、しくみで分けられる<br>③ 緊急地震速報と高潮を、計算で確かめられる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1073,7 +1073,7 @@ e74_2:'第4章 p.2 ふり返り「日周運動・年周運動」',e74_3:'第4章
 // ===== 第1回：宇宙と太陽系のはじまり（第1章・地学基礎）=====
 LESSONS.push({
   no: 701, field: 7, label: '分野7 第1回', title: '宇宙と太陽系のはじまり', sub: 'ビッグバン・太陽の誕生・地球型と木星型', kamoku: '地学基礎',
-  video: {ch:'第1章', title:'基礎講座 地学 分野7 第1章「宇宙のはじまりと太陽系の誕生」', len:'8分', src:'kiso_e7_01.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野7 第1章「宇宙のはじまりと太陽系の誕生」', len:'8分', src:'kiso_e7_01.mp4', yt:'pubtUMs47O0'},
   goal: '<b>今日のゴール</b><br>① 宇宙の歴史を、年代の順にならべられる<br>② 太陽と惑星ができた流れを言える<br>③ 地球型と木星型に分かれたわけを説明できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1129,8 +1129,8 @@ LESSONS.push({
 // ===== 第2回：惑星と太陽（第2章・第3章・地学）=====
 LESSONS.push({
   no: 702, field: 7, label: '分野7 第2回', title: '惑星と太陽', sub: '密度・大気・小天体・太陽のつくりと活動', kamoku: '地学',
-  video: {ch:'第2章', title:'基礎講座 地学 分野7 第2章「惑星」', len:'7分', src:'kiso_e7_02.mp4'},
-  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野7 第3章「太陽」', len:'8分', src:'kiso_e7_03.mp4'}},
+  video: {ch:'第2章', title:'基礎講座 地学 分野7 第2章「惑星」', len:'7分', src:'kiso_e7_02.mp4', yt:'Z6hP54La6Kw'},
+  videos: {'第3章': {ch:'第3章', title:'基礎講座 地学 分野7 第3章「太陽」', len:'8分', src:'kiso_e7_03.mp4', yt:'mz4Hqat-Hh4'}},
   goal: '<b>今日のゴール</b><br>① 質量と半径から、惑星の密度を計算できる<br>② 大気のちがいで、表面の温度を説明できる<br>③ 太陽のつくりを、中から順に言える<br>④ 太陽定数から、太陽の出すエネルギーを計算できる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1185,7 +1185,7 @@ LESSONS.push({
 // ===== 第3回：天体の位置と運動（第4章・地学）=====
 LESSONS.push({
   no: 703, field: 7, label: '分野7 第3回', title: '天体の位置と運動', sub: '日周運動・内惑星と外惑星・会合周期・ケプラー', kamoku: '地学',
-  video: {ch:'第4章', title:'基礎講座 地学 分野7 第4章「天体の位置と運動」', len:'9分', src:'kiso_e7_04.mp4'},
+  video: {ch:'第4章', title:'基礎講座 地学 分野7 第4章「天体の位置と運動」', len:'9分', src:'kiso_e7_04.mp4', yt:'1KPYNe_nM8s'},
   goal: '<b>今日のゴール</b><br>① 日周運動・年周運動の角度を計算できる<br>② 内惑星・外惑星がいつ見えるか言える<br>③ 会合周期を計算できる<br>④ ケプラーの第3法則で周期・距離を出せる',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1246,8 +1246,8 @@ e84_2:'第4章 p.2 見る「銀河の形」',e84_3:'第4章 p.3 かたち「銀�
 // ===== 第1回：恒星の明るさと色（第1章＋付録・地学）=====
 LESSONS.push({
   no: 801, field: 8, label: '分野8 第1回', title: '恒星の明るさと色', sub: '等級・年周視差・絶対等級・スペクトル型', kamoku: '地学',
-  video: {ch:'第1章', title:'基礎講座 地学 分野8 第1章「恒星の明るさと色」', len:'7分', src:'kiso_e8_01.mp4'},
-  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野8 第1章 付録「等級と対数」', len:'5分', src:'kiso_e8_01ap.mp4'},
+  video: {ch:'第1章', title:'基礎講座 地学 分野8 第1章「恒星の明るさと色」', len:'7分', src:'kiso_e8_01.mp4', yt:'2F4neyhLp5w'},
+  apvideo: {ch:'第1章 付録', title:'基礎講座 地学 分野8 第1章 付録「等級と対数」', len:'5分', src:'kiso_e8_01ap.mp4', yt:'ytqzKLZrBKI'},
   math: [{t:'数Ⅱ 指数・対数関数', u:'https://www.youtube.com/playlist?list=PLfuXLuvhD1aw'}],
   goal: '<b>今日のゴール</b><br>① 等級の差から、明るさの比を出せる<br>② 年周視差から距離を出せる<br>③ 見かけの等級と距離から、絶対等級を出せる<br>④ 色（スペクトル型）から温度の高低を言える',
   steps: [
@@ -1305,7 +1305,7 @@ LESSONS.push({
 // ===== 第2回：HR図と恒星の一生（第2章・地学）=====
 LESSONS.push({
   no: 802, field: 8, label: '分野8 第2回', title: 'HR図と恒星の一生', sub: '主系列星・赤色巨星・白色矮星・質量と寿命', kamoku: '地学',
-  video: {ch:'第2章', title:'基礎講座 地学 分野8 第2章「HR図と恒星の一生」', len:'7分', src:'kiso_e8_02.mp4'},
+  video: {ch:'第2章', title:'基礎講座 地学 分野8 第2章「HR図と恒星の一生」', len:'7分', src:'kiso_e8_02.mp4', yt:'ayou8fIGL9A'},
   goal: '<b>今日のゴール</b><br>① HR図で、星のグループを見分けられる<br>② 明るさ・半径・温度の関係で計算できる<br>③ 恒星の一生を、質量で分けて言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1356,8 +1356,8 @@ LESSONS.push({
 // ===== 第3回：銀河系と宇宙の膨張（第3章・第4章・地学）=====
 LESSONS.push({
   no: 803, field: 8, label: '分野8 第3回', title: '銀河系と宇宙の膨張', sub: '銀河系のつくり・星団・ハッブル・ルメートルの法則', kamoku: '地学',
-  video: {ch:'第3章', title:'基礎講座 地学 分野8 第3章「銀河系」', len:'7分', src:'kiso_e8_03.mp4'},
-  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野8 第4章「銀河と宇宙の膨張」', len:'7分', src:'kiso_e8_04.mp4'}},
+  video: {ch:'第3章', title:'基礎講座 地学 分野8 第3章「銀河系」', len:'7分', src:'kiso_e8_03.mp4', yt:'DpwIpt8bcWU'},
+  videos: {'第4章': {ch:'第4章', title:'基礎講座 地学 分野8 第4章「銀河と宇宙の膨張」', len:'7分', src:'kiso_e8_04.mp4', yt:'E1VNWzbzJ58'}},
   goal: '<b>今日のゴール</b><br>① 銀河系のつくりと、天の川の正体を言える<br>② 散開星団と球状星団を見分けられる<br>③ ハッブル・ルメートルの法則で計算できる<br>④ 宇宙の膨張の証拠を言える',
   steps: [
   {type:'info', tag:'see', q:'この回と、動画（基礎講座）のつながり', html:`
@@ -1507,13 +1507,12 @@ function menu(){
   app.innerHTML=h;window.scrollTo(0,0);
 }
 function openVideo(v,vch){const L0=L||LESSONS[0],VV=(v==='ap'&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
-  if(!VV.yt&&!/^(file:|blob:)/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.host)){p.pause();p.hidden=true;document.getElementById('vtitle').textContent=VV.title;document.getElementById('vnote').textContent='この動画は準備中です。YouTube に上がったら、ここから見られるようになります。';m.hidden=false;return}p.hidden=false;
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
   document.getElementById('vnote').textContent=(v&&v!=='all'&&v!=='ap'?'この問題に近いのは PDF '+VMAP[v]+'。':'')+'動画は章をはじめから見ます。とじると、いまの問題にもどります。';
-  if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
+  const y=document.getElementById('vyt');if(VV.yt){p.pause();p.hidden=true;y.hidden=false;const inArt=/claude\.ai|claudeusercontent/.test(location.host);y.innerHTML=inArt?'<p style="padding:20px"><a href="https://youtu.be/'+VV.yt+'" target="_blank" rel="noopener">▶ YouTube で見る</a></p>':'<iframe src="https://www.youtube-nocookie.com/embed/'+VV.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>';m.hidden=false;return}y.hidden=true;y.innerHTML='';p.hidden=false;if(p.getAttribute('src')!==VV.src)p.setAttribute('src',VV.src);m.hidden=false;try{p.currentTime=0;p.play()}catch(e){}}
 document.addEventListener('click',e=>{const km=e.target.closest('[data-kmode]');if(km){KMODE=km.dataset.kmode;try{localStorage.setItem(KEY+'.kmode',KMODE)}catch(_){};menu();return}
   const vb=e.target.closest('[data-vid]');if(vb){openVideo(vb.dataset.vid,vb.dataset.vch);return}
-  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();document.getElementById('vmodal').hidden=true;return}
+  if(e.target.closest('#vclose')){const p=document.getElementById('vplayer');p.pause();const y=document.getElementById('vyt');y.innerHTML='';document.getElementById('vmodal').hidden=true;return}
   const f=e.target.closest('[data-field]');if(f){FIELD=+f.dataset.field;menu();return}
   if(e.target.closest('[data-home]')){FIELD=null;menu()}});
 
