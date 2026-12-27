@@ -144,6 +144,7 @@ b{font-weight:700}
 .cls .r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
 .cls .r:last-child{border-bottom:none}
 .cls .opts{flex-wrap:nowrap}
+@media(max-width:480px){.cls .r.long{grid-template-columns:1fr}.cls .r.long .opts{flex-wrap:wrap}}
 textarea{width:100%;min-height:76px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 
 /* ---- fill-in with keypad ---- */
@@ -3256,7 +3257,7 @@ const WHYS_K = {
     {q:"なんで a/sin A が直径になるの？", a:"円周角は、同じ弧の上ならどこでも同じ。だから A を動かして、BA' が直径になる場所にもってきても角は A のまま。直径の上の円周角は 90° なので、直角三角形 A'BC で $@sin A=@frac{a}{2R}$。"},
   ],
   K7:[
-    {q:"なんで余弦定理が成り立つの？", a:"C から AB に垂線を下ろす。高さは $b@sin A$、A から足までは $b@cos A$。足から B までは $c-b@cos A$。右側の直角三角形で三平方の定理を使うと $a^2=(b@sin A)^2+(c-b@cos A)^2=b^2+c^2-2bc@cos A$。"},
+    {q:"なんで余弦定理が成り立つの？", a:"C から AB に垂線を下ろす。高さは $b@sin A$、A から足までは $b@cos A$。足から B までは $c-b@cos A$。右側の直角三角形で三平方の定理を使うと $a^2=(b@sin A)^2+(c-b@cos A)^2$ $=b^2+c^2-2bc@cos A$。"},
   ],
   K8:[
     {q:"3辺だけで面積を出す式はないの？", a:"ある（ヘロンの公式）。でも、余弦定理で cos A → 相互関係で sin A → $@frac12bc@sin A$ と進めば、知っていることだけで出せる。まずはこの道すじを大切に。"},
@@ -3809,7 +3810,7 @@ const LESSONS_G = [
   ]),
   S("見る","背理法",[
     WORD("<b>背理法</b>：示したいことが「正しくない」と仮定して、つじつまが合わない（<b>矛盾</b>）ことを導き、もとのことが正しいと結論する。"),
-    INFO("例：$@sqrt2$ は無理数","$@sqrt2$ が有理数と仮定する。$@sqrt2=@frac{m}{n}$（これ以上約分できない分数）とおくと $m^2=2n^2$。<br>$m^2$ が偶数なので m も偶数（上の命題）。m＝2l とおくと $n^2=2l^2$ で n も偶数。<br>m も n も偶数で「約分できない」に矛盾。だから $@sqrt2$ は無理数。"),
+    INFO("例：√2 は無理数","$@sqrt2$ が有理数と仮定する。$@sqrt2=@frac{m}{n}$（これ以上約分できない分数）とおくと $m^2=2n^2$。<br>$m^2$ が偶数なので m も偶数（上の命題）。m＝2l とおくと $n^2=2l^2$ で n も偶数。<br>m も n も偶数で「約分できない」に矛盾。だから $@sqrt2$ は無理数。"),
     CH("背理法で、最初に仮定するのは？",["$@sqrt2$ は無理数","$@sqrt2$ は有理数"],1,{why:"示したいこと（無理数）の否定を仮定する。"}),
     CH("この証明の「矛盾」は？",["$m^2=2n^2$ になったこと","m も n も偶数で、約分できるのに「約分できない」としたこと"],1),
   ]),
@@ -4176,7 +4177,7 @@ function renderItem(it){
     const check=()=>{ if(it.rows.every((_,i)=>{ const rr=st.items[it.id+"."+i]; return rr&&rr.ok; })){ fbSet(fb,true,"○ ぜんぶ せいかい！"); showWhy(card,it); } };
     it.rows.forEach((rw,ri)=>{
       const key=it.id+"."+ri, rr0=st.items[key];
-      const line=el("div","r"); const lab=el("div",null,R(rw[0])); const ops=el("div","opts");
+      const line=el("div",it.opts.join("").length>24?"r long":"r"); const lab=el("div",null,R(rw[0])); const ops=el("div","opts");
       const fin=()=>{ ops.querySelectorAll(".opt").forEach((x,oi)=>{ x.disabled=true; x.classList.remove("wrong"); if(oi===rw[1]) x.classList.add("right"); }); };
       it.opts.forEach((o,oi)=>{ const b=el("button","opt",R(o)); b.type="button";
         b.addEventListener("click",()=>{ const ok=oi===rw[1]; const rr=mark(key,ok);
