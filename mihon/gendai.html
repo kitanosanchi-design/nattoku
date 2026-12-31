@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく現代文　見本</title>
+<meta name="claude:search" content="なっとく基礎講座の見本。現代文「選択肢の見分け方と記述」の1回分を、登録なしで解くページ。解き終えると、ほかの科目の見本へ進める。">
+<style>
+:root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--acc:#01818b;--ok:#15803d;--ng:#dc2626;--paper:#fffdf6}
+*{box-sizing:border-box}body{margin:0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP',sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.7}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0;cursor:pointer}header .sp{flex:1}header button{font-size:14px}
+main{max-width:980px;margin:0 auto;padding:16px}
+button{font-family:inherit;cursor:pointer;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:8px 14px;font-size:15px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cover h2{font-size:26px;margin:8px 0 2px}.cover .lead{color:var(--sub);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
+.fc h3{margin:0 0 4px;font-size:19px}.fc .n{font-size:13px;color:var(--sub)}
+.fc ol{padding-left:1.3em;margin:8px 0}.fc li{margin:6px 0}.fc li a{color:var(--ink);text-decoration:none;border-bottom:1px dashed #94a3b8;cursor:pointer}
+.star{color:#f59e0b;letter-spacing:1px;font-size:14px}.bar{height:8px;background:#eef2f7;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--c)}
+.how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:14px;color:#374151}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.t-see{background:#2563eb}.t-do{background:#5b188b}.t-tip{background:#01818b}
+.goal{background:#ecfeff;border:1px solid #a5f3fc}
+.q{font-weight:700;font-size:17px;margin:8px 0}
+.lay{display:flex;gap:16px;align-items:flex-start;flex-direction:row-reverse}
+.tt{writing-mode:vertical-rl;font-family:'Hiragino Mincho ProN','Noto Serif JP','Noto Serif CJK JP',serif;font-size:19px;line-height:1.95;letter-spacing:.04em;
+ height:23em;max-height:70vh;overflow-x:auto;padding:14px 16px;border:2px solid #d6cfc0;border-radius:12px;background:var(--paper);flex:none;max-width:56%}
+.tt p{margin:0;text-indent:1em}.tt .nm{font-family:sans-serif;font-size:13px;color:#9a8f78;text-indent:0}
+.bs{border-right:2px solid #111;padding-right:1px}
+.right{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.opt{text-align:left;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;line-height:1.55}
+.opt b{color:#5b188b;min-width:1.2em}.opt.ok{border-color:var(--ok);background:#f0fdf4}.opt.ng{border-color:#fca5a5;background:#fef2f2;color:#6b7280}
+.opt:disabled{cursor:default;color:inherit}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:15px}.fb.okk{background:#f0fdf4;border:1px solid #86efac}.fb.ngg{background:#fef2f2;border:1px solid #fca5a5}
+.naru{margin-top:6px}.naru b{color:var(--acc)}
+.vbtn{margin-top:8px;font-size:14px;background:#eff6ff;border-color:#93c5fd}
+.vbtn[disabled]{opacity:.6}
+.sec{font-weight:700;color:#475569;margin:22px 0 4px;border-left:5px solid #94a3b8;padding-left:8px}
+.res{text-align:center}.res .big{font-size:40px;color:#f59e0b}
+.small{font-size:13px;color:var(--sub)}
+table.vmap{border-collapse:collapse;font-size:14px;margin:8px 0}table.vmap td,table.vmap th{border:1px solid var(--line);padding:4px 10px}
+.vwrap{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:9}.vwrap.on{display:flex}
+.vbox{background:#fff;border-radius:14px;padding:12px;width:min(900px,96vw)}.vbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+@media (max-width:700px){.lay{flex-direction:column}.tt{max-width:100%;width:100%;height:20em}}
+header{flex-wrap:wrap;row-gap:0}
+.hyoshi{flex:0 0 100%;font-size:14px;line-height:32px;font-weight:700;color:var(--ink);text-decoration:none}
+</style></head><body>
+<header><a class="hyoshi" href="index.html" data-mh-list>← 見本の一覧へ</a><h1 onclick="home()">なっとく現代文</h1><span class="sp"></span><span id="hd" class="small"></span></header>
+<main id="m"></main>
+<div class="vwrap" id="vw" onclick="if(event.target===this)closeV()"><div class="vbox"><div id="vt" class="small"></div><div id="vf"></div><div style="text-align:right;margin-top:6px"><button onclick="closeV()">とじる</button></div></div></div>
+<script>
+const FIELDS=[];const LESSONS=[];const VIDEOS={};
+FIELDS.push(
+ {no:1,name:'ことばのつながりを追う',sub:'指示語・接続語・骨組み・言いかえ',color:'#2563eb'},
+ {no:2,name:'文章の組み立てを見ぬく',sub:'対比・具体と抽象・理由と結果・譲歩・問題提起',color:'#ea580c'},
+ {no:3,name:'筆者の主張をつかむ',sub:'主張のサイン・段落・要約・常識をくつがえす',color:'#16a34a'},
+ {no:4,name:'設問を解く',sub:'どういうことか・なぜか・選択肢・記述',color:'#7c3aed'},
+ {no:5,name:'小説を読む',sub:'場面・心情・しぐさと情景・変化・選択肢',color:'#db2777'});
+Object.assign(VIDEOS,{'4-3':{label:'分野4 第3章',title:'選択肢の見分け方',len:'6分',yt:'GOitEReaVIE'},'4-4':{label:'分野4 第4章',title:'記述答案の組み立て',len:'6分',yt:'LkMFpPFFPUw'}});
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+LESSONS.push({id:'L42',field:4,title:'第2回　選択肢の見分け方と記述',videos:['4-3','4-4'],
+ goal:'① まちがいの3つの型：<b>本文にない・言いすぎ・すりかえ</b><br>② 記述は<b>要素を集めてつなぐ</b>。文末を問いに合わせる',
+ next:'分野4おわり！　次は分野5「小説を読む」。',
+ steps:[
+ {info:1,t:'選択肢と記述',info:'まちがいの型：本文にない／言いすぎ（すべて・必ず・だけ）／すりかえ（理由と結果が逆・入れかえ・反対）。<br>記述：どういうことか→「〜こと」、なぜか→「〜から」。傍線部のくり返しはだめ。'},
+ {p:'早起きをすると、一日が長く感じられるという人は多い。朝の静かな時間に、その日の予定を落ち着いて考えられるからだろう。',q:'本文の内容に合うものはどれか。',
+  o:['朝の静かな時間に予定を落ち着いて考えられるので、一日が長く感じられる人が多い','早起きをすれば、すべての人が必ず一日を長く感じる','一日が長く感じられるので、人は早起きをする','早起きをすると、昼にねむくなる'],k:'{イ}＝言いすぎ（すべて・必ず）、{ウ}＝すりかえ（理由と結果が逆）、{エ}＝本文にない。',h:'{イ}・{ウ}・{エ}、それぞれどの型のまちがい？',v:'4-3'},
+ {p:'動物園は、めずらしい動物を見せるだけの場所ではない。数が減っている動物を育て、その命をつないでいく場所でもある。',q:'本文の内容に合うものはどれか。',
+  o:['動物園は、数が減っている動物を育て、命をつなぐ場所でもある','動物園は、めずらしい動物を見せるだけの場所だ','動物園では、すべての動物の数が減っている','動物の命をつなぐため、動物園はめずらしい動物を見せない'],k:'{イ}＝本文と反対（〜だけではない）、{ウ}＝言いすぎ、{エ}＝本文にない・すりかえ。',h:'「〜だけではない」の意味に注意。',v:'4-3'},
+ {p:'動物園は、めずらしい動物を見せるだけの場所ではない。数が減っている動物を育て、その命をつないでいく場所でもある。',q:'「動物園では、すべての動物の数が減っている」という選択肢は、どの型のまちがいか。',
+  o:['言いすぎ','すりかえ（理由と結果が逆）','まちがいではない','人物の取りちがえ'],k:'本文は「数が減っている動物を育て」。「すべての動物」は言いすぎ。',h:'「すべて」は、どの型のサイン？',v:'4-3'},
+ {p:'弟は、知らない言葉に出会うと、すぐに辞書を引く。調べた言葉は、ノートに書き写し、その言葉を使って短い文を作る。<<弟の言葉は、少しずつ自分の手になじんでいく>>。',q:'傍線部とはどういうことか。最もよい答案はどれか。',
+  o:['調べた言葉を書き写し、使って文を作ることで、言葉を自分で使いこなせるようになっていくということ。','弟の言葉は、少しずつ自分の手になじんでいくということ。','弟が辞書を引くから。','弟が、知らない言葉に出会うこと。'],k:'{イ}＝傍線部のくり返し、{ウ}＝文末が「から」、{エ}＝要素が足りない（「なじむ」に当たる部分がない）。',h:'「どういうことか」の文末は？　傍線部のくり返しになっていない？',v:'4-4'},
+ {p:'その喫茶店には、時計がない。客は、時間を気にせず、本を読んだり、話しこんだりする。<<店の主人は、わざと時計を置かないのだ>>。',q:'主人が時計を置かないのはなぜか。最もよい答案はどれか。',
+  o:['客に時間を気にせず、ゆっくり過ごしてもらいたいから。','店に時計がないから。','客は、時間を気にせず本を読むということ。','時計は高いので。'],k:'{イ}＝くり返し、{ウ}＝文末が「こと」、{エ}＝本文にない理由。',h:'「なぜか」の答えの文末は？　理由は本文のどこ？',v:'4-4'},
+ {p:'私の目標は、毎日少しずつでも、英語の本を読みたい。',q:'この文を、主語と述語がねじれない形に直したものはどれか。',
+  o:['私の目標は、毎日少しずつでも、英語の本を読むことだ。','私の目標は、毎日少しずつでも、英語の本を読みたい。','私は目標は、英語の本を読みたい。','私の目標は、英語の本だ。'],k:'「目標は → 〜ことだ」。主語と述語だけつないで読むと、ねじれがわかる。',h:'「目標は、読みたい」とつないで読んでみよう。',v:'4-4'}
+ ]});
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+
+const KEY='mihon.nattokuGendai.v1';let S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>String(s||'').replace(/<<(.+?)>>/g,'<span class="bs">$1</span>');
+function tate(p){const ps=Array.isArray(p)?p:[p];return '<div class="tt">'+ps.map(x=>'<p>'+fmt(x)+'</p>').join('')+'</div>'}
+function rnd(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))|0;return()=>{h^=h<<13;h^=h>>17;h^=h<<5;return((h>>>0)%1000)/1000}}
+function order(id,n){const r=rnd(id+'x'),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const KS='アイウエオ';
+function stars(L){const st=S[L.id];if(!st||!st.done)return '';const n=L.steps.filter(s=>s.o).length,f=st.first||0,r=f/n;return '★'.repeat(r>=.9?3:r>=.7?2:1)+'☆'.repeat(r>=.9?0:r>=.7?1:2)}
+function home(){const m=document.getElementById('m');document.getElementById('hd').textContent='';
+ let h='<div class="cover"><h2>なっとく現代文</h2><p class="lead">短い文章を読んで、答えて、「読み方の手順」を自分のものにする。本文は縦書き（右から左へ読む）。</p><div class="cards">';
+ for(const F of FIELDS){const ls=LESSONS.filter(l=>l.field===F.no);const dn=ls.filter(l=>S[l.id]&&S[l.id].done).length;
+  h+=`<div class="fc" style="--c:${F.color}"><div class="n">分野${F.no}　全${ls.length}回</div><h3>${esc(F.name)}</h3><div class="small">${esc(F.sub)}</div><div class="bar"><i style="width:${ls.length?dn/ls.length*100:0}%"></i></div><ol>`+
+  ls.map(l=>`<li><a onclick="openL('${l.id}')">${esc(l.title)}</a> <span class="star">${stars(l)}</span></li>`).join('')+'</ol></div>'}
+ h+='</div><div class="how"><b>使い方</b>　1回は約20分。まず「手順のおさらい」を読み、問題に答えます。まちがえたら、ヒントを見てもう一度。動画（基礎講座）の章もボタンで開けます。記録はこの端末のブラウザに残ります。<br><b>本文について</b>　本文・問題はすべて、このアプリのために書き下ろしたものです。</div></div>';
+ m.innerHTML=h;scrollTo(0,0)}
+let CUR=null;
+function openL(id){const L=LESSONS.find(l=>l.id===id);CUR=L;S[id]=S[id]||{};const st=S[id];st.ans=st.ans||{};
+ document.getElementById('hd').textContent=`分野${L.field}　${L.title}`;
+ let h=`<div class="card goal"><span class="tag t-tip">今日のゴール</span><div>${L.goal}</div>`;
+ const vs=L.videos||[];if(vs.length)h+='<table class="vmap"><tr><th>この回とつながる動画（基礎講座）</th></tr>'+vs.map(v=>`<tr><td>${vlabel(v)}　<button class="vbtn" onclick="openV('${v}')">▶ 見る</button></td></tr>`).join('')+'</table>';
+ h+='</div>';let qn=0;
+ for(const [i,s] of L.steps.entries()){
+  if(s.sec){h+=`<div class="sec">${esc(s.sec)}</div>`;continue}
+  if(s.info){h+=`<div class="card"><span class="tag t-tip">手順のおさらい</span><div class="q">${fmt(s.t)}</div><div>${s.info}</div></div>`;continue}
+  qn++;const sid=L.id+'_'+i,od=order(sid,s.o.length),a=st.ans[sid];
+  h+=`<div class="card" id="c_${sid}"><span class="tag t-do">問${qn}</span><div class="lay">${s.p?tate(s.p):''}<div class="right"><div class="q">${fmt(s.q)}</div><div class="opts">`+
+   od.map((k,j)=>`<button class="opt" data-sid="${sid}" data-k="${k}" onclick="pick('${sid}',${i},${k})"><b>${KS[j]}</b><span>${fmt(s.o[k])}</span></button>`).join('')+
+   `</div><div id="fb_${sid}"></div></div></div></div>`}
+ h+=`<div class="card res" id="res"></div><div style="text-align:center;margin:20px"></div>`;
+ document.getElementById('m').innerHTML=h;
+ for(const [i,s] of L.steps.entries()){if(!s.o)continue;const sid=L.id+'_'+i;if(st.ans[sid]&&st.ans[sid].ok)show(sid,i,true,true)}
+ result();scrollTo(0,0)}
+function relab(t,sid){const od=order(sid,4);return String(t||'').replace(/\{([アイウエ])\}/g,(m,x)=>KS[od.indexOf('アイウエ'.indexOf(x))])}
+function vlabel(v){const V=VIDEOS[v];return V?`${V.label}「${esc(V.title)}」`:v}
+function pick(sid,i,k){const L=CUR,s=L.steps[i],st=S[L.id];const a=st.ans[sid]=st.ans[sid]||{tries:0};if(a.ok)return;a.tries++;
+ if(k===0){a.ok=true;if(a.tries===1)st.first=(st.first||0)+1;save();show(sid,i,true,false)}
+ else{save();const b=document.querySelector(`.opt[data-sid="${sid}"][data-k="${k}"]`);b.classList.add('ng');b.disabled=true;
+  document.getElementById('fb_'+sid).innerHTML=`<div class="fb ngg"><b>もう一度。</b>${fmt(relab(s.h||'本文のどこに書いてあるか、指さして確かめよう。',sid))}${s.v?`<br><button class="vbtn" onclick="openV('${s.v}')">▶ 動画 ${vlabel(s.v)} を見る</button>`:''}</div>`}
+ result()}
+function show(sid,i,ok,quiet){const s=CUR.steps[i];document.querySelectorAll(`.opt[data-sid="${sid}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('ok')});
+ document.getElementById('fb_'+sid).innerHTML=`<div class="fb okk">⭕ 正解！<div class="naru"><b>なるほど</b>　${fmt(relab(s.k,sid))}</div></div>`}
+function result(){const L=CUR,st=S[L.id],n=L.steps.filter(s=>s.o).length,d=L.steps.map((s,i)=>[s,i]).filter(([s,i])=>s.o&&st.ans[L.id+'_'+i]&&st.ans[L.id+'_'+i].ok).length;
+ const el=document.getElementById('res');if(d<n){el.innerHTML=`<div class="small">${d} / ${n} 問</div>`;return}
+ st.done=true;save();el.innerHTML=`<div class="big">${stars(L)}</div><div>${n}問ぜんぶできた！　1回目で正解：${st.first||0}問</div><div class="small" style="margin-top:6px">${L.next||''}</div><button onclick="S['${L.id}']={};save();openL('${L.id}')" style="margin-top:8px">もう一度やる</button>`}
+function openV(v){const V=VIDEOS[v];document.getElementById('vt').textContent=V?`${V.label}「${V.title}」（約${V.len}）`:v;
+ const f=document.getElementById('vf');
+ if(V&&V.yt){const inArt=/claude\.ai|claudeusercontent/.test(location.host);
+  f.innerHTML=inArt?`<p><a href="https://www.youtube.com/watch?v=${V.yt}" target="_blank" rel="noopener">▶ YouTube で見る</a></p>`:`<iframe src="https://www.youtube-nocookie.com/embed/${V.yt}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`}
+ else f.innerHTML='<p>この動画は、YouTube に公開したあと、ここで見られるようになります。<br>（いまは Drive の「基礎講座・なっとく現代文」フォルダーにあります）</p>';
+ document.getElementById('vw').classList.add('on')}
+function closeV(){document.getElementById('vw').classList.remove('on');document.getElementById('vf').innerHTML=''}
+
+</script>
+
+<link rel="stylesheet" href="mihon.css">
+<script src="kamoku.js"></script>
+<script src="mihon.js"></script>
+<script>MH.start({"k":"gendai","type":"g","id":"L42"})</script>
+</body></html>

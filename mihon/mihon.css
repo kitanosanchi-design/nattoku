@@ -1,0 +1,37 @@
+/* 見本ページの終わりの部品。各科目のページの下に付く */
+.mh{--t:#0f6e78;max-width:760px;margin:0 auto;padding:0 16px 48px;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;color:#1d2630;box-sizing:border-box;text-align:left}
+.mh *{box-sizing:border-box}
+.mh [hidden],.mh-gone{display:none!important}
+.mh .box,.mh .wait{scroll-margin-top:120px}
+.mh .box{background:#fff;border:2px solid var(--t);border-radius:16px;padding:22px 20px}
+.mh .wait{background:#fff;border:1.5px dashed #9fb3b7;border-radius:14px;padding:14px 18px;color:#46545f;font-size:15px}
+.mh h2{font-size:22px;line-height:1.4;margin:0 0 8px;color:#0b525a}
+.mh p{margin:0 0 12px}
+.mh .lb{font-weight:700;padding:0;margin:0 0 8px;display:block}
+.mh .use{background:#eef5f5;border-radius:10px;padding:12px 14px;font-size:14px;margin:18px 0 0}
+.mh .use p{margin:0 0 4px}.mh .use p:last-child{margin:0}
+.mh .go{display:flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-size:17px;font-weight:700;width:100%;min-height:52px;margin:18px 0 0;border:0;border-radius:12px;background:var(--t);color:#fff;cursor:pointer}
+.mh .th{margin:10px 0 0}
+.mh .demo{background:#fff3d1;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 14px;color:#5b4300}
+.mh a:not(.go){color:#0b525a;overflow-wrap:anywhere}
+.mh .navi{background:#f4f5f0;border-radius:16px;padding:22px 20px;margin:0 0 18px;scroll-margin-top:120px}
+.mh .navi .ey{font-weight:700;margin:0 0 4px}
+.mh .nvg{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px 26px;align-items:start;margin:16px 0 0}
+.mh .navi figure{margin:0}.mh .navi img{display:block;width:100%;height:auto;border:1px solid #cfd9db;border-radius:14px}
+.mh .navi figcaption{font-size:13px;color:#46545f;margin:6px 0 0}
+.mh .navi ul{list-style:none;margin:0;padding:0}
+.mh .navi li{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #cfd9db}.mh .navi li:last-child{border:0;margin:0;padding:0}
+.mh .navi li b{display:block;font-size:17px;color:#0b525a}
+.mh .navi .nt{font-size:14px;margin:16px 0 0}
+@media(max-width:640px){.mh .nvg{grid-template-columns:minmax(0,1fr)}.mh .navi figure{max-width:300px;width:100%;margin:0 auto}}
+.mh .nx{margin:22px 0 0}
+.mh .nx a{display:block;padding:12px 0;border-top:1px solid #cfd9db;text-decoration:none;color:#1d2630}
+.mh .nx a b{display:block;font-size:13px;color:#0b525a}
+.mh .nx a.all{font-weight:700;color:#0b525a}
+.mh button:focus-visible,.mh a:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+/* 本編だけのボタンを隠す */
+.mh-m .bar .back,.mh-m #sendbox,.mh-m .links,.mh-r #tomenu,.mh-n #tomenu{display:none!important}
+/* 数学の「一言」と「なんで？」は、見本では出さない */
+.mh-m #secs>.sec:last-child .card:has(textarea){display:none!important}
+.mh-g header .sp{flex:1}
+@media (prefers-color-scheme:dark){.mh-m .mh .wait{background:#1d2630;color:#d5dde0}}
