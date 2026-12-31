@@ -1,11 +1,16 @@
-/* なっとく基礎講座 見本：1回分の終わりの部品。どこにも何も送らない。解き終えた印だけを、この端末に残す */
+/* なっとく基礎講座 見本：1回分の終わりの部品（勉強ナビの紹介と「LINEで友だちになる」）
+   ・名前もメールも聞かない。どこにも何も送らない
+   ・この端末に残すのは「開いた・解き終えた・LINE のボタンを押した」の印と、どの広告から来たか、だけ */
 const MH=(()=>{
+  const DEMO=false,HP='';
   const CK='mihon.kazu';
   const rd=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return {}}};
   const wr=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
   const framed=window.name==='mihon'&&window.parent!==window;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let P=null,box=null,done=false;
+  // 広告ごとのリンク（例 1.html?from=ad2）。どの広告から来たかだけを覚える
+  function from(){const m=location.search.match(/[?&]from=([a-z0-9]{1,12})(?:&|$)/);const o=rd();if(m&&!o.from){o.from=m[1];wr(o)}return o.from||''}
   function count(ev){const o=rd();o.n=o.n||{};o.n[P.k]=o.n[P.k]||{};if(o.n[P.k][ev])return;o.n[P.k][ev]=1;wr(o)}
   function goList(){if(framed)parent.postMessage({mihon:'list'},'*');else location.href='index.html'}
   function goK(k){if(framed)parent.postMessage({mihon:'open',k},'*');else location.href=k+'.html'}
@@ -30,19 +35,31 @@ const MH=(()=>{
       <li><b>復習も出てくる</b>解いた結果に合わせて、忘れかけたころに出します。</li>
       <li><b>手伝いは、少しずつへらせる</b>3段階あります。目指すのは、自分で勉強できるようになることです。</li></ul></div>
       <p class="nt">勉強ナビは、本編の「なっとく基礎講座」に付いています。この見本では使えません。</p></section>`;
+  function lineUrl(){const c=window.LINE_ADD||{};return [(c.ads||{})[rd().from],c.url].find(u=>typeof u==='string'&&/^https:\/\/(lin\.ee|line\.me)\/[^\s"'<>]+$/.test(u))||''}
+  function line(){
+    const u=lineUrl();
+    if(!u&&!DEMO)return `<h2>続きのお知らせ</h2><p>続きのお知らせは、LINEで受けとれるように準備しています。</p>`;
+    return `${u?'':'<div class="demo">これは見本の画面です。LINEのアカウントができるまで、ボタンを押しても開きません。</div>'}
+    <h2>この続きができたら、LINEでお知らせします</h2>
+    <p>「${esc(P.n)}」のほかの回と、全科目の「なっとく基礎講座」を準備しています。友だちになると、準備ができたときにお知らせが届きます。</p>
+    ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" data-line>LINEで友だちになる</a>`:'<button class="go" type="button" data-line>LINEで友だちになる</button><p class="th" role="status" hidden>本番では、ここで LINE の友だち追加の画面が開きます。</p>'}
+    <div class="use"><p><b>聞かないこと</b>　この画面では、名前もメールも聞きません。</p><p><b>送る人</b>　${esc(window.LINE_ADD.from)}</p><p><b>やめるとき</b>　LINEでブロックすると、届かなくなります。</p>${HP?`<p><a href="${HP}" target="_blank" rel="noopener">至學舎のホームページ</a></p>`:''}</div>`;
+  }
   function build(){
     box=document.createElement('section');box.className='mh';box.setAttribute('aria-label','見本のおわり');
     const all=window.KAMOKU,me=all.find(x=>x.k===P.k);P.n=me.n;
     const same=all.filter(x=>x.g===me.g&&x!==me),oth=all.filter(x=>x.g!==me.g);
     const nx=[same[0],same[1]||oth[3],oth[(all.indexOf(me)*3)%oth.length]].filter((x,i,a)=>x&&a.indexOf(x)===i);
-    box.innerHTML=`<div class="wait"></div>${navi()}<div class="box" hidden><h2>続きのお知らせ</h2><p>続きのお知らせを受けとる登録は、いま準備中です。</p></div>
+    box.innerHTML=`<div class="wait"></div>${navi()}<div class="box" hidden>${line()}</div>
       <nav class="nx" hidden aria-label="ほかの見本"><p class="lb">ほかの見本も、登録なしで解けます</p>${nx.map(x=>`<a href="${x.k}.html" data-k="${x.k}"><b>${x.n}</b>${x.q}</a>`).join('')}<a class="all" href="index.html" data-mh-list>全科目の見本を見る</a></nav>`;
     document.body.appendChild(box);
+    box.addEventListener('click',e=>{if(!e.target.closest('[data-line]'))return;count('line');const t=box.querySelector('.th');if(t)t.hidden=false});
   }
   document.addEventListener('click',e=>{const a=e.target.closest('[data-mh-list],[data-k][href]');if(!a||!framed)return;e.preventDefault();a.hasAttribute('data-mh-list')?goList():goK(a.dataset.k)});
 
   function start(p){
-    P=p;document.documentElement.classList.add('mh-'+p.type);build();count('open');
+    P=p;document.documentElement.classList.add('mh-'+p.type);
+    from();build();count('open');
     if(p.type==='m'){ASK.card=()=>document.createElement('span');const o=updateScore;updateScore=function(){o.apply(this,arguments);if(cur)upd()};home=fieldHome=goList;open(p.id)}
     if(p.type==='g'){const o=result;result=function(){o.apply(this,arguments);upd()};home=goList;openL(p.id)}
     if(p.type==='r'||p.type==='n'){const o=progress;progress=function(){o.apply(this,arguments);if(L)upd()};menu=goList}

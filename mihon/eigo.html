@@ -432,7 +432,7 @@ function menu(){
   }
   app.innerHTML=h;window.scrollTo(0,0);
 }
-const YT={"1_01": "UDA5kfcYUok","1_02": "OO2bVzzqubU","1_ap": "6c9XHT4bpbQ"};
+const YT={"1_01": "1JuS4MHS91Y","1_02": "OO2bVzzqubU","1_ap": "6c9XHT4bpbQ"};
 function ytid(s){let m=s.match(/kiso_f(\d)_(\d\d)ap\.mp4$/);if(m&&YT[m[1]+'_ap'+m[2]])return YT[m[1]+'_ap'+m[2]];m=s.match(/kiso_f(\d)_(\d\d)\.mp4$/);if(m)return YT[m[1]+'_'+m[2]];m=s.match(/kiso_f(\d)_/);return m?YT[m[1]+'_ap']:null}
 function openVideo(v,vch){const L0=L||LESSONS[0],VV=((v==='ap'||vch==='付録')&&L0.apvideo)?L0.apvideo:(vch&&L0.videos&&L0.videos[vch])?L0.videos[vch]:L0.video,m=document.getElementById('vmodal'),p=document.getElementById('vplayer');
   document.getElementById('vtitle').textContent=VV.title+'（'+VV.len+'）';
