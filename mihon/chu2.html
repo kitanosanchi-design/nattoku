@@ -1573,12 +1573,12 @@ const W = (() => {
     const F=frame(box,"(−2) × b：b を 1 ずつへらすと、答えはどう変わる？"); let a=-2, b=-2;
     function draw(){
       let s=`<table class="wtab" style="margin:auto;font-family:var(--f-math);font-size:16px">`;
-      for(let k=3;k>=-3;k--){ const on=k===b, r=a*k;
+      for(let k=3;k>=-4;k--){ const on=k===b, r=a*k;
         s+=`<tr style="${on?"background:var(--orange-soft);font-weight:700":k<b?"opacity:.35":""}"><td style="padding:1px 10px">(${_sg(a)}) × (${_sg(k)})</td><td>＝</td><td style="padding:1px 10px;text-align:right;color:${r>0?"var(--axt)":r<0?"var(--vxt)":"inherit"}">${_sf(r)}</td></tr>`; }
       F.fig.innerHTML=s+"</table>";
       F.ro.innerHTML=`b が 1 へるたびに、答えは <b>${-a>0?"＋"+(-a):_sf(-a)}</b> ずつ変わる（${a<0?"ふえる":"へる"}）。<br>だから ${a<0?"(負)×(負)＝(正)":"(正)×(負)＝(負)"}。<span class="big">(${_sg(a)})×(${_sg(b)}) ＝ ${_sf(a*b)}</span>`;
     }
-    F.ctl.append(slider("a =",-3,3,1,a,x=>_sg(x),x=>{a=x===0?-1:x; draw();}), slider("b =",-3,3,1,b,x=>_sg(x),x=>{b=x; draw();}));
+    F.ctl.append(slider("a =",-3,3,1,a,x=>_sg(x),x=>{a=x===0?-1:x; draw();}), slider("b =",-4,3,1,b,x=>_sg(x),x=>{b=x; draw();}));
     draw();
   };
   /* タイルを長方形に並べる（素数は 1 列しかない） */
