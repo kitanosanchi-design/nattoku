@@ -20,14 +20,22 @@ const MH=(()=>{
     if(!box)return;const s=stat();
     if(s.d<s.n){if(!done)box.querySelector('.wait').textContent=`あと ${s.n-s.d} 問で、この見本はおわり。`;return}
     if(done)return;done=true;count('done');
-    box.querySelector('.wait').hidden=true;box.querySelector('.box').hidden=false;box.querySelector('.nx').hidden=false;
+    box.querySelector('.wait').hidden=true;box.querySelector('.navi').hidden=false;box.querySelector('.box').hidden=false;box.querySelector('.nx').hidden=false;
   }
+  // 本編に付いている「勉強ナビ」の紹介。画面は本物を写したもの（中の予定は例）
+  const navi=()=>`<section class="navi" hidden aria-labelledby="mh-nv"><p class="ey">1回分、解き終えました</p><h2 id="mh-nv">次は、何をやる？<br>それを決める手伝いをするのが「勉強ナビ」です</h2>
+      <div class="nvg"><figure><img src="navi.webp" width="720" height="1023" alt="勉強ナビの画面。今日やることとして、中学数学の第2回と、学校のワーク4〜6ページが並んでいる"><figcaption>画面の例</figcaption></figure>
+      <ul><li><b>今日やることが出る</b>やる科目と、いつまでかを入れると、日ごとに分けます。学校のワークも入れられます。</li>
+      <li><b>くずれても、組み直せる</b>できない日があったら、ボタン1つで、残りを配り直します。</li>
+      <li><b>復習も出てくる</b>解いた結果に合わせて、忘れかけたころに出します。</li>
+      <li><b>手伝いは、少しずつへらせる</b>3段階あります。目指すのは、自分で勉強できるようになることです。</li></ul></div>
+      <p class="nt">勉強ナビは、本編の「なっとく基礎講座」に付いています。この見本では使えません。</p></section>`;
   function build(){
     box=document.createElement('section');box.className='mh';box.setAttribute('aria-label','見本のおわり');
     const all=window.KAMOKU,me=all.find(x=>x.k===P.k);P.n=me.n;
     const same=all.filter(x=>x.g===me.g&&x!==me),oth=all.filter(x=>x.g!==me.g);
     const nx=[same[0],same[1]||oth[3],oth[(all.indexOf(me)*3)%oth.length]].filter((x,i,a)=>x&&a.indexOf(x)===i);
-    box.innerHTML=`<div class="wait"></div><div class="box" hidden><h2>おつかれさま。1回分、解き終えました</h2><p>続きのお知らせを受けとる登録は、いま準備中です。</p></div>
+    box.innerHTML=`<div class="wait"></div>${navi()}<div class="box" hidden><h2>続きのお知らせ</h2><p>続きのお知らせを受けとる登録は、いま準備中です。</p></div>
       <nav class="nx" hidden aria-label="ほかの見本"><p class="lb">ほかの見本も、登録なしで解けます</p>${nx.map(x=>`<a href="${x.k}.html" data-k="${x.k}"><b>${x.n}</b>${x.q}</a>`).join('')}<a class="all" href="index.html" data-mh-list>全科目の見本を見る</a></nav>`;
     document.body.appendChild(box);
   }
