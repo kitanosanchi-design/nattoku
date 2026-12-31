@@ -38,10 +38,11 @@ const MH=(()=>{
   function lineUrl(){const c=window.LINE_ADD||{};return [(c.ads||{})[rd().from],c.url].find(u=>typeof u==='string'&&/^https:\/\/(lin\.ee|line\.me)\/[^\s"'<>]+$/.test(u))||''}
   function line(){
     const u=lineUrl();
-    if(!u&&!DEMO)return `<h2>続きのお知らせ</h2><p>続きのお知らせは、LINEで受けとれるように準備しています。</p>`;
+    if(!u&&!DEMO)return `<h2>オンライン予備校「至學舎」</h2><p>この「なっとく基礎講座」は、至學舎の自学のためのアプリです。至學舎のお知らせを、LINEで受けとれるように準備しています。</p>`;
     return `${u?'':'<div class="demo">これは見本の画面です。LINEのアカウントができるまで、ボタンを押しても開きません。</div>'}
-    <h2>この続きができたら、LINEでお知らせします</h2>
-    <p>「${esc(P.n)}」のほかの回と、全科目の「なっとく基礎講座」を準備しています。友だちになると、準備ができたときにお知らせが届きます。</p>
+    <h2>もっと学びたい人へ<br>オンライン予備校「至學舎」</h2>
+    <p>至學舎は、講師のライブ授業を家から受けられる、オンラインの学び舎です。いま、開校の準備をしています。</p>
+    <p>友だちになると、開校のお知らせが届きます。いま解いた「なっとく基礎講座」は、至學舎の自学のためのアプリです。続きの準備ができたときも、お知らせします。</p>
     ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" data-line>LINEで友だちになる</a>`:'<button class="go" type="button" data-line>LINEで友だちになる</button><p class="th" role="status" hidden>本番では、ここで LINE の友だち追加の画面が開きます。</p>'}
     <div class="use"><p><b>聞かないこと</b>　この画面では、名前もメールも聞きません。</p><p><b>送る人</b>　${esc(window.LINE_ADD.from)}</p><p><b>やめるとき</b>　LINEでブロックすると、届かなくなります。</p>${HP?`<p><a href="${HP}" target="_blank" rel="noopener">至學舎のホームページ</a></p>`:''}</div>`;
   }
