@@ -1,0 +1,22 @@
+/* 見本ページの終わりの部品。各科目のページの下に付く */
+.mh{--t:#0f6e78;max-width:760px;margin:0 auto;padding:0 16px 48px;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;color:#1d2630;box-sizing:border-box;text-align:left}
+.mh *{box-sizing:border-box}
+.mh [hidden],.mh-gone{display:none!important}
+.mh .box,.mh .wait{scroll-margin-top:120px}
+.mh .box{background:#fff;border:2px solid var(--t);border-radius:16px;padding:22px 20px}
+.mh .wait{background:#fff;border:1.5px dashed #9fb3b7;border-radius:14px;padding:14px 18px;color:#46545f;font-size:15px}
+.mh h2{font-size:22px;line-height:1.4;margin:0 0 8px;color:#0b525a}
+.mh p{margin:0 0 12px}
+.mh .lb{font-weight:700;margin:0 0 8px;display:block}
+.mh a{color:#0b525a;overflow-wrap:anywhere}
+.mh .nx{margin:22px 0 0}
+.mh .nx a{display:block;padding:12px 0;border-top:1px solid #cfd9db;text-decoration:none;color:#1d2630}
+.mh .nx a b{display:block;font-size:13px;color:#0b525a}
+.mh .nx a.all{font-weight:700;color:#0b525a}
+.mh button:focus-visible,.mh a:focus-visible,.mh input:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+/* 本編だけのボタンを隠す */
+.mh-m .bar .back,.mh-m #sendbox,.mh-m .links,.mh-r #tomenu,.mh-n #tomenu{display:none!important}
+/* 数学の「一言」と「なんで？」は、見本では出さない */
+.mh-m #secs>.sec:last-child .card:has(textarea){display:none!important}
+.mh-g header .sp{flex:1}
+@media (prefers-color-scheme:dark){.mh-m .mh .wait{background:#1d2630;color:#d5dde0}}

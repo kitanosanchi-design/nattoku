@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく日本語（留学生）　見本</title>
+<meta name="claude:search" content="なっとく基礎講座の見本。日本語（留学生）「何をする問題？」の1回分を、登録なしで解くページ。解き終えると、ほかの科目の見本へ進める。">
+
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2733;--sub:#5b6878;--line:#d9e1ea;--main:#0f766e;--main2:#e6f6f3;--ok:#1e8a4c;--ok2:#e6f5ec;--ng:#c0392b;--ng2:#fbecea;--gold:#e9a700;--n:#dc2626;--g:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-size:17px;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:10px 16px 8px}
+header .top{display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1}
+header .menu{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:14px}
+header .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:6px;overflow:hidden}
+header .bar i{display:block;height:100%;background:#ffd34d;width:0;transition:width .4s}
+header .meta{font-size:12px;opacity:.9;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.t-see{background:#7a5bd1}.t-do{background:#e07b16}.t-think{background:#1f8a8a}.t-solve{background:#1f5fa8}.t-boss{background:#b8322a}
+.q{font-weight:700;margin:2px 0 8px}
+.goal{background:var(--main2);border-radius:12px;padding:12px 14px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;color:var(--ink);font-size:19px}
+.opt.sel-ok{border-color:var(--ok);background:var(--ok2)}.opt.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.opt:disabled{cursor:default}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.say{background:#fff;border:2px solid var(--main);color:var(--main);border-radius:99px;padding:1px 10px;font-size:14px;margin-left:6px}
+.zhb{background:#fff;border:1px solid #c9a227;color:#7a5600;border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
+.vb{background:#fff;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:1px 10px;font-size:13px;margin:6px 6px 0 0}
+.zh{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+.zhh{margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5b4300;font-size:15px}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok2);color:#145c33}.fb.ng{background:var(--ng2);color:#8a2219}
+.naru{margin-top:8px;padding:10px 12px;border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 10px 10px 0;font-size:15px}
+.sec{font-size:13px;color:var(--sub);font-weight:700;margin:26px 0 -4px;letter-spacing:.05em}
+.small{font-size:13px;color:var(--sub)}
+.kj{font-size:44px;font-weight:700;line-height:1.2}
+.py{font-family:"Helvetica Neue",Arial,sans-serif;font-size:22px}
+.n{color:var(--n);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.g{color:var(--g);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+table.t{border-collapse:collapse;width:100%;margin:6px 0}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
+table.t td.k{font-size:28px;font-weight:700}
+.sort{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sort .kj{font-size:34px;width:1.3em;text-align:center}.sort .py{width:4.2em}
+.sort .bt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
+.sort .bt button{min-width:64px;white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font-size:18px}
+.sort .bt button.sel-ok{border-color:var(--ok);background:var(--ok2)}.sort .bt button.sel-ng{border-color:var(--ng);background:var(--ng2)}
+.sort.wide .kj{font-size:18px;font-weight:400;width:auto;flex:1 1 100%;line-height:1.5;text-align:left}.sort.wide .py:empty{display:none}.sort.wide .res{width:auto}.sort.wide{flex-wrap:wrap}.sort.wide .bt{margin-left:auto}
+.sort .res{width:3.6em;text-align:right;font-weight:700}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.vid{position:fixed;inset:auto 0 0 0;background:#111;z-index:8;padding:6px;display:none}
+.vid.on{display:block}.vid video{width:100%;max-height:45vh;display:block}
+.vid .x{position:absolute;right:8px;top:-34px;background:#111;color:#fff;border:0;border-radius:8px 8px 0 0;padding:4px 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+
+.fcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--main);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.fcard.off{opacity:.55;border-left-color:#b8c3cf}.fcard .fn{font-size:12px;color:var(--sub);font-weight:700}.fcard .ft{font-weight:700}.fcard .fs{font-size:13px;color:var(--sub)}.fcard .soon{float:right;font-size:12px;background:#eef1f5;border-radius:99px;padding:1px 8px;color:var(--sub)}
+.layer{font-size:12px;color:#fff;background:#5b6878;border-radius:6px;padding:1px 8px;margin:16px 0 2px;display:inline-block}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;color:var(--ink)}
+.lesson .no{flex:0 0 64px;font-size:13px;font-weight:700;color:var(--main)}.lesson .tt{flex:1;font-weight:700;line-height:1.4}.lesson .tt small{display:block;font-weight:400;color:var(--sub);font-size:13px}.lesson .st{color:var(--gold);white-space:nowrap}
+header .menu{display:none}header .menu.on{display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;padding:6px;border-radius:10px}.pool{background:#f1f4f8}.line{border:2px dashed var(--line);margin-bottom:8px}
+.chip{border:0;border-radius:8px;padding:6px 12px;background:#fff;box-shadow:0 0 0 1px #c8d2de inset;font-size:19px;color:var(--ink)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block;max-height:45vh}
+.box{display:inline-block;border-radius:6px;padding:0 6px;margin:1px 0;font-weight:700}
+.b1{background:#dceafc;color:#174f96}.b2{background:#fde3dc;color:#9c3216}.b3{background:#dcf3e5;color:#1b6a3c}.b4{background:#fff0c2;color:#7a5600}
+.hyoshi{display:block;font-size:14px;line-height:32px;margin:-6px 0 2px;font-weight:700;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="hyoshi" href="index.html" data-mh-list>← 見本の一覧へ</a>
+  <div class="top"><h1 id="htitle">なっとく日本語</h1><button class="menu" id="tomenu" onclick="location.hash=''">≡ もくじ</button></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta" id="cnt"></div>
+</header>
+<main id="app"></main>
+<div class="vid" id="vid"><button class="x" onclick="closeVid()">× とじる</button><div id="vbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='mihon.nattokuNihongo.v1';
+const FIELDS=[
+ {"no": 0, "layer": "0 入口（N5 向け）", "name": "はじめの日本語", "sub": "ひらがな・カタカナ・教室のことば・数と時間"},
+ {"no": 1, "layer": "A 音と文字", "name": "音のしくみ", "sub": "拍・のばす音・小さい「っ」・「ん」・にごる音"},
+ {"no": 2, "layer": "A 音と文字", "name": "漢字の読み（音読み）", "sub": "中国語の音から、音読みを当てる"},
+ {"no": 3, "layer": "A 音と文字", "name": "同じ漢字、ちがう意味", "sub": "日中同形語・和製漢語・カタカナ語"},
+ {"no": 4, "layer": "B 文のしくみ", "name": "文の骨組み", "sub": "述語は最後・は と が・助詞"},
+ {"no": 5, "layer": "B 文のしくみ", "name": "文の最後で意味が決まる", "sub": "否定・二重否定・推量・受け身"},
+ {"no": 6, "layer": "B 文のしくみ", "name": "長い名詞のかたまり", "sub": "名詞の前に文がつく・「こと」「の」"},
+ {"no": 7, "layer": "B 文のしくみ", "name": "つなぐことば", "sub": "理由・逆接・条件・目的・論理"},
+ {"no": 8, "layer": "C 授業の日本語", "name": "先生の指示を聞く", "sub": "〜てください・〜ておく・決まり文句"},
+ {"no": 9, "layer": "C 授業の日本語", "name": "問題文を読む", "sub": "求めよ・選べ・すべて・ただし"},
+ {"no": 10, "layer": "C 授業の日本語", "name": "教科のことば", "sub": "数学・理科・社会・図とグラフ"},
+ {"no": 11, "layer": "C 授業の日本語", "name": "答えを書く", "sub": "書き言葉・理由の書き方・ノート"},
+ {"no": 12, "layer": "C 授業の日本語", "name": "先生と話す", "sub": "ていねいな話し方・欠席や相談の連絡"}
+]
+;          // [{no,name,sub,layer}]
+const VIDEO={"9-1": {"yt": "d8mLImDWigI", "t": [0, 36.7, 59.9, 82.9, 116.3, 150.4, 181.2, 219.4, 251.5, 286.7]},"9-2": {"yt": "7rupr6xqnsw", "t": [0, 38.1, 62.7, 107.0, 141.4, 175.4, 208.6, 236.0, 274.6, 311.9]}};            // {'2-2': {yt:'...', file:'...', t:[各スライドの開始秒]}}
+const LESSONS=[];
+</script>
+<script>
+// 分野0 はじめの日本語（N5 向けの入口）　回 1〜2
+const _L0 = w => `<button class="say" data-say="${w}">🔊 聞く</button>`;
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野1 音のしくみ　回 101〜103
+const _L1 = w => `<button class="say" data-say="${w}">🔊 聞く</button>`;
+LESSONS.push();
+
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野2 漢字の読み（音読み）　回 201〜
+LESSONS.push();
+
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野3 同じ漢字、ちがう意味　回 301〜
+LESSONS.push();
+LESSONS.push();
+
+</script>
+<script>
+// 分野4 文の骨組み　回 401〜
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+
+</script>
+<script>
+// 分野5 文の最後で意味が決まる　回 501〜503
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+
+</script>
+<script>
+// 分野6 長い名詞のかたまり　回 601〜602
+LESSONS.push();
+LESSONS.push();
+
+</script>
+<script>
+// 分野7 つなぐことば　回 701〜
+// 分け問題を、1問ずつの選択問題にする（文が長いので）
+var _sc7=s=>s.items.map((it,k)=>({type:'choice',id:s.id+'_'+k,tag:'think',q:s.q+'<br><b style="font-size:20px">'+it[0]+'</b>'+(it[1]?'<span class="small">（'+it[1]+'）</span>':''),opts:s.labels,ans:it[2],zh:s.zh,hint:s.hint,naru:'<b>'+s.labels[it[2]]+'</b>（'+it[3]+'）。'+s.naru,v:s.v}));
+LESSONS.push();
+
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野8 先生の指示を聞く　回 801〜
+// 分け問題を、1問ずつの選択問題にする（文が長いので）
+var _sc8=s=>s.items.map((it,k)=>({type:'choice',id:s.id+'_'+k,tag:'think',q:s.q+'<br><b style="font-size:20px">'+it[0]+'</b>'+(it[1]?'<span class="small">（'+it[1]+'）</span>':''),opts:s.labels,ans:it[2],zh:s.zh,hint:s.hint,naru:'<b>'+s.labels[it[2]]+'</b>（'+it[3]+'）。'+s.naru,v:s.v}));
+LESSONS.push();
+
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野9 問題文を読む　回 901〜903
+LESSONS.push({
+ no:901, field:9, label:'第1回', title:'何をする問題？', sub:'求めよ・選べ・説明せよ／正しいもの・誤っているもの・すべて',
+ goal:'<b>今日のゴール</b><br>① 問題文の<span class="n">最後の動詞</span>で、することがわかる<br>② 「〜よ・〜べ」は「〜なさい」と同じ<br>③ ○か×か、いくつ選ぶかを読み落とさない',
+ next:'「下線部①『彼は顔を曇らせた』とあるが、それはなぜか。」　この「とあるが」はどういう意味？ → 第2回へ',
+ steps:[
+ {sec:'1. 最後の動詞を見る'},
+ {type:'info',tag:'see',q:'問題文の「すること」は、最後にある',html:`<table class="t">
+  <tr><th>問題の最後</th><th>すること</th></tr>
+  <tr><td>求めよ・計算せよ</td><td>数や式を出す</td></tr>
+  <tr><td>選べ</td><td>ア・イ などの記号を書く</td></tr>
+  <tr><td>説明せよ・述べよ</td><td><b>文</b>で書く</td></tr>
+  <tr><td>書け・記せ</td><td>ことばや字を書く</td></tr></table>
+  <div class="naru">「〜よ」「〜べ」「〜け」は、テストのかたい命令。「〜なさい」と同じ意味。<button class="say" data-say="もとめよ、えらべ、かけ">🔊</button></div>
+  <div class="small">求めよ＝求出　選べ＝选择　説明せよ＝说明　述べよ＝论述</div>`},
+ {type:'choice',id:'c1',tag:'think',q:'「<b>求めよ</b>」は、どの動詞の命令？',opts:['求める','求む','求まる'],ans:0,
+  zh:'求めよ 是 求める 的命令形（考试用语）。',naru:'求める → 求め<span class="n">よ</span>。「求めなさい」と同じ意味。',v:['9-1',3]},
+ {type:'choice',id:'c2',tag:'think',q:'「<b>選べ</b>」は、どの動詞の命令？',opts:['選べる','選ぶ','選ばれる'],ans:1,
+  zh:'選べ 是 選ぶ 的命令形。',naru:'選ぶ → 選<span class="n">べ</span>。書く → 書け、示す → 示せ も同じ形。',v:['9-1',3]},
+ {type:'sort',id:'s1',tag:'do',q:'することは？　ボタンを押して分けよう。',labels:['数を出す','記号を書く','文で書く'],
+  items:[['求めよ','',0,'数を出す'],['選べ','',1,'記号を書く'],['述べよ','',2,'文で書く'],['計算せよ','',0,'数を出す'],['説明せよ','',2,'文で書く'],['記号で答えよ','',1,'記号を書く']],
+  hint:'最後の動詞を見よう。「説明」「述べる」は、ことばで伝えること。',zh:'看最后的动词：求/计算→算出数；选→写符号；说明/论述→写句子。',naru:'最後の動詞で、答え方が決まる。',v:['9-1',4]},
+ {type:'choice',id:'c3',tag:'think',q:'<span class="box b2">つまずき</span>「理由を<b>説明せよ</b>」。どう答える？',opts:['ア・イ などの記号だけ書く','ことばを一つだけ書く','文で書く（「〜から。」など）'],ans:2,
+  zh:'「説明せよ」要写完整的句子，不能只写一个词。',naru:'「説明せよ」「述べよ」は<b>文</b>で書く。ことば一つだけでは、点がもらえないことがある。',v:['9-1',7]},
+ {sec:'2. ○を選ぶ？×を選ぶ？　いくつ？'},
+ {type:'choice',id:'c4',tag:'think',q:'「<b>誤っているもの</b>」の意味は？',opts:['正しいもの','まちがっているもの','むずかしいもの'],ans:1,
+  zh:'誤っている＝错误的。',naru:'誤っている（あやまっている）＝まちがっている。×を選ぶ。<button class="say" data-say="あやまっている">🔊</button>',v:['9-2',3]},
+ {type:'choice',id:'c5',tag:'think',q:'<span class="box b2">つまずき</span>テストの「<b>適当なもの</b>を選べ」。「適当な」の意味は？',opts:['いいかげんな','合っている','かんたんな'],ans:1,
+  zh:'考试中的「適当な」＝恰当的、正确的，不是“马虎”。',naru:'会話の「適当」は「いいかげん」の意味もある。でもテストの「適当な」は「合っている」。',v:['9-2',3]},
+ {type:'choice',id:'c6',tag:'think',q:'「あてはまるものを<b>すべて</b>選べ」。いくつ選ぶ？',opts:['かならず 1つ','かならず 2つ','あてはまるもの全部（いくつかは書いていない）'],ans:2,
+  zh:'すべて＝全部。数量没有写，要一个一个确认。',naru:'「すべて」は、1つのことも、3つのこともある。選択肢を一つずつ全部たしかめる。',v:['9-2',4]},
+ {sec:'3. 解く：問題文を読んで答える'},
+ {type:'choice',id:'b1',tag:'boss',q:'次のうち、偶数<b>でない</b>ものを<b>すべて</b>選べ。<br>ア 4　イ 7　ウ 10　エ 15',opts:['ア','イ','イ・エ','ア・ウ'],ans:2,
+  zh:'偶数でない＝不是偶数（奇数）。すべて＝全部。',naru:'7 と 15 は奇数。「でない」と「すべて」に丸をつけて読む。',v:['9-2',6]},
+ {type:'choice',id:'b2',tag:'boss',q:'次のうち、<b>正しいもの</b>を一つ選べ。<br>ア 3は偶数　イ 6は奇数　ウ 8は偶数　エ 9は偶数',opts:['ア','イ','ウ','エ'],ans:2,
+  zh:'正しいもの＝正确的。',naru:'ウ。8 は偶数。',v:['9-2',2]},
+ {type:'choice',id:'b3',tag:'boss',q:'「<b>適当でないもの</b>を<b>二つ</b>選べ」。何を、いくつ選ぶ？',opts:['合っているものを 1つ','合っていないものを 2つ','合っているものを 2つ'],ans:1,
+  zh:'適当でない＝不恰当（×），二つ＝两个。',naru:'「適当でない」＝×。「二つ」＝2つ。',v:['9-2',8]},
+ {type:'choice',id:'b4',tag:'boss',q:'「次の文章を読んで、下線部の理由を三十字以内で<b>説明せよ</b>。」　すること は？',opts:['下線部をそのまま書き写す','下線部の理由を、文で書く（30字まで）','ア〜エから記号を選ぶ'],ans:1,
+  zh:'从后往前读：说明→写句子；理由→写原因；三十字以内→30字以内。',naru:'後ろから読む：説明せよ（文で書く）→ 下線部の理由を（何を）→ 三十字以内で（どうやって）。',v:['9-1',5]},
+ {type:'end'}
+]});
+
+LESSONS.push();
+LESSONS.push();
+
+
+</script>
+<script>
+// 分野10 教科のことば　回 1001〜1003
+LESSONS.push();
+LESSONS.push();
+LESSONS.push();
+
+</script>
+<script>
+// 分野11 答えを書く　回 1101〜1102
+LESSONS.push();
+
+LESSONS.push();
+
+</script>
+<script>
+// 分野12 先生と話す　回 1201〜1202
+LESSONS.push();
+LESSONS.push();
+
+</script>
+
+<script>
+const N=s=>`<span class="n">${s}</span>`, G=s=>`<span class="g">${s}</span>`;
+let S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();S.L=S.L||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let L=null;
+const LS=()=>S.L[L.no]=S.L[L.no]||{u:{}};
+const units=l=>l.steps.filter(s=>s.id);
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000)}
+function openVid(ch,slide){const v=VIDEO[ch];if(!v)return toast('動画は準備中です');const t=Math.floor((v.t&&v.t[slide])||0),b=document.getElementById('vbox');
+ if(v.yt&&/claudeusercontent|claude\.ai/.test(location.hostname))b.innerHTML=`<p style="padding:20px"><a style="color:#9cf" href="https://www.youtube.com/watch?v=${v.yt}&t=${t}s" target="_blank" rel="noopener">▶ YouTube で見る</a></p>`;
+ else if(v.yt)b.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.yt}?start=${t}&autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><div class="small" style="color:#ccc">ひらかないときは <a style="color:#9cf" href="https://www.youtube.com/watch?v=${v.yt}&t=${t}s" target="_blank">YouTube で見る</a></div>`;
+ else if(v.file){b.innerHTML=`<video controls playsinline autoplay src="${v.file}#t=${t}"></video>`}
+ document.getElementById('vid').classList.add('on')}
+function closeVid(){document.getElementById('vbox').innerHTML='';document.getElementById('vid').classList.remove('on')}
+const TAGS={see:['見る','t-see'],do:['手を動かす','t-do'],think:['考える','t-think'],solve:['解く','t-solve'],boss:['ボス','t-boss']};
+const tg=t=>TAGS[t]?`<span class="tag ${TAGS[t][1]}">${TAGS[t][0]}</span>`:'';
+function vbtn(s){if(!s.v)return '';const [ch,sl]=s.v;return `<button class="vb" data-vc="${ch}" data-vs="${sl}">▶ 動画 分野${ch.split('-')[0]} 第${ch.split('-')[1]}章（スライド${sl+1}）</button>`}
+function helpBtns(s){return (s.zh?`<button class="zhb" data-zh="${s.id}">中文提示</button>`:'')+vbtn(s)+(s.zh?`<div class="zhh zh" id="zh-${s.id}" hidden>${s.zh}</div>`:'')}
+function stat(l){const u=(S.L[l.no]||{u:{}}).u,us=units(l);const d=us.filter(s=>u[s.id]&&u[s.id].done).length,f=us.filter(s=>u[s.id]&&u[s.id].first).length;return {d,f,n:us.length,st:d<us.length?0:(f>=us.length-1?3:f>=us.length*.7?2:1)}}
+function menu(){
+ L=null;document.getElementById('htitle').textContent='なっとく日本語';document.getElementById('tomenu').classList.remove('on');
+ document.getElementById('bar').style.width='0';document.getElementById('cnt').textContent='';
+ let h='<div class="card"><div class="q" style="font-size:20px">なっとく日本語</div><div class="small">日本語の授業・テストについていくための練習です。答えは日本語。わからないときは「中文提示」や「▶ 動画」を見よう。</div></div>';
+ let layer='';
+ FIELDS.forEach(f=>{
+  if(f.layer!==layer){layer=f.layer;h+=`<div class="layer">${layer}</div>`}
+  const ls=LESSONS.filter(l=>l.field===f.no).sort((a,b)=>a.no-b.no);
+  if(!ls.length){h+=`<button class="fcard off"><span class="soon">準備中</span><div class="fn">分野${f.no}</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div></button>`;return}
+  const done=ls.filter(l=>stat(l).st>0).length;
+  h+=`<div class="fcard"><div class="fn">分野${f.no}　${done} / ${ls.length} 回</div><div class="ft">${f.name}</div><div class="fs">${f.sub}</div>`+
+   ls.map(l=>{const s=stat(l);return `<button class="lesson" onclick="location.hash='L${l.no}'"><span class="no">${l.label}</span><span class="tt">${l.title}<small>${l.sub||''}</small></span><span class="st">${s.st?'★'.repeat(s.st)+'☆'.repeat(3-s.st):(s.d?s.d+'/'+s.n:'')}</span></button>`}).join('')+'</div>';
+ });
+ document.getElementById('app').innerHTML=h;scrollTo(0,0);
+}
+function render(){
+ const l=L;document.getElementById('htitle').textContent='分野'+l.field+' '+l.label+'　'+l.title;document.getElementById('tomenu').classList.add('on');
+ let h=`<div class="card"><div class="q" style="font-size:20px">${l.title}</div><div class="goal">${l.goal}</div></div>`;
+ l.steps.forEach(s=>{
+  if(s.sec){h+=`<div class="sec">${s.sec}</div>`;return}
+  if(s.type==='info')h+=`<div class="card">${tg(s.tag)}<div class="q">${s.q}</div>${s.html}</div>`;
+  if(s.type==='choice')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+rperm(s.opts.length).map(k=>`<button class="opt" data-c="${s.id}" data-k="${k}">${s.opts[k]}</button>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='sort')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div>`+s.items.map((it,k)=>`<div class="sort${(s.wide||String(it[0]).replace(/<[^>]+>/g,'').length>2)?' wide':''}"><span class="kj">${it[0]}</span><span class="py">${it[1]||''}</span><span class="bt">`+s.labels.map((lb,a)=>`<button data-s="${s.id}" data-k="${k}" data-a="${a}">${lb}</button>`).join('')+`</span><span class="res" id="r-${s.id}-${k}"></span></div>`).join('')+`<div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='order')h+=`<div class="card" id="${s.id}">${tg(s.tag)}<div class="q">${s.q}</div><div class="chips line" id="ln-${s.id}"></div><div class="chips pool" id="pl-${s.id}"></div><button class="btn" data-ok="${s.id}">こたえあわせ</button> <button class="say" data-clr="${s.id}">やりなおす</button><div id="fb-${s.id}"></div>${helpBtns(s)}</div>`;
+  if(s.type==='end')h+=`<div class="card" id="end"></div>`;
+ });
+ document.getElementById('app').innerHTML=h;
+ for(const k in ORD)delete ORD[k];for(const k in POOL)delete POOL[k];
+ units(l).forEach(s=>{if(s.type==='order')POOL[s.id]=poolPerm(s)});
+ const u=LS().u;
+ units(l).forEach(s=>{const x=u[s.id];if(s.type==='order')drawOrder(s);if(!x)return;
+  if(s.type==='choice'&&x.done)markC(s,x.pick,true);
+  if(s.type==='sort')(x.picks||[]).forEach((p,k)=>p!=null&&markS(s,k,p,true));
+  if(s.type==='order'&&x.done){ORD[s.id]=s.ans.slice();drawOrder(s);fbOrder(s,true,true)}});
+ progress();scrollTo(0,0);
+}
+function rec(s,ok){const u=LS().u,x=u[s.id]=u[s.id]||{tries:0};x.tries++;if(ok){x.done=1;if(x.tries===1)x.first=1}save();progress();return x}
+function markC(s,k,restore){
+ const ok=k===s.ans;document.querySelectorAll(`[data-c="${s.id}"]`).forEach(b=>{if(ok)b.disabled=true;if(+b.dataset.k===k)b.classList.add(ok?'sel-ok':'sel-ng')});
+ document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！</div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。もう一度。${s.hint?s.hint:'わからないときは「中文提示」や「▶ 動画」を見よう。'}</div>`;
+ if(!restore){const x=rec(s,ok);if(ok)x.pick=k}
+}
+function markS(s,k,a,restore){
+ const it=s.items[k],ok=it[2]===a;
+ document.querySelectorAll(`[data-s="${s.id}"][data-k="${k}"]`).forEach(b=>{if(ok)b.disabled=true;b.classList.remove('sel-ng');if(+b.dataset.a===a)b.classList.add(ok?'sel-ok':'sel-ng')});
+ document.getElementById(`r-${s.id}-${k}`).innerHTML=ok?(it[3]||''):'';
+ if(restore)return;
+ const u=LS().u,x=u[s.id]=u[s.id]||{tries:0,picks:[]};x.picks=x.picks||[];x.tries++;if(ok)x.picks[k]=a;
+ if(s.items.every((y,j)=>x.picks[j]!=null)){x.done=1;if(x.tries===s.items.length)x.first=1;document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ok">ぜんぶできた！</div><div class="naru">${s.naru||''}</div>`}
+ else if(!ok)document.getElementById('fb-'+s.id).innerHTML=`<div class="fb ng">ちがいます。${s.hint||''}</div>`;
+ save();progress();
+}
+const ORD={},POOL={};
+// 出すたびに順番を入れかえる（正答の位置で当たらないように）
+function rperm(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function poolPerm(s){const n=s.words.length,ok=[s.ans].concat(s.alts||[]).map(a=>a.join());let p=rperm(n);for(let t=0;t<20&&n>1&&ok.includes(p.join());t++)p=rperm(n);return p}
+function drawOrder(s){const cur=ORD[s.id]=ORD[s.id]||[];const perm=(POOL[s.id]||(POOL[s.id]=poolPerm(s))).filter(i=>!cur.includes(i));
+ document.getElementById('ln-'+s.id).innerHTML=cur.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="ln">${s.words[i]}</button>`).join('');
+ document.getElementById('pl-'+s.id).innerHTML=perm.map(i=>`<button class="chip" data-o="${s.id}" data-i="${i}" data-w="pl">${s.words[i]}</button>`).join('')}
+function fbOrder(s,ok,restore){document.getElementById('fb-'+s.id).innerHTML=ok?`<div class="fb ok">せいかい！ <button class="say" data-say="${s.say||s.ans.map(i=>s.words[i]).join('')}">🔊</button></div><div class="naru">${s.naru}</div>`:`<div class="fb ng">ちがいます。${s.hint||''}</div>`;if(!restore)rec(s,ok)}
+function progress(){
+ if(!L)return;const st=stat(L);document.getElementById('bar').style.width=(100*st.d/st.n)+'%';document.getElementById('cnt').textContent=`${st.d} / ${st.n} 問`;
+ const e=document.getElementById('end');if(!e)return;
+ if(st.d<st.n){e.innerHTML='<div class="small">ぜんぶ解くと、ここに結果が出ます。</div>';return}
+ e.innerHTML=`<div class="stars">${'★'.repeat(st.st)}${'☆'.repeat(3-st.st)}</div><div class="q">やったらできた！</div>1回目で正解：${st.f} / ${st.n} 問${L.next?`<div class="naru"><b>次への問い</b>　${L.next}</div>`:''}<button class="btn" data-reset="1">もう一度やる</button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!L&&!b.dataset.vc)return;
+ if(b.dataset.say)say(b.dataset.say);
+ if(b.dataset.c){const s=L.steps.find(x=>x.id===b.dataset.c);const x=LS().u[s.id];if(!(x&&x.done))markC(s,+b.dataset.k)}
+ if(b.dataset.s){const s=L.steps.find(x=>x.id===b.dataset.s);markS(s,+b.dataset.k,+b.dataset.a)}
+ if(b.dataset.o){const s=L.steps.find(x=>x.id===b.dataset.o);const x=LS().u[s.id];if(x&&x.done)return;const i=+b.dataset.i,c=ORD[s.id];if(b.dataset.w==='pl')c.push(i);else c.splice(c.indexOf(i),1);drawOrder(s)}
+ if(b.dataset.clr){const x=LS().u[b.dataset.clr];if(x&&x.done)return;ORD[b.dataset.clr]=[];drawOrder(L.steps.find(y=>y.id===b.dataset.clr))}
+ if(b.dataset.ok){const s=L.steps.find(x=>x.id===b.dataset.ok);const x=LS().u[s.id];if(x&&x.done)return;const c=ORD[s.id];if(c.length<s.words.length)return toast('ぜんぶ並べてから');
+   const alt=[s.ans].concat(s.alts||[]);fbOrder(s,alt.some(a=>a.join()===c.join()))}
+ if(b.dataset.zh){const z=document.getElementById('zh-'+b.dataset.zh);z.hidden=!z.hidden}
+ if(b.dataset.vc)openVid(b.dataset.vc,+b.dataset.vs);
+ if(b.dataset.reset){S.L[L.no]={u:{}};for(const k in ORD)delete ORD[k];save();render()}
+});
+function route(){closeVid();const m=location.hash.match(/^#L(\d+)$/);const l=m&&LESSONS.find(x=>x.no===+m[1]);if(l){L=l;render()}else menu()}
+
+</script>
+
+
+<link rel="stylesheet" href="mihon.css">
+<script src="kamoku.js"></script>
+<script src="mihon.js"></script>
+<script>MH.start({"k":"nihongo","type":"n","id":901})</script>
+</body>
+</html>

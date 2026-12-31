@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なっとく基礎講座　見本</title>
+<meta name="claude:search" content="なっとく基礎講座の見本の一覧。数学・英語・国語・理科・社会など20科目から1つ選び、登録なしで1回分を解く。最初の画面で放物線を動かす1問が解ける。緑青と白の、図が主役のページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+:root{--t:#0b5c65;--d:#083f46;--r:#e4573d;--y:#ffd45c;--ink:#16262a;--line:#cbd6d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--t);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center;padding-top:26px;padding-bottom:30px}
+.br{font-size:14px;font-weight:700;margin:0 0 14px}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;font-weight:900;margin:0 0 12px}
+h1 i,.m{font-family:"STIX Two Text",serif;font-weight:400}
+.nb{white-space:nowrap;display:inline-block}
+.hero p{margin:0 0 14px;max-width:32em}
+.an{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+button,.cta{font:inherit;font-weight:700;min-height:50px;padding:10px 22px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+@media(hover:hover){.an button:not(.ok):not(.no):hover{background:#fff;color:var(--t)}}
+.an button.ok{background:var(--y);border-color:var(--y);color:var(--ink)}.an button.no{opacity:.6}
+.cta{background:var(--y);border-color:var(--y);color:var(--ink)}
+#fb{min-height:5.2em}
+svg{display:block;width:100%;height:auto;background:var(--d);border-radius:14px}
+svg text{font:400 15px "STIX Two Text",serif;fill:#fff}
+#mv{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+main.w{padding-top:34px;padding-bottom:20px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:900;margin:0 0 6px}
+.lead{margin:0 0 20px}
+.g{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 24px;border-top:3px solid var(--t);padding:14px 0 26px}
+.g h3{font-size:20px;margin:8px 0;font-weight:900;color:var(--t)}
+.ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.ls a{display:block;padding:12px 0 13px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ls a:hover .q{color:var(--t);text-decoration:underline;text-underline-offset:4px}
+.ls b{display:block;font-size:14px;color:var(--t)}
+.ls .q{display:block;font-size:18px;font-weight:700;line-height:1.45}
+.ls .dn{color:#a2341d;font-weight:700}
+footer{background:var(--d);color:#fff;padding:24px 0 30px;font-size:14px}
+footer a{color:#fff}footer p{margin:0 0 6px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}main :focus-visible{outline-color:var(--r)}
+#fr{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:9}[hidden]{display:none!important}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:24px}.hero .fig{order:-1}.br{margin-bottom:0;order:-2}.g{grid-template-columns:minmax(0,1fr)}.ls{grid-template-columns:minmax(0,1fr)}svg{max-height:38vh}#fb{min-height:0}}
+@media(prefers-reduced-motion:reduce){#mv{transition:none}}
+</style></head><body>
+<header class="hero"><div class="w">
+ <div class="tx"><p class="br">至學舎　なっとく基礎講座　見本</p>
+  <h1><span class="nb"><i>y</i> = (<i>x</i> − 3)² は、</span><span class="nb">左へ3？ 右へ3？</span></h1>
+  <p>点線は <span class="m"><i>y</i> = <i>x</i>²</span>。式には「−3」とあります。<br>予想して、押してみよう。</p>
+  <div class="an"><button type="button" data-a="l">← 左へ3</button><button type="button" data-a="r">右へ3 →</button></div>
+  <div id="fb" aria-live="polite"></div></div>
+ <div class="fig"><svg viewBox="0 0 520 360" role="img" aria-label="放物線 y=x² と、それを動かしたグラフ"><g id="grid"></g><path id="p0" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7" opacity=".75"/><g id="mv"><path id="p1" fill="none" stroke="#ffd45c" stroke-width="5" stroke-linecap="round"/><circle id="vx" r="7" fill="#e4573d" stroke="#fff" stroke-width="2"/></g></svg></div>
+</div></header>
+<main class="w"><h2>気になる問いから、1回分を解いてみる</h2><p class="lead">登録はいりません。1回分ずつ解けます。まちがえるとヒントが出ます。</p><div id="ls"></div></main>
+<footer><div class="w"><p>制作：至學舎</p><p>解いた記録は、この端末の中だけに残ります。</p></div></footer>
+<iframe id="fr" name="mihon" title="見本" hidden></iframe>
+<script src="kamoku.js"></script>
+<script>{
+const $=i=>document.getElementById(i),U=40,OX=200,OY=310,X=x=>OX+x*U,Y=y=>OY-y*U;
+let g='';for(let i=-4;i<=7;i++)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="10" y2="350" stroke="#fff" stroke-opacity="${i?.13:.8}" stroke-width="${i?1:1.5}"/>`+(i&&i>-5?`<text x="${X(i)}" y="${OY+20}" text-anchor="middle">${i<0?'−'+-i:i}</text>`:'');
+for(let j=0;j<=7;j++)g+=`<line x1="20" x2="500" y1="${Y(j)}" y2="${Y(j)}" stroke="#fff" stroke-opacity="${j?.13:.8}" stroke-width="${j?1:1.5}"/>`;
+$('grid').innerHTML=g+`<text x="505" y="${OY-8}" text-anchor="end" font-style="italic">x</text><text x="${OX+10}" y="24" font-style="italic">y</text>`;
+let d='';for(let x=-2.7;x<=2.701;x+=.1)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1);
+$('p0').setAttribute('d',d);$('p1').setAttribute('d',d);$('vx').setAttribute('cx',X(0));$('vx').setAttribute('cy',Y(0));
+const ART=/claude/.test(location.hostname)||/[?&]frame/.test(location.search);
+const CK='mihon.kazu',rd=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return {}}},wr=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
+document.querySelectorAll('.an button').forEach(b=>b.onclick=()=>{const ok=b.dataset.a==='r';$('mv').style.transform=`translateX(${3*U}px)`;
+ document.querySelectorAll('.an button').forEach(x=>x.className=x.dataset.a==='r'?'ok':'no');
+ $('fb').innerHTML=`<p>${ok?'正解。右へ3です。':'右へ3でした。「−3」につられやすい所です。'}<br>いちばん低い点は、かっこの中が 0 になる所。<span class="m"><i>x</i></span> が 3 のときです。</p><a class="cta" href="1.html" data-k="1">この続きを解く（数Ⅰ）</a>`});
+function list(){const n=rd().n||{},gs=[...new Set(KAMOKU.map(x=>x.g))];$('ls').innerHTML=gs.map(s=>`<section class="g"><h3>${s}</h3><div class="ls">${KAMOKU.filter(x=>x.g===s).map(x=>`<a href="${x.k}.html" data-k="${x.k}"><b>${x.n}${(n[x.k]||{}).done?'　<span class="dn">解き終えた</span>':''}</b><span class="q">${x.q}</span></a>`).join('')}</div></section>`).join('')}
+/* claude.ai の中ではページの移動ができないので、上に重ねて開く。ふつうのサイトでは、そのまま移動する */
+let top0=0;
+function route(){const m=location.hash.match(/^#m-(\w+)$/),k=m&&KAMOKU.some(x=>x.k===m[1])?m[1]:'';const f=$('fr');
+ if(k){if(f.hidden)top0=scrollY;f.hidden=false;f.src=k+'.html';document.body.style.overflow='hidden'}else if(!f.hidden){f.hidden=true;f.src='about:blank';document.body.style.overflow='';list();scrollTo(0,top0)}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a&&ART){e.preventDefault();location.hash='m-'+a.dataset.k}});
+addEventListener('message',e=>{if(e.source!==$('fr').contentWindow||!e.data)return;if(e.data.mihon==='list')location.hash='ichiran';if(e.data.mihon==='open'&&/^\w+$/.test(e.data.k))location.hash='m-'+e.data.k});
+addEventListener('hashchange',route);addEventListener('pageshow',e=>{if(e.persisted){list()}});
+list();route();
+}</script></body></html>
