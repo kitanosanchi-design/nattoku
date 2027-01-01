@@ -159,6 +159,7 @@ body[data-nv] #nv{display:block}
 .nv-road li.on{border-color:var(--main)}
 .nv-road li.on:before{background:var(--main);border-color:var(--main)}
 .nv-road li.end{border-color:transparent;padding-bottom:0}
+.nv-hp{text-align:center;margin:30px 0 0}.nv-hp a{display:inline-block;min-height:44px;padding:10px 18px;border:1.5px solid var(--main);border-radius:999px;background:#fff;color:var(--main);font-weight:700;font-size:15px;text-decoration:none}.nv-hp+footer{margin-top:14px}
 /*:NAVI*/
 </style></head><body><main>
 <div id="nv"></div>
@@ -175,6 +176,7 @@ body[data-nv] #nv{display:block}
 <p class="mode" id="mode"></p>
 <nav id="nav"></nav>
 <div id="list"></div>
+<p class="nv-hp" id="nvhp" hidden></p>
 <footer>制作：至學舎　／　開かないときやリンクがおかしいときは、先生に知らせてください。</footer>
 </div>
 </main>
@@ -193,6 +195,7 @@ const NV_SKIN={
   goalHint:'テストの日や、終わらせたい日。決めなくてもよい',
   aboutTop:'',                                  // 「目的と使い方」のはじめに足す文
   ask:'先生',                                   // 相談する相手の呼び方
+  hp:{url:'https://claude.ai/artifact/8JhnMKomHqsmcYwkEWe5MF',text:'至學舎のホームページを見る'},  // 表紙の下に出すリンク。一般向けだけ。学校版には書かない（書かなければ出ない）
   road:null                                     // {title:'単位までの道のり', end:'単位'} のように書くと、道のりの表が出る
 };
 /* ===== 勉強ナビ =====
@@ -707,7 +710,8 @@ function draw(keep){
     scrollTo(0,keep?y:0)}
   else drawCard();
 }
-function drawCard(){const c=card();if(!c)return;
+function drawHp(){const e=document.getElementById('nvhp');if(!e)return;e.hidden=!SK.hp;e.innerHTML=SK.hp?`<a href="${esc(SK.hp.url)}" target="_blank" rel="noopener">${esc(SK.hp.text)}</a>`:''}
+function drawCard(){drawHp();const c=card();if(!c)return;
   if(!S.plans.length){c.innerHTML=`${SK.welcome?`<p class="nv-sub">${esc(SK.welcome)}</p>`:''}<h2>${esc(SK.name)}</h2><p class="nv-sub" style="font-size:15px">${esc(SK.lead)}</p><div class="nv-row"><a class="btn p" href="#navi">自分の計画を立てる</a><a class="nv-back" href="#navi-about">目的と使い方</a></div>`;return}
   const t=today(),L=todayItems(),o=L.filter(i=>!doneOn(i.k,t));
   c.innerHTML=(SK.welcome?`<p class="nv-sub">${esc(SK.welcome)}</p>`:'')+`<div class="nv-row"><h2>今日やること</h2><span class="sp"></span><b>${L.length?`${L.length-o.length} / ${L.length} できた`:'予定なし'}</b></div>`+(o.length?o.slice(0,3).map(i=>`<div class="nv-li"><span class="nv-tag ${i.r?'r':X(i.k).own?'s':'n'}">${i.r?'復習':X(i.k).own?'課題':'新しい回'}</span><span class="x">${line(i.k)}</span></div>`).join('')+(o.length>3?`<p class="nv-sub">ほか ${o.length-3}つ</p>`:''):`<p class="nv-sub">${L.length?'今日のぶんは、終わりました。':unplaced().length?'今週やるものの日を、まだ決めていません。':'今日は予定がありません。'}</p>`)+`<div class="nv-row"><a class="btn p" href="#navi">${esc(SK.name)}を開く</a><a class="nv-back" href="#navi-about">目的と使い方</a></div>`}
