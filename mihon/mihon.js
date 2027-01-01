@@ -45,7 +45,7 @@ const MH=(()=>{
     <p>友だちになると、開校のお知らせが届きます。いま解いた「なっとく基礎講座」は、至學舎の自学のためのアプリです。続きの準備ができたときも、お知らせします。</p>`:`<h2>この続きができたら、LINEでお知らせします</h2>
     <p>「${esc(P.n)}」のほかの回と、全科目の「なっとく基礎講座」を準備しています。友だちになると、準備ができたときにお知らせが届きます。</p>
     <p>至學舎のオンライン予備校も準備中です。開講が決まった講座から、ご案内します。</p>`}
-    ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" data-line>LINEで友だちになる</a>`:'<button class="go" type="button" data-line>LINEで友だちになる</button><p class="th" role="status" hidden>本番では、ここで LINE の友だち追加の画面が開きます。</p>'}
+    ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" data-line>LINEで友だちになる</a>${window.LINE_ADD.name?`<p class="th">LINEの画面には、アカウント名「${esc(window.LINE_ADD.name)}」が出ます。</p>`:''}`:'<button class="go" type="button" data-line>LINEで友だちになる</button><p class="th" role="status" hidden>本番では、ここで LINE の友だち追加の画面が開きます。</p>'}
     <div class="use"><p><b>聞かないこと</b>　この画面では、名前もメールも聞きません。</p><p><b>送る人</b>　${esc(window.LINE_ADD.from)}</p><p><b>やめるとき</b>　LINEでブロックすると、届かなくなります。</p>${HP?`<p><a href="${HP}" target="_blank" rel="noopener">至學舎のホームページ</a></p>`:''}</div>`;
   }
   function build(){
