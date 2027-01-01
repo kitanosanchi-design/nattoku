@@ -1,7 +1,7 @@
 /* LINE の友だち追加 URL はここだけに入れる（https://lin.ee/… か https://line.me/…）。
    main＝言葉の主役。'nattoku'（なっとくが主）か 'shigaku'（オンライン予備校 至學舎が主）。1語替えれば戻る
    url＝ふつうの URL, ads＝広告ごとの URL（LINE の「友だち追加経路」で作り分けたもの。無ければ url を使う）, from＝送る人の名前。url が空のあいだ、公開版は「準備中」 */
-window.LINE_ADD={main:'nattoku',url:'',name:'至學舎',ads:{ad1:'',ad2:'',ad3:'',ad4:'',ad5:''},from:''};
+window.LINE_ADD={main:'nattoku',url:'https://line.me/R/ti/p/%40541nhgka',name:'至學舎',ads:{ad1:'',ad2:'',ad3:'',ad4:'',ad5:''},from:'至學舎世話人 北野'};
 /* 見本の一覧。k＝ページ名, f＝元のアプリ（k とちがうときだけ）, n＝名前, g＝グループ, id＝見本にする回, t＝回の題, q＝一覧に出す問い, c＝問題数 */
 window.KAMOKU=[
 {k:'1',n:'数Ⅰ',g:'数学',id:'L2',t:'2次関数のグラフの移動',q:'x−3 なのに、なぜ右へ動く？'},
