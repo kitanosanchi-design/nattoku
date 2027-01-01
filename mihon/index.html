@@ -63,7 +63,7 @@ footer{color:var(--sub);font-size:13px;margin-top:30px;text-align:center}
 .dn{color:var(--warn);font-weight:700}
 .two{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}
 .two>div{flex:1;min-width:13em}.two .q,.two .count{padding:0}
-.hogo{margin:34px 0 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.hogo h2{margin:0 0 6px;padding:0;border:0;font-size:17px}.hogo p{margin:0 0 6px;font-size:15px}.hogo a{display:inline-block;padding:10px 0;color:var(--main);font-weight:700}.hogo .s{margin:0;font-size:13px;color:var(--sub)}body[data-nv] .hogo{display:none}.note .ln{display:inline-block;padding:6px 0 2px;color:var(--main);font-weight:700}.hogo a.lb{display:block;text-align:center;margin:10px 0;padding:13px 16px;background:var(--main);color:#fff;font-size:17px}#line+.hogo{margin-top:16px}
+.hogo{margin:34px 0 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.hogo h2{margin:0 0 6px;padding:0;border:0;font-size:17px}.hogo p{margin:0 0 6px;font-size:15px}.hogo a{display:inline-block;padding:10px 0;color:var(--main);font-weight:700}.hogo .s{margin:0;font-size:13px;color:var(--sub)}body[data-nv] .hogo{display:none}.note .ln{display:inline-block;padding:6px 0 2px;color:var(--main);font-weight:700}.hogo a.lb{display:block;text-align:center;margin:10px 0;padding:13px 16px;background:var(--main);color:#fff;font-size:17px}#line+.hogo{margin-top:16px}.how{margin:14px 0 0;font-size:14px;line-height:1.7}.how p{margin:0 0 6px;font-size:14px}.how .lc{display:flex;align-items:center;gap:8px;margin:0 0 14px}.how code{flex:1;min-width:0;padding:10px;border-radius:8px;background:#eef5f5;color:#1c2530;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.how button{flex:none;min-width:84px;min-height:44px;padding:0 10px;border:1.5px solid #0f6e77;border-radius:10px;background:#fff;color:#0f6e77;font:inherit;font-weight:700;cursor:pointer}
 #fr{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:9}[hidden]{display:none!important}
 /*NAVI:css*/
 /* ===== 勉強ナビ ===== */
@@ -162,7 +162,7 @@ body[data-nv] #nv{display:block}
 <div class="brand">至學舎</div>
 <h1>なっとく基礎講座 <span class="badge" id="ver"></span></h1>
 <p class="lead">科目を選ぼう。<b>なっとくアプリ</b>で手を動かして確かめ、<b>基礎講座の動画</b>で分野ごとに見なおせます。</p>
-<div class="note">これは見本です。登録なしで、各科目の1回分ずつを解けます。<br><a class="ln" href="https://line.me/R/ti/p/%40541nhgka" target="_blank" rel="noopener" data-line>本編の準備ができたら、LINEでお知らせします →</a></div>
+<div class="note">これは見本です。登録なしで、各科目の1回分ずつを解けます。<br><a class="ln" href="#line" onclick="event.preventDefault();document.getElementById('line').scrollIntoView()">本編の準備ができたら、LINEでお知らせします ↓</a></div>
 <section class="nv-top" id="nvcard" aria-label="勉強ナビ"></section>
 <div class="doors">
  <a class="door a" href="#app" data-m="app"><b>なっとく（アプリ）から始める</b><span>問題に答えて、手を動かして確かめる</span></a>
@@ -171,7 +171,7 @@ body[data-nv] #nv{display:block}
 <p class="mode" id="mode"></p>
 <nav id="nav"></nav>
 <div id="list"></div>
-<section class="hogo" id="line"><h2>本編の準備ができたら、LINEでお知らせします</h2><p>見本は、友だちにならなくても全部解けます。続きを使いたい人は、友だちになって待っていてください。</p><a class="btn lb" href="https://line.me/R/ti/p/%40541nhgka" target="_blank" rel="noopener" data-line>LINEで友だちになる</a><p class="s">LINEの画面には、アカウント名「至學舎」が出ます。名前もメールも、この画面では聞きません。いらなくなったら、ブロックすると届かなくなります。</p></section>
+<section class="hogo" id="line"><h2>本編の準備ができたら、LINEでお知らせします</h2><p>見本は、友だちにならなくても全部解けます。続きを使いたい人は、友だちになって待っていてください。</p><a class="btn lb" href="https://line.me/R/ti/p/%40541nhgka" target="_blank" rel="noopener" data-line>LINEで友だちになる</a><p class="s">LINEの画面には、アカウント名「至學舎」が出ます。名前もメールも、この画面では聞きません。いらなくなったら、ブロックすると届かなくなります。</p><div class="how"><p><b>スマホの人</b>　ボタンを押すと、そのままLINEが開きます。QRコードは要りません。開かないときは、このURLをコピーして、SafariやChromeで開いてください。</p><span class="lc"><code>https://line.me/R/ti/p/%40541nhgka</code><button type="button" data-copy="https://line.me/R/ti/p/%40541nhgka" aria-label="URLをコピー">コピー</button></span><p><b>パソコンだけの人</b>　パソコンのLINEで「友だち追加」→「友だち検索」を開き、このIDで検索してください（年齢確認がすんだ18歳以上の人が使えます）。</p><span class="lc"><code>@541nhgka</code><button type="button" data-copy="@541nhgka" aria-label="IDをコピー">コピー</button></span></div></section>
 <section class="hogo" id="hogosha"><h2>保護者の方へ</h2><p>大学に進みたい人は、力を尽くして支えます。それでも、進学は約束しません。その理由を書きました。</p><a href="column-shingaku.html">コラム「なぜ至學舎は進学を約束しないのか」を読む →</a></section>
 <footer>制作：至學舎<br>解いた記録は、この端末の中だけに残ります。</footer>
 </div>
@@ -787,6 +787,7 @@ function start(){sync();fix();
 return {start,draw,sync,fix,build,merge,view,get S(){return S},set S(v){S=v},startRedo,stopRedo,rebuild,hold,rfMiss,needRf,prog,planOf,ownLeft,range,todayItems,doneOn,lighten,setLv,unplaced,judgeLv,move,ownDone,finish,add,mon,diff,lsn,get ST(){return ST},IX,X,CF,talk,today,due};
 })();
 </script><!--:NAVI-->
+<script src="kamoku.js"></script>
 <iframe id="fr" name="mihon" title="見本" hidden></iframe>
 <script>
 {
