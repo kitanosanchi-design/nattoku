@@ -2010,7 +2010,7 @@ const FIELDS = [
     G7:{top:[7], sec:[6,7,7,7,7]},
     G8:{top:[8,9], sec:[7,8,9,8,8]},
    }},
-  {id:"niji", name:"2次関数", sub:"グラフ・最大と最小・方程式と不等式", ready:true, pdf:"https://drive.google.com/file/d/1lMXjgYNrG63aIKNyGNaarQGFEPGXG51X/view",
+  {id:"niji", name:"2次関数", sub:"グラフ・最大と最小・方程式と不等式", ready:true, pdf:"https://drive.google.com/file/d/1lMXjgYNrG63aIKNyGNaarQGFEPGXG51X/view", pdfNote:"答えは動画で確かめよう",
    note:"展開・因数分解があやしければ、先に「数と式」から",
    series:"基礎講座（数Ⅰ2次関数）", playlist:"https://www.youtube.com/playlist?list=PLURfKvgGpu5Q",
    CH:[
@@ -3967,7 +3967,8 @@ function fieldHome(fid){
   <div class="links">
     ${f.pdf?`<a href="${f.pdf}" target="_blank" rel="noopener">📄 スライドPDF</a>`:`<a href="#" id="pdf" class="off">📄 スライドPDF（準備中）</a>`}
     <a href="#" id="vlist">🎬 ${f.name}の動画（全${f.CH.length}章）</a>
-  </div>
+  </div>${f.pdf&&f.pdfNote?`
+  <p class="note">📄 スライドPDFの例題・練習の${f.pdfNote}。</p>`:""}
   ${ZONES.map((z,zi)=>{ if(z.f!==fid) return ""; const ls=FL.filter(l=>l.zone===zi); if(!ls.length) return ""; let d=0,t=0; ls.forEach(l=>{const s=stats(l); d+=s.done; t+=s.total;});
     return `<section class="zone"><div class="zh"><span class="zn" style="--zt:var(${z.t})">${z.name}</span><span class="zs">${z.sub}</span><span class="zst">${d} / ${t}</span></div>
     <div class="lessons">${ls.map(les=>{ const s=stats(les), p=Math.round(100*s.done/s.total), sr=stars(s);
