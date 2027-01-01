@@ -34,7 +34,7 @@ const MH=(()=>{
       <li><b>くずれても、組み直せる</b>できない日があったら、ボタン1つで、残りを配り直します。</li>
       <li><b>復習も出てくる</b>解いた結果に合わせて、忘れかけたころに出します。</li>
       <li><b>手伝いは、少しずつへらせる</b>3段階あります。目指すのは、自分で勉強できるようになることです。</li></ul></div>
-      <p class="nt">勉強ナビは、本編の「なっとく基礎講座」に付いています。この見本では使えません。</p></section>`;
+      <p class="nt">勉強ナビは、本編の「なっとく基礎講座」に付いています。<a href="index.html#navi" data-mh-list>見本の入口で、ためしてみる</a></p></section>`;
   function lineUrl(){const c=window.LINE_ADD||{};return [(c.ads||{})[rd().from],c.url].find(u=>typeof u==='string'&&/^https:\/\/(lin\.ee|line\.me)\/[^\s"'<>]+$/.test(u))||''}
   function line(){
     const u=lineUrl(),sg=window.LINE_ADD.main==='shigaku';
@@ -58,7 +58,7 @@ const MH=(()=>{
     document.body.appendChild(box);
     box.addEventListener('click',e=>{if(!e.target.closest('[data-line]'))return;count('line');const t=box.querySelector('.th');if(t)t.hidden=false});
   }
-  document.addEventListener('click',e=>{const a=e.target.closest('[data-mh-list],[data-k][href]');if(!a||!framed)return;e.preventDefault();a.hasAttribute('data-mh-list')?goList():goK(a.dataset.k)});
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-mh-list],[data-k][href]');if(!a||!framed)return;e.preventDefault();/#navi/.test(a.getAttribute('href'))?parent.postMessage({mihon:'navi'},'*'):a.hasAttribute('data-mh-list')?goList():goK(a.dataset.k)});
 
   function start(p){
     P=p;document.documentElement.classList.add('mh-'+p.type);
