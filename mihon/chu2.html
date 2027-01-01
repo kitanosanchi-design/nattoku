@@ -1568,6 +1568,22 @@ const W = (() => {
     F.ctl.append(mb, slider("a =",-5,5,1,a,x=>_sg(x),x=>{a=x; draw();}), slider("b =",-5,5,1,b,x=>_sg(x),x=>{b=x; draw();}));
     draw();
   };
+  /* かけ算を数直線の矢印で：「向き」と「長さ」を分けて見る（2027-01-01 追加） */
+  lib.seifu_muki = box => {
+    const F=frame(box,"a × b：矢印 a の「向き」と「長さ」は、どう変わる？（b を動かそう）"); let a=-3, b=-4;
+    function draw(){
+      const r=a*b, m=b<0?-a:a, n=Math.abs(b), R=x=>x>0?"右":"左";
+      const p=Plot({w:340,h:150,x0:-13,x1:13.3,y0:-1.4,y1:3.5,pad:14});
+      lib._nline(p,-12.8,13,1,3);
+      _arrow(p,0,a,2.7,"var(--axc)");
+      if(b!==0){ _arrow(p,0,m,1.8,"var(--sol)"); _arrow(p,0,r,0.9,"var(--vx)"); }
+      p.dot(r,0,"var(--vx)",6.5);
+      F.fig.innerHTML=p.svg();
+      F.ro.innerHTML=`<span style="color:var(--axt)">もとの矢印 ${_sg(a)}：${R(a)}向き、長さ ${Math.abs(a)}</span><br>`+(b===0?`0 をかけると、長さが 0 になる。`:`<span style="color:var(--solt)">① 向き：${b<0?`負の数をかけるので、<b>逆向き</b>（${R(m)}向き）`:`正の数をかけるので、<b>そのまま</b>（${R(m)}向き）`}</span><br><span style="color:var(--vxt)">② 長さ：<b>${n} 倍</b>（${Math.abs(a)}×${n}＝${Math.abs(r)}）</span>`)+`<br><span class="big">(${_sg(a)})×(${_sg(b)}) ＝ ${_sg(r)}</span>`;
+    }
+    F.ctl.append(slider("a =",-3,3,1,a,x=>_sg(x),x=>{a=x===0?-1:x; draw();}), slider("b =",-4,4,1,b,x=>_sg(x),x=>{b=x; draw();}));
+    draw();
+  };
   /* かけ算の符号：かける数を 1 ずつへらすと */
   lib.seifu_mul = box => {
     const F=frame(box,"(−2) × b：b を 1 ずつへらすと、答えはどう変わる？"); let a=-2, b=-2;
@@ -2735,6 +2751,8 @@ const LESSONS_F1 = [{id:"P2", no:2, zone:1, title:"かけ算の符号は「負�
     NAZO("$(-2)×3=-6$、$(-2)×2=-4$、$(-2)×1=-2$ …。かける数を 1 ずつへらすと、答えはどう変わる？"),
     FIG("seifu_mul"),
     CH("$(-2)×(-3)$ は？",["6","−6"],0,{ov:["6","-6"],chk:"(-2)*(-3)",why:"かける数が 1 へるたびに、答えは 2 ずつふえる。$(-2)×0=0$ の次は 2、4、6。"}),
+    Object.assign(INFO("数直線で見ると","負の数をかけると、矢印が<b>逆向き</b>になる。長さは、かける数の絶対値の分だけ<b>何倍か</b>になる。「向き」と「長さ」を、分けて見よう。"),{nid:"m1"}),
+    Object.assign(FIG("seifu_muki"),{nid:"m2"}),
     WORD("<b>乗法・除法の符号</b>：負の数が<b>偶数こ</b>なら ＋、<b>奇数こ</b>なら −。絶対値は、絶対値どうしの積（商）。"),
   ]),
   S("手を動かす","乗法と除法",[
@@ -3226,7 +3244,8 @@ const isModori = id => !!MIHON && !MIHON.includes(id) && inMihon(id);   /* 見�
 const modoriFrom = id => { const e=Object.entries(MODORI||{}).find(([k,v])=>v===id); return e?LESSONS.find(l=>l.id===e[0]):null; };
 /* 判定の単位を数える */
 LESSONS.forEach(les=>{ let k=0; les.secs.forEach((sec,si)=>sec.items.forEach(it=>{
-  it.id=les.id+"-"+(k++); it.si=si; it.furi = sec.tag==="ふり返り";
+  it.id=les.id+"-"+(it.nid||k++);   /* nid＝あとから足した部品。ほかの番号（生徒の記録のキー）をずらさない */
+  it.si=si; it.furi = sec.tag==="ふり返り";
   it.units = it.t==="cls" ? it.rows.length : ["choice","multi","fill","fills","rng"].includes(it.t) ? 1 : 0;
 })); les.total=les.secs.reduce((a,s)=>a+s.items.reduce((b,i)=>b+i.units,0),0); });
 
